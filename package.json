@@ -21,7 +21,8 @@
     "simulate": "tsx scripts/simulate.ts",
     "validate:questions": "tsx scripts/validate-questions.ts",
     "screenshots": "tsx scripts/screenshots.ts",
-    "check:reload": "tsx scripts/check-reload.ts"
+    "check:reload": "tsx scripts/check-reload.ts",
+    "perf": "tsx scripts/perf.ts"
   },
   "dependencies": {
     "cookie": "^2.0.2",

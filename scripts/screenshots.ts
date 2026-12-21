@@ -39,7 +39,9 @@ await host.fill('input[type=password]', PASSWORD);
 await host.click('button:has-text("Giriş yap")');
 await host.click('button:has-text("Oda aç")');
 await host.waitForSelector('text=Oda kodu');
-const code = (await host.locator('header').innerText()).match(/Oda\s+(\d{4})/)![1]!;
+const headerText = await host.locator('header', { hasText: /Oda\s+\d{4}/ }).first().innerText();
+const code = headerText.match(/Oda\s+(\d{4})/i)?.[1];
+if (!code) throw new Error(`oda kodu okunamadı: ${JSON.stringify(headerText)}`);
 
 // Oyuncu katılım formu (QR linki ile gelmiş gibi)
 await phone.goto(`${url}/?code=${code}`);

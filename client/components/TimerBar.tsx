@@ -35,7 +35,7 @@ export function TimerBar({ deadline, durationMs, paused = false, className = '' 
 
   return (
     <div className={`relative h-2.5 w-full overflow-hidden rounded-full bg-white/8 ${className}`} role="presentation">
-      <div ref={fill} className="timer-fill absolute inset-0 origin-left rounded-full will-change-transform" style={{ transform: 'scaleX(1)' }}>
+      <div ref={fill} data-timer-bar className="timer-fill absolute inset-0 origin-left rounded-full will-change-transform" style={{ transform: 'scaleX(1)' }}>
         <div className="absolute inset-0 rounded-full bg-gradient-to-r from-gold-400 to-gold-200" />
         <div ref={warn} className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f0506e] to-[#ff8a7a] opacity-0" />
       </div>

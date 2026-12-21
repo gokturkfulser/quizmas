@@ -23,7 +23,7 @@ await host.fill('input[type=password]', 'x');
 await host.click('button:has-text("Giriş yap")');
 await host.click('button:has-text("Oda aç")');
 await host.waitForSelector('text=Oda kodu');
-const code = (await host.locator('header').innerText()).match(/Oda\s+(\d{4})/)![1]!;
+const code = (await host.locator('header', { hasText: /Oda\s+\d{4}/ }).first().innerText()).match(/Oda\s+(\d{4})/)![1]!;
 
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const phone = await ctx.newPage();
