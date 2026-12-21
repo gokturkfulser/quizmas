@@ -1,15 +1,24 @@
 import type { ReactNode } from 'react';
 import { Snowflake } from './Logo';
 
-export function ConnectionBanner({ show }: { show: boolean }) {
+/**
+ * Bağlantı koptu şeridi: header'ın yerini geçici olarak alır (opak, aynı yükseklik + safe-area),
+ * böylece logo/puan ile asla üst üste binmez.
+ */
+export function ConnectionBanner({ show, headerHeight = '4rem' }: { show: boolean; headerHeight?: string }) {
   return (
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center p-3"
-      style={{ transform: show ? 'none' : 'translate3d(0,-120%,0)', opacity: show ? 1 : 0, transition: 'transform 380ms var(--ease-out-expo), opacity 300ms' }}
+      aria-hidden={!show}
+      className="fixed inset-x-0 top-0 z-[60] flex items-end justify-center border-b border-white/8 bg-night-900/96 px-4 pb-3"
+      style={{
+        height: `calc(env(safe-area-inset-top) + ${headerHeight})`,
+        transform: show ? 'none' : 'translate3d(0,-105%,0)',
+        transition: 'transform 380ms var(--ease-out-expo)',
+      }}
     >
-      <div className="glass flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold text-silver-200">
+      <div className="flex items-center gap-2.5 text-sm font-semibold text-silver-200">
         <Snowflake className="anim-spin size-4 text-gold-300" />
         Bağlantı koptu, yeniden bağlanıyor…
       </div>
