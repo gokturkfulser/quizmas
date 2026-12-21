@@ -4,7 +4,7 @@ import { Avatar } from '../components/Avatar';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { Confetti } from '../components/Confetti';
-import { formatNumber } from '../components/CountUp';
+import { formatScore } from '../lib/format';
 import { Leaderboard } from '../components/Leaderboard';
 import { Logo, Snowflake } from '../components/Logo';
 import { PODIUM_FIRST_MS, Podium } from '../components/Podium';
@@ -509,7 +509,7 @@ function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }>
             <li key={r.id} className="flex items-center gap-3 rounded-xl bg-white/4 px-4 py-2.5">
               <span className="w-6 font-display font-bold text-ink-400 tabular-nums">{r.rank}</span>
               <span className="flex-1 truncate font-semibold">{r.nickname}</span>
-              <span className="font-display font-bold tabular-nums">{formatNumber(r.score)}</span>
+              <span className="font-display font-bold tabular-nums">{formatScore(r.score)}</span>
             </li>
           ))}
         </ol>

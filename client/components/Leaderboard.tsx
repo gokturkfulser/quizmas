@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import type { RankRow } from '../../shared/protocol';
+import { formatScore } from '../lib/format';
 import { CountUp } from './CountUp';
 
 /**
@@ -50,7 +51,7 @@ export function Leaderboard({ rows, highlight, size = 'lg' }: { rows: RankRow[];
               </span>
             )}
             {r.gained > 0 && (
-              <span className={`shrink-0 font-bold tabular-nums text-[#3ddc97] ${size === 'lg' ? 'text-base' : 'text-xs'} ${up ? 'anim-pop' : 'anim-fade'}`}>+{r.gained}</span>
+              <span className={`shrink-0 font-bold tabular-nums text-[#3ddc97] ${size === 'lg' ? 'text-base' : 'text-xs'} ${up ? 'anim-pop' : 'anim-fade'}`}>{formatScore(r.gained, { sign: true })}</span>
             )}
             <CountUp value={r.score} from={r.score - r.gained} className={`w-24 shrink-0 text-right font-display font-bold ${size === 'lg' ? 'text-2xl' : 'text-lg'}`} />
           </li>
