@@ -5,11 +5,11 @@
     "question": "\"Mona Lisa\" tablosunu kim yapmıştır?",
     "options": [
       "Michelangelo",
-      "Leonardo da Vinci",
+      "Donatello",
       "Rafael",
-      "Donatello"
+      "Leonardo da Vinci"
     ],
-    "answerIndex": 1,
+    "answerIndex": 3,
     "difficulty": "easy"
   },
   {
@@ -18,11 +18,531 @@
     "question": "\"Suç ve Ceza\" romanının yazarı kimdir?",
     "options": [
       "Lev Tolstoy",
-      "Anton Çehov",
+      "Nikolay Gogol",
       "Fyodor Dostoyevski",
-      "Nikolay Gogol"
+      "Anton Çehov"
     ],
     "answerIndex": 2,
     "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-003",
+    "category": "sanat-edebiyat",
+    "question": "İstiklal Marşı'nın şairi kimdir?",
+    "options": [
+      "Namık Kemal",
+      "Mehmet Akif Ersoy",
+      "Ziya Gökalp",
+      "Tevfik Fikret"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-004",
+    "category": "sanat-edebiyat",
+    "question": "\"Romeo ve Juliet\" kimin eseridir?",
+    "options": [
+      "William Shakespeare",
+      "Charles Dickens",
+      "Jane Austen",
+      "Oscar Wilde"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-005",
+    "category": "sanat-edebiyat",
+    "question": "Harry Potter serisinin yazarı kimdir?",
+    "options": [
+      "J. R. R. Tolkien",
+      "J. K. Rowling",
+      "Roald Dahl",
+      "C. S. Lewis"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-006",
+    "category": "sanat-edebiyat",
+    "question": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?",
+    "options": [
+      "Claude Monet",
+      "Pablo Picasso",
+      "Paul Cézanne",
+      "Vincent van Gogh"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-007",
+    "category": "sanat-edebiyat",
+    "question": "\"Sefiller\" romanının yazarı kimdir?",
+    "options": [
+      "Victor Hugo",
+      "Émile Zola",
+      "Gustave Flaubert",
+      "Alexandre Dumas"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-008",
+    "category": "sanat-edebiyat",
+    "question": "\"Çalıkuşu\" romanının yazarı kimdir?",
+    "options": [
+      "Refik Halit Karay",
+      "Peyami Safa",
+      "Reşat Nuri Güntekin",
+      "Halide Edib Adıvar"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-009",
+    "category": "sanat-edebiyat",
+    "question": "\"Küçük Prens\" kitabının yazarı kimdir?",
+    "options": [
+      "Saint-Exupéry",
+      "Albert Camus",
+      "Marcel Proust",
+      "Jules Verne"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-010",
+    "category": "sanat-edebiyat",
+    "question": "Bağlama hangi tür çalgıdır?",
+    "options": [
+      "Vurmalı",
+      "Üflemeli",
+      "Tuşlu",
+      "Telli"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-011",
+    "category": "sanat-edebiyat",
+    "question": "\"İnce Memed\" romanının yazarı kimdir?",
+    "options": [
+      "Orhan Kemal",
+      "Yaşar Kemal",
+      "Fakir Baykurt",
+      "Kemal Tahir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-012",
+    "category": "sanat-edebiyat",
+    "question": "Nobel Edebiyat Ödülü'nü alan ilk Türk yazar kimdir?",
+    "options": [
+      "Nazım Hikmet",
+      "Ahmet Ümit",
+      "Orhan Pamuk",
+      "Yaşar Kemal"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-013",
+    "category": "sanat-edebiyat",
+    "question": "\"1984\" romanının yazarı kimdir?",
+    "options": [
+      "Ray Bradbury",
+      "H. G. Wells",
+      "George Orwell",
+      "Aldous Huxley"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-014",
+    "category": "sanat-edebiyat",
+    "question": "\"Savaş ve Barış\" romanının yazarı kimdir?",
+    "options": [
+      "Anton Çehov",
+      "Lev Tolstoy",
+      "Aleksandr Puşkin",
+      "Ivan Turgenyev"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-015",
+    "category": "sanat-edebiyat",
+    "question": "\"Uzun İnce Bir Yoldayım\" türküsü kime aittir?",
+    "options": [
+      "Âşık Mahzuni",
+      "Pir Sultan Abdal",
+      "Neşet Ertaş",
+      "Âşık Veysel"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-016",
+    "category": "sanat-edebiyat",
+    "question": "Standart bir piyanoda kaç tuş vardır?",
+    "options": [
+      "88",
+      "64",
+      "76",
+      "96"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-017",
+    "category": "sanat-edebiyat",
+    "question": "\"Kürk Mantolu Madonna\" romanının yazarı kimdir?",
+    "options": [
+      "Sait Faik",
+      "Sabahattin Ali",
+      "Orhan Kemal",
+      "Peyami Safa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-018",
+    "category": "sanat-edebiyat",
+    "question": "\"Don Kişot\" romanının yazarı kimdir?",
+    "options": [
+      "Cervantes",
+      "García Lorca",
+      "Lope de Vega",
+      "García Márquez"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-019",
+    "category": "sanat-edebiyat",
+    "question": "Sistine Şapeli'nin tavan fresklerini kim yapmıştır?",
+    "options": [
+      "Leonardo da Vinci",
+      "Botticelli",
+      "Michelangelo",
+      "Rafael"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-020",
+    "category": "sanat-edebiyat",
+    "question": "Beethoven kaç senfoni tamamlamıştır?",
+    "options": [
+      "5",
+      "7",
+      "12",
+      "9"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-021",
+    "category": "sanat-edebiyat",
+    "question": "\"Satranç\" adlı uzun öykünün yazarı kimdir?",
+    "options": [
+      "Thomas Mann",
+      "Stefan Zweig",
+      "Hermann Hesse",
+      "Franz Kafka"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-022",
+    "category": "sanat-edebiyat",
+    "question": "\"Kaplumbağa Terbiyecisi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Osman Hamdi Bey",
+      "İbrahim Çallı",
+      "Şeker Ahmet Paşa",
+      "Fikret Mualla"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-023",
+    "category": "sanat-edebiyat",
+    "question": "\"Guernica\" tablosunun ressamı kimdir?",
+    "options": [
+      "Salvador Dalí",
+      "Francisco Goya",
+      "Joan Miró",
+      "Pablo Picasso"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-024",
+    "category": "sanat-edebiyat",
+    "question": "\"Kuğu Gölü\" balesinin bestecisi kimdir?",
+    "options": [
+      "Mozart",
+      "Chopin",
+      "Çaykovski",
+      "Stravinski"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-025",
+    "category": "sanat-edebiyat",
+    "question": "\"Saatleri Ayarlama Enstitüsü\" kimin romanıdır?",
+    "options": [
+      "Oğuz Atay",
+      "Peyami Safa",
+      "Halit Ziya Uşaklıgil",
+      "Ahmet Hamdi Tanpınar"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-026",
+    "category": "sanat-edebiyat",
+    "question": "\"Tutunamayanlar\" romanının yazarı kimdir?",
+    "options": [
+      "Oğuz Atay",
+      "Sait Faik",
+      "Yusuf Atılgan",
+      "Bilge Karasu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-027",
+    "category": "sanat-edebiyat",
+    "question": "Mimar Sinan'ın \"ustalık eserim\" dediği cami hangisidir?",
+    "options": [
+      "Şehzade Camii",
+      "Sultanahmet Camii",
+      "Selimiye Camii",
+      "Süleymaniye Camii"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-028",
+    "category": "sanat-edebiyat",
+    "question": "\"Sinekli Bakkal\" romanının yazarı kimdir?",
+    "options": [
+      "Refik Halit Karay",
+      "Halide Edib Adıvar",
+      "Reşat Nuri Güntekin",
+      "Peyami Safa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-029",
+    "category": "sanat-edebiyat",
+    "question": "\"Yüzyıllık Yalnızlık\" romanının yazarı kimdir?",
+    "options": [
+      "Jorge Luis Borges",
+      "García Márquez",
+      "Vargas Llosa",
+      "Pablo Neruda"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-030",
+    "category": "sanat-edebiyat",
+    "question": "\"Ben Sana Mecburum\" şiirinin şairi kimdir?",
+    "options": [
+      "Özdemir Asaf",
+      "Nazım Hikmet",
+      "Attilâ İlhan",
+      "Cemal Süreya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-031",
+    "category": "sanat-edebiyat",
+    "question": "\"Memleketimden İnsan Manzaraları\" kimin eseridir?",
+    "options": [
+      "Nazım Hikmet",
+      "Ahmed Arif",
+      "Orhan Veli",
+      "Can Yücel"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-032",
+    "category": "sanat-edebiyat",
+    "question": "Eriyen saatleriyle ünlü tablonun ressamı kimdir?",
+    "options": [
+      "Max Ernst",
+      "Joan Miró",
+      "René Magritte",
+      "Salvador Dalí"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-033",
+    "category": "sanat-edebiyat",
+    "question": "\"İlyada\" destanının yazarı olarak kabul edilen şair kimdir?",
+    "options": [
+      "Sofokles",
+      "Homeros",
+      "Vergilius",
+      "Ovidius"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-034",
+    "category": "sanat-edebiyat",
+    "question": "Claude Monet hangi akımın öncülerindendir?",
+    "options": [
+      "Barok",
+      "Kübizm",
+      "İzlenimcilik",
+      "Gerçeküstücülük"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-035",
+    "category": "sanat-edebiyat",
+    "question": "Sultanahmet Camii'nin mimarı kimdir?",
+    "options": [
+      "Davud Ağa",
+      "Mimar Kemaleddin",
+      "Mimar Sinan",
+      "Sedefkâr Mehmed Ağa"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-036",
+    "category": "sanat-edebiyat",
+    "question": "\"İlahi Komedya\" kimin eseridir?",
+    "options": [
+      "Dante Alighieri",
+      "Petrarca",
+      "Machiavelli",
+      "Boccaccio"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-037",
+    "category": "sanat-edebiyat",
+    "question": "Mozart hangi şehirde doğmuştur?",
+    "options": [
+      "Viyana",
+      "Prag",
+      "Salzburg",
+      "Münih"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-038",
+    "category": "sanat-edebiyat",
+    "question": "\"Aşk-ı Memnu\" romanının yazarı kimdir?",
+    "options": [
+      "Mehmet Rauf",
+      "Halit Ziya Uşaklıgil",
+      "Ahmet Mithat",
+      "Recaizade Mahmut Ekrem"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-039",
+    "category": "sanat-edebiyat",
+    "question": "Leonardo'nun \"Son Akşam Yemeği\" freski hangi şehirdedir?",
+    "options": [
+      "Roma",
+      "Venedik",
+      "Floransa",
+      "Milano"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-040",
+    "category": "sanat-edebiyat",
+    "question": "Türk edebiyatının ilk yerli tiyatro eseri \"Şair Evlenmesi\"nin yazarı kimdir?",
+    "options": [
+      "Şinasi",
+      "Ziya Paşa",
+      "Ahmet Mithat",
+      "Namık Kemal"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-041",
+    "category": "sanat-edebiyat",
+    "question": "\"Vatan yahut Silistre\" oyununun yazarı kimdir?",
+    "options": [
+      "Şinasi",
+      "Ziya Paşa",
+      "Abdülhak Hâmit",
+      "Namık Kemal"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-042",
+    "category": "sanat-edebiyat",
+    "question": "\"Gece Devriyesi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Rubens",
+      "Vermeer",
+      "Rembrandt",
+      "Frans Hals"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
   }
 ]

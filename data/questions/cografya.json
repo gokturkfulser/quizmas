@@ -5,11 +5,11 @@
     "question": "Türkiye'nin başkenti neresidir?",
     "options": [
       "İstanbul",
-      "Ankara",
+      "Bursa",
       "İzmir",
-      "Bursa"
+      "Ankara"
     ],
-    "answerIndex": 1,
+    "answerIndex": 3,
     "difficulty": "easy"
   },
   {
@@ -17,12 +17,532 @@
     "category": "cografya",
     "question": "Dünyanın en büyük okyanusu hangisidir?",
     "options": [
-      "Atlas Okyanusu",
-      "Hint Okyanusu",
       "Büyük Okyanus",
-      "Arktik Okyanusu"
+      "Atlas Okyanusu",
+      "Arktik Okyanusu",
+      "Hint Okyanusu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-003",
+    "category": "cografya",
+    "question": "Japonya'nın başkenti neresidir?",
+    "options": [
+      "Kyoto",
+      "Tokyo",
+      "Osaka",
+      "Seul"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-004",
+    "category": "cografya",
+    "question": "Mısır'ın başkenti neresidir?",
+    "options": [
+      "Amman",
+      "İskenderiye",
+      "Kahire",
+      "Tunus"
     ],
     "answerIndex": 2,
     "difficulty": "easy"
+  },
+  {
+    "id": "cografya-005",
+    "category": "cografya",
+    "question": "Hangi kıta \"Kara Kıta\" olarak da anılır?",
+    "options": [
+      "Güney Amerika",
+      "Asya",
+      "Avustralya",
+      "Afrika"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-006",
+    "category": "cografya",
+    "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "options": [
+      "8",
+      "7",
+      "5",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-007",
+    "category": "cografya",
+    "question": "Peri bacalarıyla ünlü Kapadokya hangi bölgemizdedir?",
+    "options": [
+      "İç Anadolu",
+      "Doğu Anadolu",
+      "Ege",
+      "Karadeniz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-008",
+    "category": "cografya",
+    "question": "Pamukkale travertenleri hangi ilimizdedir?",
+    "options": [
+      "Antalya",
+      "Aydın",
+      "Denizli",
+      "Muğla"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-009",
+    "category": "cografya",
+    "question": "Eyfel Kulesi hangi şehirdedir?",
+    "options": [
+      "Paris",
+      "Brüksel",
+      "Lyon",
+      "Marsilya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-010",
+    "category": "cografya",
+    "question": "Bayrağında akçaağaç yaprağı bulunan ülke hangisidir?",
+    "options": [
+      "Avustralya",
+      "Norveç",
+      "İsveç",
+      "Kanada"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-011",
+    "category": "cografya",
+    "question": "İstanbul Boğazı hangi iki denizi birbirine bağlar?",
+    "options": [
+      "Akdeniz ve Ege",
+      "Karadeniz ve Ege",
+      "Karadeniz ve Marmara",
+      "Ege ve Marmara"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-012",
+    "category": "cografya",
+    "question": "İtalya'nın başkenti neresidir?",
+    "options": [
+      "Napoli",
+      "Roma",
+      "Milano",
+      "Venedik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-013",
+    "category": "cografya",
+    "question": "Deniz seviyesinden yüksekliğe göre dünyanın en yüksek dağı hangisidir?",
+    "options": [
+      "Everest",
+      "Kilimanjaro",
+      "Mont Blanc",
+      "K2"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-014",
+    "category": "cografya",
+    "question": "Türkiye'nin en yüksek dağı hangisidir?",
+    "options": [
+      "Erciyes Dağı",
+      "Ağrı Dağı",
+      "Süphan Dağı",
+      "Uludağ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-015",
+    "category": "cografya",
+    "question": "Sahra Çölü hangi kıtadadır?",
+    "options": [
+      "Asya",
+      "Avustralya",
+      "Güney Amerika",
+      "Afrika"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-016",
+    "category": "cografya",
+    "question": "Kıbrıs Adası hangi denizdedir?",
+    "options": [
+      "Ege Denizi",
+      "Kızıldeniz",
+      "Akdeniz",
+      "Karadeniz"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-017",
+    "category": "cografya",
+    "question": "Türkiye'nin en büyük gölü hangisidir?",
+    "options": [
+      "Tuz Gölü",
+      "Eğirdir Gölü",
+      "Van Gölü",
+      "Beyşehir Gölü"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-018",
+    "category": "cografya",
+    "question": "Avustralya'nın başkenti neresidir?",
+    "options": [
+      "Sidney",
+      "Melbourne",
+      "Perth",
+      "Kanberra"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-019",
+    "category": "cografya",
+    "question": "Kanada'nın başkenti neresidir?",
+    "options": [
+      "Ottava",
+      "Montreal",
+      "Vancouver",
+      "Toronto"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-020",
+    "category": "cografya",
+    "question": "Kilimanjaro Dağı hangi ülkededir?",
+    "options": [
+      "Kenya",
+      "Tanzanya",
+      "Uganda",
+      "Etiyopya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-021",
+    "category": "cografya",
+    "question": "Brezilya'nın resmî dili nedir?",
+    "options": [
+      "Fransızca",
+      "Portekizce",
+      "İspanyolca",
+      "İngilizce"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-022",
+    "category": "cografya",
+    "question": "İsviçre'nin başkenti neresidir?",
+    "options": [
+      "Bern",
+      "Zürih",
+      "Basel",
+      "Cenevre"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-023",
+    "category": "cografya",
+    "question": "Fas'ın başkenti neresidir?",
+    "options": [
+      "Fes",
+      "Marakeş",
+      "Kazablanka",
+      "Rabat"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-024",
+    "category": "cografya",
+    "question": "Irak'ın başkenti Bağdat'tan hangi nehir geçer?",
+    "options": [
+      "Nil",
+      "Ürdün",
+      "Dicle",
+      "Fırat"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-025",
+    "category": "cografya",
+    "question": "Machu Picchu antik kenti hangi ülkededir?",
+    "options": [
+      "Bolivya",
+      "Meksika",
+      "Şili",
+      "Peru"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-026",
+    "category": "cografya",
+    "question": "Başkenti Lizbon olan ülke hangisidir?",
+    "options": [
+      "İspanya",
+      "Brezilya",
+      "Portekiz",
+      "İtalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-027",
+    "category": "cografya",
+    "question": "\"Bin Göller Ülkesi\" olarak bilinen ülke hangisidir?",
+    "options": [
+      "Norveç",
+      "Finlandiya",
+      "İsveç",
+      "İzlanda"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-028",
+    "category": "cografya",
+    "question": "Arjantin'in başkenti neresidir?",
+    "options": [
+      "Buenos Aires",
+      "Montevideo",
+      "Santiago",
+      "Lima"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-029",
+    "category": "cografya",
+    "question": "Avrupa ile Afrika'yı ayıran boğaz hangisidir?",
+    "options": [
+      "Bab-ül Mendeb",
+      "Macellan Boğazı",
+      "Cebelitarık Boğazı",
+      "Hürmüz Boğazı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-030",
+    "category": "cografya",
+    "question": "Panama Kanalı hangi iki okyanusu birleştirir?",
+    "options": [
+      "Atlas ve Hint Okyanusu",
+      "Arktik ve Atlas Okyanusu",
+      "Hint ve Büyük Okyanus",
+      "Atlas ve Büyük Okyanus"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-031",
+    "category": "cografya",
+    "question": "Hangi ilimiz Gürcistan ile sınır komşusudur?",
+    "options": [
+      "Rize",
+      "Artvin",
+      "Trabzon",
+      "Erzurum"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-032",
+    "category": "cografya",
+    "question": "Truva antik kenti hangi ilimizdedir?",
+    "options": [
+      "Çanakkale",
+      "Balıkesir",
+      "Edirne",
+      "İzmir"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-033",
+    "category": "cografya",
+    "question": "Kızılırmak hangi denize dökülür?",
+    "options": [
+      "Karadeniz",
+      "Akdeniz",
+      "Marmara Denizi",
+      "Ege Denizi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-034",
+    "category": "cografya",
+    "question": "Grönland hangi ülkeye bağlıdır?",
+    "options": [
+      "Kanada",
+      "İzlanda",
+      "Norveç",
+      "Danimarka"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-035",
+    "category": "cografya",
+    "question": "Moğolistan'ın başkenti neresidir?",
+    "options": [
+      "Taşkent",
+      "Duşanbe",
+      "Ulan Batur",
+      "Bişkek"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-036",
+    "category": "cografya",
+    "question": "Aşağıdaki ülkelerden hangisinin denize kıyısı yoktur?",
+    "options": [
+      "Kolombiya",
+      "Paraguay",
+      "Uruguay",
+      "Ekvador"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-037",
+    "category": "cografya",
+    "question": "Yeni Zelanda'nın başkenti neresidir?",
+    "options": [
+      "Christchurch",
+      "Auckland",
+      "Hobart",
+      "Wellington"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-038",
+    "category": "cografya",
+    "question": "Türkiye'nin en doğu ucu hangi ilimizdedir?",
+    "options": [
+      "Kars",
+      "Iğdır",
+      "Hakkâri",
+      "Van"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-039",
+    "category": "cografya",
+    "question": "Atacama Çölü büyük ölçüde hangi ülkededir?",
+    "options": [
+      "Peru",
+      "Arjantin",
+      "Şili",
+      "Meksika"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-040",
+    "category": "cografya",
+    "question": "Kenya'nın başkenti neresidir?",
+    "options": [
+      "Nairobi",
+      "Kampala",
+      "Mombasa",
+      "Addis Ababa"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-041",
+    "category": "cografya",
+    "question": "Dev tanrı heykelleriyle ünlü Nemrut Dağı hangi ilimizdedir?",
+    "options": [
+      "Bitlis",
+      "Malatya",
+      "Şanlıurfa",
+      "Adıyaman"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-042",
+    "category": "cografya",
+    "question": "Vietnam'ın başkenti neresidir?",
+    "options": [
+      "Bangkok",
+      "Ho Chi Minh",
+      "Hanoi",
+      "Phnom Penh"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
   }
 ]
