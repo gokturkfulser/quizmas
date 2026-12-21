@@ -1,0 +1,419 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import type { PlayerView } from '../../shared/protocol';
+import { CountUp, formatNumber } from '../components/CountUp';
+import { Leaderboard } from '../components/Leaderboard';
+import { Logo, Snowflake } from '../components/Logo';
+import { Podium } from '../components/Podium';
+import { ANSWERS, Shape } from '../components/Shapes';
+import { ConnectionBanner, FullMessage, Spinner } from '../components/Status';
+import { TimerBar } from '../components/TimerBar';
+import { Confetti } from '../components/Confetti';
+import { LAST_NICK_KEY, store } from '../lib/storage';
+import { useSecondsLeft } from '../lib/time';
+import { useWakeLock } from '../lib/wakeLock';
+import { usePlayer, type PlayerState } from './usePlayer';
+
+export default function Play() {
+  const { s, join, answer, leave, reset } = usePlayer();
+  const showBanner = s.status === 'in' && !s.connected;
+  useWakeLock(s.status === 'in');
+
+  let body;
+  if (s.status === 'boot') body = <Spinner label="Bağlanıyor…" />;
+  else if (s.status === 'form') body = <JoinForm onJoin={join} error={s.error} connected={s.connected} />;
+  else if (s.status === 'kicked')
+    body = (
+      <FullMessage icon="👋" title="Odadan çıkarıldın" action={<button className="btn-ghost h-14 w-full rounded-2xl" onClick={reset}>Başka odaya katıl</button>}>
+        Host seni bu odadan çıkardı.
+      </FullMessage>
+    );
+  else if (s.status === 'closed')
+    body = (
+      <FullMessage icon="🌙" title="Oda kapandı" action={<button className="btn-gold h-14 w-full rounded-2xl text-lg" onClick={reset}>Yeni odaya katıl</button>}>
+        Bu oda uzun süre hareketsiz kaldığı için kapatıldı.
+      </FullMessage>
+    );
+  else if (s.view) body = <InGame s={s} view={s.view} onAnswer={answer} onLeave={leave} />;
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
+      <ConnectionBanner show={showBanner} />
+      {body}
+    </main>
+  );
+}
+
+// ------------------------------------------------------------------ katılım
+
+function JoinForm({ onJoin, error, connected }: { onJoin: (code: string, nick: string) => Promise<boolean>; error: string | null; connected: boolean }) {
+  const initialCode = useMemo(() => new URLSearchParams(location.search).get('code')?.replace(/\D/g, '').slice(0, 4) ?? '', []);
+  const [code, setCode] = useState(initialCode);
+  const [nick, setNick] = useState(() => store.get<string>(LAST_NICK_KEY) ?? '');
+  const [busy, setBusy] = useState(false);
+  const [shakeKey, setShakeKey] = useState(0);
+  const nickRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (initialCode.length === 4) nickRef.current?.focus();
+  }, [initialCode]);
+  useEffect(() => {
+    if (error) setShakeKey((k) => k + 1);
+  }, [error]);
+
+  const ready = code.length === 4 && nick.trim().length > 0 && !busy;
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!ready) return;
+    setBusy(true);
+    const ok = await onJoin(code, nick);
+    if (ok && initialCode) history.replaceState(null, '', '/');
+    setBusy(false);
+  };
+
+  return (
+    <div className="flex flex-1 flex-col justify-center py-8">
+      <div className="anim-rise mb-10 flex flex-col items-center text-center">
+        <Logo size="lg" />
+        <p className="mt-4 max-w-xs text-ink-300">Yılbaşı gecesinin bilgi yarışması. Kodu gir, ismini seç, hazırsın.</p>
+      </div>
+      <form onSubmit={submit} className="glass anim-rise flex flex-col gap-4 rounded-[1.75rem] p-5" style={{ animationDelay: '80ms' }}>
+        <label className="flex flex-col gap-2">
+          <span className="eyebrow">Oda kodu</span>
+          <input
+            className="field text-center text-4xl font-bold tracking-[0.5em] tabular-nums"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9]*"
+            maxLength={4}
+            placeholder="••••"
+            value={code}
+            onChange={(e) => {
+              const v = e.target.value.replace(/\D/g, '').slice(0, 4);
+              setCode(v);
+              if (v.length === 4) nickRef.current?.focus();
+            }}
+            aria-label="Dört haneli oda kodu"
+          />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className="eyebrow">Takma ad</span>
+          <input
+            ref={nickRef}
+            className="field text-xl font-semibold"
+            maxLength={16}
+            autoComplete="nickname"
+            autoCapitalize="words"
+            enterKeyHint="go"
+            placeholder="Örn. Noel Baba"
+            value={nick}
+            onChange={(e) => setNick(e.target.value)}
+          />
+        </label>
+        {error && (
+          <p key={shakeKey} className="anim-shake rounded-xl bg-[#f0506e]/12 px-4 py-3 text-sm font-semibold text-[#ff9aa9]" role="alert">
+            {error}
+          </p>
+        )}
+        <button type="submit" disabled={!ready} className="btn-gold mt-1 h-16 rounded-2xl text-xl">
+          {busy ? 'Katılıyor…' : connected ? 'Katıl' : 'Bağlanıyor…'}
+        </button>
+      </form>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ oyun içi
+
+function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerView; onAnswer: (i: number) => void; onLeave: () => void }) {
+  switch (view.phase) {
+    case 'lobby':
+      return <Lobby s={s} view={view} onLeave={onLeave} />;
+    case 'countdown':
+      return <Countdown view={view} deadline={s.deadline} />;
+    case 'question':
+      return s.myChoice !== null ? <Answered s={s} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
+    case 'reveal':
+      return <Reveal s={s} view={view} />;
+    case 'leaderboard':
+      return <Standing view={view} />;
+    case 'podium':
+      return <Final view={view} />;
+  }
+}
+
+function Header({ view, right }: { view: PlayerView; right?: React.ReactNode }) {
+  return (
+    <header className="flex h-12 items-center justify-between">
+      <Logo size="sm" />
+      <div className="flex items-center gap-2 text-sm font-semibold text-ink-300">
+        {right}
+        <span className="rounded-full bg-white/6 px-3 py-1.5 tabular-nums">{formatNumber(view.me.score)} puan</span>
+      </div>
+    </header>
+  );
+}
+
+function Avatar({ name, size = 'size-12 text-xl' }: { name: string; size?: string }) {
+  const hue = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  return (
+    <span
+      className={`grid shrink-0 place-items-center rounded-full font-display font-bold text-night-950 ${size}`}
+      style={{ background: `linear-gradient(160deg, hsl(${hue} 80% 78%), hsl(${(hue + 40) % 360} 70% 58%))` }}
+      aria-hidden
+    >
+      {[...name][0]?.toLocaleUpperCase('tr')}
+    </span>
+  );
+}
+
+function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView, { phase: 'lobby' }>; onLeave: () => void }) {
+  const roster = s.roster.length ? s.roster : view.roster;
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} />
+      <section className="anim-rise flex flex-1 flex-col items-center justify-center py-8 text-center">
+        <div className="relative mb-6">
+          <div className="anim-pulse absolute -inset-4 rounded-full bg-gold-300/15 blur-xl" />
+          <Avatar name={view.me.nickname} size="size-24 text-4xl relative" />
+        </div>
+        <p className="eyebrow">Oda {view.code}</p>
+        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
+        <p className="mt-3 max-w-xs text-ink-300">Host oyunu başlatınca sorular burada belirecek. Gözün ekranda olsun.</p>
+      </section>
+      <section className="glass rounded-3xl p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <span className="eyebrow">Odadakiler</span>
+          <span className="text-sm font-bold text-gold-300 tabular-nums">{roster.length}</span>
+        </div>
+        <ul className="flex flex-wrap gap-2">
+          {roster.map((p) => (
+            <li key={p.id} className={`anim-pop flex items-center gap-2 rounded-full bg-white/6 py-1 pr-3 pl-1 text-sm font-semibold ${p.connected ? '' : 'opacity-40'}`}>
+              <Avatar name={p.nickname} size="size-7 text-xs" />
+              {p.nickname}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <button onClick={onLeave} className="mt-4 self-center py-2 text-sm font-semibold text-ink-400 underline-offset-4 hover:underline">
+        Odadan çık
+      </button>
+    </div>
+  );
+}
+
+function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'countdown' }>; deadline: number | null }) {
+  const left = Math.max(1, useSecondsLeft(deadline));
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} />
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <p className="eyebrow">
+          Soru {view.index + 1} / {view.total}
+        </p>
+        <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
+        <div className="relative mt-10 grid size-48 place-items-center">
+          <div className="absolute inset-0 rounded-full border border-gold-300/30" />
+          <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
+          <span key={left} className="anim-count font-display text-[7rem] leading-none font-black gold-text">
+            {left}
+          </span>
+        </div>
+        <p className="mt-10 text-ink-300">Hazır ol…</p>
+      </div>
+    </div>
+  );
+}
+
+function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number) => void }) {
+  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
+  const q = view.question;
+  const left = useSecondsLeft(s.deadline);
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} right={<span className="font-display text-lg font-bold text-silver-200 tabular-nums">{left}</span>} />
+      <div className="anim-fade mt-2">
+        <div className="mb-2 flex items-center justify-between text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
+          <span>
+            {q.index + 1} / {q.total}
+          </span>
+          <span className="text-gold-300">{q.categoryName}</span>
+        </div>
+        <TimerBar deadline={s.deadline} durationMs={q.durationMs} />
+      </div>
+      <div className="flex flex-1 items-center py-5">
+        <h1 key={q.index} className="anim-rise line-clamp-6 font-display text-[clamp(1.45rem,6.4vw,1.85rem)] leading-[1.18] font-semibold tracking-tight text-balance">
+          {q.text}
+        </h1>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        {q.options.map((opt, i) => (
+          <AnswerButton key={i} i={i} label={opt} onPress={() => onAnswer(i)} />
+        ))}
+      </div>
+      {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+    </div>
+  );
+}
+
+function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim' }) {
+  const a = ANSWERS[i]!;
+  return (
+    <button
+      type="button"
+      onPointerDown={(e) => {
+        // pointerdown: dokunur dokunmaz kayıt (click gecikmesi yok)
+        if (e.pointerType !== 'mouse' || e.button === 0) onPress?.();
+      }}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
+      aria-label={`${a.name}: ${label}`}
+      className="group relative flex min-h-[9.5rem] flex-col items-start justify-between overflow-hidden rounded-3xl p-4 text-left active:scale-[0.96]"
+      style={{
+        background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
+        color: a.ink,
+        boxShadow: `inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18), 0 14px 30px -14px ${a.color}`,
+        transition: 'transform 120ms var(--ease-out-expo), opacity 200ms',
+        opacity: state === 'dim' ? 0.35 : 1,
+      }}
+    >
+      <Shape i={i} className="size-8 drop-shadow-sm" />
+      <span className="mt-3 line-clamp-3 text-[1.05rem] leading-tight font-bold">{label}</span>
+    </button>
+  );
+}
+
+function Answered({ s }: { s: PlayerState }) {
+  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
+  const a = ANSWERS[s.myChoice!]!;
+  const left = useSecondsLeft(s.deadline);
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} right={<span className="font-display text-lg font-bold text-silver-200 tabular-nums">{left}</span>} />
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <div className="anim-pop relative grid size-36 place-items-center rounded-[2.25rem]" style={{ background: a.color, color: a.ink, boxShadow: `0 24px 60px -20px ${a.color}` }}>
+          <Shape i={s.myChoice!} className="size-16" />
+        </div>
+        <h1 className="anim-rise mt-8 font-display text-3xl font-bold tracking-tight" style={{ animationDelay: '80ms' }}>
+          Cevabın alındı
+        </h1>
+        <p className="anim-rise mt-2 line-clamp-2 max-w-xs text-ink-300" style={{ animationDelay: '140ms' }}>
+          {view.question.options[s.myChoice!]}
+        </p>
+        <div className="anim-rise mt-8 flex items-center gap-2 rounded-full bg-white/6 px-4 py-2 text-sm font-semibold text-ink-300" style={{ animationDelay: '200ms' }}>
+          <span className="anim-pulse size-2 rounded-full bg-gold-300" />
+          {s.answered.count} / {s.answered.total} kişi cevapladı
+        </div>
+        {s.notice && <p className="mt-4 text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+      </div>
+    </div>
+  );
+}
+
+function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase: 'reveal' }> }) {
+  const last = view.me.last;
+  const q = s.question;
+  const correctText = q?.options[view.answerIndex];
+  const status = !last || last.choice === null ? 'none' : last.correct ? 'right' : 'wrong';
+  const tone = {
+    right: { bg: 'from-[#22b07d]/35', title: 'Doğru!', emoji: '✓', ring: 'bg-[#22b07d]' },
+    wrong: { bg: 'from-[#f0506e]/30', title: 'Olmadı', emoji: '✕', ring: 'bg-[#f0506e]' },
+    none: { bg: 'from-white/10', title: 'Süre doldu', emoji: '⏱', ring: 'bg-ink-500' },
+  }[status];
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className={`pointer-events-none fixed inset-0 -z-1 bg-gradient-to-b ${tone.bg} to-transparent anim-fade`} />
+      <Header view={view} />
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <div className={`anim-pop grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
+        <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
+        {status === 'right' && last ? (
+          <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
+            <CountUp value={last.gained} from={0} prefix="+" className="font-display text-5xl font-black gold-text" />
+            {last.bonus > 0 && (
+              <span className="anim-pop mt-3 rounded-full bg-[#f0506e]/15 px-3 py-1.5 text-sm font-bold text-[#ff9aa9]" style={{ animationDelay: '500ms' }}>
+                🔥 {view.me.streak}'li seri · +{last.bonus} bonus
+              </span>
+            )}
+          </div>
+        ) : (
+          correctText && (
+            <div className="anim-rise mt-5 flex max-w-xs items-center gap-3 rounded-2xl bg-white/6 px-4 py-3 text-left" style={{ animationDelay: '120ms' }}>
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: ANSWERS[view.answerIndex]!.color, color: ANSWERS[view.answerIndex]!.ink }}>
+                <Shape i={view.answerIndex} className="size-5" />
+              </span>
+              <span>
+                <span className="block text-xs font-bold tracking-wider text-ink-400 uppercase">Doğru cevap</span>
+                <span className="font-semibold">{correctText}</span>
+              </span>
+            </div>
+          )
+        )}
+      </div>
+      <div className="anim-rise glass grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '220ms' }}>
+        <Stat label="Sıran" value={`#${view.me.rank}`} />
+        <Stat label="Puan" value={<CountUp value={view.me.score} from={view.me.score - (last?.gained ?? 0)} />} />
+        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+      </div>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="px-2">
+      <div className="eyebrow">{label}</div>
+      <div className="mt-1 font-display text-2xl font-bold tabular-nums">{value}</div>
+    </div>
+  );
+}
+
+function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }> }) {
+  const inTop = view.top.some((r) => r.id === view.me.id);
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} />
+      <div className="anim-rise mt-6 text-center">
+        <p className="eyebrow">Soru {view.index + 1} / {view.total} sonrası</p>
+        <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">
+          <span className="gold-text">#{view.me.rank}</span>
+          <span className="text-2xl text-ink-400"> / {view.players}</span>
+        </h1>
+      </div>
+      <div className="mt-8">
+        <Leaderboard rows={view.top} highlight={view.me.id} size="sm" />
+      </div>
+      {!inTop && (
+        <div className="mt-2 flex h-[60px] items-center gap-4 rounded-2xl bg-gold-300/14 px-5 ring-1 ring-gold-300/50">
+          <span className="w-9 text-center font-display text-xl font-bold">{view.me.rank}</span>
+          <span className="flex-1 truncate font-display text-lg font-semibold">{view.me.nickname}</span>
+          <span className="font-display text-lg font-bold tabular-nums">{formatNumber(view.me.score)}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
+  const place = view.me.rank;
+  const [fire] = useState(() => (place <= 3 ? Date.now() : 0));
+  const title = place === 1 ? 'Şampiyon sensin!' : place <= 3 ? 'Podyumdasın!' : 'Oyun bitti';
+  return (
+    <div className="flex flex-1 flex-col">
+      <Confetti fire={fire} />
+      <Header view={view} />
+      <div className="anim-rise mt-6 text-center">
+        <p className="eyebrow">Final</p>
+        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">{title}</h1>
+        <p className="mt-2 text-ink-300">
+          {view.players} kişi içinde <span className="font-bold text-gold-300">{place}.</span> oldun · {formatNumber(view.me.score)} puan
+        </p>
+      </div>
+      <div className="mt-10">
+        <Podium ranking={view.ranking} compact />
+      </div>
+      <p className="mt-auto flex items-center justify-center gap-2 pt-8 text-sm text-ink-400">
+        <Snowflake className="size-4 text-gold-300" />
+        Host yeni bir oyun başlatabilir, burada bekle.
+      </p>
+    </div>
+  );
+}

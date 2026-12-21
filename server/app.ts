@@ -134,8 +134,11 @@ export function createServer(opts: ServerOptions): QuizServer {
     res.json({ ok: true });
   });
 
+  const joinOrigin = (req: express.Request) => config.publicUrl ?? `${req.protocol}://${req.get('host')}`;
+
   app.get('/api/host/me', (req, res) => {
-    res.json({ ok: isHost(req) });
+    const ok = isHost(req);
+    res.json(ok ? { ok, joinOrigin: joinOrigin(req) } : { ok });
   });
 
   app.get('/api/categories', (req, res) => {
@@ -161,8 +164,7 @@ export function createServer(opts: ServerOptions): QuizServer {
       res.status(404).end();
       return;
     }
-    const origin = config.publicUrl ?? `${req.protocol}://${req.get('host')}`;
-    const svg = await QRCode.toString(`${origin}/?code=${room.code}`, {
+    const svg = await QRCode.toString(`${joinOrigin(req)}/?code=${room.code}`, {
       type: 'svg',
       margin: 0,
       errorCorrectionLevel: 'M',
