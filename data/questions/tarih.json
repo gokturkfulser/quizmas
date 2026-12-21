@@ -420,9 +420,9 @@
     "category": "tarih",
     "question": "Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?",
     "options": [
+      "Refik Saydam",
+      "Adnan Menderes",
       "Celal Bayar",
-      "Rauf Orbay",
-      "Fevzi Çakmak",
       "İsmet İnönü"
     ],
     "answerIndex": 3,
