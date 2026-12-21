@@ -1,0 +1,166 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { JoinOk, PlayerPublic, PlayerView, QuestionPublic } from '../../shared/protocol';
+import { call, createSocket, type QSocket } from '../lib/socket';
+import { LAST_NICK_KEY, PLAYER_KEY, store, type PlayerSession } from '../lib/storage';
+import { deadlineFrom } from '../lib/time';
+
+export type PlayerStatus = 'boot' | 'form' | 'in' | 'kicked' | 'closed';
+
+export interface PlayerState {
+  status: PlayerStatus;
+  connected: boolean;
+  view: PlayerView | null;
+  question: QuestionPublic | null;
+  deadline: number | null;
+  roster: PlayerPublic[];
+  answered: { count: number; total: number };
+  /** Optimistic: butona basıldığı an set edilir, sunucu onayı beklenmez. */
+  myChoice: number | null;
+  notice: string | null;
+  error: string | null;
+}
+
+const initial: PlayerState = {
+  status: 'boot',
+  connected: false,
+  view: null,
+  question: null,
+  deadline: null,
+  roster: [],
+  answered: { count: 0, total: 0 },
+  myChoice: null,
+  notice: null,
+  error: null,
+};
+
+export function usePlayer() {
+  const [s, setS] = useState<PlayerState>(initial);
+  const sock = useRef<QSocket | null>(null);
+  const ref = useRef(s);
+  ref.current = s;
+  const lockedIndex = useRef<number | null>(null);
+  const patch = (p: Partial<PlayerState> | ((s: PlayerState) => Partial<PlayerState>)) =>
+    setS((prev) => ({ ...prev, ...(typeof p === 'function' ? p(prev) : p) }));
+
+  const applyView = useCallback((v: PlayerView) => {
+    setS((prev) => {
+      const next: PlayerState = { ...prev, view: v, status: 'in' };
+      if (v.phase === 'question') {
+        const isNew = prev.question?.index !== v.question.index || prev.view?.phase !== 'question';
+        next.question = v.question;
+        next.deadline = deadlineFrom(v.remainingMs);
+        next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
+        next.answered = { count: v.answered, total: v.players };
+        next.notice = isNew ? null : prev.notice;
+      } else if (v.phase === 'reveal') {
+        if (v.question) next.question = v.question;
+        next.deadline = null;
+      } else if (v.phase === 'countdown') {
+        lockedIndex.current = null;
+        next.deadline = deadlineFrom(v.remainingMs);
+        next.myChoice = null;
+        next.notice = null;
+      } else if (v.phase === 'lobby') {
+        lockedIndex.current = null;
+        next.roster = v.roster;
+        next.question = null;
+        next.myChoice = null;
+      }
+      return next;
+    });
+  }, []);
+
+  const onJoined = useCallback(
+    (r: JoinOk, code: string, nickname: string) => {
+      store.set(PLAYER_KEY, { code, token: r.token, nickname } satisfies PlayerSession);
+      applyView(r.state);
+    },
+    [applyView],
+  );
+
+  useEffect(() => {
+    const socket = createSocket();
+    sock.current = socket;
+
+    const resume = async () => {
+      const sess = store.get<PlayerSession>(PLAYER_KEY);
+      if (!sess) {
+        patch((p) => (p.status === 'boot' ? { status: 'form' } : {}));
+        return;
+      }
+      const r = await call<JoinOk>(socket, 'player:resume', { code: sess.code, token: sess.token });
+      if (r.ok) onJoined(r, sess.code, sess.nickname);
+      else if (r.error === 'invalid_token' || r.error === 'room_not_found') {
+        store.del(PLAYER_KEY);
+        patch({ status: 'form', view: null, error: r.error === 'room_not_found' ? 'Oda kapanmış. Yeni bir kodla katılabilirsin.' : 'Oturumun sona ermiş, yeniden katıl.' });
+      }
+    };
+
+    socket.on('connect', () => {
+      patch({ connected: true });
+      void resume();
+    });
+    socket.on('disconnect', () => patch({ connected: false }));
+    socket.on('state', (v) => applyView(v as PlayerView));
+    socket.on('roster', (roster) => patch({ roster }));
+    socket.on('answered', (answered) => patch({ answered }));
+    socket.on('kicked', () => {
+      store.del(PLAYER_KEY);
+      patch({ status: 'kicked', view: null });
+    });
+    socket.on('closed', () => {
+      store.del(PLAYER_KEY);
+      patch({ status: 'closed', view: null });
+    });
+    // Sunucuya hiç ulaşılamazsa formu yine göster
+    const t = setTimeout(() => patch((p) => (p.status === 'boot' && !store.get(PLAYER_KEY) ? { status: 'form' } : {})), 1500);
+    return () => {
+      clearTimeout(t);
+      socket.disconnect();
+    };
+  }, [applyView, onJoined]);
+
+  const join = useCallback(
+    async (code: string, nickname: string) => {
+      const socket = sock.current!;
+      patch({ error: null });
+      const r = await call<JoinOk>(socket, 'player:join', { code, nickname });
+      if (r.ok) {
+        store.set(LAST_NICK_KEY, nickname.trim());
+        onJoined(r, code, nickname.trim());
+      } else patch({ error: r.message });
+      return r.ok;
+    },
+    [onJoined],
+  );
+
+  const answer = useCallback((choice: number) => {
+    const prev = ref.current;
+    const v = prev.view;
+    if (!v || v.phase !== 'question' || prev.myChoice !== null) return;
+    const index = v.question.index;
+    if (lockedIndex.current === index) return; // çift tıklama: render beklenmeden kilit
+    lockedIndex.current = index;
+    patch({ myChoice: choice }); // optimistic
+    void call(sock.current!, 'player:answer', { index, choice }).then((r) => {
+      if (r.ok || r.error === 'already_answered') return;
+      if (r.error === 'too_late' || r.error === 'wrong_phase') {
+        patch((p) => (p.question?.index === index ? { notice: 'Süre doldu, cevabın sayılmadı.' } : {}));
+        return;
+      }
+      // Ağ hatası: kilidi aç, tekrar basabilsin
+      lockedIndex.current = null;
+      patch((p) => (p.question?.index === index ? { myChoice: null, notice: r.message } : {}));
+    });
+  }, []);
+
+  const leave = useCallback(async () => {
+    await call(sock.current!, 'player:leave');
+    store.del(PLAYER_KEY);
+    setS({ ...initial, status: 'form', connected: true });
+  }, []);
+
+  const reset = useCallback(() => setS({ ...initial, status: 'form', connected: sock.current?.connected ?? false }), []);
+
+  return { s, join, answer, leave, reset };
+}
