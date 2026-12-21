@@ -59,7 +59,7 @@ docker run -d --name quizmas -p 3000:3000 \
   quizmas
 ```
 
-Compose + secret ile (dosya `.gitignore`'da, repoya girmez):
+Compose + secret ile (dosya `.gitignore`'da, repoya girmez; sunucu kurulumu için aşağıdaki "Traefik + Cloudflare Tunnel" bölümüne bak):
 
 ```bash
 echo -n 'güçlü-bir-şifre' > host_password.txt
@@ -68,25 +68,33 @@ PUBLIC_URL=https://quizmas.alanadi.com docker compose up -d --build
 
 > **Tek replica çalıştır.** Oda ve oyun state'i süreç belleğinde tutulur; birden fazla kopya ya da yeniden başlatma açık odaları kaybettirir. `compose.yaml` bu yüzden `replicas: 1`. Konteyner salt okunur dosya sistemiyle çalışır.
 
-## Reverse proxy (Nginx Proxy Manager)
+## Reverse proxy + Cloudflare
 
-Oyun tamamen Socket.IO üzerinden akar ve varsayılan olarak **yalnızca websocket** kullanır. Nginx Proxy Manager'da proxy host'u oluştururken:
+Oyun tamamen Socket.IO üzerinden akar ve varsayılan olarak **yalnızca websocket** kullanır. Hangi proxy'yi kullanırsan kullan şu dördü sağlanmalı:
 
-1. **Details** sekmesinde **Websockets Support** kutusunu **açık** işaretle. Kapalıysa oyuncular bağlanamaz ve ekranda "Bağlantı koptu" bandı kalır.
-2. Forward hostname/IP: konteyner, port: `3000`, scheme: `http`.
-3. **SSL** sekmesinde sertifika al ve **Force SSL**'i aç (Screen Wake Lock ve bazı tarayıcı özellikleri HTTPS ister).
-4. Konteynerde `PUBLIC_URL`'i proxy'deki alan adına ayarla, yoksa QR kodu iç adresi gösterir.
+1. **Websocket geçişi:** `Upgrade` ve `Connection: upgrade` başlıkları uygulamaya iletilmeli (HTTP/1.1). Traefik, Caddy ve cloudflared bunu kendiliğinden yapar; Nginx'te açıkça yazılır, Nginx Proxy Manager gibi panellerde "Websockets Support" türü bir seçenek açılır.
+2. **Uzun bağlantı:** proxy'nin okuma zaman aşımı oyun süresince bağlantıyı kesmemeli (Nginx varsayılanı 60 sn; Socket.IO 10 sn'de bir ping attığı için genelde yeter, yine de yükseltmek zararsız).
+3. **`PUBLIC_URL`:** dışarıdan görünen adres (`https://quizmas.alanadi.com`). QR kodu ve "telefonundan katıl" adresi buradan gelir; ayarlanmazsa proxy'nin iç adresi görünebilir.
+4. **Tek kopya:** state bellekte olduğu için yük dengeleyicide birden fazla hedef/replica olmamalı.
 
-Uzun süren bağlantılar için gerekirse **Advanced** sekmesine:
+**Cloudflare:**
 
-```nginx
-proxy_read_timeout 3600s;
-proxy_send_timeout 3600s;
+- Kayıt **Proxied** (turuncu bulut) olabilir; Cloudflare websocket'i destekler (**Network → WebSockets** açık olmalı, varsayılan açık).
+- SSL/TLS modu **Full (strict)** önerilir. Origin'e doğrudan HTTPS bağlanılıyorsa origin'de geçerli bir sertifika (ör. Cloudflare Origin CA) gerekir. **Cloudflare Tunnel** kullanılıyorsa Cloudflare–`cloudflared` arası ayrı ve şifreli bir bağlantıdır; host'a port açmak ya da A kaydı eklemek gerekmez, tunnel'ın hostname/wildcard rotası yeterlidir.
+- Bot korumaları (Super Bot Fight Mode vb.) Socket.IO isteklerini engellememeli.
+
+Örnekler:
+
+**Traefik** (Docker label'ları; bu repodaki `compose.vps.yaml`):
+
+```yaml
+labels:
+  traefik.enable: "true"
+  traefik.http.routers.quizmas.rule: Host(`quizmas.alanadi.com`)
+  traefik.http.services.quizmas.loadbalancer.server.port: "3000"
 ```
 
-Websocket'e izin vermeyen bir ağ ya da proxy varsa `SOCKET_TRANSPORTS=websocket,polling` ile polling yedeğini aç.
-
-Çıplak Nginx kullanıyorsan aynı ayarın karşılığı:
+**Nginx:**
 
 ```nginx
 location / {
@@ -100,6 +108,25 @@ location / {
   proxy_read_timeout 3600s;
 }
 ```
+
+**Caddy:** `quizmas.alanadi.com { reverse_proxy 127.0.0.1:3000 }` (websocket kendiliğinden geçer).
+
+Websocket'e izin vermeyen bir ağ ya da proxy varsa `SOCKET_TRANSPORTS=websocket,polling` ile HTTP long-polling yedeğini aç.
+
+### Traefik + Cloudflare Tunnel arkasında çalıştırma
+
+Host'ta Traefik ve `edge` adında harici bir Docker ağı varsa (Traefik bu ağdaki konteynerleri label'larla yönlendirir):
+
+```bash
+git clone https://github.com/gokturkfulser/quizmas.git && cd quizmas
+install -d -m 700 secrets && head -c 18 /dev/urandom | base64 > secrets/host_password.txt
+chmod 644 secrets/host_password.txt && ln -s secrets/host_password.txt host_password.txt
+docker compose -f compose.yaml -f compose.vps.yaml up -d --build
+```
+
+`compose.vps.yaml` host portunu kaldırır, konteyneri `edge` ağına bağlar ve Traefik router'ını ekler. Alan adı ve ağ adı `QUIZMAS_HOST`, `TRAEFIK_NETWORK`, `PUBLIC_URL` ile değiştirilebilir. Şifre dosyası konteynerde `node` kullanıcısının (uid 1000) okuyabilmesi için 0644'tür; dışarıdan erişimi 0700 `secrets/` klasörü kapatır.
+
+Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up -d --build` (açık odalar kapanır; oyun yokken yap).
 
 ## Soru ekleme
 

@@ -1,0 +1,38 @@
+# VPS override: Traefik (+ Cloudflare Tunnel) arkasında çalıştırma.
+#   docker compose -f compose.yaml -f compose.vps.yaml up -d --build
+# Host'a port açılmaz; trafik cloudflared → Traefik → quizmas:3000 yoluyla gelir.
+# Traefik websocket Upgrade/Connection başlıklarını kendiliğinden iletir; ek middleware gerekmez.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+name: quizmas
+
+services:
+  quizmas:
+    ports: !reset []
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-https://quizmas.gokturkfulser.com}
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-edge}
+      traefik.http.routers.quizmas.rule: Host(`${QUIZMAS_HOST:-quizmas.gokturkfulser.com}`)
+      traefik.http.routers.quizmas.entrypoints: web
+      traefik.http.services.quizmas.loadbalancer.server.port: "3000"
+    networks:
+      - edge
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging: *logging
+
+networks:
+  edge:
+    name: ${TRAEFIK_NETWORK:-edge}
+    external: true
