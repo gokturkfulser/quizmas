@@ -11,3 +11,5 @@ artifacts/
 test-results/
 playwright-report/
 .vite/
+host_password.txt
+*.secret
