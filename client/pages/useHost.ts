@@ -162,7 +162,7 @@ export function useHost() {
     start: () => act('host:start'),
     next: () => act('host:next'),
     end: () => act('host:end'),
-    again: () => act('host:again'),
+    again: (restart: boolean) => act('host:again', { restart }),
     kick: (playerId: string) => act('host:kick', { playerId }),
     clearError: () => patch({ error: null }),
   };
