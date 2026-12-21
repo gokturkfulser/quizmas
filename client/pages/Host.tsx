@@ -29,7 +29,7 @@ export default function Host() {
 
   return (
     <main className="flex min-h-dvh flex-col">
-      <ConnectionBanner show={s.auth === 'in' && !s.booting && !s.connected} headerHeight="5rem" />
+      <ConnectionBanner show={s.auth === 'in' && !s.booting && !s.connected && s.view?.phase !== 'podium'} headerHeight="5rem" />
       {body}
       {s.error && s.view && <Toast text={s.error} onClose={h.clearError} />}
     </main>
