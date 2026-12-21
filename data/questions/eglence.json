@@ -249,12 +249,12 @@
   {
     "id": "eglence-020",
     "category": "eglence",
-    "question": "\"Vizontele\" filminin yönetmenlerinden biri kimdir?",
+    "question": "Yılmaz Erdoğan'ın yazıp yönettiği film hangisidir?",
     "options": [
-      "Çağan Irmak",
-      "Yılmaz Erdoğan",
-      "Cem Yılmaz",
-      "Nuri Bilge Ceylan"
+      "Hokkabaz",
+      "Vizontele",
+      "G.O.R.A.",
+      "Eşkıya"
     ],
     "answerIndex": 1,
     "difficulty": "medium"
