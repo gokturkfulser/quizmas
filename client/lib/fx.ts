@@ -1,4 +1,4 @@
-// Tek canvas + tek requestAnimationFrame döngüsü: kar ve confetti aynı karede çizilir.
+// İki canvas, tek requestAnimationFrame döngüsü: kar içeriğin ALTINDA, confetti ÜSTÜNDE; ikisi aynı karede çizilir.
 // Sekme görünmezken döngü durur; mobilde parçacık sayısı düşer; reduced-motion'da hiç çalışmaz.
 
 const CONFETTI_COLORS = ['#f2d27a', '#e5b94f', '#f8e7b0', '#e3e8f5', '#f0506e', '#4c7dff', '#22b07d', '#ffffff'];
@@ -26,8 +26,10 @@ interface Bit {
 }
 
 class Fx {
-  private canvas: HTMLCanvasElement | null = null;
-  private ctx: CanvasRenderingContext2D | null = null;
+  private back: HTMLCanvasElement | null = null;
+  private front: HTMLCanvasElement | null = null;
+  private ctx: CanvasRenderingContext2D | null = null; // kar
+  private fctx: CanvasRenderingContext2D | null = null; // confetti
   private w = 0;
   private h = 0;
   private dpr = 1;
@@ -38,14 +40,17 @@ class Fx {
   private bits: Bit[] = [];
   private burstStart = 0;
   private reduced = false;
+  private frontDirty = false;
 
   get mobile() {
     return this.w < 640;
   }
 
-  mount(canvas: HTMLCanvasElement) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
+  mount(back: HTMLCanvasElement, front: HTMLCanvasElement) {
+    this.back = back;
+    this.front = front;
+    this.ctx = back.getContext('2d');
+    this.fctx = front.getContext('2d');
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     this.reduced = mq.matches;
     mq.addEventListener('change', () => {
@@ -60,8 +65,8 @@ class Fx {
       this.stop(true);
       window.removeEventListener('resize', this.resize);
       document.removeEventListener('visibilitychange', this.onVisibility);
-      this.canvas = null;
-      this.ctx = null;
+      this.back = this.front = null;
+      this.ctx = this.fctx = null;
     };
   }
 
@@ -98,13 +103,15 @@ class Fx {
   }
 
   private resize = () => {
-    if (!this.canvas || !this.ctx) return;
+    if (!this.back || !this.front || !this.ctx || !this.fctx) return;
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.w = window.innerWidth;
     this.h = window.innerHeight;
-    this.canvas.width = Math.round(this.w * this.dpr);
-    this.canvas.height = Math.round(this.h * this.dpr);
-    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    for (const [c, x] of [[this.back, this.ctx], [this.front, this.fctx]] as const) {
+      c.width = Math.round(this.w * this.dpr);
+      c.height = Math.round(this.h * this.dpr);
+      x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
     this.seedSnow();
   };
 
@@ -140,7 +147,10 @@ class Fx {
   private stop(clear: boolean) {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
-    if (clear) this.ctx?.clearRect(0, 0, this.w, this.h);
+    if (clear) {
+      this.ctx?.clearRect(0, 0, this.w, this.h);
+      this.fctx?.clearRect(0, 0, this.w, this.h);
+    }
   }
 
   private frame = (now: number) => {
@@ -163,7 +173,12 @@ class Fx {
       ctx.fill();
     }
 
-    // confetti
+    // confetti (ön canvas)
+    const fc = this.fctx!;
+    if (this.bits.length || this.frontDirty) {
+      fc.clearRect(0, 0, this.w, this.h);
+      this.frontDirty = this.bits.length > 0;
+    }
     if (this.bits.length) {
       const age = (now - this.burstStart) / 1000;
       const alpha = Math.max(0, 1 - Math.max(0, age - 3.2) / 1.2);
@@ -175,23 +190,24 @@ class Fx {
         p.y += p.vy * dt;
         p.rot += p.vr * dt;
         p.flip += dt * 9;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.scale(1, Math.cos(p.flip));
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        if (p.shape === 0) ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        fc.save();
+        fc.translate(p.x, p.y);
+        fc.rotate(p.rot);
+        fc.scale(1, Math.cos(p.flip));
+        fc.globalAlpha = alpha;
+        fc.fillStyle = p.color;
+        if (p.shape === 0) fc.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
         else if (p.shape === 1) {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size / 3, 0, Math.PI * 2);
-          ctx.fill();
-        } else ctx.fillRect(-p.size / 4, -p.size / 2, p.size / 2, p.size);
-        ctx.restore();
+          fc.beginPath();
+          fc.arc(0, 0, p.size / 3, 0, Math.PI * 2);
+          fc.fill();
+        } else fc.fillRect(-p.size / 4, -p.size / 2, p.size / 2, p.size);
+        fc.restore();
       }
       if (age > 4.5) this.bits = [];
     }
     ctx.globalAlpha = 1;
+    fc.globalAlpha = 1;
     this.raf = requestAnimationFrame(this.frame);
   };
 }

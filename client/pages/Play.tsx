@@ -18,7 +18,8 @@ import { usePlayer, type PlayerState } from './usePlayer';
 
 export default function Play() {
   const { s, join, answer, leave, reset } = usePlayer();
-  const showBanner = s.status === 'in' && !s.connected;
+  // Final ekranında oyun bitmiştir; kopma bandı gösterilmez, arka planda sessizce yeniden bağlanır
+  const showBanner = s.status === 'in' && !s.connected && s.view?.phase !== 'podium';
   useWakeLock(s.status === 'in');
 
   let body;

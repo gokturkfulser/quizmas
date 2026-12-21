@@ -109,6 +109,19 @@ describe('host girişi', () => {
   });
 });
 
+describe('join adresi', () => {
+  it('PUBLIC_URL tanımlıysa QR/join adresi oradan gelir, yoksa isteğin adresinden', async () => {
+    const me = async () => {
+      const { cookie } = await login();
+      return (await fetch(`${url}/api/host/me`, { headers: { cookie } })).json();
+    };
+    expect((await me()).joinOrigin).toBe(url);
+    await server.close();
+    await start({ publicUrl: 'https://quizmas.ornek.com' });
+    expect((await me()).joinOrigin).toBe('https://quizmas.ornek.com');
+  });
+});
+
 describe('transport', () => {
   it('varsayılan yalnızca websocket: polling isteği reddedilir', async () => {
     const res = await fetch(`${url}/socket.io/?EIO=4&transport=polling`);
