@@ -119,6 +119,9 @@ describe('join adresi', () => {
     await server.close();
     await start({ publicUrl: 'https://quizmas.ornek.com' });
     expect((await me()).joinOrigin).toBe('https://quizmas.ornek.com');
+    // https PUBLIC_URL'de host cookie'si Secure işaretlenir
+    const res = await fetch(`${url}/api/host/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: PASSWORD }) });
+    expect(res.headers.get('set-cookie')).toMatch(/;\s*Secure/i);
   });
 });
 

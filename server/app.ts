@@ -122,7 +122,8 @@ export function createServer(opts: ServerOptions): QuizServer {
     res.cookie(HOST_COOKIE, hostToken(config.hostPassword), {
       httpOnly: true,
       sameSite: 'lax',
-      secure: req.secure,
+      // Proxy X-Forwarded-Proto'yu iletmese de (ör. Traefik + tunnel) https yayında cookie Secure olsun
+      secure: req.secure || (config.publicUrl?.startsWith('https://') ?? false),
       maxAge: HOST_COOKIE_MAX_AGE_S * 1000,
       path: '/',
     });
