@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { PlayerView } from '../../shared/protocol';
+import { Avatar } from '../components/Avatar';
 import { CountUp, formatNumber } from '../components/CountUp';
+import { Ring } from '../components/Ring';
 import { Leaderboard } from '../components/Leaderboard';
 import { Logo, Snowflake } from '../components/Logo';
-import { Podium } from '../components/Podium';
+import { PODIUM_FIRST_MS, Podium } from '../components/Podium';
 import { ANSWERS, Shape } from '../components/Shapes';
 import { ConnectionBanner, FullMessage, Spinner } from '../components/Status';
 import { TimerBar } from '../components/TimerBar';
@@ -142,26 +144,25 @@ function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerVi
 }
 
 function Header({ view, right }: { view: PlayerView; right?: React.ReactNode }) {
+  // Puan pill'i oyun gerçekten başladıktan sonra görünür (lobide ve ilk geri sayımda gereksiz)
+  const started = !(view.phase === 'lobby' || (view.phase === 'countdown' && view.index === 0));
   return (
     <header className="flex h-12 items-center justify-between">
       <Logo size="sm" />
-      <div className="flex items-center gap-2 text-sm font-semibold text-ink-300">
+      <div className="flex items-center gap-2.5 text-sm font-semibold text-ink-300">
         {right}
-        <span className="rounded-full bg-white/6 px-3 py-1.5 tabular-nums">{formatNumber(view.me.score)} puan</span>
+        {started && <span className="anim-fade rounded-full bg-white/6 px-3 py-1.5 tabular-nums">{formatNumber(view.me.score)} puan</span>}
       </div>
     </header>
   );
 }
 
-function Avatar({ name, size = 'size-12 text-xl' }: { name: string; size?: string }) {
-  const hue = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+function Clock({ deadline, durationMs }: { deadline: number | null; durationMs: number }) {
+  const left = useSecondsLeft(deadline);
   return (
-    <span
-      className={`grid shrink-0 place-items-center rounded-full font-display font-bold text-night-950 ${size}`}
-      style={{ background: `linear-gradient(160deg, hsl(${hue} 80% 78%), hsl(${(hue + 40) % 360} 70% 58%))` }}
-      aria-hidden
-    >
-      {[...name][0]?.toLocaleUpperCase('tr')}
+    <span className="flex items-center gap-2" aria-label={`${left} saniye kaldı`}>
+      <Ring deadline={deadline} durationMs={durationMs} size={26} stroke={3} />
+      <span className={`w-6 font-display text-lg font-bold tabular-nums ${left <= 5 ? 'text-[#ff8a9c]' : 'text-silver-200'}`}>{left}</span>
     </span>
   );
 }
@@ -174,7 +175,7 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
       <section className="anim-rise flex flex-1 flex-col items-center justify-center py-8 text-center">
         <div className="relative mb-6">
           <div className="anim-pulse absolute -inset-4 rounded-full bg-gold-300/15 blur-xl" />
-          <Avatar name={view.me.nickname} size="size-24 text-4xl relative" />
+          <Avatar name={view.me.nickname} className="relative size-24 text-4xl" />
         </div>
         <p className="eyebrow">Oda {view.code}</p>
         <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
@@ -188,7 +189,7 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
         <ul className="flex flex-wrap gap-2">
           {roster.map((p) => (
             <li key={p.id} className={`anim-pop flex items-center gap-2 rounded-full bg-white/6 py-1 pr-3 pl-1 text-sm font-semibold ${p.connected ? '' : 'opacity-40'}`}>
-              <Avatar name={p.nickname} size="size-7 text-xs" />
+              <Avatar name={p.nickname} className="size-7 text-xs" />
               {p.nickname}
             </li>
           ))}
@@ -227,10 +228,9 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
 function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number) => void }) {
   const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const q = view.question;
-  const left = useSecondsLeft(s.deadline);
   return (
     <div className="flex flex-1 flex-col">
-      <Header view={view} right={<span className="font-display text-lg font-bold text-silver-200 tabular-nums">{left}</span>} />
+      <Header view={view} right={<Clock deadline={s.deadline} durationMs={q.durationMs} />} />
       <div className="anim-fade mt-2">
         <div className="mb-2 flex items-center justify-between text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span>
@@ -240,12 +240,13 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
         </div>
         <TimerBar deadline={s.deadline} durationMs={q.durationMs} />
       </div>
-      <div className="flex flex-1 items-center py-5">
-        <h1 key={q.index} className="anim-rise line-clamp-6 font-display text-[clamp(1.45rem,6.4vw,1.85rem)] leading-[1.18] font-semibold tracking-tight text-balance">
+      {/* Soru, süre çubuğu ile şıklar arasındaki alanın tam ortasında */}
+      <div className="flex min-h-0 flex-1 items-center justify-center py-4">
+        <h1 key={q.index} className="anim-rise line-clamp-6 w-full font-display text-[clamp(1.55rem,7vw,2rem)] leading-[1.16] font-semibold tracking-tight text-balance">
           {q.text}
         </h1>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid h-[min(50dvh,25rem)] shrink-0 grid-cols-2 grid-rows-2 gap-3">
         {q.options.map((opt, i) => (
           <AnswerButton key={i} i={i} label={opt} onPress={() => onAnswer(i)} />
         ))}
@@ -266,7 +267,7 @@ function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label:
       }}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
       aria-label={`${a.name}: ${label}`}
-      className="group relative flex min-h-[9.5rem] flex-col items-start justify-between overflow-hidden rounded-3xl p-4 text-left active:scale-[0.96]"
+      className="group relative flex h-full min-h-0 flex-col items-start justify-between overflow-hidden rounded-3xl p-4 text-left active:scale-[0.96]"
       style={{
         background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
         color: a.ink,
@@ -284,10 +285,9 @@ function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label:
 function Answered({ s }: { s: PlayerState }) {
   const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const a = ANSWERS[s.myChoice!]!;
-  const left = useSecondsLeft(s.deadline);
   return (
     <div className="flex flex-1 flex-col">
-      <Header view={view} right={<span className="font-display text-lg font-bold text-silver-200 tabular-nums">{left}</span>} />
+      <Header view={view} right={<Clock deadline={s.deadline} durationMs={view.question.durationMs} />} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div className="anim-pop relative grid size-36 place-items-center rounded-[2.25rem]" style={{ background: a.color, color: a.ink, boxShadow: `0 24px 60px -20px ${a.color}` }}>
           <Shape i={s.myChoice!} className="size-16" />
@@ -381,20 +381,38 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
       <div className="mt-8">
         <Leaderboard rows={view.top} highlight={view.me.id} size="sm" />
       </div>
-      {!inTop && (
-        <div className="mt-2 flex h-[60px] items-center gap-4 rounded-2xl bg-gold-300/14 px-5 ring-1 ring-gold-300/50">
-          <span className="w-9 text-center font-display text-xl font-bold">{view.me.rank}</span>
-          <span className="flex-1 truncate font-display text-lg font-semibold">{view.me.nickname}</span>
-          <span className="font-display text-lg font-bold tabular-nums">{formatNumber(view.me.score)}</span>
-        </div>
-      )}
+      {!inTop ? (
+        <>
+          <div className="my-1 text-center font-display text-xl leading-none text-ink-500" aria-hidden>
+            ⋯
+          </div>
+          <div className="anim-rise flex h-[60px] items-center gap-4 rounded-2xl bg-gold-300/14 px-5 ring-1 ring-gold-300/50" style={{ animationDelay: '600ms' }}>
+            <span className="w-9 text-center font-display text-xl font-bold">{view.me.rank}</span>
+            <span className="flex-1 truncate font-display text-lg font-semibold">
+              Sen <span className="text-sm font-medium text-ink-400">· {view.me.nickname}</span>
+            </span>
+            {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">+{view.me.last.gained}</span>}
+            <span className="font-display text-lg font-bold tabular-nums">{formatNumber(view.me.score)}</span>
+          </div>
+        </>
+      ) : null}
+      <div className="anim-rise glass mt-auto grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '700ms' }}>
+        <Stat label="Bu soru" value={view.me.last?.gained ? `+${formatNumber(view.me.last.gained)}` : '0'} />
+        <Stat label="Puan" value={formatNumber(view.me.score)} />
+        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+      </div>
     </div>
   );
 }
 
 function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
   const place = view.me.rank;
-  const [fire] = useState(() => (place <= 3 ? Date.now() : 0));
+  const [fire, setFire] = useState(0);
+  useEffect(() => {
+    // 3 → 2 → 1 sütunları yükselir; 1. sütun yerine oturunca confetti
+    const t = setTimeout(() => setFire(Date.now()), PODIUM_FIRST_MS);
+    return () => clearTimeout(t);
+  }, []);
   const title = place === 1 ? 'Şampiyon sensin!' : place <= 3 ? 'Podyumdasın!' : 'Oyun bitti';
   return (
     <div className="flex flex-1 flex-col">

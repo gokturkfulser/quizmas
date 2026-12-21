@@ -140,7 +140,7 @@ export interface ClientToServerEvents {
   'host:start': (ack: (r: Ack) => void) => void;
   'host:next': (ack: (r: Ack) => void) => void;
   'host:end': (ack: (r: Ack) => void) => void;
-  'host:again': (ack: (r: Ack) => void) => void;
+  'host:again': (p: { restart?: boolean }, ack: (r: Ack) => void) => void;
   'host:kick': (p: { playerId: string }, ack: (r: Ack) => void) => void;
 }
 

@@ -245,6 +245,7 @@ export function createServer(opts: ServerOptions): QuizServer {
         if (!room) throw new RoomError('room_not_found');
         const { player, view } = room.resume(p?.token);
         attachPlayer(socket, room.code, player.id);
+        socket.emit('roster', room.roster());
         return { ok: true, playerId: player.id, token: player.token, state: view };
       }),
     );
@@ -288,6 +289,7 @@ export function createServer(opts: ServerOptions): QuizServer {
         socket.data.hostRoom = room.code;
         socket.join(`h:${room.code}`);
         room.touch();
+        socket.emit('roster', room.roster());
         return { ok: true, code: room.code, state: room.hostView(true) };
       }),
     );
@@ -298,7 +300,15 @@ export function createServer(opts: ServerOptions): QuizServer {
     socket.on('host:start', (ack) => guard(ack, () => (hostRoom(socket).start(), { ok: true })));
     socket.on('host:next', (ack) => guard(ack, () => (hostRoom(socket).skip(), { ok: true })));
     socket.on('host:end', (ack) => guard(ack, () => (hostRoom(socket).end(), { ok: true })));
-    socket.on('host:again', (ack) => guard(ack, () => (hostRoom(socket).again(), { ok: true })));
+    // restart=true: aynı ayarlarla hemen yeni oyun · false: lobiye dön (kategori/ayar değiştirilebilir)
+    socket.on('host:again', (p, ack) =>
+      guard(ack, () => {
+        const room = hostRoom(socket);
+        room.again();
+        if (p?.restart) room.start();
+        return { ok: true };
+      }),
+    );
     socket.on('host:kick', (p, ack) =>
       guard(ack, () => {
         const room = hostRoom(socket);

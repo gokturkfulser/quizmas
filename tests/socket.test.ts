@@ -244,6 +244,32 @@ describe('tel üzerinden oyun', () => {
     expect(last.score).toBeGreaterThanOrEqual(3 * 500 + 100);
   });
 
+  it('podyumdan "tekrar oyna" aynı ayarlarla yeni oyunu başlatır, "lobiye dön" lobiye götürür', async () => {
+    const { host, code } = await hostWithRoom();
+    const p = await client();
+    await emit(p, 'player:join', { code, nickname: 'Hale' });
+    await emit(host, 'host:start');
+    expect((await emit(host, 'host:end')).ok).toBe(true);
+    const restarted = waitFor(host, (v) => v.phase === 'countdown');
+    expect((await emit(host, 'host:again', { restart: true })).ok).toBe(true);
+    expect((await restarted).index).toBe(0);
+    await emit(host, 'host:end');
+    const lobby = waitFor(host, (v) => v.phase === 'lobby');
+    expect((await emit(host, 'host:again', { restart: false })).ok).toBe(true);
+    const lv = await lobby;
+    expect(lv.settings.questionCount).toBe(10);
+    expect(lv.roster.map((r: any) => r.nickname)).toEqual(['Hale']);
+  });
+
+  it('host yeniden bağlanınca güncel oyuncu listesi hemen gelir', async () => {
+    const { cookie, code } = await hostWithRoom();
+    for (const n of ['İpek', 'Jale', 'Kaan']) await emit(await client(), 'player:join', { code, nickname: n });
+    const host2 = await client(cookie);
+    const roster = new Promise<any[]>((r) => host2.once('roster', r));
+    await emit(host2, 'host:watch', { code });
+    expect((await roster).map((r) => r.nickname)).toEqual(['İpek', 'Jale', 'Kaan']);
+  });
+
   it('geçersiz payloadlar sunucuyu düşürmez', async () => {
     const { code } = await hostWithRoom();
     const p = await client();

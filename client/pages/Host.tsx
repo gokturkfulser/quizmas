@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { DURATIONS_SEC, QUESTION_COUNTS, type HostView, type QuestionPublic } from '../../shared/protocol';
+import { Avatar } from '../components/Avatar';
 import { CategoryIcon } from '../components/CategoryIcon';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { Confetti } from '../components/Confetti';
 import { formatNumber } from '../components/CountUp';
 import { Leaderboard } from '../components/Leaderboard';
 import { Logo, Snowflake } from '../components/Logo';
-import { Podium } from '../components/Podium';
+import { PODIUM_FIRST_MS, Podium } from '../components/Podium';
 import { ANSWERS, Shape } from '../components/Shapes';
 import { ConnectionBanner, FullMessage, Spinner } from '../components/Status';
 import { TimerBar } from '../components/TimerBar';
@@ -27,7 +29,7 @@ export default function Host() {
 
   return (
     <main className="flex min-h-dvh flex-col">
-      <ConnectionBanner show={s.auth === 'in' && !s.booting && !s.connected} />
+      <ConnectionBanner show={s.auth === 'in' && !s.booting && !s.connected} headerHeight="5rem" />
       {body}
       {s.error && s.view && <Toast text={s.error} onClose={h.clearError} />}
     </main>
@@ -134,7 +136,7 @@ function TopBar({ h, children }: { h: H; children?: ReactNode }) {
         {children}
         {v && (
           <span className="rounded-full bg-white/6 px-4 py-2 text-sm font-semibold text-ink-300">
-            Oda <span className="font-display font-bold tracking-widest text-silver-200">{v.code}</span> · {v.players} oyuncu
+            Oda <span className="font-display font-bold tracking-widest text-silver-200">{v.code}</span> · <span className="tabular-nums">{h.s.roster.length || v.players}</span> oyuncu
           </span>
         )}
         <MuteButton />
@@ -157,12 +159,9 @@ function Game({ h, view }: { h: H; view: HostView }) {
     <div className="flex flex-1 flex-col">
       <TopBar h={h}>
         {inGame && (
-          <button
-            onClick={() => confirm('Oyunu şimdi bitirip podyuma geçilsin mi?') && void h.end()}
-            className="btn-ghost h-10 rounded-full px-4 text-sm text-ink-300"
-          >
+          <ConfirmButton confirmLabel="Oyun bitsin mi?" onConfirm={() => void h.end()}>
             Oyunu bitir
-          </button>
+          </ConfirmButton>
         )}
       </TopBar>
       <div className="flex flex-1 flex-col px-8 pb-8">
@@ -226,9 +225,9 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   };
   const canStart = roster.length > 0 && settings.categories.length > 0;
   return (
-    <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      {/* katılım kartı */}
-      <section className="anim-rise glass relative flex flex-col items-center justify-center overflow-hidden rounded-[2rem] p-8 text-center">
+    <div className="my-auto grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* katılım kartı: dikeyde ortalı */}
+      <section className="anim-rise glass relative flex flex-col items-center justify-center self-center overflow-hidden rounded-[2rem] px-8 py-10 text-center">
         <div className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gold-300/10 blur-3xl" />
         <p className="eyebrow">Telefonundan katıl</p>
         <p className="mt-2 font-display text-2xl font-semibold text-ink-300">{joinHost}</p>
@@ -270,8 +269,8 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
                   <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${on ? 'bg-gold-300 text-night-950' : 'bg-white/6 text-ink-300'}`}>
                     <CategoryIcon name={c.icon} className="size-5" />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold">{c.name}</span>
+                  <span className="min-w-0 pr-6">
+                    <span className="block leading-tight font-semibold text-balance">{c.name}</span>
                     <span className="text-xs text-ink-400">{c.count} soru</span>
                   </span>
                   <span className={`absolute top-2.5 right-2.5 grid size-5 place-items-center rounded-full text-[10px] font-black text-night-950 ${on ? 'bg-gold-300 opacity-100' : 'opacity-0'}`} style={{ transition: 'opacity 160ms' }}>
@@ -293,30 +292,20 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           </div>
         </div>
 
-        <div className="anim-rise glass flex min-h-[220px] flex-1 flex-col rounded-[2rem] p-6" style={{ animationDelay: '160ms' }}>
+        <div className="anim-rise glass flex flex-col rounded-[2rem] p-6" style={{ animationDelay: '160ms' }}>
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-xl font-bold">Oyuncular</h2>
             <span className="font-display text-2xl font-bold text-gold-300 tabular-nums">{roster.length}</span>
           </div>
           {roster.length === 0 ? (
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 text-ink-400">
+            <div className="flex flex-col items-center justify-center gap-3 py-8 text-ink-400">
               <Snowflake className="anim-spin size-8 text-gold-300/60 [animation-duration:6s]" />
               <p>Oyuncular bekleniyor… QR kodu okutun ya da kodu girin.</p>
             </div>
           ) : (
             <ul className="mt-4 flex flex-wrap content-start gap-2.5">
               {roster.map((p) => (
-                <li key={p.id} className={`anim-pop group flex items-center gap-2 rounded-full bg-white/7 py-1.5 pr-2 pl-4 font-semibold ring-1 ring-white/8 ${p.connected ? '' : 'opacity-40'}`}>
-                  {p.nickname}
-                  {!p.connected && <span className="text-xs text-ink-400">(çevrimdışı)</span>}
-                  <button
-                    onClick={() => confirm(`${p.nickname} odadan çıkarılsın mı?`) && void h.kick(p.id)}
-                    className="grid size-6 place-items-center rounded-full text-ink-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-white/10 focus:opacity-100"
-                    aria-label={`${p.nickname} adlı oyuncuyu çıkar`}
-                  >
-                    ×
-                  </button>
-                </li>
+                <PlayerChip key={p.id} name={p.nickname} connected={p.connected} onKick={() => void h.kick(p.id)} />
               ))}
             </ul>
           )}
@@ -333,6 +322,35 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
         </div>
       </section>
     </div>
+  );
+}
+
+function PlayerChip({ name, connected, onKick }: { name: string; connected: boolean; onKick: () => void }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <li className={`anim-pop group flex items-center gap-2 rounded-full bg-white/7 py-1 pr-1.5 pl-1 font-semibold ring-1 ring-white/8 ${connected ? '' : 'opacity-45'}`}>
+      <Avatar name={name} className="size-8 text-sm" />
+      {name}
+      {!connected && <span className="text-xs font-medium text-ink-400">çevrimdışı</span>}
+      {armed ? (
+        <button onClick={onKick} className="anim-pop h-7 rounded-full bg-[#f0506e] px-2.5 text-xs font-bold text-white">
+          Çıkar
+        </button>
+      ) : (
+        <button
+          onClick={() => setArmed(true)}
+          className="grid size-7 place-items-center rounded-full text-ink-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-white/10 focus:opacity-100"
+          aria-label={`${name} adlı oyuncuyu çıkar`}
+        >
+          ×
+        </button>
+      )}
+    </li>
   );
 }
 
@@ -361,6 +379,12 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
   const counts = reveal ? view.counts : null;
   const maxCount = counts ? Math.max(1, ...counts) : 1;
   const answered = reveal ? counts!.reduce((a, b) => a + b, 0) : h.s.answered.count;
+  const [barIn, setBarIn] = useState(false);
+  useEffect(() => {
+    if (!reveal) return setBarIn(false);
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setBarIn(true)));
+    return () => cancelAnimationFrame(id);
+  }, [reveal]);
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-center gap-4 text-sm font-bold tracking-[0.18em] text-ink-400 uppercase">
@@ -389,36 +413,47 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           const correct = reveal && i === view.answerIndex;
           const dim = reveal && !correct;
           return (
+            // Dış katman giriş animasyonu; iç katman reveal soldurması (animasyon fill'i inline opacity'yi ezmesin)
+            <div key={`${q.index}-${i}`} className="anim-rise relative flex" style={{ animationDelay: `${120 + i * 70}ms`, zIndex: correct ? 1 : 0 }}>
             <div
-              key={`${q.index}-${i}`}
-              className="anim-rise relative flex min-h-28 items-center gap-5 overflow-hidden rounded-[1.75rem] px-7"
+              className="relative flex min-h-28 flex-1 items-center gap-5 overflow-hidden rounded-[1.75rem] px-7"
               style={{
-                animationDelay: `${120 + i * 70}ms`,
                 background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 6%), color-mix(in oklab, ${a.color} 80%, black))`,
                 color: a.ink,
-                opacity: dim ? 0.28 : 1,
-                transform: correct ? 'scale(1.025)' : 'none',
-                transition: 'opacity 400ms, transform 500ms var(--ease-spring)',
+                opacity: dim ? 0.35 : 1,
+                transform: correct ? 'scale(1.03)' : dim ? 'scale(0.98)' : 'none',
+                transition: 'opacity 450ms ease, transform 550ms var(--ease-spring)',
                 boxShadow: correct ? `0 0 0 4px rgb(255 255 255 / .9), 0 30px 60px -20px ${a.color}` : `inset 0 -5px 0 rgb(0 0 0 / .18)`,
               }}
             >
               <Shape i={i} className="size-11 shrink-0" />
               <span className="flex-1 text-[clamp(1.25rem,2vw,2rem)] leading-tight font-bold">{opt}</span>
               {counts && (
-                <span className="anim-pop flex items-center gap-2 font-display text-3xl font-black tabular-nums" style={{ animationDelay: `${200 + i * 60}ms` }}>
-                  {counts[i]}
-                  <span className="inline-block h-3 w-16 origin-left rounded-full bg-current/40" style={{ transform: `scaleX(${counts[i]! / maxCount})` }} />
-                </span>
+                <>
+                  <span className="anim-pop font-display text-4xl font-black tabular-nums" style={{ animationDelay: `${200 + i * 60}ms` }}>
+                    {counts[i]}
+                  </span>
+                  {/* alt kenarda, cevap sayısıyla orantılı ince bar */}
+                  <span className="absolute inset-x-0 bottom-0 h-2 bg-black/20">
+                    <span
+                      className="block h-full origin-left bg-white/85"
+                      style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform 800ms var(--ease-out-expo) ${150 + i * 60}ms` }}
+                    />
+                  </span>
+                </>
               )}
               {correct && <span className="anim-pop absolute top-3 right-4 rounded-full bg-white px-2.5 py-0.5 text-xs font-black text-night-950">DOĞRU</span>}
+            </div>
             </div>
           );
         })}
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <div className="flex items-center gap-3 text-lg font-semibold text-ink-300">
-          <span className="font-display text-3xl font-black text-silver-200 tabular-nums">{answered}</span>/ {view.players} cevapladı
+        <div className="flex items-baseline gap-1.5 text-lg font-semibold text-ink-300">
+          <span className="font-display text-3xl leading-none font-black text-silver-200 tabular-nums">{answered}</span>
+          <span className="font-display text-xl leading-none tabular-nums">/ {view.players}</span>
+          <span className="ml-1">cevapladı</span>
         </div>
         <button onClick={() => void h.next()} className="btn-ghost h-12 rounded-full px-6">
           {reveal ? 'Devam →' : 'Süreyi bitir'}
@@ -452,7 +487,11 @@ function Standings({ h, view }: { h: H; view: Extract<HostView, { phase: 'leader
 }
 
 function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }> }) {
-  const [fire] = useState(() => Date.now());
+  const [fire, setFire] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setFire(Date.now()), PODIUM_FIRST_MS);
+    return () => clearTimeout(t);
+  }, []);
   const rest = view.ranking.slice(3);
   return (
     <div className="flex flex-1 flex-col items-center">
@@ -465,7 +504,7 @@ function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }>
         <Podium ranking={view.ranking} />
       </div>
       {rest.length > 0 && (
-        <ol className="anim-rise mt-8 grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-2" style={{ animationDelay: '1600ms' }}>
+        <ol className="anim-rise mt-8 grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-2" style={{ animationDelay: `${PODIUM_FIRST_MS + 400}ms` }}>
           {rest.map((r) => (
             <li key={r.id} className="flex items-center gap-3 rounded-xl bg-white/4 px-4 py-2.5">
               <span className="w-6 font-display font-bold text-ink-400 tabular-nums">{r.rank}</span>
@@ -476,7 +515,10 @@ function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }>
         </ol>
       )}
       <div className="mt-auto flex gap-3 pt-10">
-        <button className="btn-gold h-14 rounded-2xl px-8 text-lg" onClick={() => void h.again()}>
+        <button className="btn-ghost h-14 rounded-2xl px-7 text-lg" onClick={() => void h.again(false)}>
+          Lobiye dön
+        </button>
+        <button className="btn-gold h-14 rounded-2xl px-8 text-lg" onClick={() => void h.again(true)}>
           Tekrar oyna
         </button>
       </div>
