@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { io as connect } from 'socket.io-client';
 import { createServer } from '../server/app.js';
-import { findRoot } from '../server/config.js';
+import { GAME_TIMINGS, findRoot } from '../server/config.js';
 
 const root = findRoot();
 const out = resolve(process.argv[2] ?? join(root, 'artifacts', 'screens'));
@@ -15,7 +15,7 @@ const PASSWORD = 'shot';
 
 const server = createServer({
   config: { port: 0, hostPassword: PASSWORD, publicUrl: 'https://quizmas.example', transports: ['websocket'], production: true, root },
-  timings: { countdownMs: 3000, answerGraceMs: 400, revealMs: 120_000, leaderboardMs: 120_000 },
+  timings: { ...GAME_TIMINGS, revealMs: 120_000 }, // reveal ekranı çekim için bekler; sıralama gerçek süreyle (config)
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -122,8 +122,9 @@ await host.waitForSelector('text=Sıralama');
 await shot(host, '16-host-leaderboard', 1500);
 await shot(phone, '08-phone-leaderboard', 0);
 
-host.once('dialog', (d) => d.accept());
 await host.click('button:has-text("Oyunu bitir")');
+await shot(host, '18-host-end-confirm', 400);
+await host.click('button:has-text("Evet")');
 await host.waitForSelector('text=Tekrar oyna');
 await shot(host, '17-host-podium', 2600);
 await shot(phone, '09-phone-podium', 0);
