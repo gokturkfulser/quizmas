@@ -1,5 +1,7 @@
 # quizmas
 
+> **Yılbaşında host'luk yapacaksan:** [HOST.md](HOST.md). Adresler, şifre, oda açma, butonlar, yeniden bağlanma ve soru tekrarı.
+
 Yılbaşı gecesi arkadaşlarla oynamak için gerçek zamanlı, Kahoot tarzı bilgi yarışması. Host büyük ekranda oda açar, oyuncular telefonlarından oda kodu ve takma adla katılır. Hesap, veritabanı yok; 5–15 kişilik tek sunucu için tasarlandı.
 
 - **Host** (`/host`): tek şifreyle giriş, 4 haneli oda kodu + QR, kategori / soru sayısı (10·15·20) / süre (15·20·30 sn) seçimi, canlı soru ekranı, sıralama, podyum, "Tekrar oyna" ve "Lobiye dön".
