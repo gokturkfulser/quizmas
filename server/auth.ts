@@ -19,21 +19,33 @@ export function isHostCookie(cookieHeader: string | undefined, password: string)
   return !!value && safeEqual(value, hostToken(password));
 }
 
-/** IP başına dakikada en fazla `limit` hatalı giriş denemesi. */
+/**
+ * Kayan pencereli deneme sınırı: IP başına `windowMs` içinde en fazla `limit` giriş denemesi
+ * (başarılı ya da başarısız). Aşınca istek reddedilir; `retryAfterMs` ne zaman tekrar denenebileceğini verir.
+ */
 export class LoginLimiter {
   private hits = new Map<string, number[]>();
   constructor(
-    private limit = 8,
-    private windowMs = 60_000,
+    private limit: number,
+    private windowMs: number,
+    private now: () => number = Date.now,
   ) {}
-  blocked(ip: string, now = Date.now()): boolean {
-    const list = (this.hits.get(ip) ?? []).filter((t) => now - t < this.windowMs);
+
+  /** Denemeyi kaydeder; izin verilmiyorsa kaydetmez ve kalan bekleme süresini döndürür. */
+  attempt(ip: string): { allowed: true } | { allowed: false; retryAfterMs: number } {
+    const t = this.now();
+    const list = (this.hits.get(ip) ?? []).filter((x) => t - x < this.windowMs);
+    if (list.length >= this.limit) {
+      this.hits.set(ip, list);
+      return { allowed: false, retryAfterMs: list[0]! + this.windowMs - t };
+    }
+    list.push(t);
     this.hits.set(ip, list);
-    return list.length >= this.limit;
+    if (this.hits.size > 10_000) this.prune(t);
+    return { allowed: true };
   }
-  fail(ip: string, now = Date.now()): void {
-    const list = this.hits.get(ip) ?? [];
-    list.push(now);
-    this.hits.set(ip, list);
+
+  private prune(t: number) {
+    for (const [ip, list] of this.hits) if (!list.some((x) => t - x < this.windowMs)) this.hits.delete(ip);
   }
 }
