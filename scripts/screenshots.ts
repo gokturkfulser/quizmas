@@ -14,7 +14,7 @@ mkdirSync(out, { recursive: true });
 const PASSWORD = 'shot';
 
 const server = createServer({
-  config: { port: 0, hostPassword: PASSWORD, publicUrl: 'https://quizmas.example', transports: ['websocket'], production: true, root },
+  config: { port: 0, hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root },
   timings: { ...GAME_TIMINGS, revealMs: 120_000 }, // reveal ekranı çekim için bekler; sıralama gerçek süreyle (config)
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
