@@ -4,25 +4,545 @@
     "category": "spor",
     "question": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
     "options": [
-      "9",
-      "10",
+      "12",
       "11",
-      "12"
+      "10",
+      "9"
     ],
-    "answerIndex": 2,
+    "answerIndex": 1,
     "difficulty": "easy"
   },
   {
     "id": "spor-002",
     "category": "spor",
-    "question": "Basketbolda serbest atış kaç sayıdır?",
+    "question": "Basketbolda başarılı bir serbest atış kaç sayıdır?",
     "options": [
-      "1",
+      "4",
       "2",
       "3",
-      "4"
+      "1"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-003",
+    "category": "spor",
+    "question": "Olimpiyat bayrağında kaç halka vardır?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
     ],
     "answerIndex": 0,
     "difficulty": "easy"
+  },
+  {
+    "id": "spor-004",
+    "category": "spor",
+    "question": "Voleybolda bir takım sahada kaç oyuncuyla oynar?",
+    "options": [
+      "5",
+      "8",
+      "6",
+      "7"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-005",
+    "category": "spor",
+    "question": "Wimbledon tenis turnuvası hangi ülkede düzenlenir?",
+    "options": [
+      "Fransa",
+      "Avustralya",
+      "ABD",
+      "İngiltere"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-006",
+    "category": "spor",
+    "question": "Tour de France hangi spor dalının yarışıdır?",
+    "options": [
+      "Formula 1",
+      "Atletizm",
+      "Bisiklet",
+      "Yelken"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-007",
+    "category": "spor",
+    "question": "Galatasaray Mayıs 2000'de hangi Avrupa kupasını kazandı?",
+    "options": [
+      "UEFA Kupası",
+      "Kupa Galipleri Kupası",
+      "Şampiyonlar Ligi",
+      "Intertoto Kupası"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-008",
+    "category": "spor",
+    "question": "Türkiye 2002 FIFA Dünya Kupası'nı kaçıncı sırada bitirdi?",
+    "options": [
+      "Dördüncü",
+      "Üçüncü",
+      "Beşinci",
+      "İkinci"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-009",
+    "category": "spor",
+    "question": "Satranç başlangıcında her oyuncunun kaç piyonu vardır?",
+    "options": [
+      "6",
+      "16",
+      "8",
+      "10"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-010",
+    "category": "spor",
+    "question": "Pelé hangi ülkenin milli futbolcusudur?",
+    "options": [
+      "Arjantin",
+      "Brezilya",
+      "Uruguay",
+      "Portekiz"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-011",
+    "category": "spor",
+    "question": "Naim Süleymanoğlu hangi spor dalında yarışmıştır?",
+    "options": [
+      "Halter",
+      "Boks",
+      "Judo",
+      "Güreş"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-012",
+    "category": "spor",
+    "question": "Edirne'deki Kırkpınar hangi sporla ünlüdür?",
+    "options": [
+      "Deve güreşi",
+      "Cirit",
+      "Okçuluk",
+      "Yağlı güreş"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-013",
+    "category": "spor",
+    "question": "Muhammed Ali hangi spor dalında efsaneleşmiştir?",
+    "options": [
+      "Karate",
+      "Güreş",
+      "Atletizm",
+      "Boks"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-014",
+    "category": "spor",
+    "question": "Usain Bolt hangi ülkenin sporcusudur?",
+    "options": [
+      "Kenya",
+      "Jamaika",
+      "Kanada",
+      "ABD"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-015",
+    "category": "spor",
+    "question": "\"Sarı Kanarya\" lakaplı futbol kulübü hangisidir?",
+    "options": [
+      "Beşiktaş",
+      "Ankaragücü",
+      "Fenerbahçe",
+      "Galatasaray"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-016",
+    "category": "spor",
+    "question": "\"Kara Kartallar\" lakaplı futbol kulübü hangisidir?",
+    "options": [
+      "Beşiktaş",
+      "Trabzonspor",
+      "Fenerbahçe",
+      "Bursaspor"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-017",
+    "category": "spor",
+    "question": "Satrançta yalnızca çapraz hareket eden taş hangisidir?",
+    "options": [
+      "Vezir",
+      "Fil",
+      "Kale",
+      "At"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-018",
+    "category": "spor",
+    "question": "Maraton koşusu kaç kilometredir?",
+    "options": [
+      "40",
+      "50",
+      "21,1",
+      "42,195"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-019",
+    "category": "spor",
+    "question": "Basketbol potasının yerden yüksekliği kaç metredir?",
+    "options": [
+      "2,85",
+      "3,50",
+      "3,05",
+      "3,25"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-020",
+    "category": "spor",
+    "question": "İlk FIFA Dünya Kupası 1930'da hangi ülkede yapıldı?",
+    "options": [
+      "Uruguay",
+      "İtalya",
+      "Brezilya",
+      "Arjantin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-021",
+    "category": "spor",
+    "question": "Michael Jordan Chicago Bulls'ta hangi numarayla özdeşleşti?",
+    "options": [
+      "33",
+      "23",
+      "32",
+      "8"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-022",
+    "category": "spor",
+    "question": "2010 FIBA Dünya Şampiyonası finalinde Türkiye'yi yenen takım?",
+    "options": [
+      "ABD",
+      "İspanya",
+      "Litvanya",
+      "Sırbistan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-023",
+    "category": "spor",
+    "question": "Teniste kaç Grand Slam turnuvası vardır?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-024",
+    "category": "spor",
+    "question": "Voleybolda (5. set hariç) bir set kaç sayıda biter?",
+    "options": [
+      "21",
+      "15",
+      "30",
+      "25"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-025",
+    "category": "spor",
+    "question": "Stanley Kupası hangi sporda verilir?",
+    "options": [
+      "Basketbol",
+      "Buz hokeyi",
+      "Amerikan futbolu",
+      "Beyzbol"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-026",
+    "category": "spor",
+    "question": "NBA takımı Lakers hangi şehrin takımıdır?",
+    "options": [
+      "Los Angeles",
+      "New York",
+      "Boston",
+      "Chicago"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-027",
+    "category": "spor",
+    "question": "Futbolda penaltı noktası kale çizgisinden kaç metredir?",
+    "options": [
+      "9",
+      "16,5",
+      "11",
+      "12"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-028",
+    "category": "spor",
+    "question": "Fenerbahçe hangi yıl kurulmuştur?",
+    "options": [
+      "1905",
+      "1903",
+      "1967",
+      "1907"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-029",
+    "category": "spor",
+    "question": "Hentbolda bir takım sahada kaleci dahil kaç kişidir?",
+    "options": [
+      "6",
+      "11",
+      "9",
+      "7"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-030",
+    "category": "spor",
+    "question": "Basketbolda hücum süresi kaç saniyedir?",
+    "options": [
+      "35",
+      "30",
+      "24",
+      "20"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-031",
+    "category": "spor",
+    "question": "Teniste bir seti kazanmak için en az kaç oyun gerekir?",
+    "options": [
+      "6",
+      "10",
+      "7",
+      "4"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-032",
+    "category": "spor",
+    "question": "Satrançta rok hangi iki taşla yapılır?",
+    "options": [
+      "Vezir ve at",
+      "Şah ve kale",
+      "Kale ve fil",
+      "Şah ve vezir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-033",
+    "category": "spor",
+    "question": "Standart bir golf turu kaç delikten oluşur?",
+    "options": [
+      "21",
+      "12",
+      "18",
+      "9"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-034",
+    "category": "spor",
+    "question": "Trabzonspor'un renkleri nelerdir?",
+    "options": [
+      "Sarı-kırmızı",
+      "Sarı-lacivert",
+      "Siyah-beyaz",
+      "Bordo-mavi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-035",
+    "category": "spor",
+    "question": "Golfte bir deliği par'ın bir vuruş altında bitirmeye ne denir?",
+    "options": [
+      "Birdie",
+      "Eagle",
+      "Bogey",
+      "Albatross"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-036",
+    "category": "spor",
+    "question": "Hakan Şükür 2002'de Güney Kore'ye golünü kaçıncı saniyede attı?",
+    "options": [
+      "37",
+      "11",
+      "59",
+      "24"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-037",
+    "category": "spor",
+    "question": "Olimpiyatlarda altın madalya kazanan ilk Türk sporcu kimdir?",
+    "options": [
+      "Naim Süleymanoğlu",
+      "Hamit Kaplan",
+      "Yaşar Erkan",
+      "Hamza Yerlikaya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-038",
+    "category": "spor",
+    "question": "\"La Albiceleste\" hangi ülkenin milli futbol takımıdır?",
+    "options": [
+      "Arjantin",
+      "Şili",
+      "Kolombiya",
+      "Uruguay"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-039",
+    "category": "spor",
+    "question": "Formula 1 pisti İstanbul Park hangi ilçededir?",
+    "options": [
+      "Pendik",
+      "Tuzla",
+      "Çatalca",
+      "Silivri"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-040",
+    "category": "spor",
+    "question": "İlk modern Olimpiyat Oyunları 1896'da hangi şehirde yapıldı?",
+    "options": [
+      "Roma",
+      "Londra",
+      "Paris",
+      "Atina"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-041",
+    "category": "spor",
+    "question": "Halterde koparma dışındaki diğer kaldırış hangisidir?",
+    "options": [
+      "İtme",
+      "Basma",
+      "Silkme",
+      "Çekme"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-042",
+    "category": "spor",
+    "question": "FIBA kurallarında oyuncu kaç kişisel faulde oyundan çıkar?",
+    "options": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
   }
 ]
