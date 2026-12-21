@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tarih-001",
+    "category": "tarih",
+    "question": "İstanbul hangi yılda fethedilmiştir?",
+    "options": [
+      "1071",
+      "1299",
+      "1453",
+      "1517"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-002",
+    "category": "tarih",
+    "question": "Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",
+    "options": [
+      "1920",
+      "1922",
+      "1923",
+      "1938"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  }
+]

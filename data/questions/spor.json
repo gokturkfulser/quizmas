@@ -1,0 +1,28 @@
+[
+  {
+    "id": "spor-001",
+    "category": "spor",
+    "question": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-002",
+    "category": "spor",
+    "question": "Basketbolda serbest atış kaç sayıdır?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  }
+]

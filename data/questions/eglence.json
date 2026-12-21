@@ -1,0 +1,28 @@
+[
+  {
+    "id": "eglence-001",
+    "category": "eglence",
+    "question": "\"Titanik\" (1997) filminin yönetmeni kimdir?",
+    "options": [
+      "Steven Spielberg",
+      "James Cameron",
+      "Ridley Scott",
+      "Christopher Nolan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-002",
+    "category": "eglence",
+    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
+    "options": [
+      "Central Perk",
+      "MacLaren's",
+      "Monk's Café",
+      "The Max"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  }
+]

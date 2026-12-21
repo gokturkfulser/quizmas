@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cografya-001",
+    "category": "cografya",
+    "question": "Türkiye'nin başkenti neresidir?",
+    "options": [
+      "İstanbul",
+      "Ankara",
+      "İzmir",
+      "Bursa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-002",
+    "category": "cografya",
+    "question": "Dünyanın en büyük okyanusu hangisidir?",
+    "options": [
+      "Atlas Okyanusu",
+      "Hint Okyanusu",
+      "Büyük Okyanus",
+      "Arktik Okyanusu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  }
+]

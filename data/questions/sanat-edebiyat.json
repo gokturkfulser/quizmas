@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sanat-edebiyat-001",
+    "category": "sanat-edebiyat",
+    "question": "\"Mona Lisa\" tablosunu kim yapmıştır?",
+    "options": [
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Rafael",
+      "Donatello"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-002",
+    "category": "sanat-edebiyat",
+    "question": "\"Suç ve Ceza\" romanının yazarı kimdir?",
+    "options": [
+      "Lev Tolstoy",
+      "Anton Çehov",
+      "Fyodor Dostoyevski",
+      "Nikolay Gogol"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  }
+]

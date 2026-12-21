@@ -1,0 +1,76 @@
+// Merkezi yapılandırma. Oyun zamanlamaları burada sabit olarak durur.
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export interface GameTimings {
+  /** Soru öncesi 3-2-1 geri sayım. */
+  countdownMs: number;
+  /** Süre bittikten sonra ağ gecikmesi için cevap kabul toleransı (puan yine toplam süreyle sınırlı). */
+  answerGraceMs: number;
+  /** Doğru cevabın gösterildiği süre. */
+  revealMs: number;
+  /** Mini leaderboard süresi. */
+  leaderboardMs: number;
+}
+
+export const GAME_TIMINGS: GameTimings = {
+  countdownMs: 3000,
+  answerGraceMs: 400,
+  revealMs: 4500,
+  leaderboardMs: 5000,
+};
+
+export const ROOM_IDLE_TTL_MS = 3 * 60 * 60 * 1000;
+export const ROOM_SWEEP_INTERVAL_MS = 5 * 60 * 1000;
+export const MAX_PLAYERS_PER_ROOM = 40;
+export const HOST_COOKIE = 'qm_host';
+export const HOST_COOKIE_MAX_AGE_S = 12 * 60 * 60;
+
+/** package.json'ı bularak repo kökünü çözer (dev: server/, prod: dist/node/server/). */
+export function findRoot(start = dirname(fileURLToPath(import.meta.url))): string {
+  let dir = resolve(start);
+  for (;;) {
+    if (existsSync(join(dir, 'package.json'))) return dir;
+    const up = dirname(dir);
+    if (up === dir) throw new Error('package.json bulunamadı');
+    dir = up;
+  }
+}
+
+export type Transport = 'websocket' | 'polling';
+
+export function parseTransports(raw: string | undefined): Transport[] {
+  const list = (raw ?? 'websocket')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter((s): s is Transport => s === 'websocket' || s === 'polling');
+  return list.length ? [...new Set(list)] : ['websocket'];
+}
+
+export interface AppConfig {
+  port: number;
+  hostPassword: string;
+  publicUrl: string | null;
+  transports: Transport[];
+  production: boolean;
+  root: string;
+}
+
+export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
+  const production = env.NODE_ENV === 'production';
+  let hostPassword = env.HOST_PASSWORD ?? '';
+  if (!hostPassword) {
+    if (production) throw new Error('HOST_PASSWORD tanımlı değil (production).');
+    hostPassword = 'quizmas';
+    console.warn('[quizmas] HOST_PASSWORD yok, geliştirme için "quizmas" kullanılıyor.');
+  }
+  return {
+    port: Number(env.PORT) || 3000,
+    hostPassword,
+    publicUrl: env.PUBLIC_URL?.replace(/\/+$/, '') || null,
+    transports: parseTransports(env.SOCKET_TRANSPORTS),
+    production,
+    root: findRoot(),
+  };
+}
