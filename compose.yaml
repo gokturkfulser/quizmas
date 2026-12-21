@@ -1,0 +1,27 @@
+# Tek replica: oda state'i süreç belleğinde tutulur, ölçeklemeyin (replicas: 1).
+services:
+  quizmas:
+    build: .
+    image: quizmas:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      SOCKET_TRANSPORTS: ${SOCKET_TRANSPORTS:-websocket}
+      HOST_PASSWORD_FILE: /run/secrets/host_password
+    secrets:
+      - host_password
+    deploy:
+      replicas: 1
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  host_password:
+    # Repoya girmeyen dosya: echo -n 'şifre' > host_password.txt
+    file: ./host_password.txt

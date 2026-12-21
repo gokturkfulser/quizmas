@@ -1,5 +1,5 @@
 // Merkezi yapılandırma. Oyun zamanlamaları burada sabit olarak durur.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,9 +59,10 @@ export interface AppConfig {
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const production = env.NODE_ENV === 'production';
-  let hostPassword = env.HOST_PASSWORD ?? '';
+  // Docker/Compose secret desteği: HOST_PASSWORD_FILE=/run/secrets/host_password
+  let hostPassword = env.HOST_PASSWORD_FILE ? readFileSync(env.HOST_PASSWORD_FILE, 'utf8').trim() : (env.HOST_PASSWORD ?? '');
   if (!hostPassword) {
-    if (production) throw new Error('HOST_PASSWORD tanımlı değil (production).');
+    if (production) throw new Error('HOST_PASSWORD veya HOST_PASSWORD_FILE tanımlı değil (production).');
     hostPassword = 'quizmas';
     console.warn('[quizmas] HOST_PASSWORD yok, geliştirme için "quizmas" kullanılıyor.');
   }
