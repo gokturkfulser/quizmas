@@ -16,6 +16,8 @@ services:
     ports: !reset []
     environment:
       PUBLIC_URL: ${PUBLIC_URL:-https://quizmas.gokturkfulser.com}
+      # Gerçek istemci IP'si (login rate limit için): Cloudflare her istekte bu başlığı kendisi yazar
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-cf-connecting-ip}
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${TRAEFIK_NETWORK:-edge}

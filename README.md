@@ -43,6 +43,7 @@ npm run build && npm start  # derlenmiş frontend'i backend sunar → http://loc
 | `HOST_PASSWORD_FILE` | — | Şifreyi dosyadan okur (Docker/Compose secret: `/run/secrets/host_password`). `HOST_PASSWORD`'e göre önceliklidir. |
 | `PORT` | `3000` | Sunucu portu. |
 | `PUBLIC_URL` | isteğin adresi | QR kodu ve "telefonundan katıl" adresi, örn. `https://quizmas.alanadi.com`. Reverse proxy arkasında mutlaka ayarla. |
+| `CLIENT_IP_HEADER` | — | Gerçek istemci IP'sini taşıyan güvenilir başlık (Cloudflare arkasında `cf-connecting-ip`). Host girişi IP başına dakikada 5 denemeyle sınırlıdır (aşınca 429); bu başlık yoksa proxy arkasında herkes aynı IP görünebilir. Yalnızca proxy'nin kendisinin yazdığı bir başlığı ver. |
 | `SOCKET_TRANSPORTS` | `websocket` | `websocket,polling` yaparsan websocket açılamayan ağlarda HTTP long-polling'e düşer. |
 
 Oyun zamanlamaları (geri sayım 3 sn, cevap toleransı 400 ms, reveal 4,5 sn, sıralama 9 sn) `server/config.ts` içindeki `GAME_TIMINGS`'te. Hareketsiz oda 3 saat sonra kapanır.
