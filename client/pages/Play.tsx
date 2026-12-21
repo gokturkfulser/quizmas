@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { PlayerView } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
-import { CountUp, formatNumber } from '../components/CountUp';
+import { CountUp } from '../components/CountUp';
+import { formatScore } from '../lib/format';
 import { Ring } from '../components/Ring';
 import { Leaderboard } from '../components/Leaderboard';
 import { Logo, Snowflake } from '../components/Logo';
@@ -151,7 +152,7 @@ function Header({ view, right }: { view: PlayerView; right?: React.ReactNode }) 
       <Logo size="sm" />
       <div className="flex items-center gap-2.5 text-sm font-semibold text-ink-300">
         {right}
-        {started && <span className="anim-fade rounded-full bg-white/6 px-3 py-1.5 tabular-nums">{formatNumber(view.me.score)} puan</span>}
+        {started && <span className="anim-fade rounded-full bg-white/6 px-3 py-1.5 tabular-nums">{formatScore(view.me.score)} puan</span>}
       </div>
     </header>
   );
@@ -327,10 +328,10 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
         <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
-            <CountUp value={last.gained} from={0} prefix="+" className="font-display text-5xl font-black gold-text" />
+            <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
             {last.bonus > 0 && (
               <span className="anim-pop mt-3 rounded-full bg-[#f0506e]/15 px-3 py-1.5 text-sm font-bold text-[#ff9aa9]" style={{ animationDelay: '500ms' }}>
-                🔥 {view.me.streak}'li seri · +{last.bonus} bonus
+                🔥 {view.me.streak}'li seri · {formatScore(last.bonus, { sign: true })} bonus
               </span>
             )}
           </div>
@@ -391,14 +392,14 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
             <span className="flex-1 truncate font-display text-lg font-semibold">
               Sen <span className="text-sm font-medium text-ink-400">· {view.me.nickname}</span>
             </span>
-            {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">+{view.me.last.gained}</span>}
-            <span className="font-display text-lg font-bold tabular-nums">{formatNumber(view.me.score)}</span>
+            {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">{formatScore(view.me.last.gained, { sign: true })}</span>}
+            <span className="font-display text-lg font-bold tabular-nums">{formatScore(view.me.score)}</span>
           </div>
         </>
       ) : null}
       <div className="anim-rise glass mt-auto grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '700ms' }}>
-        <Stat label="Bu soru" value={view.me.last?.gained ? `+${formatNumber(view.me.last.gained)}` : '0'} />
-        <Stat label="Puan" value={formatNumber(view.me.score)} />
+        <Stat label="Bu soru" value={formatScore(view.me.last?.gained ?? 0, { sign: true })} />
+        <Stat label="Puan" value={formatScore(view.me.score)} />
         <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
       </div>
     </div>
@@ -422,7 +423,7 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
         <p className="eyebrow">Final</p>
         <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">{title}</h1>
         <p className="mt-2 text-ink-300">
-          {view.players} kişi içinde <span className="font-bold text-gold-300">{place}.</span> oldun · {formatNumber(view.me.score)} puan
+          {view.players} kişi içinde <span className="font-bold text-gold-300">{place}.</span> oldun · {formatScore(view.me.score)} puan
         </p>
       </div>
       <div className="mt-10">

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { formatScore } from '../lib/format';
 import { usePrefersReducedMotion } from '../lib/time';
 
-const fmt = new Intl.NumberFormat('tr-TR');
-
 /** Sayıyı önceki değerden yeni değere yumuşakça sayar. */
-export function CountUp({ value, from, duration = 900, className = '', prefix = '' }: { value: number; from?: number; duration?: number; className?: string; prefix?: string }) {
+export function CountUp({ value, from, duration = 900, className = '', sign = false }: { value: number; from?: number; duration?: number; className?: string; sign?: boolean }) {
   const reduced = usePrefersReducedMotion();
   const [shown, setShown] = useState(from ?? value);
   const prev = useRef(from ?? value);
@@ -29,11 +28,7 @@ export function CountUp({ value, from, duration = 900, className = '', prefix = 
   }, [value, duration, reduced]);
 
   return (
-    <span className={`tabular-nums ${className}`}>
-      {prefix}
-      {fmt.format(shown)}
-    </span>
+    <span className={`tabular-nums ${className}`}>{formatScore(shown, { sign })}</span>
   );
 }
 
-export const formatNumber = (n: number) => fmt.format(n);

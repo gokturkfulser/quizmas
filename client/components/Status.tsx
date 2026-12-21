@@ -11,7 +11,7 @@ export function ConnectionBanner({ show, headerHeight = '4rem' }: { show: boolea
       role="status"
       aria-live="polite"
       aria-hidden={!show}
-      className="fixed inset-x-0 top-0 z-[60] flex items-end justify-center border-b border-white/8 bg-night-900/96 px-4 pb-3"
+      className="fixed inset-x-0 top-0 z-[60] flex items-end justify-center border-b border-white/8 bg-night-900 px-4 pb-3"
       style={{
         height: `calc(env(safe-area-inset-top) + ${headerHeight})`,
         transform: show ? 'none' : 'translate3d(0,-105%,0)',
