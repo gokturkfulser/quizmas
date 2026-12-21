@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bilim-doga-001",
+    "category": "bilim-doga",
+    "question": "Suyun kimyasal formülü nedir?",
+    "options": [
+      "CO₂",
+      "H₂O",
+      "O₂",
+      "NaCl"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-002",
+    "category": "bilim-doga",
+    "question": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+    "options": [
+      "Satürn",
+      "Jüpiter",
+      "Neptün",
+      "Dünya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  }
+]

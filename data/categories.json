@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cografya",
+    "name": "Coğrafya",
+    "icon": "globe"
+  },
+  {
+    "id": "eglence",
+    "name": "Eğlence",
+    "icon": "film"
+  },
+  {
+    "id": "tarih",
+    "name": "Tarih",
+    "icon": "scroll"
+  },
+  {
+    "id": "sanat-edebiyat",
+    "name": "Sanat & Edebiyat",
+    "icon": "palette"
+  },
+  {
+    "id": "bilim-doga",
+    "name": "Bilim & Doğa",
+    "icon": "atom"
+  },
+  {
+    "id": "spor",
+    "name": "Spor",
+    "icon": "trophy"
+  }
+]
