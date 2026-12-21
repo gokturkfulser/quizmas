@@ -17,6 +17,7 @@ import {
   GAME_TIMINGS,
   HOST_COOKIE,
   HOST_COOKIE_MAX_AGE_S,
+  LOGIN_RATE_LIMIT,
   ROOM_SWEEP_INTERVAL_MS,
   type AppConfig,
   type GameTimings,
@@ -41,6 +42,8 @@ export interface ServerOptions {
   timings?: GameTimings;
   bank?: QuestionBank;
   serveClient?: boolean;
+  /** Duvar saati (rate limit penceresi için; testlerde enjekte edilir). */
+  now?: () => number;
 }
 
 export interface QuizServer {
@@ -73,7 +76,8 @@ export function createServer(opts: ServerOptions): QuizServer {
   const bank = opts.bank ?? loadQuestionBank(join(config.root, 'data'));
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', true);
+  // Yalnızca özel ağdaki proxy'lere güven (Docker ağı, localhost); X-Forwarded-For istemci tarafından sahtelenemesin
+  app.set('trust proxy', 'loopback, linklocal, uniquelocal');
   app.use(express.json({ limit: '4kb' }));
 
   const http = createHttpServer(app);
@@ -101,21 +105,25 @@ export function createServer(opts: ServerOptions): QuizServer {
   // ------------------------------------------------------------ HTTP
 
   const isHost = (req: express.Request) => isHostCookie(req.headers.cookie, config.hostPassword);
-  const limiter = new LoginLimiter();
+  const limiter = new LoginLimiter(LOGIN_RATE_LIMIT.attempts, LOGIN_RATE_LIMIT.windowMs, opts.now);
+  const clientIp = (req: express.Request): string => {
+    const h = config.clientIpHeader ? req.get(config.clientIpHeader) : undefined;
+    return (h?.split(',')[0]?.trim() || req.ip || 'unknown').slice(0, 64);
+  };
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, rooms: manager.size });
   });
 
   app.post('/api/host/login', (req, res) => {
-    const ip = req.ip ?? 'unknown';
-    if (limiter.blocked(ip)) {
-      res.status(429).json({ ok: false, message: 'Çok fazla deneme. Bir dakika sonra tekrar dene.' });
+    const rate = limiter.attempt(clientIp(req));
+    if (!rate.allowed) {
+      const sec = Math.max(1, Math.ceil(rate.retryAfterMs / 1000));
+      res.status(429).set('Retry-After', String(sec)).json({ ok: false, message: `Çok fazla deneme. ${sec} sn sonra tekrar dene.` });
       return;
     }
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
     if (!safeEqual(password, config.hostPassword)) {
-      limiter.fail(ip);
       res.status(401).json({ ok: false, message: 'Şifre yanlış.' });
       return;
     }

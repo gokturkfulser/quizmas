@@ -25,6 +25,8 @@ export const ROOM_IDLE_TTL_MS = 3 * 60 * 60 * 1000;
 export const ROOM_SWEEP_INTERVAL_MS = 5 * 60 * 1000;
 export const MAX_PLAYERS_PER_ROOM = 40;
 export const HOST_COOKIE = 'qm_host';
+/** Host girişi: IP başına dakikada en fazla 5 deneme, aşınca 429. */
+export const LOGIN_RATE_LIMIT = { attempts: 5, windowMs: 60_000 };
 export const HOST_COOKIE_MAX_AGE_S = 12 * 60 * 60;
 
 /** package.json'ı bularak repo kökünü çözer (dev: server/, prod: dist/node/server/). */
@@ -55,6 +57,8 @@ export interface AppConfig {
   transports: Transport[];
   production: boolean;
   root: string;
+  /** Gerçek istemci IP'sini taşıyan güvenilir başlık (Cloudflare arkasında `cf-connecting-ip`). Boşsa req.ip. */
+  clientIpHeader?: string | null;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -71,6 +75,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     hostPassword,
     publicUrl: env.PUBLIC_URL?.replace(/\/+$/, '') || null,
     transports: parseTransports(env.SOCKET_TRANSPORTS),
+    clientIpHeader: env.CLIENT_IP_HEADER?.trim().toLowerCase() || null,
     production,
     root: findRoot(),
   };
