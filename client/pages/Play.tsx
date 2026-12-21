@@ -36,7 +36,12 @@ export default function Play() {
         Bu oda uzun süre hareketsiz kaldığı için kapatıldı.
       </FullMessage>
     );
-  else if (s.view) body = <InGame s={s} view={s.view} onAnswer={answer} onLeave={leave} />;
+  else if (s.view)
+    body = (
+      <div key={phaseKey(s)} className="anim-phase flex flex-1 flex-col">
+        <InGame s={s} view={s.view} onAnswer={answer} onLeave={leave} />
+      </div>
+    );
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
@@ -44,6 +49,13 @@ export default function Play() {
       {body}
     </main>
   );
+}
+
+/** Faz anahtarı: değiştiğinde ekran geçiş animasyonu oynar (cevap verince aynı soruda yeniden oynamaz). */
+function phaseKey(s: PlayerState): string {
+  const v = s.view!;
+  const idx = 'index' in v ? v.index : v.phase === 'question' ? v.question.index : '';
+  return `${v.phase}:${idx}:${v.phase === 'question' && s.myChoice !== null ? 'a' : ''}`;
 }
 
 // ------------------------------------------------------------------ katılım
@@ -324,7 +336,10 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
       <div className={`pointer-events-none fixed inset-0 -z-1 bg-gradient-to-b ${tone.bg} to-transparent anim-fade`} />
       <Header view={view} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className={`anim-pop grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
+        <div className="relative">
+          {status === 'right' && <div aria-hidden className="anim-glow absolute -inset-6 rounded-full bg-[#22b07d]/30 blur-2xl" />}
+          <div className={`anim-pop relative grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
+        </div>
         <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
