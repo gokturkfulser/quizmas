@@ -13,3 +13,4 @@ playwright-report/
 .vite/
 host_password.txt
 *.secret
+secrets/

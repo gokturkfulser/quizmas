@@ -19,3 +19,5 @@ compose.yaml
 host_password.txt
 *.secret
 README.md
+secrets
+compose.vps.yaml
