@@ -10,7 +10,7 @@ export interface GameTimings {
   answerGraceMs: number;
   /** Doğru cevabın gösterildiği süre. */
   revealMs: number;
-  /** Mini leaderboard süresi. */
+  /** Mini leaderboard süresi; ardından sonraki soruya otomatik geçilir (host beklemeden geçebilir). */
   leaderboardMs: number;
 }
 
@@ -18,7 +18,7 @@ export const GAME_TIMINGS: GameTimings = {
   countdownMs: 3000,
   answerGraceMs: 400,
   revealMs: 4500,
-  leaderboardMs: 5000,
+  leaderboardMs: 9000,
 };
 
 export const ROOM_IDLE_TTL_MS = 3 * 60 * 60 * 1000;
