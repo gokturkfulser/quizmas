@@ -164,7 +164,7 @@ function Game({ h, view }: { h: H; view: HostView }) {
           </ConfirmButton>
         )}
       </TopBar>
-      <div className="flex flex-1 flex-col px-8 pb-8">
+      <div key={view.phase === 'question' || view.phase === 'reveal' ? 'stage' : `${view.phase}:${'index' in view ? view.index : ''}`} className="anim-phase flex flex-1 flex-col px-8 pb-8">
         {view.phase === 'lobby' && <Lobby h={h} view={view} />}
         {view.phase === 'countdown' && <Countdown view={view} deadline={h.s.deadline} />}
         {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
@@ -204,7 +204,7 @@ function Segmented<T extends number>({ value, options, onChange, suffix }: { val
         }}
       />
       {options.map((o) => (
-        <button key={o} onClick={() => onChange(o)} className={`relative h-11 rounded-xl font-display text-lg font-semibold transition-colors ${o === value ? 'text-night-950' : 'text-ink-300'}`}>
+        <button key={o} onClick={() => onChange(o)} className={`relative h-11 rounded-xl font-display text-lg font-semibold ${o === value ? 'text-night-950' : 'text-ink-300'}`}>
           {o}
           <span className="ml-1 text-sm opacity-70">{suffix}</span>
         </button>
@@ -264,8 +264,10 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
                   key={c.id}
                   onClick={() => toggle(c.id)}
                   aria-pressed={on}
-                  className={`relative flex items-center gap-3 rounded-2xl p-3.5 text-left ring-1 transition-[background-color,box-shadow] duration-200 ${on ? 'bg-gold-300/12 ring-gold-300/60' : 'bg-white/4 ring-white/8 hover:bg-white/7'}`}
+                  className={`relative isolate flex items-center gap-3 rounded-2xl bg-white/4 p-3.5 text-left ring-1 ${on ? 'ring-gold-300/60' : 'ring-white/8'}`}
                 >
+                  {/* seçili zemin: yalnızca opacity ile geçiş */}
+                  <span aria-hidden className="absolute inset-0 -z-1 rounded-2xl bg-gold-300/12" style={{ opacity: on ? 1 : 0, transition: 'opacity 200ms ease' }} />
                   <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${on ? 'bg-gold-300 text-night-950' : 'bg-white/6 text-ink-300'}`}>
                     <CategoryIcon name={c.icon} className="size-5" />
                   </span>
@@ -451,7 +453,9 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
 
       <div className="mt-6 flex items-center justify-between">
         <div className="flex items-baseline gap-1.5 text-lg font-semibold text-ink-300">
-          <span className="font-display text-3xl leading-none font-black text-silver-200 tabular-nums">{answered}</span>
+          <span key={answered} className="anim-bump inline-block font-display text-3xl leading-none font-black text-silver-200 tabular-nums">
+            {answered}
+          </span>
           <span className="font-display text-xl leading-none tabular-nums">/ {view.players}</span>
           <span className="ml-1">cevapladı</span>
         </div>
