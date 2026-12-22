@@ -16,8 +16,65 @@ export type QuestionCount = (typeof QUESTION_COUNTS)[number];
 export type DurationSec = (typeof DURATIONS_SEC)[number];
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
-export type QuestionType = 'mcq' | 'tf' | 'flag' | 'emoji';
-export const QUESTION_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji'];
+export type QuestionType = 'mcq' | 'tf' | 'flag' | 'emoji' | 'image' | 'lyric' | 'number' | 'final';
+export const QUESTION_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji', 'image', 'lyric', 'number', 'final'];
+/** Şıklı (Klasik/Eğlenceli turlarda sorulan) tipler. number = sayı tahmini turu, final = final turu. */
+export const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji', 'image', 'lyric'];
+export type NumberKind = 'year' | 'quantity';
+/** Şarkı sözü: en fazla 2 satır, satır başına en fazla bu kadar karakter. */
+export const LYRIC_MAX_LINES = 2;
+export const LYRIC_LINE_MAX_CHARS = 60;
+
+// ------------------------------------------------------------------ turlar
+export type RoundKind = 'classic' | 'fun' | 'number' | 'final';
+export const ROUND_KINDS: readonly RoundKind[] = ['classic', 'fun', 'number', 'final'];
+/** Kategori havuzu: üst kategorinin hangi turda kullanıldığı (categories.json → round). */
+export type CategoryPool = 'classic' | 'fun' | 'final';
+/** Tur başına seçilebilen soru sayıları (final: her finalist 2 kez seçer = 4 tur). */
+export const ROUND_COUNTS: Record<RoundKind, readonly number[]> = { classic: [5, 10, 15, 20], fun: [5, 10, 15, 20], number: [3, 5, 8, 10], final: [4] };
+export const MAX_ROUNDS = 6;
+export const FINAL_TURNS = 4;
+export const FINAL_ATTEMPTS = 4;
+export const ROUND_META: Record<RoundKind, { name: string; rule: string }> = {
+  classic: { name: 'Klasik', rule: 'Bilgi kategorileri. Hızlı ve doğru cevap daha çok puan, seri bonusu sende.' },
+  fun: { name: 'Eğlenceli', rule: 'Müzik, dizi, ünlüler, internet ve nostalji. Fotoğraf, şarkı sözü ve emoji soruları.' },
+  number: { name: 'Sayı tahmini', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2. Hız puanı yok.' },
+  final: { name: 'Final', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır, puan azalır.' },
+};
+
+export interface RoundSetting {
+  kind: RoundKind;
+  /** Soru sayısı (final: tur sayısı, sabit 4). */
+  count: number;
+  /** Klasik/Eğlenceli: seçili alt kategoriler. Sayı tahmini/final: boş. */
+  categories: string[];
+  preset: Preset;
+  /** Yalnızca son normal (Klasik/Eğlenceli) turda geçerli: son soru altın soru. */
+  golden: boolean;
+}
+
+/** Tur etiketi: soru/sıralama görünümlerinde "2. tur · Soru 3 / 10". */
+export interface RoundTag {
+  /** 1'den başlar. */
+  no: number;
+  of: number;
+  kind: RoundKind;
+  name: string;
+  /** Tur içindeki soru (1'den başlar). */
+  qNo: number;
+  qOf: number;
+}
+
+export interface RoundIntro {
+  no: number;
+  of: number;
+  kind: RoundKind;
+  name: string;
+  rule: string;
+  count: number;
+  /** Final turu: finalistler (puanlar taşınır). */
+  finalists?: { id: string; nickname: string; score: number }[];
+}
 
 /** Puan çarpanı (hız puanından sonra uygulanır; seri bonusu çarpandan bağımsız). */
 export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { easy: 1, medium: 1.5, hard: 2 };
@@ -43,9 +100,29 @@ export const PRESET_SHARES: Record<Preset, Record<Difficulty, number>> = {
   hard: { easy: 0.2, medium: 0.4, hard: 0.4 },
 };
 
-export type Phase = 'lobby' | 'golden' | 'countdown' | 'reading' | 'question' | 'reveal' | 'leaderboard' | 'podium';
+export type Phase =
+  | 'lobby'
+  | 'round'
+  | 'golden'
+  | 'countdown'
+  | 'reading'
+  | 'question'
+  | 'reveal'
+  | 'leaderboard'
+  | 'final-board'
+  | 'final-say'
+  | 'final-judge'
+  | 'final-reveal'
+  | 'final-tie'
+  | 'podium';
+
+export type GameMode = 'single' | 'rounds';
 
 export interface Settings {
+  /** rounds = sıralı turlar (varsayılan) · single = eski tek turluk oyun (aşağıdaki alanlar). */
+  mode: GameMode;
+  rounds: RoundSetting[];
+  // ---- tek tur (single) ayarları; durationSec iki modda da geçerli
   categories: string[];
   questionCount: QuestionCount;
   durationSec: DurationSec;
@@ -66,6 +143,10 @@ export interface CategoryInfo {
   playable: boolean;
   /** Yalnızca TEST_MODE'da görünen test kategorisi (gerçek kategorilerle birlikte seçilemez). */
   test?: boolean;
+  /** Hangi turun havuzu (yoksa classic). */
+  round?: CategoryPool;
+  /** Alt kategorideki sayı tahmini (type=number) soruları; count'a dahil değildir. */
+  numberCount?: number;
 }
 
 export interface PlayerPublic {
@@ -93,6 +174,65 @@ export interface QuestionPublic {
   flag?: string;
   /** type=emoji: gösterilecek emoji dizisi. */
   emoji?: string;
+  /** type=image: self-host webp adresi (içerik hash'i; dosya adı cevabı sızdırmaz). */
+  image?: string;
+  /** type=image: CSS object-position (yüz kesilmesin). */
+  imageFocus?: string;
+  /** type=lyric: en fazla 2 satır şarkı sözü. */
+  lyric?: string;
+  /** type=number: birim (örn. "metre") ve tür. Şık yoktur (options boş). */
+  unit?: string;
+  kind?: NumberKind;
+  /** Turlu oyunda tur etiketi. */
+  round?: RoundTag;
+}
+
+/** Sayı tahmini reveal'i: tüm tahminler aynı anda açılır. */
+export interface NumberReveal {
+  answer: number;
+  unit?: string;
+  kind: NumberKind;
+  /** Tam isabet var mı (kazananlar ×2). */
+  exact: boolean;
+  /** Kazanana verilen puan (tam isabette ×2 dahil). */
+  points: number;
+  guesses: { id: string; nickname: string; value: number; diff: number; winner: boolean }[];
+}
+
+/** Final tahtasındaki hücre: harf kutusu (box) gizliyse ch=null. Boşluk ve noktalama baştan görünür. */
+export interface HintCell {
+  ch: string | null;
+  box: boolean;
+}
+
+export interface FinalView {
+  finalists: { id: string; nickname: string; score: number; connected: boolean }[];
+  board: { id: string; name: string; taken: boolean; available: boolean; by?: string }[];
+  /** 0'dan başlar; toplam FINAL_TURNS. */
+  turn: number;
+  turns: number;
+  /** Bu turda kategori seçen finalist. */
+  picker: string;
+  question?: { category: string; categoryName: string; text: string; difficulty: Difficulty };
+  /** 0–3. */
+  attempt: number;
+  /** Sıradaki/şu anki deneme sahibi. */
+  attempter: string;
+  /** Bu denemede doğru cevabın değeri. */
+  points: number;
+  /** 2. denemeden itibaren: harf uzunluğu (+ açılan harfler). */
+  hint?: HintCell[];
+  /** final-judge/final-reveal: yazılan cevap. */
+  typed?: string;
+  verdict?: boolean;
+  overridden?: boolean;
+  /** Yalnızca final-reveal'de: doğru cevap. */
+  answer?: string;
+  winner?: string | null;
+  gained?: number;
+  /** Bu sorudaki denemeler (yazılanlar ve sonuçları). */
+  tries: { by: string; typed: string | null; correct: boolean }[];
+  tie?: boolean;
 }
 
 export interface RankRow {
@@ -121,6 +261,8 @@ export interface LastResult {
   /** Doğru/Yanlış sorusu (×0,75 uygulandı). */
   tf: boolean;
   golden: boolean;
+  /** Sayı tahmini sorusu: kendi tahmini, farkı, kazandı mı. */
+  number?: { guess: number | null; diff: number | null; winner: boolean; exact: boolean; winnerDiff: number | null };
 }
 
 export interface Me {
@@ -131,6 +273,8 @@ export interface Me {
   streak: number;
   /** Bu soru için gönderilmiş cevap (yeniden bağlanınca "cevabın alındı" ekranını göstermek için). */
   answered: number | null;
+  /** Sayı tahmini: bu soru için onaylanmış tahmin. */
+  guess?: number | null;
   last: LastResult | null;
 }
 
@@ -141,7 +285,8 @@ interface Base {
 
 export type RoomView =
   | (Base & { phase: 'lobby'; settings: Settings; roster: PlayerPublic[] })
-  | (Base & { phase: 'golden'; index: number; total: number; remainingMs: number })
+  | (Base & { phase: 'round'; round: RoundIntro; remainingMs: number })
+  | (Base & { phase: 'golden'; index: number; total: number; remainingMs: number; round?: RoundTag })
   | (Base & {
       phase: 'countdown';
       index: number;
@@ -149,8 +294,9 @@ export type RoomView =
       categoryName: string;
       golden: boolean;
       remainingMs: number;
-      /** Sıradaki sorunun önden yüklenecek görseli (bayrak). Cevapla ilgisi yoktur. */
-      preload?: { flag?: string };
+      round?: RoundTag;
+      /** Sıradaki sorunun önden yüklenecek görseli (bayrak/fotoğraf). Cevapla ilgisi yoktur. */
+      preload?: { flag?: string; image?: string };
     })
   | (Base & {
       phase: 'reading';
@@ -171,9 +317,24 @@ export type RoomView =
       explanation?: string;
       remainingMs: number;
       question?: QuestionPublic;
+      round?: RoundTag;
+      /** type=number: tahminler ve kazanan(lar). answerIndex -1, counts boş. */
+      number?: NumberReveal;
     })
-  | (Base & { phase: 'leaderboard'; index: number; total: number; top: RankRow[]; remainingMs: number })
-  | (Base & { phase: 'podium'; ranking: RankRow[]; total: number });
+  | (Base & {
+      phase: 'leaderboard';
+      index: number;
+      total: number;
+      top: RankRow[];
+      remainingMs: number;
+      round?: RoundTag;
+      /** Turun son sorusundan sonraki genel sıralama. */
+      roundEnd?: boolean;
+      /** Sıradaki tur final ise: finale kalanlar. */
+      finalists?: string[];
+    })
+  | (Base & { phase: 'final-board' | 'final-say' | 'final-judge' | 'final-reveal' | 'final-tie'; final: FinalView; remainingMs: number })
+  | (Base & { phase: 'podium'; ranking: RankRow[]; total: number; /** Final berabere bitti: iki finalist de 1. */ finalTie?: boolean });
 
 /** Host'a giden görünüm. */
 export type HostView = RoomView;
@@ -199,7 +360,9 @@ export type ErrorCode =
   | 'no_categories'
   | 'room_full'
   | 'test_exclusive'
-  | 'question_locked';
+  | 'question_locked'
+  | 'round_unavailable'
+  | 'not_your_turn';
 
 export interface JoinOk {
   playerId: string;
@@ -220,6 +383,15 @@ export interface ClientToServerEvents {
   'player:resume': (p: { code: string; token: string }, ack: (r: Ack<JoinOk>) => void) => void;
   'player:answer': (p: { index: number; choice: number }, ack: (r: Ack) => void) => void;
   'player:leave': (ack: (r: Ack) => void) => void;
+  /** Sayı tahmini: tek onaylı tahmin (tam sayı, ≥ 0). */
+  'player:guess': (p: { index: number; value: number }, ack: (r: Ack) => void) => void;
+  /** Final: sırası gelen finalist kategori seçer. */
+  'player:final-pick': (p: { category: string }, ack: (r: Ack) => void) => void;
+  /** Final: sırası gelen finalist söylediğini yazar. */
+  'player:final-answer': (p: { text: string }, ack: (r: Ack) => void) => void;
+  'host:final-pick': (p: { category: string }, ack: (r: Ack) => void) => void;
+  /** Final: host kararı (kabul/ret). final-say'de (yazılmadan) ve final-judge'da geçerli. */
+  'host:final-override': (p: { accept: boolean }, ack: (r: Ack) => void) => void;
   'host:create': (ack: (r: Ack<{ code: string; state: HostView }>) => void) => void;
   'host:watch': (p: { code: string }, ack: (r: Ack<{ code: string; state: HostView }>) => void) => void;
   'host:settings': (p: Partial<Settings>, ack: (r: Ack<{ settings: Settings }>) => void) => void;
@@ -245,4 +417,11 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   room_full: 'Oda dolu.',
   test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
   question_locked: 'Şıklar henüz açılmadı.',
+  round_unavailable: 'Bu tur için yeterli soru yok.',
+  not_your_turn: 'Sıra sende değil.',
 };
+
+/** Gösterilecek "Soru x / y": turlu oyunda tur içi sıra. */
+export function questionLabel(v: { index: number; total: number; round?: RoundTag }): string {
+  return v.round ? `${v.round.qNo} / ${v.round.qOf}` : `${v.index + 1} / ${v.total}`;
+}

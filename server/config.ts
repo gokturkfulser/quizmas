@@ -19,6 +19,16 @@ export interface GameTimings {
    * Yalnızca testler/simülasyon için küçültülür; prod'da her zaman 1.
    */
   readScale?: number;
+  /** Tur giriş ekranı (tur adı, kural, soru sayısı). */
+  roundIntroMs?: number;
+  /** Sayı tahmini reveal'i (sayı doğrusu animasyonu daha uzun sürer). */
+  numberRevealMs?: number;
+  /** Final: yazılan cevabın harf harf açıldığı ve kararın göründüğü süre (host override edebilir). */
+  finalJudgeMs?: number;
+  /** Final: doğru cevabın gösterildiği süre, ardından tahta. */
+  finalRevealMs?: number;
+  /** Final berabere ekranı, ardından podyum. */
+  finalTieMs?: number;
 }
 
 export const GAME_TIMINGS: GameTimings = {
@@ -27,7 +37,23 @@ export const GAME_TIMINGS: GameTimings = {
   revealMs: 4500,
   leaderboardMs: 9000,
   goldenIntroMs: 3200,
+  roundIntroMs: 6000,
+  numberRevealMs: 8000,
+  finalJudgeMs: 6000,
+  finalRevealMs: 5500,
+  finalTieMs: 7000,
 };
+
+// ------------------------------------------------------------------ puanlama ayarları (kolay değişsin)
+/** Final: 1. deneme FINAL_BASE, sonraki her deneme FINAL_STEP eksik (1000 / 900 / 800 / 700). */
+export const FINAL_BASE = 1000;
+export const FINAL_STEP = 100;
+/** Sayı tahmini (kind=quantity): doğru cevabın ±%1'i tam isabet sayılır. year: tam yıl. */
+export const NUMBER_EXACT_TOLERANCE = 0.01;
+/** Sayı tahmini sorularında cevap süresi (tuş takımıyla yazmak zaman alır). Zor soruda +5 sn yine eklenir. */
+export const NUMBER_DURATION_MS = 30_000;
+/** Final kategorisi (tahta) sayısı. */
+export const FINAL_BOARD_SIZE = 10;
 
 export const ROOM_IDLE_TTL_MS = 3 * 60 * 60 * 1000;
 export const ROOM_SWEEP_INTERVAL_MS = 5 * 60 * 1000;

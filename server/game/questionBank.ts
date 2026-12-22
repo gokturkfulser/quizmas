@@ -5,16 +5,20 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CHOICE_COUNT,
+  CHOICE_TYPES,
   DIFFICULTIES,
   MIN_PLAYABLE,
   PRESET_SHARES,
   QUESTION_TYPES,
   TF_CHOICE_COUNT,
   type CategoryInfo,
+  type CategoryPool,
   type Difficulty,
+  type NumberKind,
   type Preset,
   type QuestionType,
 } from '../../shared/protocol.js';
+import { imageHash, imageUrl, safeImagePath } from './images.js';
 
 export interface Question {
   id: string;
@@ -31,6 +35,21 @@ export interface Question {
   flag?: string;
   /** type=emoji */
   emoji?: string;
+  /** type=image: data/images/ altındaki kaynak dosya (göreli yol). */
+  image?: string;
+  /** type=image: CSS object-position, örn. "50% 20%" ya da "top". */
+  imageFocus?: string;
+  /** type=image: yükleyicinin hesapladığı yayın adresi (/images/<hash>.webp). */
+  imageUrl?: string;
+  /** type=lyric: en fazla 2 satır şarkı sözü. */
+  lyric?: string;
+  /** type=number: sayı · type=final: metin cevap. (number/final'de options boş, answerIndex -1.) */
+  answer?: number | string;
+  /** type=number */
+  unit?: string;
+  kind?: NumberKind;
+  /** type=final: kabul edilen diğer yazımlar. */
+  aliases?: string[];
 }
 
 export interface CategoryDef {
@@ -40,19 +59,26 @@ export interface CategoryDef {
   parent?: string | null;
   /** Üst kategoride: yalnızca TEST_MODE'da yüklenir. */
   testOnly?: boolean;
+  /** Üst kategoride: hangi turun havuzu (varsayılan classic). */
+  round?: CategoryPool;
+  /** Birden çok alt kategori aynı dosyayı paylaşabilir (test bankası): her biri kendi category'li sorularını alır. */
   file?: string;
 }
 
 export interface QuestionBank {
   /** Üst kategoriler ve hemen ardından alt kategorileri (categories.json sırası). */
   categories: CategoryInfo[];
-  /** Alt kategori → sorular. */
+  /** Alt kategori → sorular (Klasik/Eğlenceli: şıklı tipler · final: final soruları). */
   byCategory: Map<string, Question[]>;
+  /** Alt kategori → sayı tahmini soruları (Sayı tahmini turu). */
+  numbers?: Map<string, Question[]>;
   byId: Map<string, Question>;
 }
 
 export const optionCount = (type: QuestionType) => (type === 'tf' ? TF_CHOICE_COUNT : CHOICE_COUNT);
 export const ISO2 = /^[a-z]{2}$/;
+/** imageFocus: CSS object-position (anahtar kelimeler ya da iki yüzde). */
+export const IMAGE_FOCUS = /^((top|center|bottom|left|right)( (top|center|bottom|left|right))?|\d{1,3}% \d{1,3}%)$/;
 
 /** Çalışma anı doğrulaması (yükleyici). Daha sıkı içerik kuralları scripts/validate-questions.ts'de. */
 export function validateQuestion(q: unknown, category: string): string[] {
@@ -64,6 +90,7 @@ export function validateQuestion(q: unknown, category: string): string[] {
   const type = (o.type ?? 'mcq') as QuestionType;
   if (!QUESTION_TYPES.includes(type)) errs.push(`type ${QUESTION_TYPES.join('|')} olmalı`);
   if (typeof o.question !== 'string' || o.question.trim().length < 5) errs.push('question eksik');
+  if (type === 'number' || type === 'final') return [...errs, ...validateOpenQuestion(o, type)];
   const n = optionCount(type);
   if (!Array.isArray(o.options) || o.options.length !== n) errs.push(`options ${n} elemanlı olmalı`);
   else {
@@ -75,7 +102,26 @@ export function validateQuestion(q: unknown, category: string): string[] {
   if (!DIFFICULTIES.includes(o.difficulty as Difficulty)) errs.push('difficulty easy|medium|hard olmalı');
   if (type === 'flag' && (typeof o.flag !== 'string' || !ISO2.test(o.flag))) errs.push('flag: ISO 3166-1 alpha-2 (küçük harf) olmalı');
   if (type === 'emoji' && (typeof o.emoji !== 'string' || !o.emoji.trim())) errs.push('emoji alanı boş');
+  if (type === 'image' && (typeof o.image !== 'string' || !o.image.trim())) errs.push('image alanı boş');
+  if (type === 'image' && o.imageFocus !== undefined && (typeof o.imageFocus !== 'string' || !IMAGE_FOCUS.test(o.imageFocus))) errs.push('imageFocus geçersiz');
+  if (type === 'lyric' && (typeof o.lyric !== 'string' || !o.lyric.trim())) errs.push('lyric alanı boş');
   if (o.explanation !== undefined && (typeof o.explanation !== 'string' || !o.explanation.trim())) errs.push('explanation boş');
+  return errs;
+}
+
+/** Şıksız tipler: number (answer sayı, kind) ve final (answer metin, aliases). */
+function validateOpenQuestion(o: Record<string, unknown>, type: 'number' | 'final'): string[] {
+  const errs: string[] = [];
+  if (!DIFFICULTIES.includes(o.difficulty as Difficulty)) errs.push('difficulty easy|medium|hard olmalı');
+  if (o.options !== undefined || o.answerIndex !== undefined) errs.push(`${type}: options/answerIndex olmaz`);
+  if (type === 'number') {
+    if (typeof o.answer !== 'number' || !Number.isFinite(o.answer) || o.answer < 0) errs.push('number: answer ≥ 0 bir sayı olmalı');
+    if (o.kind !== 'year' && o.kind !== 'quantity') errs.push('number: kind year|quantity olmalı');
+    if (o.unit !== undefined && (typeof o.unit !== 'string' || !o.unit.trim())) errs.push('number: unit boş');
+  } else {
+    if (typeof o.answer !== 'string' || !/[\p{L}\p{N}]/u.test(o.answer)) errs.push('final: answer metin olmalı');
+    if (o.aliases !== undefined && (!Array.isArray(o.aliases) || o.aliases.some((a) => typeof a !== 'string' || !a.trim()))) errs.push('final: aliases metin dizisi olmalı');
+  }
   return errs;
 }
 
@@ -93,30 +139,55 @@ export function loadQuestionBank(dataDir: string, opts: LoadOptions = {}): Quest
   const testParents = new Set(parents.filter((p) => p.testOnly).map((p) => p.id));
   for (const d of defs) if (d.parent && !parents.some((p) => p.id === d.parent)) problems.push(`${d.id}: üst kategori "${d.parent}" yok`);
 
+  const numbers = new Map<string, Question[]>();
+  const fileOf = (d: CategoryDef) => d.file ?? `${d.id}.json`;
+  const shared = sharedFiles(defs);
+  const imagesDir = join(dataDir, 'images');
   const categories: CategoryInfo[] = [];
   for (const parent of parents) {
     const isTest = testParents.has(parent.id);
     if (isTest && !opts.testMode) continue;
+    const pool: CategoryPool = parent.round ?? 'classic';
     const subs: CategoryInfo[] = [];
     for (const def of defs.filter((d) => d.parent === parent.id)) {
-      const file = join(dataDir, 'questions', def.file ?? `${def.id}.json`);
+      const file = join(dataDir, 'questions', fileOf(def));
       // Dosyası olmayan alt kategori geçerlidir: 0 soru, lobide "yakında".
-      const raw = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as unknown[]) : [];
+      let raw = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as unknown[]) : [];
+      // Paylaşılan dosya (test bankası): her alt kategori yalnızca kendi category'li sorularını alır
+      if (shared.has(fileOf(def))) raw = raw.filter((q) => (q as { category?: string })?.category === def.id);
       const list: Question[] = [];
+      const nums: Question[] = [];
       raw.forEach((q, i) => {
-        const errs = validateQuestion(q, def.id);
+        const errs = [...validateQuestion(q, def.id), ...poolErrors(q, pool)];
         const id = (q as { id?: string })?.id ?? `#${i}`;
         if (errs.length) problems.push(`${def.id}/${id}: ${errs.join(', ')}`);
         else if (byId.has(id)) problems.push(`${def.id}/${id}: id tekrarı`);
         else {
-          const qq = { ...(q as Question), type: (q as Question).type ?? 'mcq' };
-          list.push(qq);
+          const qq = normalizeQuestion(q as Question);
+          if (qq.type === 'image') {
+            const abs = safeImagePath(imagesDir, qq.image);
+            if (!abs || !existsSync(abs)) return void problems.push(`${def.id}/${id}: görsel yok (${qq.image})`);
+            qq.imageUrl = imageUrl(imageHash(readFileSync(abs)));
+          }
+          (qq.type === 'number' ? nums : list).push(qq);
           byId.set(id, qq);
         }
       });
       byCategory.set(def.id, list);
-      // Test kategorisi az sorulu olsa da seçilebilir (yalnızca deneme içindir).
-      subs.push({ id: def.id, name: def.name, icon: def.icon, parent: parent.id, count: list.length, playable: isTest ? list.length > 0 : list.length >= MIN_PLAYABLE, ...(isTest ? { test: true } : {}) });
+      if (nums.length) numbers.set(def.id, nums);
+      // Test kategorisi az sorulu olsa da seçilebilir (yalnızca deneme içindir). Final: her kategoriden 1 soru yeter.
+      const playable = isTest || pool === 'final' ? list.length > 0 : list.length >= MIN_PLAYABLE;
+      subs.push({
+        id: def.id,
+        name: def.name,
+        icon: def.icon,
+        parent: parent.id,
+        count: list.length,
+        playable,
+        ...(isTest ? { test: true } : {}),
+        ...(parent.round ? { round: pool } : {}),
+        ...(nums.length ? { numberCount: nums.length } : {}),
+      });
     }
     categories.push({
       id: parent.id,
@@ -126,12 +197,53 @@ export function loadQuestionBank(dataDir: string, opts: LoadOptions = {}): Quest
       count: subs.reduce((s, c) => s + c.count, 0),
       playable: subs.some((c) => c.playable),
       ...(isTest ? { test: true } : {}),
+      ...(parent.round ? { round: pool } : {}),
     });
     categories.push(...subs);
   }
+  // Paylaşılan dosyada hiçbir alt kategoriye ait olmayan soru
+  for (const [f, owners] of shared) {
+    const path = join(dataDir, 'questions', f);
+    if (!existsSync(path)) continue;
+    for (const q of JSON.parse(readFileSync(path, 'utf8')) as { id?: string; category?: string }[]) {
+      if (!owners.includes(q?.category ?? '')) problems.push(`${f}/${q?.id ?? '?'}: category "${q?.category}" bu dosyayı kullanan alt kategorilerden biri değil`);
+    }
+  }
   if (problems.length) throw new Error(`Soru bankası hatalı:\n- ${problems.join('\n- ')}`);
-  return { categories, byCategory, byId };
+  return { categories, byCategory, numbers, byId };
 }
+
+/** Birden çok alt kategorinin kullandığı dosyalar → o alt kategoriler. */
+export function sharedFiles(defs: CategoryDef[]): Map<string, string[]> {
+  const users = new Map<string, string[]>();
+  for (const d of defs.filter((x) => x.parent)) {
+    const f = d.file ?? `${d.id}.json`;
+    users.set(f, [...(users.get(f) ?? []), d.id]);
+  }
+  return new Map([...users].filter(([, ids]) => ids.length > 1));
+}
+
+/** Havuz kuralı: final soruları yalnızca final havuzunda, final havuzunda yalnızca final soruları. */
+export function poolErrors(q: unknown, pool: CategoryPool): string[] {
+  const type = ((q as { type?: string })?.type ?? 'mcq') as QuestionType;
+  if (pool === 'final' && type !== 'final') return ['final kategorisinde yalnızca type=final olur'];
+  if (pool !== 'final' && type === 'final') return ['type=final yalnızca final kategorilerinde olur'];
+  return [];
+}
+
+/** Yükleme sonrası tek biçim: şıksız tiplerde options [] ve answerIndex -1. */
+function normalizeQuestion(q: Question): Question {
+  const type = q.type ?? 'mcq';
+  if (type === 'number' || type === 'final') return { ...q, type, options: [], answerIndex: -1 };
+  return { ...q, type };
+}
+
+/** Sayı tahmini havuzu: verilen alt kategorilerdeki number soruları. */
+export function numberPool(bank: QuestionBank, categories: string[]): Question[] {
+  return categories.flatMap((c) => bank.numbers?.get(c) ?? []);
+}
+
+export const isChoiceType = (t: QuestionType) => CHOICE_TYPES.includes(t);
 
 /** Lobide seçilebilen alt kategoriler. */
 export const playableSubs = (bank: QuestionBank) => bank.categories.filter((c) => c.parent && c.playable);

@@ -204,6 +204,8 @@ export function createServer(opts: ServerOptions): QuizServer {
       app.use('/assets', express.static(join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }));
       // Bayraklar: yalnızca kullanılanlar build'e kopyalanır; olmayan bayrak 404 (SPA'ya düşmesin)
       app.use('/flags', express.static(join(clientDir, 'flags'), { maxAge: '7d', fallthrough: false }));
+      // Soru görselleri: build'de üretilen /images/<içerik-hash>.webp (değişmez); olmayan görsel 404
+      app.use('/images', express.static(join(clientDir, 'images'), { immutable: true, maxAge: '30d', fallthrough: false }));
       app.use(express.static(clientDir, { index: false, maxAge: '1h' }));
       app.get(/^\/(?!socket\.io).*/, (_req, res) => {
         res.set('Cache-Control', 'no-cache').sendFile(join(clientDir, 'index.html'));
@@ -281,6 +283,30 @@ export function createServer(opts: ServerOptions): QuizServer {
       }),
     );
 
+    socket.on('player:guess', (p, ack) =>
+      guard(ack, () => {
+        const { room, playerId } = playerRoom(socket);
+        room.guess(playerId, p?.index, p?.value);
+        return { ok: true };
+      }),
+    );
+
+    socket.on('player:final-pick', (p, ack) =>
+      guard(ack, () => {
+        const { room, playerId } = playerRoom(socket);
+        room.finalPick(playerId, p?.category);
+        return { ok: true };
+      }),
+    );
+
+    socket.on('player:final-answer', (p, ack) =>
+      guard(ack, () => {
+        const { room, playerId } = playerRoom(socket);
+        room.finalAnswer(playerId, p?.text);
+        return { ok: true };
+      }),
+    );
+
     socket.on('player:leave', (ack) =>
       guard(ack, () => {
         const { room, playerId } = playerRoom(socket);
@@ -323,6 +349,8 @@ export function createServer(opts: ServerOptions): QuizServer {
     socket.on('host:start', (ack) => guard(ack, () => (hostRoom(socket).start(), { ok: true })));
     socket.on('host:next', (ack) => guard(ack, () => (hostRoom(socket).skip(), { ok: true })));
     socket.on('host:end', (ack) => guard(ack, () => (hostRoom(socket).end(), { ok: true })));
+    socket.on('host:final-pick', (p, ack) => guard(ack, () => (hostRoom(socket).finalPick('host', p?.category), { ok: true })));
+    socket.on('host:final-override', (p, ack) => guard(ack, () => (hostRoom(socket).finalOverride(p?.accept), { ok: true })));
     // restart=true: aynı ayarlarla hemen yeni oyun · false: lobiye dön (kategori/ayar değiştirilebilir)
     socket.on('host:again', (p, ack) =>
       guard(ack, () => {

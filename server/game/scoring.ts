@@ -18,10 +18,10 @@ export const STREAK_STEP = 100;
 export const STREAK_MAX_BONUS = 500;
 export const STREAK_START = 3;
 
-/** Okuma kilidi: clamp(1500 + 35 × karakter, 1500, 4000); bayrak ve emoji sorularında sabit 2000 ms. */
-export function readMsFor(type: QuestionType, text: string): number {
-  if (type === 'flag' || type === 'emoji') return READ_VISUAL_MS;
-  const chars = [...text].length;
+/** Okuma kilidi: clamp(1500 + 35 × karakter, 1500, 4000); bayrak, emoji ve fotoğraf sorularında sabit 2000 ms. Şarkı sözü metne eklenir. */
+export function readMsFor(type: QuestionType, text: string, lyric = ''): number {
+  if (type === 'flag' || type === 'emoji' || type === 'image') return READ_VISUAL_MS;
+  const chars = [...text].length + [...lyric].length;
   return Math.min(READ_MAX_MS, Math.max(READ_MIN_MS, READ_MIN_MS + READ_PER_CHAR_MS * chars));
 }
 
