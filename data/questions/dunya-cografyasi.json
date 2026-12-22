@@ -412,35 +412,33 @@
     "source": "https://tr.wikipedia.org/wiki/Hürmüz_Boğazı"
   },
   {
-    "id": "dunya-cografyasi-112",
+    "id": "dunya-cografyasi-114",
     "category": "dunya-cografyasi",
-    "type": "mcq",
-    "question": "Victoria Şelalesi hangi nehir üzerinde yer alır?",
+    "type": "tf",
+    "question": "Sibirya'daki Yenisey Nehri, Kara Denizi'ne dökülür.",
     "options": [
-      "Kongo",
-      "Nijer",
-      "Zambezi",
-      "Limpopo"
+      "Doğru",
+      "Yanlış"
     ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Şelale, Zambiya ile Zimbabve arasındaki sınırda bulunur.",
-    "source": "https://tr.wikipedia.org/wiki/Victoria_Şelalesi"
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Moğolistan'dan gelen kollarıyla Sibirya'yı geçip Arktik'e ulaşır.",
+    "source": "https://en.wikipedia.org/wiki/Yenisey"
   },
   {
-    "id": "dunya-cografyasi-113",
+    "id": "dunya-cografyasi-115",
     "category": "dunya-cografyasi",
     "type": "mcq",
-    "question": "Titikaka Gölü hangi iki ülkenin sınırında yer alır?",
+    "question": "Güney Hint Okyanusu'ndaki Kerguelen Adaları hangi ülkeye bağlıdır?",
     "options": [
-      "Şili ve Arjantin",
-      "Ekvador ve Peru",
-      "Bolivya ve Şili",
-      "Peru ve Bolivya"
+      "Avustralya",
+      "Fransa",
+      "Norveç",
+      "Arjantin"
     ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "And Dağları'nda yaklaşık 3.800 metre yükseklikte bulunan bir göldür.",
-    "source": "https://tr.wikipedia.org/wiki/Titikaka_Gölü"
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Adalar, Fransız Güney ve Antarktika Toprakları'nın bir parçasıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Kerguelen_Adaları"
   }
 ]

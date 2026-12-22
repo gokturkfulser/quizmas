@@ -432,5 +432,37 @@
     "difficulty": "medium",
     "explanation": "Grup 1971 yılında kuruldu ve Manço'yla uzun süre çalıştı.",
     "source": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres"
+  },
+  {
+    "id": "turk-muzigi-122",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Deli” şarkısıyla 2008 Eurovision'da Türkiye'yi kim temsil etti?",
+    "options": [
+      "Manga",
+      "Mor ve Ötesi",
+      "Athena",
+      "Rafet El Roman"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Grup yarışmayı yedinci sırada tamamladı.",
+    "source": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%96tesi"
+  },
+  {
+    "id": "turk-muzigi-123",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Sultan-ı Yegâh” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Nükhet Duru",
+      "Nilüfer",
+      "Ajda Pekkan",
+      "Sezen Aksu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkının sözleri Attila İlhan’a aittir.",
+    "source": "https://tr.wikipedia.org/wiki/N%C3%BCkhet_Duru"
   }
 ]

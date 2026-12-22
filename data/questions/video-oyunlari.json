@@ -464,19 +464,19 @@
     "source": "https://tr.wikipedia.org/wiki/Pikachu"
   },
   {
-    "id": "video-oyunlari-130",
+    "id": "video-oyunlari-131",
     "category": "video-oyunlari",
     "type": "mcq",
-    "question": "Angry Birds oyunlarını geliştiren Finlandiyalı şirket hangisidir?",
+    "question": "Tomb Raider serisinin arkeolog başkahramanı kimdir?",
     "options": [
-      "Remedy",
-      "Rovio",
-      "Supercell",
-      "Housemarque"
+      "Lara Croft",
+      "Jill Valentine",
+      "Chun-Li",
+      "Claire Redfield"
     ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Rovio'nun kuş karakterleri, mobil oyunların simgeleri arasına girdi.",
-    "source": "https://en.wikipedia.org/wiki/Rovio_Entertainment"
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Lara Croft, serinin ikonik İngiliz arkeoloğudur.",
+    "source": "https://tr.wikipedia.org/wiki/Tomb_Raider"
   }
 ]

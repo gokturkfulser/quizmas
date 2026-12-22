@@ -402,67 +402,67 @@
     "source": "https://tr.wikipedia.org/wiki/Gangnam_Style"
   },
   {
-    "id": "yabanci-muzik-121",
+    "id": "yabanci-muzik-125",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "2000 yılında çıkan \"Kid A\" albümü hangi gruba aittir?",
+    "question": "Krautrock grubu Can'ın Japon asıllı solisti kimdir?",
     "options": [
-      "Coldplay",
-      "Massive Attack",
-      "Radiohead",
-      "Portishead"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Kid A, grubun elektronik müziğe yöneldiği dördüncü stüdyo albümüdür.",
-    "source": "https://tr.wikipedia.org/wiki/Radiohead"
-  },
-  {
-    "id": "yabanci-muzik-122",
-    "category": "yabanci-muzik",
-    "type": "mcq",
-    "question": "\"Bad Romance\" hangi sanatçının şarkısıdır?",
-    "options": [
-      "Katy Perry",
-      "Rihanna",
-      "Beyoncé",
-      "Lady Gaga"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy",
-    "explanation": "Şarkı, sanatçının 2009 tarihli The Fame Monster albümünde yer alır.",
-    "source": "https://tr.wikipedia.org/wiki/Bad_Romance"
-  },
-  {
-    "id": "yabanci-muzik-123",
-    "category": "yabanci-muzik",
-    "type": "mcq",
-    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
-    "options": [
-      "John Coltrane",
-      "Sonny Rollins",
-      "Charlie Parker",
-      "Ornette Coleman"
+      "Damo Suzuki",
+      "Holger Czukay",
+      "Irmin Schmidt",
+      "Malcolm Mooney"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "1965'te yayımlanan albüm dört bölümlük bir süit olarak tasarlanmıştır.",
-    "source": "https://en.wikipedia.org/wiki/A_Love_Supreme"
+    "difficulty": "hard",
+    "explanation": "Suzuki, Münih'te sokakta şarkı söylerken grup üyelerince keşfedildi.",
+    "source": "https://en.wikipedia.org/wiki/Can_(band)"
   },
   {
-    "id": "yabanci-muzik-124",
+    "id": "yabanci-muzik-126",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "Hip-hop topluluğu Wu-Tang Clan hangi şehirde kurulmuştur?",
+    "question": "Krautrock grubu Neu!'yu Klaus Dinger ile birlikte kim kurmuştur?",
     "options": [
-      "Los Angeles",
-      "Atlanta",
-      "Detroit",
-      "New York"
+      "Holger Czukay",
+      "Klaus Schulze",
+      "Michael Rother",
+      "Florian Schneider"
     ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Grup, 1992'de New York'un Staten Island ilçesinde bir araya gelmiştir.",
-    "source": "https://en.wikipedia.org/wiki/Wu-Tang_Clan"
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Neu!, 1971'de Düsseldorf'ta kuruldu ve motorik ritmiyle tanındı.",
+    "source": "https://en.wikipedia.org/wiki/Neu!"
+  },
+  {
+    "id": "yabanci-muzik-127",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "1987 tarihli techno klasiği \"Strings of Life\" hangi yapımcıya aittir?",
+    "options": [
+      "Derrick May",
+      "Juan Atkins",
+      "Jeff Mills",
+      "Kevin Saunderson"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "May, parçayı Rhythim Is Rhythim takma adıyla yayımladı.",
+    "source": "https://en.wikipedia.org/wiki/Strings_of_Life"
+  },
+  {
+    "id": "yabanci-muzik-128",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz müzisyeni Sun Ra'nın yönettiği orkestranın adı nedir?",
+    "options": [
+      "Arkestra",
+      "Jazz Messengers",
+      "Mahavishnu Orchestra",
+      "Jazz Crusaders"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Sun Ra'nın kozmik temalı big band'i onlarca yıl Arkestra adıyla çaldı.",
+    "source": "https://en.wikipedia.org/wiki/Sun_Ra"
   }
 ]

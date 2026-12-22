@@ -402,67 +402,67 @@
     "source": "https://tr.wikipedia.org/wiki/B12_vitamini"
   },
   {
-    "id": "insan-vucudu-120",
+    "id": "insan-vucudu-124",
     "category": "insan-vucudu",
     "type": "mcq",
-    "question": "1796'da çiçek hastalığına karşı ilk aşıyı geliştiren hekim kimdir?",
+    "question": "Kılcal damarları ilk kez mikroskopla gözlemleyen İtalyan hekim kimdir?",
     "options": [
-      "Louis Pasteur",
-      "Robert Koch",
-      "Joseph Lister",
-      "Edward Jenner"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Jenner, sığır çiçeği virüsünü kullanarak bağışıklık sağlamıştır.",
-    "source": "https://tr.wikipedia.org/wiki/Edward_Jenner"
-  },
-  {
-    "id": "insan-vucudu-121",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "Beyin ve omuriliği saran koruyucu zarların ortak adı nedir?",
-    "options": [
-      "Periost",
-      "Plevra",
-      "Perikard",
-      "Meninks"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Bu zarların iltihaplanmasına menenjit adı verilir.",
-    "source": "https://tr.wikipedia.org/wiki/Meninks"
-  },
-  {
-    "id": "insan-vucudu-122",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "İnsülini 1921'de Charles Best ile birlikte keşfeden hekim kimdir?",
-    "options": [
-      "Christiaan Barnard",
-      "Joseph Lister",
-      "Frederick Banting",
-      "Paul Ehrlich"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Banting bu keşifle 1923'te Nobel Fizyoloji veya Tıp Ödülü'nü aldı.",
-    "source": "https://tr.wikipedia.org/wiki/Frederick_Banting"
-  },
-  {
-    "id": "insan-vucudu-123",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "\"Hücre\" terimini ilk kez 1665'te kullanan bilim insanı kimdir?",
-    "options": [
-      "Rudolf Virchow",
-      "Robert Hooke",
-      "Matthias Schleiden",
-      "Isaac Newton"
+      "Lazzaro Spallanzani",
+      "Marcello Malpighi",
+      "Santorio Santorio",
+      "Girolamo Fracastoro"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Hooke, mantar dokusunu mikroskopla inceleyip Micrographia'da tanımladı.",
-    "source": "https://tr.wikipedia.org/wiki/Robert_Hooke"
+    "difficulty": "hard",
+    "explanation": "Malpighi 1661'de kurbağa akciğerinde kılcal damarları gözlemledi.",
+    "source": "https://tr.wikipedia.org/wiki/Marcello_Malpighi"
+  },
+  {
+    "id": "insan-vucudu-125",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "K vitaminini keşfeden Danimarkalı biyokimyacı kimdir?",
+    "options": [
+      "Casimir Funk",
+      "Edward Doisy",
+      "Christiaan Eijkman",
+      "Henrik Dam"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Dam bu buluşla 1943 Nobel Tıp Ödülü'nü Edward Doisy ile paylaştı.",
+    "source": "https://tr.wikipedia.org/wiki/Henrik_Dam"
+  },
+  {
+    "id": "insan-vucudu-126",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "1906 Nobel Tıp Ödülü'nü Camillo Golgi ile paylaşan İspanyol bilim insanı kimdir?",
+    "options": [
+      "Severo Ochoa",
+      "Miguel Servet",
+      "Ramón y Cajal",
+      "Gregorio Marañón"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Sinir sisteminin ayrı hücrelerden oluştuğunu gösterdi; nörobilimin kurucusu sayılır.",
+    "source": "https://tr.wikipedia.org/wiki/Santiago_Ramón_y_Cajal"
+  },
+  {
+    "id": "insan-vucudu-127",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "1924 Nobel Tıp Ödülü'nü elektrokardiyogram çalışmalarıyla alan hekim kimdir?",
+    "options": [
+      "Augustus Desiré Waller",
+      "Hans Berger",
+      "Willem Einthoven",
+      "Thomas Lewis"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Hollandalı hekim, telli galvanometreyle kalbin elektriğini kaydetti.",
+    "source": "https://tr.wikipedia.org/wiki/Willem_Einthoven"
   }
 ]

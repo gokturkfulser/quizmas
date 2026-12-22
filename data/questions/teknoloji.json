@@ -426,51 +426,51 @@
     "source": "https://en.wikipedia.org/wiki/Tux_(mascot)"
   },
   {
-    "id": "teknoloji-128",
+    "id": "teknoloji-131",
     "category": "teknoloji",
     "type": "mcq",
-    "question": "JavaScript dili ilk olarak hangi şirkette geliştirilmiştir?",
+    "question": "Ethernet ağ teknolojisi ilk olarak hangi araştırma merkezinde geliştirildi?",
     "options": [
-      "Netscape",
-      "Sun Microsystems",
-      "Microsoft",
-      "Oracle"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "JavaScript'i 1995'te Brendan Eich yaklaşık on günde geliştirdi.",
-    "source": "https://tr.wikipedia.org/wiki/JavaScript"
-  },
-  {
-    "id": "teknoloji-129",
-    "category": "teknoloji",
-    "type": "mcq",
-    "question": "JavaScript programlama dilini yaratan kişi kimdir?",
-    "options": [
-      "Brendan Eich",
-      "James Gosling",
-      "Rasmus Lerdorf",
-      "Larry Wall"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Eich, JavaScript'i 1995'te Netscape şirketinde çalışırken geliştirdi.",
-    "source": "https://tr.wikipedia.org/wiki/JavaScript"
-  },
-  {
-    "id": "teknoloji-130",
-    "category": "teknoloji",
-    "type": "mcq",
-    "question": "Ağ üzerinden gönderilen e-postada @ işaretini ilk kullanan kişi kimdir?",
-    "options": [
-      "Vinton Cerf",
-      "Leonard Kleinrock",
-      "Ray Tomlinson",
-      "Bob Kahn"
+      "Bell Labs",
+      "IBM Research",
+      "Xerox PARC",
+      "MIT Media Lab"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Tomlinson ağ üzerinden ilk e-postayı 1971'de ARPANET'te gönderdi.",
-    "source": "https://tr.wikipedia.org/wiki/Ray_Tomlinson"
+    "difficulty": "hard",
+    "explanation": "Ethernet, 1970'lerde Robert Metcalfe ve ekibince tasarlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/Ethernet"
+  },
+  {
+    "id": "teknoloji-132",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "İlk web tarayıcısı WorldWideWeb, daha sonra hangi adla yeniden adlandırıldı?",
+    "options": [
+      "Mosaic",
+      "Nexus",
+      "Lynx",
+      "Arena"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Ad, web'in kendisiyle karışmaması için Nexus olarak değiştirildi.",
+    "source": "https://en.wikipedia.org/wiki/WorldWideWeb"
+  },
+  {
+    "id": "teknoloji-133",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Fortran programlama dilini geliştiren IBM ekibinin lideri kimdir?",
+    "options": [
+      "Grace Hopper",
+      "Ken Thompson",
+      "Alan Kay",
+      "John Backus"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Fortran, 1950'lerde geliştirilen ilk yüksek düzeyli dillerdendir.",
+    "source": "https://tr.wikipedia.org/wiki/Fortran"
   }
 ]

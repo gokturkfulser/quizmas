@@ -380,19 +380,19 @@
     "source": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
   },
   {
-    "id": "yilbasi-125",
+    "id": "yilbasi-126",
     "category": "yilbasi",
     "type": "mcq",
-    "question": "Çaykovski'nin \"Fındıkkıran\" balesi ilk kez hangi yıl sahnelendi?",
+    "question": "\"A Visit from St. Nicholas\" şiiri 1823'te ilk kez hangi gazetede yayımlandı?",
     "options": [
-      "1877",
-      "1892",
-      "1905",
-      "1869"
+      "New-York Mirror",
+      "Troy Sentinel",
+      "Albany Argus",
+      "Boston Gazette"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Prömiyer St. Petersburg'daki Mariinski Tiyatrosu'nda yapıldı.",
-    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+    "difficulty": "hard",
+    "explanation": "Şiir anonim yayımlandı ve Noel Baba'nın sekiz ren geyiğini adlarıyla tanıttı.",
+    "source": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
   }
 ]

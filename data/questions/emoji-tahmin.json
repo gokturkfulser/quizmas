@@ -406,5 +406,22 @@
     "emoji": "🇫🇷👩🍮📸",
     "explanation": "Jean-Pierre Jeunet'nin yönettiği film, Montmartre'da geçer.",
     "source": "https://tr.wikipedia.org/wiki/Am%C3%A9lie"
+  },
+  {
+    "id": "emoji-tahmin-125",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "The Avengers",
+      "Danger Man",
+      "The Saint",
+      "The Prisoner"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "emoji": "6️⃣🎈🏘️🔒",
+    "explanation": "Patrick McGoohan'ın 1967 dizisinde eski bir ajan Köy'e hapsedilir.",
+    "source": "https://en.wikipedia.org/wiki/The_Prisoner"
   }
 ]

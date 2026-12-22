@@ -436,17 +436,19 @@
     "source": "https://tr.wikipedia.org/wiki/Maraton_Muharebesi"
   },
   {
-    "id": "dunya-tarihi-116",
+    "id": "dunya-tarihi-117",
     "category": "dunya-tarihi",
-    "type": "tf",
-    "question": "Nelson Mandela, Güney Afrika'nın ilk siyahi devlet başkanıdır.",
+    "type": "mcq",
+    "question": "1689 Nerçinsk Antlaşması Rusya ile hangi Çin hanedanı arasında imzalanmıştır?",
     "options": [
-      "Doğru",
-      "Yanlış"
+      "Çing Hanedanı",
+      "Ming Hanedanı",
+      "Yuan Hanedanı",
+      "Song Hanedanı"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Mandela, 27 yıl hapis yattıktan sonra 1994'te devlet başkanı seçildi.",
-    "source": "https://tr.wikipedia.org/wiki/Nelson_Mandela"
+    "difficulty": "hard",
+    "explanation": "Rusya ile Çin arasında imzalanan ilk antlaşmadır ve Amur bölgesinde sınır çizdi.",
+    "source": "https://tr.wikipedia.org/wiki/Nerçinsk_Antlaşması"
   }
 ]

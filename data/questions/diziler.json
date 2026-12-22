@@ -450,19 +450,19 @@
     "source": "https://en.wikipedia.org/wiki/Cosmo_Kramer"
   },
   {
-    "id": "diziler-124",
+    "id": "diziler-125",
     "category": "diziler",
     "type": "mcq",
-    "question": "\"Futurama\"da Philip J. Fry hangi yılın son gecesi dondurulur?",
+    "question": "1986 TRT yapımı \"Çalıkuşu\" dizisinin yönetmeni kimdir?",
     "options": [
-      "1999",
-      "2000",
-      "1989",
-      "2009"
+      "Osman F. Seden",
+      "Halit Refiğ",
+      "Atıf Yılmaz",
+      "Ertem Eğilmez"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Fry, bin yıl sonra uyandığında kendini 3000 yılında bulur.",
-    "source": "https://en.wikipedia.org/wiki/Futurama"
+    "difficulty": "hard",
+    "explanation": "Dizi, Reşat Nuri Güntekin'in aynı adlı romanından uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Çalıkuşu_(dizi,_1986)"
   }
 ]

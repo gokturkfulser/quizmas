@@ -438,19 +438,19 @@
     "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
   },
   {
-    "id": "futbol-118",
+    "id": "futbol-119",
     "category": "futbol",
     "type": "mcq",
-    "question": "Türkiye ilk kez hangi yıl FIFA Dünya Kupası'na katıldı?",
+    "question": "Göztepe, 1968-69 Fuarlar Kupası'nda hangi tura kadar yükseldi?",
     "options": [
-      "1958",
-      "1962",
-      "1950",
-      "1954"
+      "Çeyrek final",
+      "Son 16",
+      "Yarı final",
+      "Final"
     ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "İsviçre'deki bu turnuvada Güney Kore'yi 7-0 yendi.",
-    "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_futbol_takımı"
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Göztepe bu turda Macar ekibi Újpest'e elenerek turnuvaya veda etti.",
+    "source": "https://tr.wikipedia.org/wiki/Göztepe_SK"
   }
 ]

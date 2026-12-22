@@ -366,5 +366,117 @@
     "difficulty": "medium",
     "explanation": "Fransızca adı “vakum altında” anlamına gelir.",
     "source": "https://en.wikipedia.org/wiki/Sous_vide"
+  },
+  {
+    "id": "yemek-124",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Lakerda yapımında geleneksel olarak hangi balık kullanılır?",
+    "options": [
+      "Palamut",
+      "Uskumru",
+      "Levrek",
+      "Lüfer"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Balık dilimlenip tuzlanarak salamura edilir.",
+    "source": "https://tr.wikipedia.org/wiki/Lakerda"
+  },
+  {
+    "id": "yemek-125",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İran mutfağında safranlı, çıtır tabanlı pilav yemeğinin adı nedir?",
+    "options": [
+      "Tahdig",
+      "Jollof",
+      "Biryani",
+      "Pilav"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Tahdig sözcüğü Farsçada tencerenin dibini ifade eder.",
+    "source": "https://en.wikipedia.org/wiki/Tahdig"
+  },
+  {
+    "id": "yemek-126",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Sichuan mutfağındaki harlı ateşte hızlı kızartma tekniği ne diye bilinir?",
+    "options": [
+      "Braising",
+      "Stir-frying",
+      "Poaching",
+      "Steaming"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Teknikte malzemeler sürekli karıştırılarak kısa sürede pişirilir.",
+    "source": "https://en.wikipedia.org/wiki/Stir_frying"
+  },
+  {
+    "id": "yemek-127",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Hırvatistan'ın Pag adasıyla özdeşleşen sert koyun sütü peyniri hangisidir?",
+    "options": [
+      "Pecorino",
+      "Manchego",
+      "Paški sir",
+      "Kefalotyri"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Ada bitkileriyle beslenen koyunların sütünden üretilir.",
+    "source": "https://en.wikipedia.org/wiki/Pa%C5%A1ki_sir"
+  },
+  {
+    "id": "yemek-128",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Endonezya mutfağındaki kluwek hangi yemeğe koyu rengini verir?",
+    "options": [
+      "Rendang",
+      "Rawon",
+      "Gado-gado",
+      "Soto ayam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Kluwek, olgunlaşmamışken zehirli olabilen bir tohumdur.",
+    "source": "https://en.wikipedia.org/wiki/Rawon"
+  },
+  {
+    "id": "yemek-129",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Adını İtalyancada “küçük kulaklar”dan alan makarna hangisidir?",
+    "options": [
+      "Cavatelli",
+      "Orecchiette",
+      "Trofie",
+      "Farfalle"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu makarnanın içi ince, kenarları daha kalındır.",
+    "source": "https://en.wikipedia.org/wiki/Orecchiette"
+  },
+  {
+    "id": "yemek-130",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Adı Kars'la anılan gravyer peynirinin kökeni hangi ülkeye dayanır?",
+    "options": [
+      "Fransa",
+      "Avusturya",
+      "İsviçre",
+      "İtalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Peynir, İsviçre'deki Gruyères kasabasının adını taşır.",
+    "source": "https://tr.wikipedia.org/wiki/Gravyer_peyniri"
   }
 ]

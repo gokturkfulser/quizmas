@@ -424,19 +424,19 @@
     "source": "https://tr.wikipedia.org/wiki/Dakika"
   },
   {
-    "id": "genel-bilim-110",
+    "id": "genel-bilim-111",
     "category": "genel-bilim",
     "type": "mcq",
-    "question": "Radyoaktiviteyi kendiliğinden keşfeden fizikçi kimdir?",
+    "question": "Hangi elementin Curie sıcaklığı oda sıcaklığına en yakındır?",
     "options": [
-      "Ernest Rutherford",
-      "Niels Bohr",
-      "Henri Becquerel",
-      "Max Planck"
+      "Gadolinyum",
+      "Dysprosiyum",
+      "Terbiyum",
+      "Holmiyum"
     ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Becquerel, keşfini uranyum tuzlarıyla yaptığı deneylerde gözledi.",
-    "source": "https://tr.wikipedia.org/wiki/Henri_Becquerel"
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bu sıcaklığın üstünde gadolinyum ferromanyetik özelliğini yitirir.",
+    "source": "https://tr.wikipedia.org/wiki/Gadolinyum"
   }
 ]

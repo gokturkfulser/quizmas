@@ -448,35 +448,35 @@
     "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
   },
   {
-    "id": "nostalji-2000-129",
+    "id": "nostalji-2000-131",
     "category": "nostalji-2000",
     "type": "mcq",
-    "question": "2000'lerdeki Yabancı Damat dizisinde Nazlı'nın Yunan sevgilisini kim oynadı?",
+    "question": "2000'lerdeki Türk dizisi Sihirli Annem'de Betüş'ü kim oynadı?",
     "options": [
-      "Özgür Çevik",
-      "Nejat İşler",
-      "Bülent İnal",
-      "Kıvanç Tatlıtuğ"
+      "İnci Türkay",
+      "Şahap Sayılgan",
+      "Nevra Serezli",
+      "Gül Onat"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Özgür Çevik, dizide Niko karakteriyle tanındı.",
-    "source": "https://tr.wikipedia.org/wiki/Yabancı_Damat"
+    "difficulty": "easy",
+    "explanation": "Dizide Betüş, çocuklarıyla yaşayan bir peri olarak tanıtıldı.",
+    "source": "https://tr.wikipedia.org/wiki/Sihirli_Annem"
   },
   {
-    "id": "nostalji-2000-130",
+    "id": "nostalji-2000-132",
     "category": "nostalji-2000",
     "type": "mcq",
-    "question": "2000'lerdeki Bir İstanbul Masalı'nda Esma'yı kim canlandırdı?",
+    "question": "2000'lerde yayımlanan Mor ve Ötesi albümü Büyük Düşler'in yapımcısı kimdi?",
     "options": [
-      "Ahu Türkpençe",
-      "Cansu Dere",
-      "Meltem Cumbul",
-      "Özgü Namal"
+      "Rıza Erekli",
+      "Volkan Başaran",
+      "Serdar Ateşer",
+      "Tarkan Gözübüyük"
     ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Ahu Türkpençe, dizide ailenin genç üyelerinden Esma'yı oynadı.",
-    "source": "https://tr.wikipedia.org/wiki/Bir_İstanbul_Masalı"
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Albüm, grubun 2006'da çıkan dördüncü stüdyo albümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/Büyük_Düşler"
   }
 ]

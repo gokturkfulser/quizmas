@@ -430,38 +430,6 @@
     "source": "https://tr.wikipedia.org/wiki/Maat"
   },
   {
-    "id": "mitoloji-128",
-    "category": "mitoloji",
-    "type": "mcq",
-    "question": "Dede Korkut hikâyelerinde Tepegöz'ü öldüren kahraman kimdir?",
-    "options": [
-      "Bamsı Beyrek",
-      "Deli Dumrul",
-      "Basat",
-      "Kan Turalı"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Basat, Tepegöz'ün tek gözünü kör ederek onu yenmiştir.",
-    "source": "https://tr.wikipedia.org/wiki/Tepegöz"
-  },
-  {
-    "id": "mitoloji-129",
-    "category": "mitoloji",
-    "type": "mcq",
-    "question": "Theseus'a labirentten çıkabilmesi için ip yumağı veren prenses kimdir?",
-    "options": [
-      "Ariadne",
-      "Medeia",
-      "Fedra",
-      "Andromeda"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Ariadne, Girit kralı Minos'un kızıdır.",
-    "source": "https://tr.wikipedia.org/wiki/Ariadne"
-  },
-  {
     "id": "mitoloji-130",
     "category": "mitoloji",
     "type": "mcq",
@@ -476,5 +444,37 @@
     "difficulty": "easy",
     "explanation": "Medusa'nın yüzüne bakan herkesin taşa dönüştüğüne inanılırdı.",
     "source": "https://tr.wikipedia.org/wiki/Medusa"
+  },
+  {
+    "id": "mitoloji-131",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Kalydon domuzunu ilk yaralayan avcı kadın kahraman kimdir?",
+    "options": [
+      "Hippolyte",
+      "Atalante",
+      "Penthesileia",
+      "Antiope"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Meleagros, domuzun postunu ödül olarak bu avcı kadına vermiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Atalante"
+  },
+  {
+    "id": "mitoloji-132",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Odin'in bir gözünü verip suyundan içtiği bilgelik kuyusu kime aittir?",
+    "options": [
+      "Heimdall",
+      "Bragi",
+      "Hönir",
+      "Mímir"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Odin, Mímir'in kuyusundan içmek için bir gözünü bedel olarak vermiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Mímir"
   }
 ]

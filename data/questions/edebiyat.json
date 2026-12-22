@@ -414,19 +414,19 @@
     "source": "https://tr.wikipedia.org/wiki/Cahit_Sıtkı_Tarancı"
   },
   {
-    "id": "edebiyat-105",
+    "id": "edebiyat-106",
     "category": "edebiyat",
     "type": "mcq",
-    "question": "Hangisi Garip şiir akımının kurucularından biridir?",
+    "question": "William Faulkner'ın pek çok eserinin geçtiği kurgusal ilçenin adı nedir?",
     "options": [
-      "Cemal Süreya",
-      "Turgut Uyar",
-      "Oktay Rifat",
-      "Edip Cansever"
+      "Santa Teresa",
+      "Yoknapatawpha",
+      "Winesburg, Ohio",
+      "Grover's Corners"
     ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Akım, 1941'de üç şairin ortak yayımladığı Garip kitabıyla doğmuştur.",
-    "source": "https://tr.wikipedia.org/wiki/Oktay_Rifat_Horozcu"
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Faulkner, Mississippi'deki memleketinden esinlenerek bu ilçeyi kurgulamıştır.",
+    "source": "https://en.wikipedia.org/wiki/William_Faulkner"
   }
 ]
