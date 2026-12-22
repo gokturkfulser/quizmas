@@ -48,6 +48,36 @@ const P: Record<string, React.ReactNode> = {
     </>
   ),
   star: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
+  tv: (
+    <>
+      <rect x="3" y="6" width="18" height="12" rx="2.5" />
+      <path d="m9 3 3 3 3-3M8 21h8" />
+    </>
+  ),
+  music: (
+    <>
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+    </>
+  ),
+  gamepad: (
+    <>
+      <path d="M7 8h10a4 4 0 0 1 4 4.4l-.5 3.6a2.5 2.5 0 0 1-4.3 1.3L14.5 15h-5l-1.7 2.3a2.5 2.5 0 0 1-4.3-1.3L3 12.4A4 4 0 0 1 7 8z" />
+      <path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+    </>
+  ),
+  flask: (
+    <>
+      <path d="M9.5 3h5M10 3v6L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3" />
+      <path d="M7.5 15h9" />
+    </>
+  ),
 };
 
 export function CategoryIcon({ name, className = 'size-6' }: { name: string; className?: string }) {
