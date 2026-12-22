@@ -1,11 +1,13 @@
 // Soru bankası kalite denetimi. Hem CLI (npm run validate:questions) hem test (tests/questions.test.ts) kullanır.
 // Yapı: data/categories.json (üst/alt kategori ağacı) + data/questions/<alt-kategori>.json
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DIFFICULTIES, MIN_PLAYABLE, QUESTION_TYPES, type QuestionType } from '../shared/protocol.js';
+import { DIFFICULTIES, LYRIC_LINE_MAX_CHARS, LYRIC_MAX_LINES, MIN_PLAYABLE, QUESTION_TYPES, type CategoryPool, type QuestionType } from '../shared/protocol.js';
 import { findRoot } from '../server/config.js';
-import { ISO2, optionCount, type CategoryDef, type Question } from '../server/game/questionBank.js';
+import { IMAGE_FOCUS, ISO2, optionCount, poolErrors, sharedFiles, type CategoryDef, type Question } from '../server/game/questionBank.js';
+import { safeImagePath } from '../server/game/images.js';
+import { normalizeAnswer } from '../server/game/final.js';
 
 export const LIMITS = {
   questionMaxChars: 90,
@@ -91,7 +93,7 @@ const emptyReport = (id: string, name: string, parent: string | null, test: bool
   easy: 0,
   medium: 0,
   hard: 0,
-  types: { mcq: 0, tf: 0, flag: 0, emoji: 0 },
+  types: Object.fromEntries(QUESTION_TYPES.map((t) => [t, 0])) as Record<QuestionType, number>,
   positions: [0, 0, 0, 0],
   longestCorrect: 0,
   playable: false,
@@ -140,6 +142,7 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         errors.push(`${def.id}: ${file} okunamadı (${(e as Error).message})`);
         continue;
       }
+      list = ownQuestions(list, def, defs);
       rep.count = list.length;
       for (const [i, q] of list.entries()) {
         const at = `${def.id}/${q?.id ?? '#' + i}`;
@@ -155,6 +158,13 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         rep.types[type]++;
         if (typeof q.question !== 'string' || q.question.trim().length < 8) errors.push(`${at}: soru metni eksik`);
         else if ([...q.question].length > LIMITS.questionMaxChars) errors.push(`${at}: soru ${[...q.question].length} karakter (> ${LIMITS.questionMaxChars})`);
+        errors.push(...checkPool(q, at, parent.round ?? 'classic'));
+        if (type === 'number' || type === 'final') {
+          errors.push(...(type === 'number' ? checkNumberQuestion(q, at) : checkFinalQuestion(q, at)));
+          if (DIFFICULTIES.includes(q.difficulty)) rep[q.difficulty]++;
+          else errors.push(`${at}: difficulty easy|medium|hard olmalı`);
+          continue;
+        }
         const n = optionCount(type);
         if (!Array.isArray(q.options) || q.options.length !== n) {
           errors.push(`${at}: ${type} sorusunda ${n} şık olmalı`);
@@ -178,6 +188,7 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
           else if (!/\p{Extended_Pictographic}/u.test(q.emoji)) errors.push(`${at}: emoji alanında emoji yok`);
           else if ([...q.emoji].length > LIMITS.emojiMaxChars) errors.push(`${at}: emoji dizisi çok uzun`);
         } else if (q.emoji !== undefined) errors.push(`${at}: emoji alanı yalnızca type=emoji sorularda olur`);
+        errors.push(...checkImageQuestion(q, at, join(dataDir, 'images')), ...checkLyricQuestion(q, at));
         if (q.explanation !== undefined) {
           if (typeof q.explanation !== 'string' || !q.explanation.trim()) errors.push(`${at}: explanation boş`);
           else if ([...q.explanation].length > LIMITS.explanationMaxChars || /\n/.test(q.explanation))
@@ -200,14 +211,14 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
           if (lens[q.answerIndex] === max && lens.filter((l) => l === max).length === 1) rep.longestCorrect++;
         }
         // Tekrar / çok benzer soru (tüm banka). Bayrak/emoji sorularında metin kalıplıdır; görsel alanı da hesaba katılır.
-        const key = `${q.question} ${q.flag ?? ''} ${q.emoji ?? ''}`;
+        const key = `${q.question} ${q.flag ?? ''} ${q.emoji ?? ''} ${q.image ?? ''} ${q.lyric ?? ''}`;
         const norm = normalize(key) + (q.emoji ?? '');
         const w = words(key);
         if (q.flag) w.add(`flag:${q.flag}`);
         if (q.emoji) w.add(`emoji:${q.emoji}`);
         for (const s of seen) {
           if (s.norm === norm) errors.push(`${at}: ${s.id} ile birebir aynı soru`);
-          else if (type !== 'flag' && type !== 'emoji' && jaccard(w, s.words) >= LIMITS.similarity) errors.push(`${at}: ${s.id} ile çok benzer soru`);
+          else if (type !== 'flag' && type !== 'emoji' && type !== 'image' && jaccard(w, s.words) >= LIMITS.similarity) errors.push(`${at}: ${s.id} ile çok benzer soru`);
         }
         seen.push({ id: at, norm, words: w });
       }
@@ -227,7 +238,7 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         const [lo, hi] = LIMITS.share[d]!;
         if (share < lo || share > hi) errors.push(`${parent.id}: ${d} payı %${Math.round(share * 100)} (hedef %${lo * 100}–%${hi * 100})`);
       }
-      const four = pr.types.mcq + pr.types.flag + pr.types.emoji;
+      const four = pr.types.mcq + pr.types.flag + pr.types.emoji + pr.types.image + pr.types.lyric;
       if (four && pr.longestCorrect / four > LIMITS.longestCorrectMax) errors.push(`${parent.id}: doğru cevap ${pr.longestCorrect}/${four} soruda tek başına en uzun şık`);
     }
     if (!test && !pr.playable) warnings.push(`${parent.id}: hiçbir alt kategoride ${MIN_PLAYABLE} soru yok, lobide tamamen "yakında"`);
@@ -235,6 +246,80 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
   }
   for (const f of files) warnings.push(`questions/${basename(f)} categories.json'da kayıtlı değil (yüklenmez)`);
   return { errors, warnings, categories: reports, total: reports.filter((r) => r.parent).reduce((s, r) => s + r.count, 0) };
+}
+
+// ------------------------------------------------------------------ v3: turlar ve yeni tipler (ayrı fonksiyonlar)
+
+export const LIMITS_V3 = {
+  finalAnswerMaxChars: 40,
+  /** Kaynak görsel bundan büyükse uyarı yerine hata (build yine küçültür ama repo şişmesin). */
+  imageSourceMaxBytes: 4 * 1024 * 1024,
+};
+
+/** Paylaşılan dosya (test bankası): alt kategori yalnızca kendi category'li sorularını alır. */
+export function ownQuestions(list: Question[], def: CategoryDef, defs: CategoryDef[]): Question[] {
+  const file = def.file ?? `${def.id}.json`;
+  return sharedFiles(defs).has(file) ? list.filter((q) => q?.category === def.id) : list;
+}
+
+/** Havuz kuralı: final soruları yalnızca final kategorilerinde ve tersi. */
+export function checkPool(q: Question, at: string, pool: CategoryPool): string[] {
+  return poolErrors(q, pool).map((e) => `${at}: ${e}`);
+}
+
+/** type=image: dosya data/images altında var mı, imageFocus geçerli mi. image alanı başka tipte olmaz. */
+export function checkImageQuestion(q: Question, at: string, imagesDir: string): string[] {
+  const errs: string[] = [];
+  if (q.type !== 'image') {
+    if (q.image !== undefined || q.imageFocus !== undefined) errs.push(`${at}: image/imageFocus alanı yalnızca type=image sorularda olur`);
+    return errs;
+  }
+  const abs = safeImagePath(imagesDir, q.image);
+  if (!abs) errs.push(`${at}: image data/images altında göreli bir .jpg/.png/.webp yolu olmalı`);
+  else if (!existsSync(abs)) errs.push(`${at}: görsel dosyası yok (data/images/${q.image})`);
+  else if (statSync(abs).size > LIMITS_V3.imageSourceMaxBytes) errs.push(`${at}: kaynak görsel ${Math.round(statSync(abs).size / 1024)} KB (> ${LIMITS_V3.imageSourceMaxBytes / 1024} KB)`);
+  if (q.imageFocus !== undefined && (typeof q.imageFocus !== 'string' || !IMAGE_FOCUS.test(q.imageFocus))) errs.push(`${at}: imageFocus "top" | "center" | "50% 20%" biçiminde olmalı`);
+  return errs;
+}
+
+/** type=lyric: en fazla 2 satır, satır başına sınır. lyric alanı başka tipte olmaz. */
+export function checkLyricQuestion(q: Question, at: string): string[] {
+  if (q.type !== 'lyric') return q.lyric !== undefined ? [`${at}: lyric alanı yalnızca type=lyric sorularda olur`] : [];
+  if (typeof q.lyric !== 'string' || !q.lyric.trim()) return [`${at}: lyric alanı boş`];
+  const lines = q.lyric.split('\n');
+  const errs: string[] = [];
+  if (lines.length > LYRIC_MAX_LINES) errs.push(`${at}: şarkı sözü ${lines.length} satır (> ${LYRIC_MAX_LINES})`);
+  for (const l of lines) if ([...l].length > LYRIC_LINE_MAX_CHARS) errs.push(`${at}: şarkı sözü satırı ${[...l].length} karakter (> ${LYRIC_LINE_MAX_CHARS})`);
+  if (lines.some((l) => !l.trim())) errs.push(`${at}: şarkı sözünde boş satır`);
+  return errs;
+}
+
+/** type=number: answer ≥ 0 sayı (yıl ise tam sayı), kind year|quantity, unit opsiyonel; şık yok. */
+export function checkNumberQuestion(q: Question, at: string): string[] {
+  const errs: string[] = [];
+  const o = q as unknown as Record<string, unknown>;
+  if (typeof o.answer !== 'number' || !Number.isFinite(o.answer)) errs.push(`${at}: number sorusunda answer sayı olmalı`);
+  else if (o.answer < 0) errs.push(`${at}: number answer negatif olamaz (tuş takımında eksi yok)`);
+  else if (o.kind === 'year' && !Number.isInteger(o.answer)) errs.push(`${at}: yıl tam sayı olmalı`);
+  if (o.kind !== 'year' && o.kind !== 'quantity') errs.push(`${at}: number kind year|quantity olmalı`);
+  if (o.unit !== undefined && (typeof o.unit !== 'string' || !o.unit.trim() || [...o.unit].length > 16)) errs.push(`${at}: unit boş olmayan kısa bir metin olmalı`);
+  if (o.options !== undefined || o.answerIndex !== undefined) errs.push(`${at}: number sorusunda options/answerIndex olmaz`);
+  return errs;
+}
+
+/** type=final: answer metin (≤ 40), aliases benzersiz metinler; şık yok. */
+export function checkFinalQuestion(q: Question, at: string): string[] {
+  const errs: string[] = [];
+  const o = q as unknown as Record<string, unknown>;
+  if (typeof o.answer !== 'string' || !/[\p{L}\p{N}]/u.test(o.answer)) errs.push(`${at}: final answer metin olmalı`);
+  else if ([...o.answer].length > LIMITS_V3.finalAnswerMaxChars) errs.push(`${at}: final answer ${[...o.answer].length} karakter (> ${LIMITS_V3.finalAnswerMaxChars})`);
+  if (o.aliases !== undefined) {
+    if (!Array.isArray(o.aliases) || o.aliases.some((a) => typeof a !== 'string' || !a.trim())) errs.push(`${at}: aliases metin dizisi olmalı`);
+    // Oyundaki karşılaştırma biçimiyle (normalizeAnswer) aynı olan alias gereksizdir
+    else if (new Set([o.answer, ...o.aliases].map((a) => normalizeAnswer(String(a)))).size !== o.aliases.length + 1) errs.push(`${at}: aliases tekrarlı ya da cevapla aynı (yazım farkı zaten yok sayılır)`);
+  }
+  if (o.options !== undefined || o.answerIndex !== undefined) errs.push(`${at}: final sorusunda options/answerIndex olmaz`);
+  return errs;
 }
 
 // CLI

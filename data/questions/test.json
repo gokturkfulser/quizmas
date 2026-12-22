@@ -352,5 +352,417 @@
     "answerIndex": 1,
     "difficulty": "hard",
     "emoji": "🍕🇮🇹🍝"
+  },
+  {
+    "id": "test-image-01",
+    "category": "test-eglence",
+    "type": "image",
+    "question": "Test fotoğraf 1: bu karakter kim?",
+    "options": [
+      "Kardan adam",
+      "Noel Baba",
+      "Geyik",
+      "Elf"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "image": "test/kardan-adam.png",
+    "imageFocus": "50% 18%"
+  },
+  {
+    "id": "test-image-02",
+    "category": "test-eglence",
+    "type": "image",
+    "question": "Test fotoğraf 2: bu karakter kim?",
+    "options": [
+      "Elf",
+      "Kardan adam",
+      "Noel Baba",
+      "Geyik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "image": "test/noel-baba.png",
+    "imageFocus": "42% 22%",
+    "explanation": "Test açıklaması: fotoğraf sorusu reveal satırı."
+  },
+  {
+    "id": "test-image-03",
+    "category": "test-eglence",
+    "type": "image",
+    "question": "Test fotoğraf 3: bu hayvan hangisi?",
+    "options": [
+      "Penguen",
+      "Geyik",
+      "Kutup ayısı",
+      "Baykuş"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "image": "test/geyik.png",
+    "imageFocus": "center"
+  },
+  {
+    "id": "test-lyric-01",
+    "category": "test-eglence",
+    "type": "lyric",
+    "question": "Test şarkı sözü 1: bu hangi şarkı?",
+    "lyric": "Test satırı bir, karlar yağıyor usul usul\nTest satırı iki, yıl bitiyor işte",
+    "options": [
+      "Test Şarkı A",
+      "Test Şarkı B",
+      "Test Şarkı C",
+      "Test Şarkı D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-lyric-02",
+    "category": "test-eglence",
+    "type": "lyric",
+    "question": "Test şarkı sözü 2: bu sözler kimin?",
+    "lyric": "Deneme sözü, tek satırlık bir nakarat",
+    "options": [
+      "Test Sanatçı A",
+      "Test Sanatçı B",
+      "Test Sanatçı C",
+      "Test Sanatçı D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-lyric-03",
+    "category": "test-eglence",
+    "type": "lyric",
+    "question": "Test şarkı sözü 3: hangi şarkıdan?",
+    "lyric": "Test dizesi: gece uzun, şarkı kısa\nTest dizesi: herkes dans pistinde",
+    "options": [
+      "Test Şarkı E",
+      "Test Şarkı F",
+      "Test Şarkı G",
+      "Test Şarkı H"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-fun-01",
+    "category": "test-eglence",
+    "type": "mcq",
+    "question": "Test eğlence sorusu 1 (kolay): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-fun-02",
+    "category": "test-eglence",
+    "type": "mcq",
+    "question": "Test eğlence sorusu 2 (kolay): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-fun-03",
+    "category": "test-eglence",
+    "type": "mcq",
+    "question": "Test eğlence sorusu 3 (orta): doğru şık \"C\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-fun-04",
+    "category": "test-eglence",
+    "type": "mcq",
+    "question": "Test eğlence sorusu 4 (zor): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-fun-emoji-01",
+    "category": "test-eglence",
+    "type": "emoji",
+    "question": "Test emoji eğlence 1: doğru şık \"C\"",
+    "emoji": "🎤🎶⭐",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-fun-emoji-02",
+    "category": "test-eglence",
+    "type": "emoji",
+    "question": "Test emoji eğlence 2: doğru şık \"B\"",
+    "emoji": "📺😂🍿",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-number-01",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test yılı 1: deneme şehrinin kuruluş yılı kaç?",
+    "answer": 1453,
+    "kind": "year",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-number-02",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test yılı 2: test kulesi hangi yıl açıldı?",
+    "answer": 1889,
+    "kind": "year",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-number-03",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test yılı 3: deneme kütüphanesi hangi yıl kuruldu?",
+    "answer": 1976,
+    "kind": "year",
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-number-04",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test miktarı 1: test kulesinin yüksekliği kaç metre?",
+    "answer": 324,
+    "kind": "quantity",
+    "difficulty": "easy",
+    "unit": "metre"
+  },
+  {
+    "id": "test-number-05",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test miktarı 2: deneme gölünün alanı kaç km²?",
+    "answer": 3713,
+    "kind": "quantity",
+    "difficulty": "medium",
+    "unit": "km²"
+  },
+  {
+    "id": "test-number-06",
+    "category": "test-sorulari",
+    "type": "number",
+    "question": "Test miktarı 3: test köprüsünde kaç perçin var?",
+    "answer": 2500000,
+    "kind": "quantity",
+    "difficulty": "hard",
+    "unit": "adet"
+  },
+  {
+    "id": "test-final-yilbasi-1",
+    "category": "test-final-yilbasi",
+    "type": "final",
+    "question": "Test · Yılbaşı 1: kırmızı giysili, hediye dağıtan kim?",
+    "answer": "Noel Baba",
+    "difficulty": "easy",
+    "aliases": [
+      "Santa Claus"
+    ]
+  },
+  {
+    "id": "test-final-yilbasi-2",
+    "category": "test-final-yilbasi",
+    "type": "final",
+    "question": "Test · Yılbaşı 2: kardan yapılan, havuç burunlu figür?",
+    "answer": "Kardan adam",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-turk-sinemasi-1",
+    "category": "test-final-turk-sinemasi",
+    "type": "final",
+    "question": "Test · Türk sineması 1: Kel Mahmut'un okuduğu sınıfın adı?",
+    "answer": "Hababam Sınıfı",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-turk-sinemasi-2",
+    "category": "test-final-turk-sinemasi",
+    "type": "final",
+    "question": "Test · Türk sineması 2: eski İstanbul film stüdyolarının sokağı?",
+    "answer": "Yeşilçam",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-90lar-2000ler-1",
+    "category": "test-final-90lar-2000ler",
+    "type": "final",
+    "question": "Test · 90'lar-2000'ler 1: cepte beslenen sanal evcil hayvan?",
+    "answer": "Tamagotchi",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-90lar-2000ler-2",
+    "category": "test-final-90lar-2000ler",
+    "type": "final",
+    "question": "Test · 90'lar-2000'ler 2: düşen bloklarla oynanan efsane oyun?",
+    "answer": "Tetris",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-unlu-yapilar-1",
+    "category": "test-final-unlu-yapilar",
+    "type": "final",
+    "question": "Test · Ünlü yapılar 1: İstanbul Beyoğlu'ndaki taş kule?",
+    "answer": "Galata Kulesi",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-unlu-yapilar-2",
+    "category": "test-final-unlu-yapilar",
+    "type": "final",
+    "question": "Test · Ünlü yapılar 2: Paris'in demir kulesi?",
+    "answer": "Eyfel Kulesi",
+    "difficulty": "medium",
+    "aliases": [
+      "Eiffel Kulesi"
+    ]
+  },
+  {
+    "id": "test-final-sehirler-1",
+    "category": "test-final-sehirler",
+    "type": "final",
+    "question": "Test · Şehirler 1: Ege'nin incisi denen şehir?",
+    "answer": "İzmir",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-sehirler-2",
+    "category": "test-final-sehirler",
+    "type": "final",
+    "question": "Test · Şehirler 2: Hamsi ve Sümela ile bilinen şehir?",
+    "answer": "Trabzon",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-futbol-efsaneleri-1",
+    "category": "test-final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Test · Futbol efsaneleri 1: 'Kral' lakaplı Brezilyalı efsane?",
+    "answer": "Pelé",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-futbol-efsaneleri-2",
+    "category": "test-final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Test · Futbol efsaneleri 2: 'Sakarya Boğası' lakaplı milli golcü?",
+    "answer": "Hakan Şükür",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-yemekler-1",
+    "category": "test-final-yemekler",
+    "type": "final",
+    "question": "Test · Yemekler 1: Bursa'nın tereyağlı döner yemeği?",
+    "answer": "İskender",
+    "difficulty": "easy",
+    "aliases": [
+      "İskender kebap"
+    ]
+  },
+  {
+    "id": "test-final-yemekler-2",
+    "category": "test-final-yemekler",
+    "type": "final",
+    "question": "Test · Yemekler 2: Kayseri usulü küçük hamur bohçaları?",
+    "answer": "Mantı",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-bilim-insanlari-1",
+    "category": "test-final-bilim-insanlari",
+    "type": "final",
+    "question": "Test · Bilim insanları 1: Nobel Kimya Ödüllü Türk bilim insanı?",
+    "answer": "Aziz Sancar",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-bilim-insanlari-2",
+    "category": "test-final-bilim-insanlari",
+    "type": "final",
+    "question": "Test · Bilim insanları 2: E = mc² denkleminin sahibi?",
+    "answer": "Einstein",
+    "difficulty": "medium",
+    "aliases": [
+      "Albert Einstein"
+    ]
+  },
+  {
+    "id": "test-final-romanlar-1",
+    "category": "test-final-romanlar",
+    "type": "final",
+    "question": "Test · Romanlar 1: Reşat Nuri'nin Feride'li romanı?",
+    "answer": "Çalıkuşu",
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-final-romanlar-2",
+    "category": "test-final-romanlar",
+    "type": "final",
+    "question": "Test · Romanlar 2: Raskolnikov'un romanı?",
+    "answer": "Suç ve Ceza",
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-final-markalar-1",
+    "category": "test-final-markalar",
+    "type": "final",
+    "question": "Test · Markalar 1: kırmızı kutulu kolalı içecek markası?",
+    "answer": "Coca-Cola",
+    "difficulty": "easy",
+    "aliases": [
+      "Coca Cola"
+    ]
+  },
+  {
+    "id": "test-final-markalar-2",
+    "category": "test-final-markalar",
+    "type": "final",
+    "question": "Test · Markalar 2: Çokoprens'in üreticisi bisküvi markası?",
+    "answer": "Ülker",
+    "difficulty": "medium"
   }
 ]

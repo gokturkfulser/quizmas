@@ -106,10 +106,13 @@ describe('soru bankası kalitesi (scripts/validate-questions.ts)', () => {
     expect(r.errors).toEqual([]);
   });
 
-  it('kategori ağacı: 7 gerçek üst kategori + test, tüm alt kategoriler bir üst kategoriye bağlı', () => {
+  it('kategori ağacı: 7 klasik + 5 Eğlence Turu + Final üst kategorisi + test, tüm alt kategoriler bir üst kategoriye bağlı', () => {
     const parents = r.categories.filter((c) => !c.parent);
-    expect(parents.filter((p) => !p.test).map((p) => p.id)).toEqual(['eglence', 'spor', 'cografya', 'tarih', 'bilim', 'kultur', 'ozel']);
-    expect(parents.filter((p) => p.test).map((p) => p.id)).toEqual(['test']);
+    expect(parents.filter((p) => !p.test).map((p) => p.id)).toEqual([
+      'eglence', 'spor', 'cografya', 'tarih', 'bilim', 'kultur', 'ozel',
+      'fun-muzik', 'fun-dizi-sinema', 'fun-unluler', 'fun-internet', 'fun-nostalji', 'final',
+    ]);
+    expect(parents.filter((p) => p.test).map((p) => p.id)).toEqual(['test', 'test-eglence-turu', 'test-final']);
     for (const c of r.categories.filter((x) => x.parent)) expect(parents.some((p) => p.id === c.parent)).toBe(true);
   });
 
@@ -117,9 +120,14 @@ describe('soru bankası kalitesi (scripts/validate-questions.ts)', () => {
     for (const c of r.categories.filter((x) => x.parent && !x.test)) expect(c.playable, c.name).toBe(c.count >= MIN_PLAYABLE);
   });
 
-  it('test bankası: 10 mcq, 5 tf, 5 flag, 5 emoji, üç zorluk da var', () => {
+  it('test bankası: 10 mcq, 5 tf, 5 flag, 5 emoji, 6 number; eğlence: image, lyric; final: 10 kategori × 2', () => {
     const t = r.categories.find((c) => c.id === 'test-sorulari')!;
-    expect(t.types).toEqual({ mcq: 10, tf: 5, flag: 5, emoji: 5 });
+    expect(t.types).toMatchObject({ mcq: 10, tf: 5, flag: 5, emoji: 5, number: 6, image: 0, lyric: 0, final: 0 });
     expect(t.easy && t.medium && t.hard).toBeTruthy();
+    const e = r.categories.find((c) => c.id === 'test-eglence')!;
+    expect(e.types).toMatchObject({ mcq: 4, emoji: 2, image: 3, lyric: 3 });
+    const finals = r.categories.filter((c) => c.parent === 'test-final');
+    expect(finals).toHaveLength(10);
+    for (const f of finals) expect(f.types.final, f.id).toBe(2);
   });
 });

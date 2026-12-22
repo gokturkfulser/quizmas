@@ -180,22 +180,196 @@
     "parent": null
   },
   {
-    "id": "emoji-tahmin",
-    "name": "Emojiyle tahmin",
-    "icon": "star",
-    "parent": "ozel"
-  },
-  {
-    "id": "nostalji-2000",
-    "name": "2000'ler nostaljisi",
-    "icon": "star",
-    "parent": "ozel"
-  },
-  {
     "id": "yilbasi",
     "name": "Yılbaşı özel",
     "icon": "gift",
     "parent": "ozel"
+  },
+  {
+    "id": "fun-muzik",
+    "name": "Müzik",
+    "icon": "music",
+    "parent": null,
+    "round": "fun"
+  },
+  {
+    "id": "turkce-rap",
+    "name": "Türkçe rap",
+    "icon": "music",
+    "parent": "fun-muzik"
+  },
+  {
+    "id": "turk-pop",
+    "name": "Türk pop",
+    "icon": "music",
+    "parent": "fun-muzik"
+  },
+  {
+    "id": "emojiyle-sarki",
+    "name": "Emojiyle şarkı",
+    "icon": "music",
+    "parent": "fun-muzik"
+  },
+  {
+    "id": "sarki-sozu",
+    "name": "Şarkı sözünden bul",
+    "icon": "music",
+    "parent": "fun-muzik"
+  },
+  {
+    "id": "fun-dizi-sinema",
+    "name": "Dizi & sinema",
+    "icon": "tv",
+    "parent": null,
+    "round": "fun"
+  },
+  {
+    "id": "dizi-karakteri",
+    "name": "Dizi karakteri bilmece",
+    "icon": "tv",
+    "parent": "fun-dizi-sinema"
+  },
+  {
+    "id": "emoji-film-dizi",
+    "name": "Emojiyle film/dizi",
+    "icon": "tv",
+    "parent": "fun-dizi-sinema"
+  },
+  {
+    "id": "fun-unluler",
+    "name": "Ünlüler",
+    "icon": "user",
+    "parent": null,
+    "round": "fun"
+  },
+  {
+    "id": "unluyu-bil",
+    "name": "Ünlüyü bil",
+    "icon": "user",
+    "parent": "fun-unluler"
+  },
+  {
+    "id": "magazin",
+    "name": "Magazin",
+    "icon": "user",
+    "parent": "fun-unluler"
+  },
+  {
+    "id": "yarisma-programlari",
+    "name": "Yarışma programları",
+    "icon": "user",
+    "parent": "fun-unluler"
+  },
+  {
+    "id": "fun-internet",
+    "name": "İnternet",
+    "icon": "wifi",
+    "parent": null,
+    "round": "fun"
+  },
+  {
+    "id": "yayincilar",
+    "name": "Yayıncılar & YouTuber'lar",
+    "icon": "wifi",
+    "parent": "fun-internet"
+  },
+  {
+    "id": "internet-kulturu",
+    "name": "İnternet kültürü",
+    "icon": "wifi",
+    "parent": "fun-internet"
+  },
+  {
+    "id": "fun-nostalji",
+    "name": "Nostalji",
+    "icon": "clock",
+    "parent": null,
+    "round": "fun"
+  },
+  {
+    "id": "2000ler-cocuklugu",
+    "name": "2000'ler çocukluğu",
+    "icon": "clock",
+    "parent": "fun-nostalji"
+  },
+  {
+    "id": "reklamlar-markalar",
+    "name": "Reklamlar & markalar",
+    "icon": "clock",
+    "parent": "fun-nostalji"
+  },
+  {
+    "id": "futbol-magazin",
+    "name": "Futbol magazin",
+    "icon": "clock",
+    "parent": "fun-nostalji"
+  },
+  {
+    "id": "final",
+    "name": "Final",
+    "icon": "crown",
+    "parent": null,
+    "round": "final"
+  },
+  {
+    "id": "final-yilbasi",
+    "name": "Yılbaşı",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-turk-sinemasi",
+    "name": "Türk sineması",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-90lar-2000ler",
+    "name": "90'lar-2000'ler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-unlu-yapilar",
+    "name": "Ünlü yapılar",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-sehirler",
+    "name": "Şehirler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-futbol-efsaneleri",
+    "name": "Futbol efsaneleri",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-yemekler",
+    "name": "Yemekler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-bilim-insanlari",
+    "name": "Bilim insanları",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-romanlar",
+    "name": "Romanlar",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-markalar",
+    "name": "Markalar",
+    "icon": "crown",
+    "parent": "final"
   },
   {
     "id": "test",
@@ -209,6 +383,99 @@
     "name": "Test soruları",
     "icon": "flask",
     "parent": "test",
+    "file": "test.json"
+  },
+  {
+    "id": "test-eglence-turu",
+    "name": "Test · Eğlence turu",
+    "icon": "flask",
+    "parent": null,
+    "testOnly": true,
+    "round": "fun"
+  },
+  {
+    "id": "test-eglence",
+    "name": "Test eğlence",
+    "icon": "flask",
+    "parent": "test-eglence-turu",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final",
+    "name": "Test · Final",
+    "icon": "flask",
+    "parent": null,
+    "testOnly": true,
+    "round": "final"
+  },
+  {
+    "id": "test-final-yilbasi",
+    "name": "Yılbaşı",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-turk-sinemasi",
+    "name": "Türk sineması",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-90lar-2000ler",
+    "name": "90'lar-2000'ler",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-unlu-yapilar",
+    "name": "Ünlü yapılar",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-sehirler",
+    "name": "Şehirler",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-futbol-efsaneleri",
+    "name": "Futbol efsaneleri",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-yemekler",
+    "name": "Yemekler",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-bilim-insanlari",
+    "name": "Bilim insanları",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-romanlar",
+    "name": "Romanlar",
+    "icon": "flask",
+    "parent": "test-final",
+    "file": "test.json"
+  },
+  {
+    "id": "test-final-markalar",
+    "name": "Markalar",
+    "icon": "flask",
+    "parent": "test-final",
     "file": "test.json"
   }
 ]

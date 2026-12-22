@@ -69,17 +69,28 @@ describe('soru doğrulama', () => {
 
   it('gerçek soru bankası geçerli yüklenir (test kategorisi yalnızca TEST_MODE ile)', () => {
     const bank = loadQuestionBank(join(findRoot(), 'data'));
-    expect(bank.categories.filter((c) => !c.parent).length).toBe(7);
+    const parents = bank.categories.filter((c) => !c.parent);
+    // 7 klasik + 5 Eğlence Turu + Final
+    expect(parents.filter((c) => !c.round).length).toBe(7);
+    expect(parents.filter((c) => c.round === 'fun').length).toBe(5);
+    expect(parents.filter((c) => c.round === 'final').map((c) => c.id)).toEqual(['final']);
     expect(bank.categories.some((c) => c.test)).toBe(false);
     expect(bank.byCategory.has('test-sorulari')).toBe(false);
     const subs = bank.categories.filter((c) => c.parent);
-    for (const c of subs) expect(c.playable).toBe(c.count >= 15);
-    // Faz B sonrası: 26 alt kategorinin hepsi seçilebilir ve hedefe yakın (~30; Emoji/Yılbaşı 25)
-    expect(subs).toHaveLength(26);
-    for (const c of subs) expect(c.count, c.id).toBeGreaterThanOrEqual(25);
-    expect(subs.reduce((s, c) => s + c.count, 0)).toBeGreaterThanOrEqual(750);
+    for (const c of subs.filter((x) => x.round !== 'final')) expect(c.playable).toBe(c.count >= 15);
+    // Klasik: 24 alt kategori (Özel'de yalnızca Yılbaşı özel kaldı), hepsi seçilebilir ve hedefe yakın
+    const classic = subs.filter((c) => !c.round);
+    expect(classic).toHaveLength(24);
+    expect(classic.filter((c) => c.parent === 'ozel').map((c) => c.id)).toEqual(['yilbasi']);
+    for (const c of classic) expect(c.count, c.id).toBeGreaterThanOrEqual(25);
+    expect(subs.filter((c) => c.round === 'fun')).toHaveLength(14);
+    expect(subs.filter((c) => c.round === 'final')).toHaveLength(10);
+    expect(subs.filter((c) => c.round !== 'final').reduce((s, c) => s + c.count, 0)).toBeGreaterThanOrEqual(700);
     const withTest = loadQuestionBank(join(findRoot(), 'data'), { testMode: true });
-    expect(withTest.categories.filter((c) => c.test).map((c) => c.id)).toEqual(['test', 'test-sorulari']);
+    expect(withTest.categories.filter((c) => c.test && !c.parent).map((c) => c.id)).toEqual(['test', 'test-eglence-turu', 'test-final']);
     expect(withTest.byCategory.get('test-sorulari')).toHaveLength(25);
+    expect(withTest.numbers?.get('test-sorulari')).toHaveLength(6);
+    expect(withTest.byCategory.get('test-eglence')).toHaveLength(12);
+    expect(withTest.categories.filter((c) => c.test && c.round === 'final' && c.parent).map((c) => c.count)).toEqual(new Array(10).fill(2));
   });
 });
