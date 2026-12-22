@@ -1,0 +1,16 @@
+[
+  {
+    "id": "cografya-010",
+    "category": "bayraklar",
+    "type": "mcq",
+    "question": "Bayrağında akçaağaç yaprağı bulunan ülke hangisidir?",
+    "options": [
+      "Avustralya",
+      "Norveç",
+      "İsveç",
+      "Kanada"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  }
+]

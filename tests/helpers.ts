@@ -1,5 +1,5 @@
 // Test yardımcıları: sahte saat, kayıt tutan sink, küçük soru bankası.
-import type { CategoryInfo } from '../shared/protocol.js';
+import { DIFFICULTIES, type CategoryInfo, type QuestionType } from '../shared/protocol.js';
 import type { Question, QuestionBank } from '../server/game/questionBank.js';
 import type { Clock, RoomSink } from '../server/game/room.js';
 
@@ -65,27 +65,49 @@ export class RecordingSink implements RoomSink {
   }
 }
 
-export function makeBank(spec: Record<string, number> = { cog: 12, tar: 12, spor: 12 }): QuestionBank {
+/** Alt kategori başına: sayı (hepsi kolay mcq) ya da zorluk/tip dökümü. */
+export type CatSpec = number | { easy?: number; medium?: number; hard?: number; type?: QuestionType; test?: boolean; explanation?: boolean };
+
+/** Test bankası: tek üst kategori ('ust') altında verilen alt kategoriler; test=true olanlar ayrı 'test' üst kategorisinde. */
+export function makeBank(spec: Record<string, CatSpec> = { cog: 12, tar: 12, spor: 12 }): QuestionBank {
   const byCategory = new Map<string, Question[]>();
   const byId = new Map<string, Question>();
-  const categories: CategoryInfo[] = [];
-  for (const [cat, n] of Object.entries(spec)) {
+  const subs: CategoryInfo[] = [];
+  for (const [cat, raw] of Object.entries(spec)) {
+    const s = typeof raw === 'number' ? { easy: raw } : raw;
+    const type: QuestionType = s.type ?? 'mcq';
     const list: Question[] = [];
-    for (let i = 0; i < n; i++) {
-      const q: Question = {
-        id: `${cat}-${i}`,
-        category: cat,
-        question: `${cat} sorusu ${i}?`,
-        options: [`${cat}${i}-A`, `${cat}${i}-B`, `${cat}${i}-C`, `${cat}${i}-D`],
-        answerIndex: i % 4,
-        difficulty: 'easy',
-      };
-      list.push(q);
-      byId.set(q.id, q);
+    let i = 0;
+    for (const d of DIFFICULTIES) {
+      for (let k = 0; k < (s[d] ?? 0); k++, i++) {
+        const n = type === 'tf' ? 2 : 4;
+        const q: Question = {
+          id: `${cat}-${i}`,
+          category: cat,
+          type,
+          question: `${cat} sorusu ${i}?`,
+          options: type === 'tf' ? ['Doğru', 'Yanlış'] : [`${cat}${i}-A`, `${cat}${i}-B`, `${cat}${i}-C`, `${cat}${i}-D`],
+          answerIndex: i % n,
+          difficulty: d,
+          ...(type === 'flag' ? { flag: 'tr' } : {}),
+          ...(type === 'emoji' ? { emoji: '🎄🎁' } : {}),
+          ...(s.explanation ? { explanation: `${cat} açıklama ${i}` } : {}),
+        };
+        list.push(q);
+        byId.set(q.id, q);
+      }
     }
     byCategory.set(cat, list);
-    categories.push({ id: cat, name: cat.toUpperCase(), icon: '•', count: n });
+    // Yardımcı bankada her alt kategori seçilebilir (MIN_PLAYABLE eşiği gerçek bankada test edilir)
+    subs.push({ id: cat, name: cat.toUpperCase(), icon: '•', parent: s.test ? 'test' : 'ust', count: list.length, playable: list.length > 0, ...(s.test ? { test: true } : {}) });
   }
+  const real = subs.filter((c) => !c.test);
+  const tests = subs.filter((c) => c.test);
+  const categories: CategoryInfo[] = [
+    { id: 'ust', name: 'ÜST', icon: '•', parent: null, count: real.reduce((a, c) => a + c.count, 0), playable: true },
+    ...real,
+    ...(tests.length ? [{ id: 'test', name: 'Test', icon: 'flask', parent: null, count: tests.reduce((a, c) => a + c.count, 0), playable: true, test: true }, ...tests] : []),
+  ];
   return { categories, byCategory, byId };
 }
 

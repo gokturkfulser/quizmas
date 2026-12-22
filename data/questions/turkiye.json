@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cografya-006",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "options": [
+      "8",
+      "7",
+      "5",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-007",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Peri bacalarıyla ünlü Kapadokya hangi bölgemizdedir?",
+    "options": [
+      "İç Anadolu",
+      "Doğu Anadolu",
+      "Ege",
+      "Karadeniz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-008",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Pamukkale travertenleri hangi ilimizdedir?",
+    "options": [
+      "Antalya",
+      "Aydın",
+      "Denizli",
+      "Muğla"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-014",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en yüksek dağı hangisidir?",
+    "options": [
+      "Erciyes Dağı",
+      "Ağrı Dağı",
+      "Süphan Dağı",
+      "Uludağ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-017",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en büyük gölü hangisidir?",
+    "options": [
+      "Tuz Gölü",
+      "Eğirdir Gölü",
+      "Van Gölü",
+      "Beyşehir Gölü"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-031",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Hangi ilimiz Gürcistan ile sınır komşusudur?",
+    "options": [
+      "Rize",
+      "Artvin",
+      "Trabzon",
+      "Erzurum"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-032",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Truva antik kenti hangi ilimizdedir?",
+    "options": [
+      "Çanakkale",
+      "Balıkesir",
+      "Edirne",
+      "İzmir"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-033",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Kızılırmak hangi denize dökülür?",
+    "options": [
+      "Karadeniz",
+      "Akdeniz",
+      "Marmara Denizi",
+      "Ege Denizi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-038",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en doğu ucu hangi ilimizdedir?",
+    "options": [
+      "Kars",
+      "Iğdır",
+      "Hakkâri",
+      "Van"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-041",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Dev tanrı heykelleriyle ünlü Nemrut Dağı hangi ilimizdedir?",
+    "options": [
+      "Bitlis",
+      "Malatya",
+      "Şanlıurfa",
+      "Adıyaman"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  }
+]

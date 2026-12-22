@@ -23,7 +23,7 @@ async function start(extra: Partial<AppConfig> = {}) {
     config: config(extra),
     bank: makeBank(),
     serveClient: false,
-    timings: { countdownMs: 30, answerGraceMs: 400, revealMs: 60, leaderboardMs: 60 },
+    timings: { countdownMs: 30, answerGraceMs: 400, revealMs: 60, leaderboardMs: 60, goldenIntroMs: 300 },
   });
   await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
   url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;

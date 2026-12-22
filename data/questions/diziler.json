@@ -1,0 +1,86 @@
+[
+  {
+    "id": "eglence-002",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
+    "options": [
+      "Monk's Café",
+      "Central Perk",
+      "MacLaren's",
+      "The Max"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-017",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"La Casa de Papel\" hangi ülkenin dizisidir?",
+    "options": [
+      "İspanya",
+      "Arjantin",
+      "İtalya",
+      "Meksika"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-019",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Breaking Bad\"de Walter White dizinin başında ne iş yapar?",
+    "options": [
+      "Avukat",
+      "Eczacı",
+      "Polis memuru",
+      "Kimya öğretmeni"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-025",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "Barış Manço'nun sunduğu çocuk programının adı nedir?",
+    "options": [
+      "7'den 77'ye",
+      "Bizimkiler",
+      "Susam Sokağı",
+      "Çarkıfelek"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-026",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Game of Thrones\" hangi kitap serisine dayanır?",
+    "options": [
+      "Yüzüklerin Efendisi",
+      "Narnia Günlükleri",
+      "Buz ve Ateşin Şarkısı",
+      "Dune"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-030",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "Simpsonlar ailesi hangi kasabada yaşar?",
+    "options": [
+      "Riverdale",
+      "Quahog",
+      "Springfield",
+      "Shelbyville"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  }
+]

@@ -2,7 +2,11 @@
 // Payload'lar bilinçli olarak küçük tutulur: soru metni ve şıklar yalnızca
 // soru fazı başladığında (ve yeniden bağlanmada) bir kez gönderilir.
 
+/** En fazla şık sayısı (mcq/flag/emoji = 4, tf = 2). */
 export const CHOICE_COUNT = 4;
+export const TF_CHOICE_COUNT = 2;
+/** Bir alt kategorinin lobide seçilebilmesi için gereken en az soru. Altındakiler "yakında". */
+export const MIN_PLAYABLE = 15;
 export const QUESTION_COUNTS = [10, 15, 20] as const;
 export const DURATIONS_SEC = [15, 20, 30] as const;
 export const NICKNAME_MAX = 16;
@@ -11,20 +15,49 @@ export const ROOM_CODE_LENGTH = 4;
 export type QuestionCount = (typeof QUESTION_COUNTS)[number];
 export type DurationSec = (typeof DURATIONS_SEC)[number];
 export type Difficulty = 'easy' | 'medium' | 'hard';
+export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
+export type QuestionType = 'mcq' | 'tf' | 'flag' | 'emoji';
+export const QUESTION_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji'];
 
-export type Phase = 'lobby' | 'countdown' | 'question' | 'reveal' | 'leaderboard' | 'podium';
+/** Puan çarpanı (hız puanından sonra uygulanır; seri bonusu çarpandan bağımsız). */
+export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { easy: 1, medium: 1.5, hard: 2 };
+/** Altın soru (son soru) çarpanı, zorluk çarpanının üstüne. */
+export const GOLDEN_MULTIPLIER = 2;
+/** Zor sorulara eklenen süre. */
+export const HARD_EXTRA_MS = 5000;
+
+export type Preset = 'relaxed' | 'balanced' | 'hard';
+export const PRESETS: readonly Preset[] = ['relaxed', 'balanced', 'hard'];
+/** Kolay / orta / zor payları. */
+export const PRESET_SHARES: Record<Preset, Record<Difficulty, number>> = {
+  relaxed: { easy: 0.6, medium: 0.3, hard: 0.1 },
+  balanced: { easy: 0.4, medium: 0.4, hard: 0.2 },
+  hard: { easy: 0.2, medium: 0.4, hard: 0.4 },
+};
+
+export type Phase = 'lobby' | 'golden' | 'countdown' | 'question' | 'reveal' | 'leaderboard' | 'podium';
 
 export interface Settings {
   categories: string[];
   questionCount: QuestionCount;
   durationSec: DurationSec;
+  preset: Preset;
+  /** Son soru altın soru (×2) olsun mu. */
+  golden: boolean;
 }
 
 export interface CategoryInfo {
   id: string;
   name: string;
   icon: string;
+  /** Üst kategori id'si; üst kategorilerde null. */
+  parent: string | null;
+  /** Alt kategoride soru sayısı; üst kategoride alt kategorilerin toplamı. */
   count: number;
+  /** Alt kategori seçilebilir mi (count ≥ MIN_PLAYABLE). Üst kategoride: en az bir alt kategori seçilebilir. */
+  playable: boolean;
+  /** Yalnızca TEST_MODE'da görünen test kategorisi (gerçek kategorilerle birlikte seçilemez). */
+  test?: boolean;
 }
 
 export interface PlayerPublic {
@@ -39,9 +72,19 @@ export interface QuestionPublic {
   total: number;
   category: string;
   categoryName: string;
+  type: QuestionType;
+  difficulty: Difficulty;
+  /** Son soru, ×2 puan. */
+  golden: boolean;
   text: string;
+  /** mcq/flag/emoji: 4 şık · tf: 2 şık (Doğru/Yanlış). */
   options: string[];
+  /** Zor sorularda +5 sn dahil. */
   durationMs: number;
+  /** type=flag: ISO 3166-1 alpha-2 (küçük harf). */
+  flag?: string;
+  /** type=emoji: gösterilecek emoji dizisi. */
+  emoji?: string;
 }
 
 export interface RankRow {
@@ -57,9 +100,11 @@ export interface RankRow {
 export interface LastResult {
   choice: number | null;
   correct: boolean;
-  points: number; // hız puanı
-  bonus: number; // seri bonusu
+  points: number; // hız puanı × zorluk çarpanı × (altın ? 2 : 1)
+  bonus: number; // seri bonusu (çarpandan bağımsız)
   gained: number; // points + bonus
+  multiplier: number; // uygulanan toplam çarpan (ör. 1,5 · altın zorda 4)
+  golden: boolean;
 }
 
 export interface Me {
@@ -80,7 +125,17 @@ interface Base {
 
 export type RoomView =
   | (Base & { phase: 'lobby'; settings: Settings; roster: PlayerPublic[] })
-  | (Base & { phase: 'countdown'; index: number; total: number; categoryName: string; remainingMs: number })
+  | (Base & { phase: 'golden'; index: number; total: number; remainingMs: number })
+  | (Base & {
+      phase: 'countdown';
+      index: number;
+      total: number;
+      categoryName: string;
+      golden: boolean;
+      remainingMs: number;
+      /** Sıradaki sorunun önden yüklenecek görseli (bayrak). Cevapla ilgisi yoktur. */
+      preload?: { flag?: string };
+    })
   | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number })
   | (Base & {
       phase: 'reveal';
@@ -88,6 +143,8 @@ export type RoomView =
       total: number;
       answerIndex: number;
       counts: number[];
+      /** Doğru cevabın altında gösterilen tek satır (yalnızca reveal'de gider). */
+      explanation?: string;
       remainingMs: number;
       question?: QuestionPublic;
     })
@@ -96,6 +153,9 @@ export type RoomView =
 
 /** Host'a giden görünüm. */
 export type HostView = RoomView;
+
+/** Bayrak SVG adresi (yalnızca kullanılan bayraklar build'e kopyalanır: vite.config.ts → flagsPlugin). */
+export const flagUrl = (code: string) => `/flags/${code.toLowerCase()}.svg`;
 /** Oyuncuya giden görünüm: aynı faz + kişisel bilgi. */
 export type PlayerView = RoomView & { me: Me };
 
@@ -113,7 +173,8 @@ export type ErrorCode =
   | 'too_late'
   | 'no_players'
   | 'no_categories'
-  | 'room_full';
+  | 'room_full'
+  | 'test_exclusive';
 
 export interface JoinOk {
   playerId: string;
@@ -157,4 +218,5 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   no_players: 'Başlamak için en az bir oyuncu gerekli.',
   no_categories: 'En az bir kategori seç.',
   room_full: 'Oda dolu.',
+  test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
 };

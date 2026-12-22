@@ -1,21 +1,25 @@
-// Ekran görüntüleri: host (1440×900) ve oyuncu (390×844) için tüm fazlar.
+// Ekran görüntüleri: host (1440×900, 1920×1080) ve oyuncu (390×844).
+// YALNIZCA test kategorisinin soruları kullanılır (TEST_MODE bankası); gerçek soru metni kareye girmez.
 // Kullanım: npm run build:client && npx tsx scripts/screenshots.ts [çıktı-klasörü]
 import { mkdirSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { join, resolve } from 'node:path';
 import { chromium, type Page } from 'playwright';
-import { io as connect } from 'socket.io-client';
+import { io as connect, type Socket } from 'socket.io-client';
 import { createServer } from '../server/app.js';
 import { GAME_TIMINGS, findRoot } from '../server/config.js';
+import { nullStats } from '../server/game/stats.js';
 
 const root = findRoot();
 const out = resolve(process.argv[2] ?? join(root, 'artifacts', 'screens'));
 mkdirSync(out, { recursive: true });
 const PASSWORD = 'shot';
+const TEST_CAT = 'test-sorulari';
 
 const server = createServer({
-  config: { port: 0, hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root },
-  timings: { ...GAME_TIMINGS, revealMs: 120_000 }, // reveal ekranı çekim için bekler; sıralama gerçek süreyle (config)
+  config: { port: 0, hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root, testMode: true, statsFile: null },
+  stats: nullStats,
+  timings: { ...GAME_TIMINGS, revealMs: 120_000, leaderboardMs: 120_000 }, // reveal/sıralama çekim için bekler; geçişleri script yapar
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -32,110 +36,141 @@ const shot = async (p: Page, name: string, wait = 900) => {
   console.log('📸', name);
 };
 
-// Host girişi
+// ---- host girişi + oda
 await host.goto(`${url}/host`);
-await shot(host, '11-host-login');
 await host.fill('input[type=password]', PASSWORD);
 await host.click('button:has-text("Giriş yap")');
 await host.click('button:has-text("Oda aç")');
 await host.waitForSelector('text=Oda kodu');
-const headerText = await host.locator('header', { hasText: /Oda\s+\d{4}/ }).first().innerText();
-const code = headerText.match(/Oda\s+(\d{4})/i)?.[1];
-if (!code) throw new Error(`oda kodu okunamadı: ${JSON.stringify(headerText)}`);
+const code = (await host.locator('header', { hasText: /Oda\s+\d{4}/ }).first().innerText()).match(/Oda\s+(\d{4})/)?.[1];
+if (!code) throw new Error('oda kodu okunamadı');
+const room = () => server.manager.get(code) as any;
 
-// Oyuncu katılım formu (QR linki ile gelmiş gibi)
+// Script'in geçişleri için ikinci host bağlantısı (aynı cookie)
+const cookie = (await desk.cookies()).map((c) => `${c.name}=${c.value}`).join('; ');
+const ctl: Socket = connect(url, { transports: ['websocket'], forceNew: true, extraHeaders: { cookie } });
+await new Promise<void>((r) => ctl.on('connect', () => r()));
+const emit = (ev: string, ...args: unknown[]) => new Promise<any>((r) => (ctl.emit as any)(ev, ...args, r));
+await emit('host:watch', { code });
+const next = () => emit('host:next');
+
+// ---- oyuncular
 await phone.goto(`${url}/?code=${code}`);
-await shot(phone, '01-phone-join');
 await phone.fill('input[autocomplete=nickname]', 'Noel Baba');
 await phone.click('button:has-text("Katıl")');
 await phone.waitForSelector('text=Hazırsın');
-
-// Bot oyuncular
 const names = ['Ayşe', 'Bora', 'Cem', 'Deniz', 'Ece', 'Fırat', 'Gül'];
 const bots = await Promise.all(
   names.map(
     (n) =>
-      new Promise<any>((res) => {
+      new Promise<Socket>((res) => {
         const s = connect(url, { transports: ['websocket'], forceNew: true });
         s.on('connect', () => s.emit('player:join', { code, nickname: n }, () => res(s)));
         s.on('state', (v: any) => {
           if (v.phase === 'question' && v.me.answered === null) {
-            const correct = (server.manager.get(code) as any).questions[v.question.index].answerIndex;
-            const choice = Math.random() < 0.6 ? correct : Math.floor(Math.random() * 4);
-            setTimeout(() => s.emit('player:answer', { index: v.question.index, choice }, () => {}), 2500 + Math.random() * 3000);
+            const q = room().questions[v.question.index];
+            const n = q.public.options.length;
+            const choice = Math.random() < 0.65 ? q.answerIndex : Math.floor(Math.random() * n);
+            setTimeout(() => s.emit('player:answer', { index: v.question.index, choice }, () => {}), 3000 + Math.random() * 3000);
           }
         });
       }),
   ),
 );
-await shot(host, '12-host-lobby', 1200);
-await shot(phone, '02-phone-lobby');
 
-const tap = async (i: number, pickCorrect: boolean) => {
-  const correct = (server.manager.get(code) as any).questions[i].answerIndex as number;
-  const choice = pickCorrect ? correct : (correct + 1) % 4;
-  await phone.locator('button[aria-label]').nth(choice).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
+// ---- lobi: varsayılan (gerçek alt kategoriler, Dengeli), 1440 ve 1920
+await shot(host, '01-host-lobby-1440', 1400);
+await host.setViewportSize({ width: 1920, height: 1080 });
+await shot(host, '02-host-lobby-1920', 900);
+await host.setViewportSize({ width: 1440, height: 900 });
+// Test grubunu seç (gerçekler otomatik kalkar), Zorlu preset
+await host.click('button:has-text("🧪 Test")');
+await host.click('button[role=radio]:has-text("Zorlu")');
+await shot(host, '03-host-lobby-test-zorlu', 900);
+await host.click('button[role=radio]:has-text("Dengeli")');
+await host.click('[aria-label="Soru sayısı"] button:has-text("20")');
+const settings = room().settings;
+if (settings.categories.join() !== TEST_CAT) throw new Error(`test kategorisi seçilmedi: ${settings.categories}`);
+
+// ---- oyun: gereken her tipten bir kare
+const want = new Set(['tf', 'flag', 'emoji', 'mcq-hard', 'explanation', 'golden', 'golden-reveal', 'wrong']);
+const tapChoice = async (choice: number) => {
+  await phone.locator('button[aria-label*=": "]').nth(choice).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
 };
-const toReveal = async () => {
-  await host.waitForSelector('text=DOĞRU', { timeout: 15000 }).catch(async () => {
-    await host.click('button:has-text("Süreyi bitir")');
-    await host.waitForSelector('text=DOĞRU');
-  });
-};
-const nextQuestion = async (i: number) => {
-  if (i === 0) await host.click('button:has-text("Başlat")');
-  else await host.click('button:has-text("Sonraki soru")');
+const waitPhase = async (phase: string, timeout = 15000) => {
+  const t0 = Date.now();
+  while (room().phase !== phase) {
+    if (Date.now() - t0 > timeout) throw new Error(`faz bekleniyordu: ${phase}, şu an ${room().phase}`);
+    await sleep(50);
+  }
 };
 
-// Soru 1: geri sayım, soru, cevap bekleme, reveal doğru
-await nextQuestion(0);
-await shot(phone, '03-phone-countdown', 1100);
-await shot(host, '13-host-countdown', 0);
-await phone.waitForSelector('button[aria-label^="Üçgen"]', { timeout: 8000 });
-await shot(phone, '04-phone-question', 1200);
-await shot(host, '14-host-question', 0);
-await tap(0, true);
-await shot(phone, '05-phone-answered', 600);
-await toReveal();
-await shot(phone, '06-phone-reveal-correct', 1300);
-await shot(host, '15-host-reveal', 0);
-await host.click('button:has-text("Devam")');
-await host.waitForSelector('text=Sıralama');
+for (let game = 0; game < 3 && want.size; game++) {
+  if (game === 0) await host.click('button:has-text("Başlat")');
+  else await emit('host:again', { restart: true });
+  const total = room().questions.length;
+  for (let i = 0; i < total; i++) {
+    const q = room().questions[i];
+    if (q.public.golden) {
+      await waitPhase('golden');
+      if (want.has('golden')) {
+        await shot(host, '09-host-golden-intro', 1300);
+        await shot(phone, '29-phone-golden-intro', 0);
+        want.delete('golden');
+      }
+    }
+    await waitPhase('question');
+    await phone.waitForSelector('button[aria-label*=": "]', { timeout: 8000 });
+    const key = q.public.type === 'mcq' ? (q.difficulty === 'hard' ? 'mcq-hard' : '') : q.public.type;
+    const names: Record<string, [string, string]> = {
+      tf: ['04-host-tf', '24-phone-tf'],
+      flag: ['05-host-flag', '25-phone-flag'],
+      emoji: ['06-host-emoji', '26-phone-emoji'],
+      'mcq-hard': ['07-host-mcq-hard-badge', '27-phone-mcq-hard-badge'],
+    };
+    if (key && want.has(key)) {
+      await shot(phone, names[key]![1], 1100);
+      await shot(host, names[key]![0], 0);
+      want.delete(key);
+    }
+    // Reveal kareleri: açıklamalı soruda doğru cevap (host + telefon), bir soruda yanlış cevap (telefon)
+    if (q.public.golden && want.has('golden-reveal')) {
+      await tapChoice(q.answerIndex);
+      await sleep(400);
+      await next();
+      await waitPhase('reveal');
+      await shot(phone, '31-phone-reveal-golden', 1500);
+      await shot(host, '11-host-reveal-golden', 0);
+      want.delete('golden-reveal');
+    } else if (q.explanation && want.has('explanation')) {
+      await tapChoice(q.answerIndex);
+      await next();
+      await waitPhase('reveal');
+      await shot(host, '08-host-reveal-explanation', 1300);
+      await shot(phone, '28-phone-reveal-correct', 0);
+      want.delete('explanation');
+    } else if (want.has('wrong') && i > 0 && !q.public.golden) {
+      await tapChoice((q.answerIndex + 1) % q.public.options.length);
+      await next();
+      await waitPhase('reveal');
+      await shot(phone, '30-phone-reveal-wrong', 1300);
+      want.delete('wrong');
+    } else {
+      await next();
+      await waitPhase('reveal');
+    }
+    await next(); // → leaderboard ya da podium
+    if (i < total - 1) {
+      await waitPhase('leaderboard');
+      await next();
+    }
+  }
+  await waitPhase('podium');
+}
+if (want.size) console.warn(`⚠ çekilemeyen kareler: ${[...want].join(', ')}`);
+await shot(host, '10-host-podium', 2600);
 
-// Soru 2: reveal yanlış
-await nextQuestion(1);
-await phone.waitForSelector('button[aria-label^="Üçgen"]', { timeout: 8000 });
-await sleep(400);
-await tap(1, false);
-await toReveal();
-await shot(phone, '07-phone-reveal-wrong', 1300);
-await host.click('button:has-text("Devam")');
-await host.waitForSelector('text=Sıralama');
-
-// Soru 3: doğru → leaderboard
-await nextQuestion(2);
-await phone.waitForSelector('button[aria-label^="Üçgen"]', { timeout: 8000 });
-await sleep(400);
-await tap(2, true);
-await toReveal();
-await host.click('button:has-text("Devam")');
-
-await host.waitForSelector('text=Sıralama');
-await shot(host, '16-host-leaderboard', 1500);
-await shot(phone, '08-phone-leaderboard', 0);
-
-await host.click('button:has-text("Oyunu bitir")');
-await shot(host, '18-host-end-confirm', 400);
-await host.click('button:has-text("Evet")');
-await host.waitForSelector('text=Tekrar oyna');
-await shot(host, '17-host-podium', 2600);
-await shot(phone, '09-phone-podium', 0);
-
-// Bağlantı koptu durumu
-await phoneCtx.setOffline(true);
-await shot(phone, '10-phone-offline', 2500);
-await phoneCtx.setOffline(false);
-
+ctl.disconnect();
 bots.forEach((b) => b.disconnect());
 await browser.close();
 await server.close();

@@ -25,6 +25,7 @@ import {
 import { loadQuestionBank, type QuestionBank } from './game/questionBank.js';
 import { RoomError, realClock, type Clock, type RoomSink } from './game/room.js';
 import { RoomManager } from './game/roomManager.js';
+import { JsonlStats, nullStats, type StatsSink } from './game/stats.js';
 
 interface SocketData {
   isHost: boolean;
@@ -42,6 +43,8 @@ export interface ServerOptions {
   timings?: GameTimings;
   bank?: QuestionBank;
   serveClient?: boolean;
+  /** Soru istatistikleri (varsayılan: config.statsFile'a JSONL). */
+  stats?: StatsSink;
   /** Duvar saati (rate limit penceresi için; testlerde enjekte edilir). */
   now?: () => number;
 }
@@ -73,7 +76,8 @@ function guard<T>(ack: unknown, fn: () => Ack<T>): void {
 export function createServer(opts: ServerOptions): QuizServer {
   const { config } = opts;
   const clock = opts.clock ?? realClock;
-  const bank = opts.bank ?? loadQuestionBank(join(config.root, 'data'));
+  const bank = opts.bank ?? loadQuestionBank(join(config.root, 'data'), { testMode: config.testMode });
+  const stats = opts.stats ?? (config.statsFile ? new JsonlStats(config.statsFile) : nullStats);
   const app = express();
   app.disable('x-powered-by');
   // Yalnızca özel ağdaki proxy'lere güven (Docker ağı, localhost); X-Forwarded-For istemci tarafından sahtelenemesin
@@ -96,11 +100,19 @@ export function createServer(opts: ServerOptions): QuizServer {
       payload === undefined ? io.to(`p:${id}`).emit(event as 'kicked') : io.to(`p:${id}`).emit(event as 'state', payload as never),
   });
 
-  const manager = new RoomManager(bank, makeSink, clock, opts.timings ?? GAME_TIMINGS, Math.random, (code) => {
-    io.to(`h:${code}`).to(`r:${code}`).emit('closed');
-    io.in(`h:${code}`).socketsLeave(`h:${code}`);
-    io.in(`r:${code}`).socketsLeave(`r:${code}`);
-  });
+  const manager = new RoomManager(
+    bank,
+    makeSink,
+    clock,
+    opts.timings ?? GAME_TIMINGS,
+    Math.random,
+    (code) => {
+      io.to(`h:${code}`).to(`r:${code}`).emit('closed');
+      io.in(`h:${code}`).socketsLeave(`h:${code}`);
+      io.in(`r:${code}`).socketsLeave(`r:${code}`);
+    },
+    stats,
+  );
 
   // ------------------------------------------------------------ HTTP
 
@@ -190,6 +202,8 @@ export function createServer(opts: ServerOptions): QuizServer {
     const clientDir = join(config.root, 'dist', 'client');
     if (existsSync(clientDir)) {
       app.use('/assets', express.static(join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }));
+      // Bayraklar: yalnızca kullanılanlar build'e kopyalanır; olmayan bayrak 404 (SPA'ya düşmesin)
+      app.use('/flags', express.static(join(clientDir, 'flags'), { maxAge: '7d', fallthrough: false }));
       app.use(express.static(clientDir, { index: false, maxAge: '1h' }));
       app.get(/^\/(?!socket\.io).*/, (_req, res) => {
         res.set('Cache-Control', 'no-cache').sendFile(join(clientDir, 'index.html'));

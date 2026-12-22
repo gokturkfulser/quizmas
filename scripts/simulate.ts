@@ -7,18 +7,22 @@ import { io as connect, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, PlayerView, ServerToClientEvents } from '../shared/protocol.js';
 import { createServer } from '../server/app.js';
 import { findRoot } from '../server/config.js';
-import { speedPoints, streakBonus } from '../server/game/scoring.js';
+import { multiplierFor, questionPoints, streakBonus } from '../server/game/scoring.js';
+import type { StatEntry } from '../server/game/stats.js';
 
 type C = Socket<ServerToClientEvents, ClientToServerEvents>;
 const PASSWORD = 'sim';
 const DURATION = 15;
-const QUESTIONS = 10;
+const QUESTIONS = Number(process.env.SIM_QUESTIONS ?? 10) as 10 | 15 | 20; // SIM_QUESTIONS=20: test bankasının dört tipi de gelir
 const GRACE = 400;
 
+const statRows: StatEntry[] = [];
 const server = createServer({
-  config: { port: 0, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot() },
+  // Yalnızca test kategorisi (TEST_MODE): loglara gerçek soru metni girmez; test oyunu istatistiğe yazılmamalı
+  config: { port: 0, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot(), testMode: true, statsFile: null },
+  stats: { record: (e: StatEntry) => statRows.push(e) },
   serveClient: false,
-  timings: { countdownMs: 300, answerGraceMs: GRACE, revealMs: 300, leaderboardMs: 300 },
+  timings: { countdownMs: 300, answerGraceMs: GRACE, revealMs: 300, leaderboardMs: 300, goldenIntroMs: 300 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -46,7 +50,8 @@ const login = await fetch(`${url}/api/host/login`, {
 const cookie = login.headers.get('set-cookie')!.split(';')[0]!;
 const host = await sock(cookie);
 const { code } = await emit(host, 'host:create');
-await emit(host, 'host:settings', { questionCount: QUESTIONS, durationSec: DURATION });
+const set = await emit(host, 'host:settings', { categories: ['test-sorulari'], questionCount: QUESTIONS, durationSec: DURATION, preset: 'balanced', golden: true });
+if (!set.ok) throw new Error(set.message);
 console.log(`oda ${code} · ${url}`);
 
 // ------------------------------------------------------------------ botlar
@@ -90,15 +95,18 @@ function wire(bot: Bot) {
 
 async function play(bot: Bot, v: any) {
   const idx: number = v.question.index;
-  const answerIndex: number = room().questions[idx].answerIndex;
+  const live = room().questions[idx];
+  const answerIndex: number = live.answerIndex;
+  const n: number = live.public.options.length;
+  const dur: number = live.public.durationMs;
   truth.set(idx, answerIndex);
   const correct = Math.random() < bot.accuracy;
-  const choice = correct ? answerIndex : (answerIndex + 1 + Math.floor(Math.random() * 3)) % 4;
+  const choice = correct ? answerIndex : (answerIndex + 1 + Math.floor(Math.random() * (n - 1))) % n;
   let delay = 200 + Math.random() * 2500;
   if (bot.style === 'hızlı') delay = 150 + Math.random() * 400;
   if (bot.style === 'yavaş') delay = 4000 + Math.random() * 3000;
-  if (bot.style === 'geç' && idx === 2) delay = DURATION * 1000 + 200; // tolerans içinde → kabul, 500 puan
-  if (bot.style === 'geç' && idx === 3) delay = DURATION * 1000 + GRACE + 300; // tolerans dışı → red
+  if (bot.style === 'geç' && idx === 2) delay = dur + 200; // tolerans içinde → kabul, 500 × çarpan
+  if (bot.style === 'geç' && idx === 3) delay = dur + GRACE + 300; // tolerans dışı → red (zor soruda süre +5 sn)
   if (bot.style === 'kopan' && idx === 4) return; // bu soruda koparak hiç cevap vermeyecek
   bot.answers.set(idx, { choice, delay, accepted: false });
   await sleep(delay);
@@ -106,7 +114,7 @@ async function play(bot: Bot, v: any) {
   bot.answers.get(idx)!.accepted = r.ok;
   if (!r.ok && r.error === 'too_late') bot.lateRejected++;
   if (bot.style === 'çiftTık') {
-    const r2 = await emit(bot.s, 'player:answer', { index: idx, choice: (choice + 1) % 4 });
+    const r2 = await emit(bot.s, 'player:answer', { index: idx, choice: (choice + 1) % n });
     if (!r2.ok && r2.error === 'already_answered') bot.doubleRejected++;
   }
 }
@@ -188,10 +196,16 @@ for (const bot of bots) {
     check(last.correct === correct, `${bot.name}/${i}: doğru/yanlış tutarsız`);
     streak = correct ? streak + 1 : 0;
     check(last.bonus === (correct ? streakBonus(streak) : 0), `${bot.name}/${i}: seri bonusu ${last.bonus}, beklenen ${streakBonus(streak)}`);
+    const q = room().questions[i];
+    const mult = multiplierFor(q.difficulty, q.public.golden);
+    check(last.multiplier === mult, `${bot.name}/${i}: çarpan ${last.multiplier}, beklenen ${mult}`);
     if (correct) {
-      // İstemci gecikmesine göre beklenen puan (sunucu ölçer; yerel ağda ±25 puan sapma kabul)
-      const expected = speedPoints(true, a!.delay, DURATION * 1000);
-      check(Math.abs(last.points - expected) <= 25 && last.points <= 1000 && last.points >= 500, `${bot.name}/${i}: hız puanı ${last.points}, beklenen ≈${expected}`);
+      // İstemci gecikmesine göre beklenen puan (sunucu ölçer; yerel ağda ±25×çarpan sapma kabul)
+      const expected = questionPoints(true, a!.delay, q.public.durationMs, q.difficulty, q.public.golden);
+      check(
+        Math.abs(last.points - expected) <= 25 * mult && last.points <= 1000 * mult && last.points >= 500 * mult,
+        `${bot.name}/${i}: puan ${last.points}, beklenen ≈${expected}`,
+      );
     } else check(last.points === 0, `${bot.name}/${i}: yanlış/cevapsız ama puan ${last.points}`);
     total += last.gained;
   }
@@ -202,13 +216,29 @@ for (const bot of bots) {
 const deniz = bots.find((b) => b.style === 'çiftTık')!;
 check(deniz.doubleRejected === QUESTIONS, `çift tık: ${deniz.doubleRejected}/${QUESTIONS} reddedildi`);
 const gec = bots.find((b) => b.style === 'geç')!;
-check(gec.answers.get(2)!.accepted && gec.reveals.get(2)!.me.last!.points === 500, `tolerans içi geç cevap kabul edilmedi ya da 500 değil (${gec.reveals.get(2)?.me.last?.points})`);
+const q2 = room().questions[2];
+check(
+  gec.answers.get(2)!.accepted && gec.reveals.get(2)!.me.last!.points === 500 * multiplierFor(q2.difficulty, q2.public.golden),
+  `tolerans içi geç cevap kabul edilmedi ya da 500×çarpan değil (${gec.reveals.get(2)?.me.last?.points})`,
+);
 check(!gec.answers.get(3)!.accepted && gec.lateRejected === 1, 'tolerans dışı geç cevap reddedilmedi');
 const scores = podium.ranking.map((r: any) => r.score);
 check(scores.every((s: number, i: number) => i === 0 || scores[i - 1] >= s), 'sıralama azalan değil');
 check(podium.ranking.every((r: any, i: number) => r.rank === (i > 0 && scores[i - 1] === r.score ? podium.ranking[i - 1].rank : i + 1)), 'rank hatalı');
 const hakan = podium.ranking.find((r: any) => r.nickname === 'Hakan');
 check(hakan.score === 0, 'hep yanlış yapan botun puanı 0 değil');
+
+// v2: tipler, zorluk, altın soru, istatistik
+const qs: any[] = room().questions;
+const types = qs.reduce((m: Record<string, number>, q) => ((m[q.public.type] = (m[q.public.type] ?? 0) + 1), m), {});
+const diffs = qs.reduce((m: Record<string, number>, q) => ((m[q.difficulty] = (m[q.difficulty] ?? 0) + 1), m), {});
+check(qs.every((q) => q.id.startsWith('test-')), 'test dışı soru seçildi');
+check(qs.at(-1).public.golden && qs.at(-1).difficulty !== 'easy', 'son soru orta/zor altın soru değil');
+check(qs.every((q) => q.public.durationMs === DURATION * 1000 + (q.difficulty === 'hard' ? 5000 : 0)), 'zor soru +5 sn uygulanmadı');
+if (QUESTIONS === 20) check(['mcq', 'tf', 'flag', 'emoji'].every((t) => (types[t] ?? 0) > 0), `20 soruda dört tip de gelmedi: ${JSON.stringify(types)}`);
+check(statRows.length === 0, `test oyunu istatistiğe yazıldı (${statRows.length} satır)`);
+console.log(`\ntipler ${JSON.stringify(types)} · zorluk ${JSON.stringify(diffs)} · altın soru: ${qs.at(-1).difficulty} · istatistik satırı: ${statRows.length}`);
+console.log('soru sırası (zorluk): ' + qs.map((q) => ({ easy: 'K', medium: 'O', hard: 'Z' })[q.difficulty as string]).join(' '));
 
 console.log('\nSıralama');
 for (const r of podium.ranking) console.log(`  ${String(r.rank).padStart(2)}. ${r.nickname.padEnd(6)} ${String(r.score).padStart(6)}`);

@@ -338,6 +338,91 @@
   animation: slide-up 480ms var(--ease-out-expo) both;
 }
 
+/* Sistem emoji fontu (emoji soruları) */
+.emoji-font {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+  font-variant-emoji: emoji;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+/* Altın soru girişi: yalnızca transform + opacity */
+@keyframes golden-rays {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+@keyframes golden-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translate3d(0, 12px, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+@keyframes golden-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+@keyframes golden-x2 {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes golden-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+.anim-golden-rays {
+  animation: golden-rays 14s linear infinite;
+}
+.anim-golden-in {
+  animation: golden-in 900ms var(--ease-out-expo) both;
+}
+.anim-golden-sweep {
+  animation: golden-sweep 1.6s var(--ease-out-expo) 500ms both;
+}
+.anim-golden-x2 {
+  animation: golden-x2 700ms var(--ease-spring) 650ms both;
+}
+.anim-golden-halo {
+  animation: golden-halo 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *:not(.timer-fill),
   *::before,

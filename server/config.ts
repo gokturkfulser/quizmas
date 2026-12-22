@@ -12,6 +12,8 @@ export interface GameTimings {
   revealMs: number;
   /** Mini leaderboard süresi; ardından sonraki soruya otomatik geçilir (host beklemeden geçebilir). */
   leaderboardMs: number;
+  /** Altın soru giriş ekranı. */
+  goldenIntroMs: number;
 }
 
 export const GAME_TIMINGS: GameTimings = {
@@ -19,6 +21,7 @@ export const GAME_TIMINGS: GameTimings = {
   answerGraceMs: 400,
   revealMs: 4500,
   leaderboardMs: 9000,
+  goldenIntroMs: 3200,
 };
 
 export const ROOM_IDLE_TTL_MS = 3 * 60 * 60 * 1000;
@@ -59,6 +62,10 @@ export interface AppConfig {
   root: string;
   /** Gerçek istemci IP'sini taşıyan güvenilir başlık (Cloudflare arkasında `cf-connecting-ip`). Boşsa req.ip. */
   clientIpHeader?: string | null;
+  /** TEST_MODE=true: "Test" kategorisi lobide görünür. Production'da varsayılan kapalı. */
+  testMode?: boolean;
+  /** Soru istatistiklerinin eklendiği JSONL dosyası; null = kapalı. */
+  statsFile?: string | null;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -76,6 +83,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     publicUrl: env.PUBLIC_URL?.replace(/\/+$/, '') || null,
     transports: parseTransports(env.SOCKET_TRANSPORTS),
     clientIpHeader: env.CLIENT_IP_HEADER?.trim().toLowerCase() || null,
+    testMode: /^(1|true|yes|on)$/i.test(env.TEST_MODE ?? ''),
+    // Production: /data (compose'da named volume). Geliştirme: repo içinde .data/ (gitignore'da). STATS_FILE= boş → kapalı.
+    statsFile: env.STATS_FILE !== undefined ? env.STATS_FILE.trim() || null : production ? '/data/stats.jsonl' : join(findRoot(), '.data', 'stats.jsonl'),
     production,
     root: findRoot(),
   };

@@ -1,85 +1,141 @@
-// Soru bankası: data/categories.json + data/questions/<kategori>.json
-// Yeni kategori eklemek = bir JSON dosyası + categories.json'a bir satır.
+// Soru bankası: data/categories.json (üst/alt kategori ağacı) + data/questions/<alt-kategori>.json
+// Yeni alt kategori = bir JSON dosyası + categories.json'a { id, name, icon, parent } satırı.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CHOICE_COUNT, type CategoryInfo, type Difficulty } from '../../shared/protocol.js';
+import {
+  CHOICE_COUNT,
+  DIFFICULTIES,
+  MIN_PLAYABLE,
+  PRESET_SHARES,
+  QUESTION_TYPES,
+  TF_CHOICE_COUNT,
+  type CategoryInfo,
+  type Difficulty,
+  type Preset,
+  type QuestionType,
+} from '../../shared/protocol.js';
 
 export interface Question {
   id: string;
+  /** Alt kategori id'si. */
   category: string;
+  type: QuestionType;
   question: string;
   options: string[];
   answerIndex: number;
   difficulty: Difficulty;
+  explanation?: string;
+  source?: string;
+  /** type=flag: ISO 3166-1 alpha-2, küçük harf. */
+  flag?: string;
+  /** type=emoji */
+  emoji?: string;
 }
 
 export interface CategoryDef {
   id: string;
   name: string;
   icon: string;
+  parent?: string | null;
+  /** Üst kategoride: yalnızca TEST_MODE'da yüklenir. */
+  testOnly?: boolean;
   file?: string;
 }
 
 export interface QuestionBank {
+  /** Üst kategoriler ve hemen ardından alt kategorileri (categories.json sırası). */
   categories: CategoryInfo[];
+  /** Alt kategori → sorular. */
   byCategory: Map<string, Question[]>;
   byId: Map<string, Question>;
 }
 
-const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+export const optionCount = (type: QuestionType) => (type === 'tf' ? TF_CHOICE_COUNT : CHOICE_COUNT);
+export const ISO2 = /^[a-z]{2}$/;
 
+/** Çalışma anı doğrulaması (yükleyici). Daha sıkı içerik kuralları scripts/validate-questions.ts'de. */
 export function validateQuestion(q: unknown, category: string): string[] {
   const errs: string[] = [];
   const o = q as Record<string, unknown>;
   if (!o || typeof o !== 'object') return ['soru nesne değil'];
   if (typeof o.id !== 'string' || !o.id) errs.push('id eksik');
   if (o.category !== category) errs.push(`category "${String(o.category)}" ≠ "${category}"`);
+  const type = (o.type ?? 'mcq') as QuestionType;
+  if (!QUESTION_TYPES.includes(type)) errs.push(`type ${QUESTION_TYPES.join('|')} olmalı`);
   if (typeof o.question !== 'string' || o.question.trim().length < 5) errs.push('question eksik');
-  if (!Array.isArray(o.options) || o.options.length !== CHOICE_COUNT) errs.push('options 4 elemanlı olmalı');
+  const n = optionCount(type);
+  if (!Array.isArray(o.options) || o.options.length !== n) errs.push(`options ${n} elemanlı olmalı`);
   else {
     if (o.options.some((x) => typeof x !== 'string' || !x.trim())) errs.push('boş şık');
     const norm = o.options.map((x) => String(x).trim().toLocaleLowerCase('tr'));
     if (new Set(norm).size !== norm.length) errs.push('tekrarlı şık');
   }
-  if (!Number.isInteger(o.answerIndex) || (o.answerIndex as number) < 0 || (o.answerIndex as number) >= CHOICE_COUNT)
-    errs.push('answerIndex 0–3 olmalı');
+  if (!Number.isInteger(o.answerIndex) || (o.answerIndex as number) < 0 || (o.answerIndex as number) >= n) errs.push(`answerIndex 0–${n - 1} olmalı`);
   if (!DIFFICULTIES.includes(o.difficulty as Difficulty)) errs.push('difficulty easy|medium|hard olmalı');
+  if (type === 'flag' && (typeof o.flag !== 'string' || !ISO2.test(o.flag))) errs.push('flag: ISO 3166-1 alpha-2 (küçük harf) olmalı');
+  if (type === 'emoji' && (typeof o.emoji !== 'string' || !o.emoji.trim())) errs.push('emoji alanı boş');
+  if (o.explanation !== undefined && (typeof o.explanation !== 'string' || !o.explanation.trim())) errs.push('explanation boş');
   return errs;
 }
 
-export function loadQuestionBank(dataDir: string): QuestionBank {
+export interface LoadOptions {
+  /** TEST_MODE: test üst kategorisi ve alt kategorileri yüklensin mi. */
+  testMode?: boolean;
+}
+
+export function loadQuestionBank(dataDir: string, opts: LoadOptions = {}): QuestionBank {
   const defs = JSON.parse(readFileSync(join(dataDir, 'categories.json'), 'utf8')) as CategoryDef[];
   const byCategory = new Map<string, Question[]>();
   const byId = new Map<string, Question>();
-  const categories: CategoryInfo[] = [];
   const problems: string[] = [];
+  const parents = defs.filter((d) => !d.parent);
+  const testParents = new Set(parents.filter((p) => p.testOnly).map((p) => p.id));
+  for (const d of defs) if (d.parent && !parents.some((p) => p.id === d.parent)) problems.push(`${d.id}: üst kategori "${d.parent}" yok`);
 
-  for (const def of defs) {
-    const file = join(dataDir, 'questions', def.file ?? `${def.id}.json`);
-    if (!existsSync(file)) {
-      problems.push(`${def.id}: dosya yok (${file})`);
-      continue;
+  const categories: CategoryInfo[] = [];
+  for (const parent of parents) {
+    const isTest = testParents.has(parent.id);
+    if (isTest && !opts.testMode) continue;
+    const subs: CategoryInfo[] = [];
+    for (const def of defs.filter((d) => d.parent === parent.id)) {
+      const file = join(dataDir, 'questions', def.file ?? `${def.id}.json`);
+      // Dosyası olmayan alt kategori geçerlidir: 0 soru, lobide "yakında".
+      const raw = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as unknown[]) : [];
+      const list: Question[] = [];
+      raw.forEach((q, i) => {
+        const errs = validateQuestion(q, def.id);
+        const id = (q as { id?: string })?.id ?? `#${i}`;
+        if (errs.length) problems.push(`${def.id}/${id}: ${errs.join(', ')}`);
+        else if (byId.has(id)) problems.push(`${def.id}/${id}: id tekrarı`);
+        else {
+          const qq = { ...(q as Question), type: (q as Question).type ?? 'mcq' };
+          list.push(qq);
+          byId.set(id, qq);
+        }
+      });
+      byCategory.set(def.id, list);
+      // Test kategorisi az sorulu olsa da seçilebilir (yalnızca deneme içindir).
+      subs.push({ id: def.id, name: def.name, icon: def.icon, parent: parent.id, count: list.length, playable: isTest ? list.length > 0 : list.length >= MIN_PLAYABLE, ...(isTest ? { test: true } : {}) });
     }
-    const raw = JSON.parse(readFileSync(file, 'utf8')) as unknown[];
-    const list: Question[] = [];
-    raw.forEach((q, i) => {
-      const errs = validateQuestion(q, def.id);
-      const id = (q as { id?: string })?.id ?? `#${i}`;
-      if (errs.length) problems.push(`${def.id}/${id}: ${errs.join(', ')}`);
-      else if (byId.has(id)) problems.push(`${def.id}/${id}: id tekrarı`);
-      else {
-        const qq = q as Question;
-        list.push(qq);
-        byId.set(id, qq);
-      }
+    categories.push({
+      id: parent.id,
+      name: parent.name,
+      icon: parent.icon,
+      parent: null,
+      count: subs.reduce((s, c) => s + c.count, 0),
+      playable: subs.some((c) => c.playable),
+      ...(isTest ? { test: true } : {}),
     });
-    byCategory.set(def.id, list);
-    categories.push({ id: def.id, name: def.name, icon: def.icon, count: list.length });
+    categories.push(...subs);
   }
   if (problems.length) throw new Error(`Soru bankası hatalı:\n- ${problems.join('\n- ')}`);
   return { categories, byCategory, byId };
 }
+
+/** Lobide seçilebilen alt kategoriler. */
+export const playableSubs = (bank: QuestionBank) => bank.categories.filter((c) => c.parent && c.playable);
+export const isTestCategory = (bank: QuestionBank, id: string) => !!bank.categories.find((c) => c.id === id)?.test;
 
 export type Rng = () => number;
 
@@ -92,12 +148,42 @@ export function shuffle<T>(arr: readonly T[], rng: Rng = Math.random): T[] {
   return a;
 }
 
+const RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
+
+/** Preset paylarını en büyük kalan yöntemiyle tam sayılara çevirir (toplam = count). */
+export function presetTargets(preset: Preset, count: number): Record<Difficulty, number> {
+  const shares = PRESET_SHARES[preset];
+  const raw = DIFFICULTIES.map((d) => ({ d, v: shares[d] * count }));
+  const out = Object.fromEntries(raw.map((r) => [r.d, Math.floor(r.v)])) as Record<Difficulty, number>;
+  let left = count - DIFFICULTIES.reduce((s, d) => s + out[d], 0);
+  for (const r of [...raw].sort((a, b) => b.v - Math.floor(b.v) - (a.v - Math.floor(a.v)) || RANK[a.d] - RANK[b.d])) {
+    if (left-- <= 0) break;
+    out[r.d]++;
+  }
+  return out;
+}
+
+export interface PickOptions {
+  preset?: Preset;
+  /** Son soru altın soru: orta veya zor olmalı. */
+  golden?: boolean;
+}
+
+export interface Picked {
+  questions: Question[];
+  /** Son soru altın soru mu (orta/zor soru bulunamazsa false). */
+  golden: boolean;
+}
+
 /**
- * Seçilen kategorilerden eşit dağılımla, tekrarsız soru çeker.
- * - Kalan (count % k) soru rastgele kategorilere dağıtılır.
- * - Bir kategoride yeterli soru yoksa açık diğer kategorilerden tamamlanır.
- * - `avoid` (bu odada daha önce sorulanlar) mümkün olduğunca tekrar edilmez.
- * - Sonuç, art arda aynı kategori gelmeyecek şekilde (mümkünse) sıralanır.
+ * Seçilen alt kategorilerden soru çeker.
+ * 1. Alt kategoriler arası dağılım eşit; yetmeyen alt kategorinin açığı diğerlerinden tamamlanır.
+ * 2. Zorluk preset'e göre (Rahat 60/30/10 · Dengeli 40/40/20 · Zorlu 20/40/40). Bir zorlukta soru
+ *    kalmazsa komşu zorluktan tamamlanır; oyun hiçbir zaman soru yetmediği için başlamamazlık etmez.
+ * 3. `avoid` (bu odada sorulanlar) önceliklidir: alt kategoride taze soru varsa önce o çekilir.
+ * 4. Zorluk eğrisi: kolaydan zora sıralı, komşu zorluklar sınırda hafifçe karışır; art arda aynı
+ *    alt kategori mümkün olduğunca gelmez.
+ * 5. Altın soru: orta/zor sorulardan biri (tercihen zor) sona alınır.
  */
 export function pickQuestions(
   bank: QuestionBank,
@@ -105,34 +191,39 @@ export function pickQuestions(
   count: number,
   avoid: ReadonlySet<string> = new Set(),
   rng: Rng = Math.random,
-): Question[] {
-  const cats = shuffle(categories.filter((c) => (bank.byCategory.get(c)?.length ?? 0) > 0), rng);
-  if (!cats.length) return [];
-  const pools = new Map<string, Question[]>();
-  for (const c of cats) {
-    const all = bank.byCategory.get(c)!;
-    const fresh = shuffle(all.filter((q) => !avoid.has(q.id)), rng);
-    const used = shuffle(all.filter((q) => avoid.has(q.id)), rng);
-    pools.set(c, [...fresh, ...used]);
-  }
-  const totalAvailable = [...pools.values()].reduce((s, p) => s + p.length, 0);
-  const target = Math.min(count, totalAvailable);
+  opts: PickOptions = {},
+): Picked {
+  const preset = opts.preset ?? 'balanced';
+  const cats = shuffle([...new Set(categories)].filter((c) => (bank.byCategory.get(c)?.length ?? 0) > 0), rng);
+  if (!cats.length) return { questions: [], golden: false };
 
+  // (alt kategori, zorluk) havuzları: taze sorular önce
+  const pools = new Map<string, Record<Difficulty, { fresh: Question[]; used: Question[] }>>();
+  for (const c of cats) {
+    const rec = {} as Record<Difficulty, { fresh: Question[]; used: Question[] }>;
+    for (const d of DIFFICULTIES) {
+      const all = bank.byCategory.get(c)!.filter((q) => q.difficulty === d);
+      rec[d] = { fresh: shuffle(all.filter((q) => !avoid.has(q.id)), rng), used: shuffle(all.filter((q) => avoid.has(q.id)), rng) };
+    }
+    pools.set(c, rec);
+  }
+  const size = (c: string) => bank.byCategory.get(c)!.length;
+  const total = cats.reduce((s, c) => s + size(c), 0);
+  const target = Math.min(count, total);
+
+  // 1) alt kategori kotaları
   const quota = new Map<string, number>();
   const base = Math.floor(target / cats.length);
   cats.forEach((c, i) => quota.set(c, base + (i < target % cats.length ? 1 : 0)));
-
-  // Yetersiz kategorilerin açığını, kapasitesi olanlara dağıt.
   let deficit = 0;
   for (const c of cats) {
-    const cap = pools.get(c)!.length;
-    if (quota.get(c)! > cap) {
-      deficit += quota.get(c)! - cap;
-      quota.set(c, cap);
+    if (quota.get(c)! > size(c)) {
+      deficit += quota.get(c)! - size(c);
+      quota.set(c, size(c));
     }
   }
   while (deficit > 0) {
-    const open = cats.filter((c) => quota.get(c)! < pools.get(c)!.length);
+    const open = cats.filter((c) => quota.get(c)! < size(c));
     if (!open.length) break;
     for (const c of open) {
       if (deficit === 0) break;
@@ -141,8 +232,85 @@ export function pickQuestions(
     }
   }
 
-  const buckets = cats.map((c) => pools.get(c)!.slice(0, quota.get(c)!));
-  return interleave(buckets, rng);
+  // 2) zorluk dağılımı: her slotta en büyük açığı olan zorluk; yoksa komşusu
+  const want = presetTargets(preset, target);
+  const got: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
+  const slots = shuffle(cats.flatMap((c) => new Array<string>(quota.get(c)!).fill(c)), rng);
+  const buckets = new Map<string, Question[]>(cats.map((c) => [c, []]));
+  for (const c of slots) {
+    const rec = pools.get(c)!;
+    const hasFresh = DIFFICULTIES.filter((d) => rec[d].fresh.length > 0);
+    const avail = hasFresh.length ? hasFresh : DIFFICULTIES.filter((d) => rec[d].used.length > 0);
+    if (!avail.length) continue;
+    const desired = [...DIFFICULTIES].sort((a, b) => want[b] - got[b] - (want[a] - got[a]) || rng() - 0.5)[0]!;
+    let d = desired;
+    if (!avail.includes(desired)) {
+      d = [...avail].sort((a, b) => Math.abs(RANK[a] - RANK[desired]) - Math.abs(RANK[b] - RANK[desired]) || want[b] - got[b] - (want[a] - got[a]))[0]!;
+      // Karşılanamayan hedef komşuya devredilir; yoksa açık hiç kapanmaz ve diğer zorluklar aç kalır
+      want[desired]--;
+      want[d]++;
+    }
+    const q = rec[d].fresh.shift() ?? rec[d].used.shift()!;
+    buckets.get(c)!.push(q);
+    got[d]++;
+  }
+  let chosen = interleave(cats.map((c) => buckets.get(c)!), rng);
+
+  // 5a) altın soru adayı: seçilenlerde orta/zor yoksa, seçilen kategorilerden biriyle bir kolayı değiştir
+  let golden = false;
+  if (opts.golden && chosen.length) {
+    if (!chosen.some((q) => q.difficulty !== 'easy')) {
+      for (const c of cats) {
+        const rec = pools.get(c)!;
+        const pick = rec.hard.fresh[0] ?? rec.medium.fresh[0] ?? rec.hard.used[0] ?? rec.medium.used[0];
+        const out = chosen.findIndex((q) => q.category === c) >= 0 ? chosen.findIndex((q) => q.category === c) : 0;
+        if (pick) {
+          chosen = chosen.map((q, i) => (i === out ? pick : q));
+          break;
+        }
+      }
+    }
+    golden = chosen.some((q) => q.difficulty !== 'easy');
+  }
+
+  // 4) zorluk eğrisi
+  const ordered = curve(chosen, rng);
+
+  // 5b) altın soruyu sona al (en yüksek zorluk, eğride en sondaki)
+  if (golden) {
+    let gi = -1;
+    for (let i = ordered.length - 1; i >= 0; i--) {
+      if (gi < 0 || RANK[ordered[i]!.difficulty] > RANK[ordered[gi]!.difficulty]) gi = i;
+    }
+    const [g] = ordered.splice(gi, 1);
+    ordered.push(g!);
+  }
+  return { questions: ordered, golden };
+}
+
+/**
+ * Zorluk eğrisi: her zorluk seviyesi kendi içinde (karışık) sırasını korur ve [rank − 0,65, rank + 0,65]
+ * aralığına yayılır; komşu seviyeler sınırda hafifçe iç içe geçer. İlk üçte bir kolay, son üçte bir zor ağırlıklı olur.
+ */
+export function curve(qs: Question[], rng: Rng = Math.random): Question[] {
+  const SPREAD = 1.3;
+  const keyed: { q: Question; key: number }[] = [];
+  for (const d of DIFFICULTIES) {
+    const level = qs.filter((q) => q.difficulty === d);
+    level.forEach((q, k) => keyed.push({ q, key: RANK[d] + ((k + 0.5) / level.length - 0.5) * SPREAD + (rng() - 0.5) * 0.1 }));
+  }
+  keyed.sort((a, b) => a.key - b.key);
+  // Art arda aynı alt kategori: yakın anahtarlı bir sonrakiyle yer değiştir
+  for (let i = 1; i < keyed.length; i++) {
+    if (keyed[i]!.q.category !== keyed[i - 1]!.q.category) continue;
+    for (let j = i + 1; j < Math.min(keyed.length, i + 4); j++) {
+      if (keyed[j]!.q.category !== keyed[i - 1]!.q.category && Math.abs(keyed[j]!.key - keyed[i]!.key) < 0.7) {
+        [keyed[i], keyed[j]] = [keyed[j]!, keyed[i]!];
+        break;
+      }
+    }
+  }
+  return keyed.map((k) => k.q);
 }
 
 /** En kalabalık kovadan, bir önceki kategori hariç seçerek art arda aynı kategoriyi önler. */
@@ -163,8 +331,12 @@ function interleave(buckets: Question[][], rng: Rng): Question[] {
   return out;
 }
 
-/** Şıkları oyun anında karıştırır; doğru cevabın yeni indeksini döndürür. */
+/** Şıkları oyun anında karıştırır; doğru cevabın yeni indeksini döndürür. D/Y soruları karıştırılmaz (Doğru hep solda). */
 export function shuffleOptions(q: Question, rng: Rng = Math.random): { options: string[]; answerIndex: number } {
-  const order = shuffle([0, 1, 2, 3], rng);
+  if (q.type === 'tf') return { options: [...q.options], answerIndex: q.answerIndex };
+  const order = shuffle(
+    q.options.map((_, i) => i),
+    rng,
+  );
   return { options: order.map((i) => q.options[i]!), answerIndex: order.indexOf(q.answerIndex) };
 }

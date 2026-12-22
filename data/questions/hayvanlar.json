@@ -1,0 +1,114 @@
+[
+  {
+    "id": "bilim-doga-006",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Dünyanın en büyük hayvanı hangisidir?",
+    "options": [
+      "Mavi balina",
+      "Kambur balina",
+      "Afrika fili",
+      "Balina köpekbalığı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-010",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Örümceklerin kaç bacağı vardır?",
+    "options": [
+      "6",
+      "12",
+      "8",
+      "10"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-011",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kanguru hangi kıtaya özgüdür?",
+    "options": [
+      "Avustralya",
+      "Asya",
+      "Afrika",
+      "Güney Amerika"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-012",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Dev pandaların başlıca besini nedir?",
+    "options": [
+      "Okaliptüs",
+      "Bambu",
+      "Böcek",
+      "Balık"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-016",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kelebeğin larva evresindeki adı nedir?",
+    "options": [
+      "İribaş",
+      "Tırtıl",
+      "Pupa",
+      "Kurtçuk"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-017",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Bal arısı kolonisinde yumurtlayan arı hangisidir?",
+    "options": [
+      "Erkek arı",
+      "Bekçi arı",
+      "İşçi arı",
+      "Kraliçe arı"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-025",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Aşağıdaki hayvanlardan hangisi memeli değildir?",
+    "options": [
+      "Balina",
+      "Yarasa",
+      "Penguen",
+      "Yunus"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-037",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yarasaların karanlıkta yön bulma yöntemine ne denir?",
+    "options": [
+      "Fotosentez",
+      "Biyolüminesans",
+      "Mimikri",
+      "Ekolokasyon"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  }
+]

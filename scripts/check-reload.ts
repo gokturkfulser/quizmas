@@ -7,7 +7,7 @@ import { findRoot } from '../server/config.js';
 
 const server = createServer({
   config: { port: 0, hostPassword: 'x', publicUrl: null, transports: ['websocket'], production: true, root: findRoot() },
-  timings: { countdownMs: 500, answerGraceMs: 400, revealMs: 60_000, leaderboardMs: 60_000 },
+  timings: { countdownMs: 500, answerGraceMs: 400, revealMs: 60_000, leaderboardMs: 60_000, goldenIntroMs: 300 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;

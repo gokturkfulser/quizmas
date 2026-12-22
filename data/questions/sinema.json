@@ -1,7 +1,8 @@
 [
   {
     "id": "eglence-001",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Titanik\" (1997) filminin yönetmeni kimdir?",
     "options": [
       "Steven Spielberg",
@@ -13,21 +14,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "eglence-002",
-    "category": "eglence",
-    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
-    "options": [
-      "Monk's Café",
-      "Central Perk",
-      "MacLaren's",
-      "The Max"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
     "id": "eglence-003",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Harry Potter filmlerinde Harry'yi kim canlandırdı?",
     "options": [
       "Daniel Radcliffe",
@@ -40,7 +29,8 @@
   },
   {
     "id": "eglence-004",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Hababam Sınıfı\" filmlerinde İnek Şaban'ı kim oynadı?",
     "options": [
       "Tarık Akan",
@@ -53,7 +43,8 @@
   },
   {
     "id": "eglence-005",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Mickey Mouse hangi şirketin karakteridir?",
     "options": [
       "Pixar",
@@ -66,7 +57,8 @@
   },
   {
     "id": "eglence-006",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Aslan Kral\" filmindeki genç aslanın adı nedir?",
     "options": [
       "Simba",
@@ -78,60 +70,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "eglence-007",
-    "category": "eglence",
-    "question": "\"Thriller\" albümü hangi sanatçıya aittir?",
-    "options": [
-      "Stevie Wonder",
-      "Michael Jackson",
-      "Prince",
-      "Madonna"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-008",
-    "category": "eglence",
-    "question": "\"Bohemian Rhapsody\" hangi grubun şarkısıdır?",
-    "options": [
-      "Pink Floyd",
-      "Led Zeppelin",
-      "The Beatles",
-      "Queen"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-009",
-    "category": "eglence",
-    "question": "\"Şımarık\" şarkısı hangi sanatçıya aittir?",
-    "options": [
-      "Serdar Ortaç",
-      "Tarkan",
-      "Kenan Doğulu",
-      "Mustafa Sandal"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-010",
-    "category": "eglence",
-    "question": "\"Minik Serçe\" lakabıyla bilinen sanatçı kimdir?",
-    "options": [
-      "Nilüfer",
-      "Sertab Erener",
-      "Sezen Aksu",
-      "Ajda Pekkan"
-    ],
-    "answerIndex": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "eglence-011",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Star Wars'ta Luke Skywalker'ın babası kimdir?",
     "options": [
       "Darth Vader",
@@ -144,7 +85,8 @@
   },
   {
     "id": "eglence-012",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Toy Story\" filmindeki kovboy oyuncağın adı nedir?",
     "options": [
       "Buzz",
@@ -156,21 +98,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "eglence-013",
-    "category": "eglence",
-    "question": "2003 Eurovision Şarkı Yarışması'nı kazanan Türk sanatçı kimdir?",
-    "options": [
-      "Şebnem Paker",
-      "Sertab Erener",
-      "Gökhan Özoğuz",
-      "Hadise"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
     "id": "eglence-014",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Matrix\" filminde Neo'yu kim canlandırdı?",
     "options": [
       "Brad Pitt",
@@ -183,7 +113,8 @@
   },
   {
     "id": "eglence-015",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Iron Man'in gerçek adı nedir?",
     "options": [
       "Tony Stark",
@@ -196,7 +127,8 @@
   },
   {
     "id": "eglence-016",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"G.O.R.A.\" filminin başrol oyuncusu ve senaristi kimdir?",
     "options": [
       "Ata Demirer",
@@ -208,47 +140,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "eglence-017",
-    "category": "eglence",
-    "question": "\"La Casa de Papel\" hangi ülkenin dizisidir?",
-    "options": [
-      "İspanya",
-      "Arjantin",
-      "İtalya",
-      "Meksika"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-018",
-    "category": "eglence",
-    "question": "The Beatles hangi şehirde kurulmuştur?",
-    "options": [
-      "Birmingham",
-      "Manchester",
-      "Liverpool",
-      "Londra"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-019",
-    "category": "eglence",
-    "question": "\"Breaking Bad\"de Walter White dizinin başında ne iş yapar?",
-    "options": [
-      "Avukat",
-      "Eczacı",
-      "Polis memuru",
-      "Kimya öğretmeni"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
     "id": "eglence-020",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Yılmaz Erdoğan'ın yazıp yönettiği film hangisidir?",
     "options": [
       "Hokkabaz",
@@ -261,7 +155,8 @@
   },
   {
     "id": "eglence-021",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Kış Uykusu\" ile Altın Palmiye kazanan yönetmen kimdir?",
     "options": [
       "Nuri Bilge Ceylan",
@@ -274,7 +169,8 @@
   },
   {
     "id": "eglence-022",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Baba\" (1972) filminde Vito Corleone'yi kim oynadı?",
     "options": [
       "James Caan",
@@ -287,7 +183,8 @@
   },
   {
     "id": "eglence-023",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Aşağıdaki filmlerden hangisi 11 Oscar kazanmıştır?",
     "options": [
       "Gladyatör",
@@ -300,7 +197,8 @@
   },
   {
     "id": "eglence-024",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Yüzüklerin Efendisi\" üçlemesinin yönetmeni kimdir?",
     "options": [
       "Ridley Scott",
@@ -312,47 +210,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "eglence-025",
-    "category": "eglence",
-    "question": "Barış Manço'nun sunduğu çocuk programının adı nedir?",
-    "options": [
-      "7'den 77'ye",
-      "Bizimkiler",
-      "Susam Sokağı",
-      "Çarkıfelek"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-026",
-    "category": "eglence",
-    "question": "\"Game of Thrones\" hangi kitap serisine dayanır?",
-    "options": [
-      "Yüzüklerin Efendisi",
-      "Narnia Günlükleri",
-      "Buz ve Ateşin Şarkısı",
-      "Dune"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-027",
-    "category": "eglence",
-    "question": "\"Bu Akşam\" şarkısıyla tanınan rock grubu hangisidir?",
-    "options": [
-      "maNga",
-      "Duman",
-      "Mor ve Ötesi",
-      "Pinhani"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium"
-  },
-  {
     "id": "eglence-028",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Pulp Fiction\" filminin yönetmeni kimdir?",
     "options": [
       "Martin Scorsese",
@@ -365,7 +225,8 @@
   },
   {
     "id": "eglence-029",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Sapık\" (Psycho, 1960) filminin yönetmeni kimdir?",
     "options": [
       "Orson Welles",
@@ -377,47 +238,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "eglence-030",
-    "category": "eglence",
-    "question": "Simpsonlar ailesi hangi kasabada yaşar?",
-    "options": [
-      "Riverdale",
-      "Quahog",
-      "Springfield",
-      "Shelbyville"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-031",
-    "category": "eglence",
-    "question": "\"The Dark Side of the Moon\" albümü hangi gruba aittir?",
-    "options": [
-      "Pink Floyd",
-      "The Who",
-      "Genesis",
-      "Yes"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-032",
-    "category": "eglence",
-    "question": "ABBA grubu hangi ülkedendir?",
-    "options": [
-      "Danimarka",
-      "Hollanda",
-      "Norveç",
-      "İsveç"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
     "id": "eglence-033",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Babam ve Oğlum\" (2005) filminin yönetmeni kimdir?",
     "options": [
       "Ömer Faruk Sorak",
@@ -430,7 +253,8 @@
   },
   {
     "id": "eglence-034",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Eşkıya\" (1996) filminde Baran'ı kim canlandırdı?",
     "options": [
       "Kemal Sunal",
@@ -443,7 +267,8 @@
   },
   {
     "id": "eglence-035",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Selvi Boylum Al Yazmalım\" filminin yönetmeni kimdir?",
     "options": [
       "Halit Refiğ",
@@ -456,7 +281,8 @@
   },
   {
     "id": "eglence-036",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Cannes'da Altın Palmiye kazanan ilk Türk filmi hangisidir?",
     "options": [
       "Yol",
@@ -469,7 +295,8 @@
   },
   {
     "id": "eglence-037",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Berlin'de Altın Ayı kazanan ilk Türk filmi hangisidir?",
     "options": [
       "Sevmek Zamanı",
@@ -482,7 +309,8 @@
   },
   {
     "id": "eglence-038",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "\"Kazablanka\" (1942) filminin başrol erkek oyuncusu kimdir?",
     "options": [
       "Humphrey Bogart",
@@ -495,7 +323,8 @@
   },
   {
     "id": "eglence-039",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Hangi film \"Rosebud\" sözcüğüyle ünlüdür?",
     "options": [
       "Rüzgâr Gibi Geçti",
@@ -508,39 +337,14 @@
   },
   {
     "id": "eglence-040",
-    "category": "eglence",
+    "category": "sinema",
+    "type": "mcq",
     "question": "Pixar'ın ilk uzun metrajlı animasyon filmi hangisidir?",
     "options": [
       "Kayıp Balık Nemo",
       "Böcek Hikâyesi",
       "Canavarlar Şirketi",
       "Toy Story"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
-    "id": "eglence-041",
-    "category": "eglence",
-    "question": "\"Purple Rain\" albümü hangi sanatçıya aittir?",
-    "options": [
-      "Lionel Richie",
-      "George Michael",
-      "Prince",
-      "David Bowie"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard"
-  },
-  {
-    "id": "eglence-042",
-    "category": "eglence",
-    "question": "Zeki Müren hangi lakapla anılır?",
-    "options": [
-      "Kral",
-      "Arabeskin Babası",
-      "Assolist",
-      "Sanat Güneşi"
     ],
     "answerIndex": 3,
     "difficulty": "hard"

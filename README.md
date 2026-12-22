@@ -46,6 +46,8 @@ npm run build && npm start  # derlenmiş frontend'i backend sunar → http://loc
 | `PORT` | `3000` | Sunucu portu. |
 | `PUBLIC_URL` | isteğin adresi | QR kodu ve "telefonundan katıl" adresi, örn. `https://quizmas.alanadi.com`. Reverse proxy arkasında mutlaka ayarla. |
 | `CLIENT_IP_HEADER` | — | Gerçek istemci IP'sini taşıyan güvenilir başlık (Cloudflare arkasında `cf-connecting-ip`). Host girişi IP başına dakikada 5 denemeyle sınırlıdır (aşınca 429); bu başlık yoksa proxy arkasında herkes aynı IP görünebilir. Yalnızca proxy'nin kendisinin yazdığı bir başlığı ver. |
+| `TEST_MODE` | `false` | `true` yapınca lobide "🧪 Test" kategorisi görünür (yalnızca deneme için; bkz. HOST.md). |
+| `STATS_FILE` | production: `/data/stats.jsonl` · dev: `.data/stats.jsonl` | Soru istatistikleri (JSONL). Boş değer istatistiği kapatır. |
 | `SOCKET_TRANSPORTS` | `websocket` | `websocket,polling` yaparsan websocket açılamayan ağlarda HTTP long-polling'e düşer. |
 
 Oyun zamanlamaları (geri sayım 3 sn, cevap toleransı 400 ms, reveal 4,5 sn, sıralama 9 sn) `server/config.ts` içindeki `GAME_TIMINGS`'te. Hareketsiz oda 3 saat sonra kapanır.
@@ -131,41 +133,62 @@ docker compose -f compose.yaml -f compose.vps.yaml up -d --build
 
 Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up -d --build` (açık odalar kapanır; oyun yokken yap).
 
+## Oyun mekaniği
+
+- **Kategoriler** iki seviyeli: üst kategori (Eğlence, Spor, Coğrafya, Tarih, Bilim, Kültür, Özel) ve alt kategoriler. Host lobide üst kategoriye tıklayınca tüm alt kategorileri seçer/kaldırır (kısmi seçimde "–" ara durumu). **15'ten az sorusu olan alt kategori "yakında" görünür ve seçilemez.** Sorular seçilen alt kategoriler arasında eşit dağıtılır.
+- **Zorluk çarpanı:** kolay ×1, orta ×1,5, zor ×2. Hız formülü aynı kalır, çarpan sonra uygulanır; seri bonusu çarpandan bağımsızdır. Zor sorulara otomatik **+5 sn**. Soruda ⭐ / ⭐⭐ / ⭐⭐⭐ rozeti görünür.
+- **Zorluk presetleri** (lobide): Rahat %60/30/10, **Dengeli %40/40/20** (varsayılan), Zorlu %20/40/40 (kolay/orta/zor). Havuz yetmezse komşu zorluktan tamamlanır; soru yetmediği için oyun başlamamazlık etmez.
+- **Zorluk eğrisi:** seçilen sorular kolaydan zora sıralanır, komşu zorluklar sınırda hafifçe karışır (ilk üçte bir kolay, son üçte bir zor ağırlıklı). Odada daha önce sorulan sorular, taze sorular bitmeden tekrar gelmez.
+- **Altın soru** (lobide aç/kapat, varsayılan açık): son soru orta ya da zor bir sorudan seçilir ve çarpanların üstüne **×2** puan verir. Öncesinde kısa bir "ALTIN SORU · ×2 puan" giriş ekranı gelir.
+- **İstatistik:** gösterilen her soru için `/data/stats.jsonl`'e bir satır eklenir: `{ questionId, shown, correct, avgMs, ts }` (`shown` = odadaki oyuncu, `avgMs` = cevap verenlerin ortalama süresi). Yazma hatası oyunu durdurmaz, yalnızca loglanır. `npm run stats:report -- stats.jsonl` gerçek doğru oranını etiketle yan yana koyar ve etiketi yanlış görünen soruları listeler (≥ %70 kolay · %40–70 orta · < %40 zor, en az 8 gösterim).
+- **Test kategorisi** (`TEST_MODE=true`): "🧪 Test" grubu lobide ayrı görünür; gerçek kategorilerle birlikte seçilemez. Soruların metni doğru cevabı söyler ("Test sorusu 7 (zor): doğru şık "B""), puan/seri/yanlış cevap akışını bilerek denemek içindir. Test oyunları istatistiğe yazılmaz ve "daha önce soruldu" hafızasını etkilemez.
+
 ## Soru ekleme
 
-Sorular `data/questions/<kategori>.json` dosyalarında:
+Sorular `data/questions/<alt-kategori>.json` dosyalarında. Şema:
 
 ```json
 {
-  "id": "tarih-043",
-  "category": "tarih",
-  "question": "İstanbul hangi yılda fethedilmiştir?",
-  "options": ["1071", "1299", "1453", "1517"],
-  "answerIndex": 2,
-  "difficulty": "easy"
+  "id": "baskentler-021",
+  "category": "baskentler",
+  "type": "mcq",
+  "question": "Hangi ülkenin başkenti Ottava'dır?",
+  "options": ["Kanada", "Avustralya", "Yeni Zelanda", "İrlanda"],
+  "answerIndex": 0,
+  "difficulty": "medium",
+  "explanation": "İsteğe bağlı: host reveal ekranında doğru cevabın altında tek satır.",
+  "source": "İsteğe bağlı: kaynak notu (oyunda gösterilmez)."
 }
 ```
 
-- `options` tam 4 benzersiz şık, `answerIndex` 0–3, `difficulty` `easy` · `medium` · `hard`.
-- Soru en fazla 90, şık en fazla 28 karakter (telefonda okunabilsin). Zamana bağlı ("şu anki", "en son", rekor, nüfus) ve "hepsi / hiçbiri" şıkları reddedilir.
-- Şık sırası oyunda sunucu tarafından karıştırılır; dosyadaki doğru-şık konumu önemli değil.
+| `type` | Şıklar | Ek alan | Ekranda |
+|---|---|---|---|
+| `mcq` | 4 | — | 4 renkli/şekilli buton |
+| `tf` | 2: tam olarak `["Doğru", "Yanlış"]` | — | 2 büyük buton (karıştırılmaz) |
+| `flag` | 4 | `flag`: ISO 3166-1 alpha-2, küçük harf (`"jp"`) | Bayrak host'ta büyük, telefonda soru alanında |
+| `emoji` | 4 | `emoji`: emoji dizisi (`"🚢🧊💔"`) | Emojiler büyük punto, sistem emoji fontu |
 
-**Yeni kategori** (örneğin Yılbaşı): `data/questions/yilbasi.json` dosyasını oluştur ve `data/categories.json`'a bir satır ekle:
+- `category` alt kategori id'si; `answerIndex` şık sayısına göre 0–3 ya da 0–1; `difficulty` `easy` · `medium` · `hard`.
+- Soru en fazla 90, şık en fazla 28, açıklama en fazla 110 karakter (tek satır). Zamana bağlı ("şu anki", "en son", rekor, nüfus) ve "hepsi / hiçbiri" ifadeleri reddedilir.
+- 4 şıklı sorularda şık sırası oyunda sunucu tarafından karıştırılır; dosyadaki doğru-şık konumu önemli değil.
+- Bayraklar [flag-icons](https://github.com/lipis/flag-icons) (MIT) SVG'lerinden gelir, self-host edilir: build sırasında yalnızca soru bankasında geçen bayraklar `dist/client/flags/` altına kopyalanır, istemci bayrağı geri sayımda önden yükler.
+
+**Yeni alt kategori:** `data/questions/<id>.json` dosyasını oluştur ve `data/categories.json`'a bir satır ekle:
 
 ```json
-{ "id": "yilbasi", "name": "Yılbaşı", "icon": "gift" }
+{ "id": "yilbasi", "name": "Yılbaşı özel", "icon": "gift", "parent": "ozel" }
 ```
 
-`icon` değerleri: `globe`, `film`, `scroll`, `palette`, `atom`, `trophy`, `gift`, `star` (`client/components/CategoryIcon.tsx`).
+Üst kategori aynı biçimde, `parent: null` ile tanımlanır. `icon` değerleri: `globe`, `film`, `tv`, `music`, `gamepad`, `flag`, `scroll`, `palette`, `atom`, `trophy`, `gift`, `star`, `flask` (`client/components/CategoryIcon.tsx`). Dosyası olmayan ya da 15'ten az sorulu alt kategori lobide "yakında" görünür.
 
 Ardından denetle:
 
 ```bash
-npm run validate:questions   # dağılım raporu + hatalar
+npm run validate:questions   # ağaç + alt kategori sayıları, zorluk ve tip dağılımı, hatalar
 npm test                     # bankanın kalite testi de testlerin parçası
 ```
 
-Denetleyici her kategoride ≥40 soru, zorluk payı (≈ %40 kolay / %40 orta / %20 zor), benzersiz id ve kategori içi/arası birebir ya da çok benzer soru tekrarı da arar.
+Denetleyici tipe göre şık sayısını, `tf` şıklarını, bayrak kodunun geçerliliğini ve SVG dosyasının varlığını, emoji alanını, benzersiz id'yi, tüm bankada birebir ya da çok benzer soru tekrarını ve üst kategori başına zorluk payını (≈ %40 / %40 / %20) denetler.
 
 ## Scriptler
 
@@ -175,10 +198,11 @@ Denetleyici her kategoride ≥40 soru, zorluk payı (≈ %40 kolay / %40 orta / 
 | `npm run build` / `npm start` | Production build ve çalıştırma |
 | `npm test` | Vitest: puanlama, cevap sızıntısı, geç/çift cevap, reconnect, host yenileme, soru bankası |
 | `npm run typecheck` | Sunucu + istemci tip kontrolü |
-| `npm run simulate` | 8 sahte oyuncuyla uçtan uca oyun ve puan/reconnect doğrulaması |
+| `npm run simulate` | 8 sahte oyuncuyla, yalnızca test kategorisiyle uçtan uca oyun: çarpanlı puan, seri, +5 sn, altın soru, reconnect (`SIM_QUESTIONS=20` ile dört tip de gelir) |
 | `npm run validate:questions` | Soru bankası denetimi |
-| `npm run screenshots` | Tüm ekranların Playwright görüntüleri (`artifacts/`) |
+| `npm run screenshots` | Playwright ekran görüntüleri (`artifacts/`), yalnızca test kategorisinin sorularıyla |
 | `npm run perf` | Yavaşlatılmış mobil CPU'da kare süreleri, CLS, dokunma gecikmesi, reduced-motion |
 | `npm run check:reload` | Oyuncu sayfayı yenileyince aynı oyuncu olarak kalıyor mu |
+| `npm run stats:report -- <dosya>` | Soru bazında gerçek doğru oranı ve etiketi yanlış görünen sorular |
 
 Playwright scriptleri varsayılan olarak sistemdeki Edge'i kullanır (`PW_CHANNEL=chrome` ile değiştirilebilir).

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "bilim-doga-001",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Suyun kimyasal formülü nedir?",
+    "options": [
+      "H₂O₂",
+      "O₂",
+      "CO₂",
+      "H₂O"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-005",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bitkilerin ışıktan besin üretmesine ne denir?",
+    "options": [
+      "Fermantasyon",
+      "Solunum",
+      "Terleme",
+      "Fotosentez"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-007",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Evrensel çekim yasasını ortaya koyan bilim insanı kimdir?",
+    "options": [
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "Isaac Newton",
+      "Nikola Tesla"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-008",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Görelilik kuramını geliştiren bilim insanı kimdir?",
+    "options": [
+      "Stephen Hawking",
+      "Albert Einstein",
+      "Max Planck",
+      "Niels Bohr"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-009",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Su deniz seviyesinde kaç °C'de kaynar?",
+    "options": [
+      "80",
+      "90",
+      "120",
+      "100"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-015",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Pi sayısının yaklaşık değeri nedir?",
+    "options": [
+      "1,61",
+      "2,71",
+      "1,41",
+      "3,14"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-020",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Altının kimyasal sembolü nedir?",
+    "options": [
+      "Au",
+      "Al",
+      "Gd",
+      "Ag"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-021",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Penisilini kim keşfetmiştir?",
+    "options": [
+      "Louis Pasteur",
+      "Edward Jenner",
+      "Alexander Fleming",
+      "Robert Koch"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-022",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Işığın boşluktaki hızı yaklaşık ne kadardır?",
+    "options": [
+      "3.000 km/sn",
+      "300.000 km/sn",
+      "30.000 km/sn",
+      "3 milyon km/sn"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-023",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Periyodik tabloyu düzenleyen bilim insanı kimdir?",
+    "options": [
+      "Dmitri Mendeleyev",
+      "Ernest Rutherford",
+      "John Dalton",
+      "Antoine Lavoisier"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-024",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "\"Türlerin Kökeni\" kitabının yazarı kimdir?",
+    "options": [
+      "Lamarck",
+      "Gregor Mendel",
+      "Alfred Wallace",
+      "Charles Darwin"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-027",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Ses hangi ortamda yayılamaz?",
+    "options": [
+      "Su",
+      "Boşluk (vakum)",
+      "Demir",
+      "Hava"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-028",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "İki farklı bilim dalında Nobel kazanan kadın bilim insanı kimdir?",
+    "options": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Lise Meitner",
+      "Ada Lovelace"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-030",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Oda sıcaklığında sıvı olan metal hangisidir?",
+    "options": [
+      "Çinko",
+      "Kalay",
+      "Kurşun",
+      "Cıva"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-031",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Sofra tuzunun kimyasal adı nedir?",
+    "options": [
+      "Sodyum klorür",
+      "Kalsiyum karbonat",
+      "Potasyum klorür",
+      "Sodyum bikarbonat"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-035",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Mutlak sıfır kaç santigrat derecedir?",
+    "options": [
+      "-100",
+      "-373,15",
+      "-200",
+      "-273,15"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "bilim-doga-039",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Mohs sertlik ölçeğinde 10 değerindeki mineral hangisidir?",
+    "options": [
+      "Topaz",
+      "Kuvars",
+      "Elmas",
+      "Korindon"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "bilim-doga-040",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Ses hızını aşan uçuşlara ne ad verilir?",
+    "options": [
+      "Ultrasonik",
+      "Süpersonik",
+      "İnfrasonik",
+      "Subsonik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "bilim-doga-041",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "DNA'nın çift sarmal modelini 1953'te kimler önerdi?",
+    "options": [
+      "Watson ve Crick",
+      "Darwin ve Wallace",
+      "Curie ve Becquerel",
+      "Bohr ve Rutherford"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "bilim-doga-042",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya atmosferinde en bol bulunan gaz hangisidir?",
+    "options": [
+      "Karbondioksit",
+      "Argon",
+      "Azot",
+      "Oksijen"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  }
+]

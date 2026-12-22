@@ -14,3 +14,4 @@ playwright-report/
 host_password.txt
 *.secret
 secrets/
+.data/

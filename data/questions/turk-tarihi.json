@@ -1,7 +1,8 @@
 [
   {
     "id": "tarih-001",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "İstanbul hangi yılda fethedilmiştir?",
     "options": [
       "1071",
@@ -14,7 +15,8 @@
   },
   {
     "id": "tarih-002",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",
     "options": [
       "1920",
@@ -27,7 +29,8 @@
   },
   {
     "id": "tarih-003",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Türkiye Büyük Millet Meclisi hangi yıl açılmıştır?",
     "options": [
       "1920",
@@ -40,7 +43,8 @@
   },
   {
     "id": "tarih-004",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Malazgirt Meydan Muharebesi hangi yıl yapılmıştır?",
     "options": [
       "1176",
@@ -53,7 +57,8 @@
   },
   {
     "id": "tarih-005",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "İstanbul'u fetheden Osmanlı padişahı kimdir?",
     "options": [
       "Fatih Sultan Mehmet",
@@ -66,7 +71,8 @@
   },
   {
     "id": "tarih-006",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Mustafa Kemal Samsun'a hangi tarihte çıkmıştır?",
     "options": [
       "29 Ekim 1923",
@@ -78,21 +84,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "tarih-007",
-    "category": "tarih",
-    "question": "Giza piramitlerini hangi uygarlık inşa etmiştir?",
-    "options": [
-      "Persler",
-      "Antik Mısır",
-      "Sümerler",
-      "Romalılar"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
     "id": "tarih-008",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Osmanlı Devleti'nin kurucusu kimdir?",
     "options": [
       "Ertuğrul Gazi",
@@ -104,47 +98,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "tarih-009",
-    "category": "tarih",
-    "question": "1492'de Amerika kıtasına ulaşan denizci kimdir?",
-    "options": [
-      "Amerigo Vespucci",
-      "Vasco da Gama",
-      "Macellan",
-      "Kristof Kolomb"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-010",
-    "category": "tarih",
-    "question": "I. Dünya Savaşı hangi yıl başlamıştır?",
-    "options": [
-      "1914",
-      "1939",
-      "1912",
-      "1918"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-011",
-    "category": "tarih",
-    "question": "II. Dünya Savaşı hangi yıl sona ermiştir?",
-    "options": [
-      "1950",
-      "1945",
-      "1944",
-      "1939"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
     "id": "tarih-012",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "18 Mart Çanakkale Deniz Zaferi hangi yıl kazanılmıştır?",
     "options": [
       "1918",
@@ -157,7 +113,8 @@
   },
   {
     "id": "tarih-013",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Atatürk hangi şehirde doğmuştur?",
     "options": [
       "Üsküp",
@@ -169,34 +126,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "tarih-014",
-    "category": "tarih",
-    "question": "Ay'a ayak basan ilk insan kimdir?",
-    "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Buzz Aldrin",
-      "Michael Collins"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-015",
-    "category": "tarih",
-    "question": "Bizans İmparatorluğu'nun başkenti neresiydi?",
-    "options": [
-      "Roma",
-      "Atina",
-      "Konstantinopolis",
-      "İznik"
-    ],
-    "answerIndex": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "tarih-016",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Orhun Yazıtları hangi Türk devletinden kalmadır?",
     "options": [
       "Göktürkler",
@@ -208,34 +140,9 @@
     "difficulty": "easy"
   },
   {
-    "id": "tarih-017",
-    "category": "tarih",
-    "question": "Fransız İhtilali hangi yıl başlamıştır?",
-    "options": [
-      "1789",
-      "1848",
-      "1815",
-      "1776"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-018",
-    "category": "tarih",
-    "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
-    "options": [
-      "1985",
-      "1991",
-      "1961",
-      "1989"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
     "id": "tarih-019",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Harf İnkılabı ile Latin alfabesine hangi yıl geçildi?",
     "options": [
       "1924",
@@ -248,7 +155,8 @@
   },
   {
     "id": "tarih-020",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Lozan Barış Antlaşması hangi yıl imzalanmıştır?",
     "options": [
       "1922",
@@ -261,7 +169,8 @@
   },
   {
     "id": "tarih-021",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Kanuni Sultan Süleyman 1529'da hangi şehri kuşattı?",
     "options": [
       "Belgrad",
@@ -273,21 +182,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "tarih-022",
-    "category": "tarih",
-    "question": "Magna Carta hangi ülkede imzalanmıştır?",
-    "options": [
-      "Portekiz",
-      "İspanya",
-      "İngiltere",
-      "Fransa"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
     "id": "tarih-023",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Mohaç Meydan Muharebesi Osmanlı ile hangi devlet arasındadır?",
     "options": [
       "Macaristan",
@@ -300,7 +197,8 @@
   },
   {
     "id": "tarih-024",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Çaldıran Savaşı'nda Osmanlı hangi devletle savaştı?",
     "options": [
       "Timurlular",
@@ -313,7 +211,8 @@
   },
   {
     "id": "tarih-025",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Mercidabık Savaşı'nda Osmanlı hangi devleti yendi?",
     "options": [
       "Safeviler",
@@ -325,21 +224,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "tarih-026",
-    "category": "tarih",
-    "question": "Roma İmparatorluğu'nun ilk imparatoru kimdir?",
-    "options": [
-      "Konstantin",
-      "Augustus",
-      "Neron",
-      "Jül Sezar"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium"
-  },
-  {
     "id": "tarih-027",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Türkiye'de kadınlar milletvekili seçme ve seçilme hakkını hangi yıl aldı?",
     "options": [
       "1934",
@@ -351,21 +238,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "tarih-028",
-    "category": "tarih",
-    "question": "Büyük İskender hangi krallığın hükümdarıydı?",
-    "options": [
-      "Pers",
-      "Sparta",
-      "Atina",
-      "Makedonya"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
     "id": "tarih-029",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Kanuni Sultan Süleyman Avrupa'da hangi sıfatla anılır?",
     "options": [
       "Fatih",
@@ -378,7 +253,8 @@
   },
   {
     "id": "tarih-030",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "\"Yavuz\" lakabıyla bilinen padişah kimdir?",
     "options": [
       "I. Murat",
@@ -391,7 +267,8 @@
   },
   {
     "id": "tarih-031",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Atatürk Nutuk'u hangi yıl okumuştur?",
     "options": [
       "1925",
@@ -403,21 +280,9 @@
     "difficulty": "medium"
   },
   {
-    "id": "tarih-032",
-    "category": "tarih",
-    "question": "Sovyetler Birliği hangi yıl dağılmıştır?",
-    "options": [
-      "1991",
-      "1985",
-      "1989",
-      "1993"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
     "id": "tarih-033",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?",
     "options": [
       "Refik Saydam",
@@ -430,7 +295,8 @@
   },
   {
     "id": "tarih-034",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Avrupa Hun İmparatorluğu'nun en ünlü hükümdarı kimdir?",
     "options": [
       "Alp Arslan",
@@ -443,7 +309,8 @@
   },
   {
     "id": "tarih-035",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "1402 Ankara Savaşı'nda Yıldırım Bayezid'i kim yendi?",
     "options": [
       "Hülagü",
@@ -455,21 +322,9 @@
     "difficulty": "hard"
   },
   {
-    "id": "tarih-036",
-    "category": "tarih",
-    "question": "Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
-    "options": [
-      "Hititler ve Mısır",
-      "Persler ve Mısır",
-      "Hititler ve Asurlar",
-      "Sümerler ve Mısır"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard"
-  },
-  {
     "id": "tarih-037",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "1176 Miryokefalon Savaşı'nda Selçuklular kimi yendi?",
     "options": [
       "Gürcüler",
@@ -482,7 +337,8 @@
   },
   {
     "id": "tarih-038",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Osmanlı'da ilk Türk matbaasını kim kurdu?",
     "options": [
       "Piri Reis",
@@ -495,7 +351,8 @@
   },
   {
     "id": "tarih-039",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Lale Devri hangi padişahın döneminde yaşanmıştır?",
     "options": [
       "III. Ahmet",
@@ -508,7 +365,8 @@
   },
   {
     "id": "tarih-040",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Yeniçeri Ocağı'nı 1826'da kaldıran padişah kimdir?",
     "options": [
       "Abdülmecit",
@@ -520,21 +378,9 @@
     "difficulty": "hard"
   },
   {
-    "id": "tarih-041",
-    "category": "tarih",
-    "question": "Lidya Krallığı'nın başkenti hangi kentti?",
-    "options": [
-      "Efes",
-      "Milet",
-      "Truva",
-      "Sardes"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
     "id": "tarih-042",
-    "category": "tarih",
+    "category": "turk-tarihi",
+    "type": "mcq",
     "question": "Tanzimat Fermanı hangi yıl ilan edilmiştir?",
     "options": [
       "1839",

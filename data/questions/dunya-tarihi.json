@@ -1,0 +1,198 @@
+[
+  {
+    "id": "tarih-007",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Giza piramitlerini hangi uygarlık inşa etmiştir?",
+    "options": [
+      "Persler",
+      "Antik Mısır",
+      "Sümerler",
+      "Romalılar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-009",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1492'de Amerika kıtasına ulaşan denizci kimdir?",
+    "options": [
+      "Amerigo Vespucci",
+      "Vasco da Gama",
+      "Macellan",
+      "Kristof Kolomb"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-010",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "I. Dünya Savaşı hangi yıl başlamıştır?",
+    "options": [
+      "1914",
+      "1939",
+      "1912",
+      "1918"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-011",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "II. Dünya Savaşı hangi yıl sona ermiştir?",
+    "options": [
+      "1950",
+      "1945",
+      "1944",
+      "1939"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-014",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Ay'a ayak basan ilk insan kimdir?",
+    "options": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Michael Collins"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-015",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Bizans İmparatorluğu'nun başkenti neresiydi?",
+    "options": [
+      "Roma",
+      "Atina",
+      "Konstantinopolis",
+      "İznik"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-017",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Fransız İhtilali hangi yıl başlamıştır?",
+    "options": [
+      "1789",
+      "1848",
+      "1815",
+      "1776"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-018",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
+    "options": [
+      "1985",
+      "1991",
+      "1961",
+      "1989"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-022",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Magna Carta hangi ülkede imzalanmıştır?",
+    "options": [
+      "Portekiz",
+      "İspanya",
+      "İngiltere",
+      "Fransa"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-026",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Roma İmparatorluğu'nun ilk imparatoru kimdir?",
+    "options": [
+      "Konstantin",
+      "Augustus",
+      "Neron",
+      "Jül Sezar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-028",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Büyük İskender hangi krallığın hükümdarıydı?",
+    "options": [
+      "Pers",
+      "Sparta",
+      "Atina",
+      "Makedonya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-032",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Sovyetler Birliği hangi yıl dağılmıştır?",
+    "options": [
+      "1991",
+      "1985",
+      "1989",
+      "1993"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-036",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
+    "options": [
+      "Hititler ve Mısır",
+      "Persler ve Mısır",
+      "Hititler ve Asurlar",
+      "Sümerler ve Mısır"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "tarih-041",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Lidya Krallığı'nın başkenti hangi kentti?",
+    "options": [
+      "Efes",
+      "Milet",
+      "Truva",
+      "Sardes"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  }
+]
