@@ -19,6 +19,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "simulate": "tsx scripts/simulate.ts",
+    "score:sim": "tsx scripts/score-sim.ts",
     "validate:questions": "tsx scripts/validate-questions.ts",
     "screenshots": "tsx scripts/screenshots.ts",
     "check:reload": "tsx scripts/check-reload.ts",
