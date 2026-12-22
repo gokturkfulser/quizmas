@@ -16,14 +16,14 @@ export function speedPoints(correct: boolean, elapsedMs: number, durationMs: num
   return Math.round(MAX_POINTS * (1 - ratio / 2));
 }
 
-/** Toplam çarpan: zorluk (×1 / ×1,5 / ×2) × altın soru (×2). */
+/** Çarpan: zorluk (×1 / ×1,5 / ×2); altın soruda zorluk çarpanı yerine sabit ×3. */
 export function multiplierFor(difficulty: Difficulty, golden: boolean): number {
-  return DIFFICULTY_MULTIPLIER[difficulty] * (golden ? GOLDEN_MULTIPLIER : 1);
+  return golden ? GOLDEN_MULTIPLIER : DIFFICULTY_MULTIPLIER[difficulty];
 }
 
 /**
  * Soru puanı: hız formülü aynı kalır, çarpan sonra uygulanır.
- * Örn. orta soruda anında doğru = 1500, altın zor soruda süre sonunda doğru = 500 × 2 × 2 = 2000.
+ * Örn. orta soruda anında doğru = 1500, altın soruda (orta ya da zor) süre sonunda doğru = 500 × 3 = 1500.
  */
 export function questionPoints(correct: boolean, elapsedMs: number, durationMs: number, difficulty: Difficulty, golden: boolean): number {
   return Math.round(speedPoints(correct, elapsedMs, durationMs) * multiplierFor(difficulty, golden));

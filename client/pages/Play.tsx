@@ -234,7 +234,7 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
           Soru {view.index + 1} / {view.total}
         </p>
         <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
-        {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×2 PUAN</p>}
+        {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
         <div className="relative mt-10 grid size-48 place-items-center">
           <div className="absolute inset-0 rounded-full border border-gold-300/30" />
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />

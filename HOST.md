@@ -42,7 +42,7 @@ exit
 2. Oda **otomatik açılmaz**: "Oda aç" butonuna bas. 4 haneli kod ve QR kod oluşur.
 3. **Kategoriler** üst kategori grupları hâlinde durur. Üst kategoriye (ör. "Spor") tıklamak altındaki tüm alt kategorileri seçer ya da kaldırır; yalnız bir kısmı seçiliyse kutuda "–" görünür. Alt kategoriyi tek tek de seçebilirsin, yanında soru sayısı yazar. 15'ten az sorusu olan alt kategoriler **"yakında"** satırında görünür, seçilemez. Varsayılan: seçilebilen tüm alt kategoriler.
 4. **Zorluk:** Rahat (%60 kolay / %30 orta / %10 zor), **Dengeli** (%40/40/20, varsayılan) ya da Zorlu (%20/40/40). Sorular oyun içinde kolaydan zora doğru ilerler.
-5. **Soru sayısı** (10 · 15 · 20), **soru başına süre** (15 · 20 · 30 sn; zor sorulara otomatik +5 sn) ve **Altın soru** anahtarı (varsayılan açık: son soru ×2 puan).
+5. **Soru sayısı** (10 · 15 · 20), **soru başına süre** (15 · 20 · 30 sn; zor sorulara otomatik +5 sn) ve **Altın soru** anahtarı (varsayılan açık: son soru ×3 puan).
 6. Oyuncular katıldıkça listede görünür. "Başlat" en az 1 oyuncu ve en az 1 kategori ister.
 
 **Oda kodu ne zaman değişir?**
@@ -82,7 +82,7 @@ Bağlantısı kopmuş oyuncular beklenmez.
 - **Oyunu bitir** (üst bar): "Oyun bitsin mi? Evet / Vazgeç" diye sorar. Evet dersen kalan sorular atlanır, doğrudan podyuma gidilir. Soru ortasındaysan o ana kadarki cevaplar sayılır.
 - **Ses** (üst bar): geri sayım ve doğru cevap seslerini açar/kapatır.
 
-**Puan:** doğru cevap anında 1.000, süre bitiminde 500 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda bunun üstüne ×2 (ör. altın zor soruda anında doğru = 4.000). Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500.
+**Puan:** doğru cevap anında 1.000, süre bitiminde 500 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda zorluk çarpanı yerine sabit ×3 (orta da zor da; anında doğru = 3.000). Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500.
 
 **Soru tipleri:** klasik 4 şıklı, Doğru/Yanlış (2 büyük buton), bayrak (bayrak büyük gösterilir) ve emoji (emojilerle anlatılan şeyi bul). Host reveal ekranında bazı soruların altında tek satırlık açıklama çıkar.
 

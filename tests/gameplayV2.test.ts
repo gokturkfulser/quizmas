@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DIFFICULTY_MULTIPLIER, HARD_EXTRA_MS, type Difficulty } from '../shared/protocol.js';
+import { DIFFICULTY_MULTIPLIER, GOLDEN_MULTIPLIER, HARD_EXTRA_MS, type Difficulty } from '../shared/protocol.js';
 import type { GameTimings } from '../server/config.js';
 import { pickQuestions, presetTargets } from '../server/game/questionBank.js';
 import { Room, RoomError } from '../server/game/room.js';
@@ -58,10 +58,13 @@ describe('puan çarpanı', () => {
     }
   });
 
-  it('altın soru çarpanların üstüne ×2 (altın zor = ×4)', () => {
-    expect(multiplierFor('hard', true)).toBe(4);
-    expect(questionPoints(true, 0, 25_000, 'hard', true)).toBe(4000);
+  it('altın soru: zorluk çarpanı yerine sabit ×3 (orta da zor da ×3)', () => {
+    expect(GOLDEN_MULTIPLIER).toBe(3);
+    expect(multiplierFor('hard', true)).toBe(3);
+    expect(multiplierFor('medium', true)).toBe(3);
+    expect(questionPoints(true, 0, 25_000, 'hard', true)).toBe(3000);
     expect(questionPoints(true, 0, 20_000, 'medium', true)).toBe(3000);
+    expect(questionPoints(true, 20_000, 20_000, 'medium', true)).toBe(1500);
   });
 
   it('oyunda: seri bonusu çarpandan bağımsız eklenir, LastResult çarpanı taşır', () => {
@@ -209,7 +212,8 @@ describe('altın soru', () => {
     answerAll(ctx, 0);
     const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
     expect(last.golden).toBe(true);
-    expect(last.points).toBe(1000 * DIFFICULTY_MULTIPLIER[qs.at(-1).difficulty as Difficulty] * 2);
+    expect(last.multiplier).toBe(3);
+    expect(last.points).toBe(3000); // anında doğru × sabit 3 (zorluktan bağımsız)
   });
 
   it('seçilenlerde orta/zor yoksa havuzdan bir orta/zor soru alınır', () => {

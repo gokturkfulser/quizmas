@@ -312,7 +312,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           <label className="flex items-center gap-3 rounded-2xl bg-gold-300/6 px-4 py-3 ring-1 ring-gold-300/20">
             <span className="min-w-0 flex-1">
               <span className="block font-display font-bold text-gold-200">Altın soru</span>
-              <span className="block text-[11px] text-ink-400">Son soru ×2 puan, orta ya da zor sorudan</span>
+              <span className="block text-[11px] text-ink-400">Son soru ×3 puan, orta ya da zor sorudan</span>
             </span>
             <Switch on={settings.golden} onChange={(golden) => h.updateSettings({ golden })} label="Altın soru" />
           </label>
@@ -389,7 +389,7 @@ function Countdown({ view, deadline }: { view: Extract<HostView, { phase: 'count
         Soru {view.index + 1} / {view.total}
       </p>
       <p className="anim-rise mt-3 font-display text-5xl font-bold text-gold-300">{view.categoryName}</p>
-      {view.golden && <p className="anim-pop mt-4 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 text-sm font-black tracking-wide text-night-950">ALTIN SORU · ×2 PUAN</p>}
+      {view.golden && <p className="anim-pop mt-4 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 text-sm font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
       <div className="relative mt-12 grid size-72 place-items-center">
         <div className="absolute inset-0 rounded-full border border-gold-300/25" />
         <div className="anim-pulse absolute inset-10 rounded-full bg-gold-300/10 blur-sm" />
