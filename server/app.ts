@@ -202,6 +202,8 @@ export function createServer(opts: ServerOptions): QuizServer {
     const clientDir = join(config.root, 'dist', 'client');
     if (existsSync(clientDir)) {
       app.use('/assets', express.static(join(clientDir, 'assets'), { immutable: true, maxAge: '1y' }));
+      // Bayraklar: yalnızca kullanılanlar build'e kopyalanır; olmayan bayrak 404 (SPA'ya düşmesin)
+      app.use('/flags', express.static(join(clientDir, 'flags'), { maxAge: '7d', fallthrough: false }));
       app.use(express.static(clientDir, { index: false, maxAge: '1h' }));
       app.get(/^\/(?!socket\.io).*/, (_req, res) => {
         res.set('Cache-Control', 'no-cache').sendFile(join(clientDir, 'index.html'));
