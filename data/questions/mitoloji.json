@@ -11,7 +11,7 @@
       "Neptün"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Güneş sistemindeki en büyük gezegen de adını bu tanrıdan alır.",
     "source": "https://tr.wikipedia.org/wiki/Jüpiter_(mitoloji)"
   },
@@ -43,7 +43,7 @@
       "Perseus"
     ],
     "answerIndex": 3,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Medusa'ya doğrudan bakmamak için cilalı bir kalkanı ayna gibi kullanmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Perseus"
   },
@@ -91,7 +91,7 @@
       "Garm"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Bu atın Loki'nin bir aygırla birleşmesinden doğduğu anlatılır.",
     "source": "https://tr.wikipedia.org/wiki/Sleipnir"
   },
@@ -107,7 +107,7 @@
       "Erymanthos domuzu"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Postu silahlarla delinemediği için Herakles hayvanı boğarak öldürmüştür.",
     "source": "https://tr.wikipedia.org/wiki/Nemea_aslanı"
   },
@@ -155,7 +155,7 @@
       "Thot"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Genellikle şahin başlı ve başında güneş kursuyla tasvir edilir.",
     "source": "https://tr.wikipedia.org/wiki/Ra"
   },
@@ -235,7 +235,7 @@
       "Ay Ata"
     ],
     "answerIndex": 2,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "Yeraltının hükümdarı Erlik'in karşıtı olarak iyiliği temsil eder.",
     "source": "https://tr.wikipedia.org/wiki/Ülgen"
   },
@@ -283,7 +283,7 @@
       "Bozkurt"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Türkler, demirden dağı eriterek Ergenekon'dan çıkmışlardır.",
     "source": "https://tr.wikipedia.org/wiki/Ergenekon_Destanı"
   },
@@ -313,7 +313,7 @@
       "Yanlış"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Horus, Osiris ile İsis'in oğlu olarak kabul edilir.",
     "source": "https://tr.wikipedia.org/wiki/Horus"
   },
@@ -329,7 +329,7 @@
       "Buğdayı"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Zeus onu bir kayaya zincirletmiş, ciğerini her gün bir kartala yedirmiştir.",
     "source": "https://tr.wikipedia.org/wiki/Prometheus"
   },
@@ -345,7 +345,7 @@
       "Mjölnir"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Mjölnir, fırlatıldığında Thor'un eline geri döner.",
     "source": "https://tr.wikipedia.org/wiki/Mjölnir"
   },
@@ -425,9 +425,41 @@
       "Bastet"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Maat, Mısır inancında hakikati, adaleti ve evrensel düzeni simgeler.",
     "source": "https://tr.wikipedia.org/wiki/Maat"
+  },
+  {
+    "id": "mitoloji-128",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Dede Korkut hikâyelerinde Tepegöz'ü öldüren kahraman kimdir?",
+    "options": [
+      "Bamsı Beyrek",
+      "Deli Dumrul",
+      "Basat",
+      "Kan Turalı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Basat, Tepegöz'ün tek gözünü kör ederek onu yenmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Tepegöz"
+  },
+  {
+    "id": "mitoloji-129",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Theseus'a labirentten çıkabilmesi için ip yumağı veren prenses kimdir?",
+    "options": [
+      "Ariadne",
+      "Medeia",
+      "Fedra",
+      "Andromeda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ariadne, Girit kralı Minos'un kızıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Ariadne"
   },
   {
     "id": "mitoloji-130",
@@ -446,22 +478,6 @@
     "source": "https://tr.wikipedia.org/wiki/Medusa"
   },
   {
-    "id": "mitoloji-131",
-    "category": "mitoloji",
-    "type": "mcq",
-    "question": "Kalydon domuzunu ilk yaralayan avcı kadın kahraman kimdir?",
-    "options": [
-      "Hippolyte",
-      "Atalante",
-      "Penthesileia",
-      "Antiope"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Meleagros, domuzun postunu ödül olarak bu avcı kadına vermiştir.",
-    "source": "https://tr.wikipedia.org/wiki/Atalante"
-  },
-  {
     "id": "mitoloji-132",
     "category": "mitoloji",
     "type": "mcq",
@@ -476,5 +492,143 @@
     "difficulty": "hard",
     "explanation": "Odin, Mímir'in kuyusundan içmek için bir gözünü bedel olarak vermiştir.",
     "source": "https://tr.wikipedia.org/wiki/Mímir"
+  },
+  {
+    "id": "mitoloji-133",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde Pandora'yı eş olarak kabul eden titan kimdir?",
+    "options": [
+      "Prometheus",
+      "Hyperion",
+      "Epimetheus",
+      "Atlas"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Kardeşi Prometheus'un Zeus'tan hediye almama uyarısını dinlememiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Pandora"
+  },
+  {
+    "id": "mitoloji-134",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Efsaneye göre Romulus ile Remus'u bulup büyüten çoban kimdir?",
+    "options": [
+      "Numitor",
+      "Faustulus",
+      "Amulius",
+      "Tarquinius"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "İkizleri karısı Acca Larentia ile birlikte kendi çocukları gibi büyüttü.",
+    "source": "https://tr.wikipedia.org/wiki/Romulus_ve_Remus"
+  },
+  {
+    "id": "mitoloji-135",
+    "category": "mitoloji",
+    "type": "tf",
+    "question": "Mısır mitolojisinde Osiris'i öldüren kardeşi Horus'tur.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Osiris'i kardeşi Set öldürmüş, Horus ise babasının intikamını almıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Osiris"
+  },
+  {
+    "id": "mitoloji-136",
+    "category": "mitoloji",
+    "type": "tf",
+    "question": "Ergenekon Destanı'nda Türklere dağlardan çıkış yolunu bir bozkurt gösterir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Destana göre demir dağ eritilerek çıkış yolu açılmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/15_Temmuz_Darbe_Giri%C5%9Fimi"
+  },
+  {
+    "id": "mitoloji-137",
+    "category": "mitoloji",
+    "type": "tf",
+    "question": "Yunan mitolojisinde Persephone, Demeter'in kızıdır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Hades'in kaçırdığı Persephone, yeraltı dünyasının kraliçesi olmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Persephone"
+  },
+  {
+    "id": "mitoloji-138",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Oğuz Kağan Destanı'na göre Oğuz Kağan'ın oğullarından biri hangisidir?",
+    "options": [
+      "Bulut",
+      "Rüzgâr",
+      "Yıldız",
+      "Şimşek"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Oğuz Kağan'ın Gün, Ay, Yıldız, Gök, Dağ ve Deniz adlı altı oğlu vardır.",
+    "source": "https://tr.wikipedia.org/wiki/Y%C4%B1ld%C4%B1z"
+  },
+  {
+    "id": "mitoloji-139",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Roma mitolojisinde iki yüzlü tasvir edilen kapılar ve başlangıçlar tanrısı kimdir?",
+    "options": [
+      "Janus",
+      "Vulcanus",
+      "Saturnus",
+      "Mercurius"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ocak ayının Latince adı olan Ianuarius, bu tanrının adından türemiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Janus"
+  },
+  {
+    "id": "mitoloji-140",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde bir kayayı sonsuza dek tepeye yuvarlamaya mahkûm edilen kimdir?",
+    "options": [
+      "Tantalos",
+      "Sisifos",
+      "İksion",
+      "Tityos"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Sisifos, Korint'in kurucusu ve kralı olarak anılan kurnaz bir figürdür.",
+    "source": "https://tr.wikipedia.org/wiki/Sisifos"
+  },
+  {
+    "id": "mitoloji-142",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde Baldr'ı öldüren silah hangi bitkiden yapılmıştır?",
+    "options": [
+      "Sarmaşık",
+      "Defne",
+      "Ökseotu",
+      "Porsuk"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Frigg'in zarar vermeyeceğine dair yemin ettirmediği tek bitki buydu.",
+    "source": "https://tr.wikipedia.org/wiki/Paul-Jacques_Bonzon"
   }
 ]

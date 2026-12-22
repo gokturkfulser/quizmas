@@ -59,7 +59,7 @@
     "id": "eglence-006",
     "category": "sinema",
     "type": "mcq",
-    "question": "\"Aslan Kral\" filmindeki genç aslanın adı nedir?",
+    "question": "\"Aslan Kral\" filminin baş karakteri olan genç aslanın adı nedir?",
     "options": [
       "Simba",
       "Nala",
@@ -151,7 +151,7 @@
       "Eşkıya"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "eglence-021",
@@ -165,7 +165,7 @@
       "Zeki Demirkubuz"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "eglence-022",
@@ -179,7 +179,7 @@
       "Al Pacino"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "eglence-023",
@@ -221,7 +221,7 @@
       "Quentin Tarantino"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "eglence-029",
@@ -263,7 +263,7 @@
       "Uğur Yücel"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "eglence-035",
@@ -277,7 +277,7 @@
       "Atıf Yılmaz"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "eglence-036",
@@ -291,7 +291,7 @@
       "Sürü"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "eglence-037",
@@ -319,7 +319,7 @@
       "Cary Grant"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "eglence-039",
@@ -347,7 +347,7 @@
       "Toy Story"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "sinema-101",
@@ -377,7 +377,7 @@
       "Sigourney Weaver"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Davis, filmde Louise rolündeki Susan Sarandon'la başrolü paylaşır.",
     "source": "https://en.wikipedia.org/wiki/Thelma_%26_Louise"
   },
@@ -393,7 +393,7 @@
       "Cem Özer"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Ozan Bilen, filmde cezaevinde büyüyen Barış'ı oynar.",
     "source": "https://tr.wikipedia.org/wiki/U%C3%A7urtmay%C4%B1_Vurmas%C4%B1nlar"
   },
@@ -409,7 +409,7 @@
       "Harrison Ford"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Marty, DeLorean adlı zaman makinesiyle geçmişe gider.",
     "source": "https://en.wikipedia.org/wiki/Back_to_the_Future"
   },
@@ -428,5 +428,101 @@
     "difficulty": "easy",
     "explanation": "Tom Hanks bu rolle En İyi Erkek Oyuncu Oscar'ını kazandı.",
     "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+  },
+  {
+    "id": "sinema-106",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Neşeli Günler” filminde Turşucu Kazım'ı kim canlandırır?",
+    "options": [
+      "Şener Şen",
+      "Münir Özkul",
+      "Adile Naşit",
+      "Tarık Akan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Filmde Kazım ile Saadet'in turşu suyu tartışması öne çıkar.",
+    "source": "https://tr.wikipedia.org/wiki/M%C3%BCnir_%C3%96zkul"
+  },
+  {
+    "id": "sinema-107",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Bizim Aile” filminde Yaşar Usta’yı kim canlandırır?",
+    "options": [
+      "Kemal Sunal",
+      "Tarık Akan",
+      "Münir Özkul",
+      "Şener Şen"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Film, kalabalık bir ailenin bir araya gelişini anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/M%C3%BCnir_%C3%96zkul"
+  },
+  {
+    "id": "sinema-108",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Modern Zamanlar” filminde fabrika işçisini kim canlandırır?",
+    "options": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Chaplin bu filmde Şarlo karakterine son kez hayat verdi.",
+    "source": "https://en.wikipedia.org/wiki/Charlie_Chaplin"
+  },
+  {
+    "id": "sinema-109",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Charlie'nin Çikolata Fabrikası” filminin yönetmeni kimdir?",
+    "options": [
+      "Steven Spielberg",
+      "Tim Burton",
+      "Wes Anderson",
+      "Chris Columbus"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Film, Roald Dahl'ın aynı adlı romanından uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Tim_Burton"
+  },
+  {
+    "id": "sinema-110",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Ateş Böceklerinin Mezarı” filminin yönetmeni kimdir?",
+    "options": [
+      "Isao Takahata",
+      "Hayao Miyazaki",
+      "Mamoru Hosoda",
+      "Satoshi Kon"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Film, Studio Ghibli'nin kurucu ortaklarından Takahata'nın eseridir.",
+    "source": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
+  },
+  {
+    "id": "sinema-111",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Ahlat Ağacı” filminde Sinan'ın babasının adı nedir?",
+    "options": [
+      "İdris",
+      "Süleyman",
+      "Hasan",
+      "Cemal"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "İdris, köyünde kuyu açmaya çalışan bir öğretmendir.",
+    "source": "https://tr.wikipedia.org/wiki/Ahlat_A%C4%9Fac%C4%B1"
   }
 ]

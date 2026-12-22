@@ -123,7 +123,7 @@
       "İngilizce"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "cografya-024",
@@ -151,7 +151,7 @@
       "Peru"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "cografya-027",
@@ -179,7 +179,7 @@
       "Hürmüz Boğazı"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "cografya-030",
@@ -193,7 +193,7 @@
       "Atlas ve Büyük Okyanus"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "cografya-034",
@@ -221,7 +221,7 @@
       "Ekvador"
     ],
     "answerIndex": 1,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "cografya-039",
@@ -235,7 +235,7 @@
       "Meksika"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "dunya-cografyasi-101",
@@ -311,25 +311,9 @@
       "Panama Kanalı"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Mısır'daki bu kanal 1869'da açıldı ve Asya-Avrupa yolunu kısalttı.",
     "source": "https://tr.wikipedia.org/wiki/Süveyş_Kanalı"
-  },
-  {
-    "id": "dunya-cografyasi-106",
-    "category": "dunya-cografyasi",
-    "type": "mcq",
-    "question": "Asya ile Kuzey Amerika'yı birbirinden ayıran boğaz hangisidir?",
-    "options": [
-      "Hürmüz Boğazı",
-      "Malakka Boğazı",
-      "Macellan Boğazı",
-      "Bering Boğazı"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Boğaz, adını onu keşfeden Danimarkalı denizci Vitus Bering'den alır.",
-    "source": "https://tr.wikipedia.org/wiki/Bering_Boğazı"
   },
   {
     "id": "dunya-cografyasi-107",
@@ -348,38 +332,6 @@
     "source": "https://tr.wikipedia.org/wiki/Tazmanya"
   },
   {
-    "id": "dunya-cografyasi-108",
-    "category": "dunya-cografyasi",
-    "type": "mcq",
-    "question": "Rusya'yı Avrupa ve Asya kısımlarına ayıran dağ sırası hangisidir?",
-    "options": [
-      "Ural Dağları",
-      "Altay Dağları",
-      "Kafkas Dağları",
-      "Karpat Dağları"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Bu sıradağlar kuzeyde Kara Deniz'den güneyde Kazakistan'a uzanır.",
-    "source": "https://tr.wikipedia.org/wiki/Ural_Dağları"
-  },
-  {
-    "id": "dunya-cografyasi-109",
-    "category": "dunya-cografyasi",
-    "type": "mcq",
-    "question": "Antik Roma'nın ünlü amfitiyatrosu Kolezyum hangi şehirdedir?",
-    "options": [
-      "Atina",
-      "Roma",
-      "İstanbul",
-      "Napoli"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Flavius Amfitiyatrosu olarak da bilinir; MS 80 yılında açılmıştır.",
-    "source": "https://tr.wikipedia.org/wiki/Kolezyum"
-  },
-  {
     "id": "dunya-cografyasi-110",
     "category": "dunya-cografyasi",
     "type": "mcq",
@@ -396,26 +348,42 @@
     "source": "https://tr.wikipedia.org/wiki/Macellan_Boğazı"
   },
   {
-    "id": "dunya-cografyasi-111",
+    "id": "dunya-cografyasi-112",
     "category": "dunya-cografyasi",
     "type": "mcq",
-    "question": "Hürmüz Boğazı, Umman Körfezi'ni hangi körfeze bağlar?",
+    "question": "Victoria Şelalesi hangi nehir üzerinde yer alır?",
     "options": [
-      "Aden Körfezi",
-      "Bengal Körfezi",
-      "Akabe Körfezi",
-      "Basra Körfezi"
+      "Kongo",
+      "Nijer",
+      "Zambezi",
+      "Limpopo"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Şelale, Zambiya ile Zimbabve arasındaki sınırda bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Victoria_Şelalesi"
+  },
+  {
+    "id": "dunya-cografyasi-113",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Titikaka Gölü hangi iki ülkenin sınırında yer alır?",
+    "options": [
+      "Şili ve Arjantin",
+      "Ekvador ve Peru",
+      "Bolivya ve Şili",
+      "Peru ve Bolivya"
     ],
     "answerIndex": 3,
     "difficulty": "medium",
-    "explanation": "Boğazın kuzeyinde İran, güneyinde Umman'a bağlı Musandam yer alır.",
-    "source": "https://tr.wikipedia.org/wiki/Hürmüz_Boğazı"
+    "explanation": "And Dağları'nda yaklaşık 3.800 metre yükseklikte bulunan bir göldür.",
+    "source": "https://tr.wikipedia.org/wiki/Titikaka_Gölü"
   },
   {
     "id": "dunya-cografyasi-114",
     "category": "dunya-cografyasi",
     "type": "tf",
-    "question": "Sibirya'daki Yenisey Nehri, Kara Denizi'ne dökülür.",
+    "question": "Sibirya'daki Yenisey Nehri, Arktik Okyanusu'nun bir kolu olan Kara Denizi'ne dökülür.",
     "options": [
       "Doğru",
       "Yanlış"
@@ -440,5 +408,197 @@
     "difficulty": "hard",
     "explanation": "Adalar, Fransız Güney ve Antarktika Toprakları'nın bir parçasıdır.",
     "source": "https://tr.wikipedia.org/wiki/Kerguelen_Adaları"
+  },
+  {
+    "id": "dunya-cografyasi-117",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Paraguay'da İspanyolcanın yanında resmî dil olan yerli dil hangisidir?",
+    "options": [
+      "Guarani",
+      "Keçuva",
+      "Aymara",
+      "Mapuçe"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bu dil, Paraguay halkının büyük bölümü tarafından günlük hayatta konuşulur.",
+    "source": "https://tr.wikipedia.org/wiki/Paraguay"
+  },
+  {
+    "id": "dunya-cografyasi-118",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Gobi Çölü hangi iki ülkenin topraklarında yer alır?",
+    "options": [
+      "Kazakistan ve Çin",
+      "Moğolistan ve Çin",
+      "Moğolistan ve Rusya",
+      "Çin ve Hindistan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Gobi, sıcak değil soğuk bir çöldür ve kışları çok sert geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Gobi_Çölü"
+  },
+  {
+    "id": "dunya-cografyasi-119",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Angkor Wat tapınak kompleksi hangi ülkededir?",
+    "options": [
+      "Tayland",
+      "Endonezya",
+      "Vietnam",
+      "Kamboçya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Khmer İmparatorluğu döneminde yapılan tapınak ülkenin bayrağında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Angkor_Wat"
+  },
+  {
+    "id": "dunya-cografyasi-120",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Güney Afrika Cumhuriyeti'nin para birimi nedir?",
+    "options": [
+      "Naira",
+      "Rand",
+      "Şilin",
+      "Kwacha"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Adını Johannesburg'un kurulduğu Witwatersrand sırtlarından alır.",
+    "source": "https://tr.wikipedia.org/wiki/Güney_Afrika_randı"
+  },
+  {
+    "id": "dunya-cografyasi-121",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Macellan Boğazı, Güney Amerika anakarasını hangi takımadadan ayırır?",
+    "options": [
+      "Falkland Adaları",
+      "Ateş Toprakları",
+      "Galapagos Adaları",
+      "Juan Fernández Adaları"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Boğaz, adını 1520'de buradan geçen Ferdinand Macellan'dan alır.",
+    "source": "https://tr.wikipedia.org/wiki/Ate%C5%9F_Topraklar%C4%B1"
+  },
+  {
+    "id": "dunya-cografyasi-122",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Angel Şelalesi hangi ülkededir?",
+    "options": [
+      "Kolombiya",
+      "Brezilya",
+      "Venezuela",
+      "Ekvador"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şelale, Canaima Ulusal Parkı'ndaki Auyán-tepui'den dökülür.",
+    "source": "https://tr.wikipedia.org/wiki/Angel_Şelalesi"
+  },
+  {
+    "id": "dunya-cografyasi-124",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Sicilya Adası'nı İtalya Yarımadası'ndan ayıran boğaz hangisidir?",
+    "options": [
+      "Bonifacio Boğazı",
+      "Messina Boğazı",
+      "Otranto Boğazı",
+      "Kerç Boğazı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Boğaz, en dar yerinde yalnızca yaklaşık 3 km genişliktedir.",
+    "source": "https://tr.wikipedia.org/wiki/Messina_Boğazı"
+  },
+  {
+    "id": "dunya-cografyasi-125",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Macaristan'ın para birimi nedir?",
+    "options": [
+      "Koruna",
+      "Zloti",
+      "Forint",
+      "Dinar"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Forint, 1946'da değerini yitiren pengőnün yerine tedavüle girmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Macar_forinti"
+  },
+  {
+    "id": "dunya-cografyasi-127",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Victoria Şelalesi hangi nehir üzerindedir?",
+    "options": [
+      "Limpopo",
+      "Kongo",
+      "Zambezi",
+      "Orange"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Zambiya-Zimbabve sınırındaki şelaleye yerel dilde \"Gürleyen Duman\" denir.",
+    "source": "https://tr.wikipedia.org/wiki/Victoria_Şelalesi"
+  },
+  {
+    "id": "dunya-cografyasi-135",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Mekong Nehri hangi denize dökülür?",
+    "options": [
+      "Andaman Denizi",
+      "Güney Çin Denizi",
+      "Doğu Çin Denizi",
+      "Sarı Deniz"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Nehir, Vietnam'da geniş bir delta oluşturarak denize ulaşır.",
+    "source": "https://tr.wikipedia.org/wiki/Mekong_Nehri"
+  },
+  {
+    "id": "dunya-cografyasi-136",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Dev bir kaya üzerine kurulu antik Sigiriya kalesi hangi ülkededir?",
+    "options": [
+      "Myanmar",
+      "Nepal",
+      "Sri Lanka",
+      "Kamboçya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Kale, 5. yüzyılda Kral Kasyapa tarafından saray olarak yaptırılmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Sigiriya"
+  },
+  {
+    "id": "dunya-cografyasi-138",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Etiyopya'nın para birimi hangisidir?",
+    "options": [
+      "Birr",
+      "Nakfa",
+      "Dalasi",
+      "Şilin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Komşu Eritre'nin para birimi ise Nakfa'dır.",
+    "source": "https://tr.wikipedia.org/wiki/Etiyopya"
   }
 ]

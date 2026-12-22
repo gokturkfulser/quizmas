@@ -11,7 +11,8 @@
       "Mustafa Sandal"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
   },
   {
     "id": "eglence-010",
@@ -25,7 +26,8 @@
       "Ajda Pekkan"
     ],
     "answerIndex": 2,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Sezen_Aksu"
   },
   {
     "id": "eglence-013",
@@ -39,7 +41,8 @@
       "Hadise"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Sertab_Erener"
   },
   {
     "id": "eglence-027",
@@ -53,7 +56,8 @@
       "Pinhani"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Duman_(band)"
   },
   {
     "id": "eglence-042",
@@ -67,7 +71,7 @@
       "Sanat Güneşi"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "sanat-edebiyat-010",
@@ -95,7 +99,8 @@
       "Âşık Veysel"
     ],
     "answerIndex": 3,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Uzun_%C4%B0nce_Bir_Yolday%C4%B1m"
   },
   {
     "id": "turk-muzigi-101",
@@ -141,7 +146,7 @@
       "İbrahim Tatlıses"
     ],
     "answerIndex": 2,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Albüm, arabesk müziğin klasik yapıtları arasında anılır.",
     "source": "https://tr.wikipedia.org/wiki/Bats%C4%B1n_Bu_D%C3%BCnya"
   },
@@ -178,42 +183,10 @@
     "source": "https://tr.wikipedia.org/wiki/Rapstar"
   },
   {
-    "id": "turk-muzigi-106",
-    "category": "turk-muzigi",
-    "type": "mcq",
-    "question": "“Beni Bırakma” şarkısının bestecisi kimdir?",
-    "options": [
-      "Erkin Koray",
-      "Barış Manço",
-      "Cem Karaca",
-      "Fikret Kızılok"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Şarkı, Fikret Kızılok’un 1970’lerdeki eserleri arasındadır.",
-    "source": "https://tr.wikipedia.org/wiki/Fikret_Kızılok"
-  },
-  {
-    "id": "turk-muzigi-107",
-    "category": "turk-muzigi",
-    "type": "mcq",
-    "question": "“Yaz Gazeteci Yaz” türküsünün söz ve müziği kime aittir?",
-    "options": [
-      "Neşet Ertaş",
-      "Mahzuni Şerif",
-      "Ruhi Su",
-      "Arif Sağ"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Mahzuni Şerif, eserlerinde toplumsal konulara da yer verdi.",
-    "source": "https://tr.wikipedia.org/wiki/Mahzuni_%C5%9Eerif"
-  },
-  {
     "id": "turk-muzigi-108",
     "category": "turk-muzigi",
     "type": "mcq",
-    "question": "“Dağlar Dağlar” şarkısıyla çıkış yapan sanatçı kimdir?",
+    "question": "1970'te altın plak kazanan “Dağlar Dağlar” şarkısını seslendiren sanatçı kimdir?",
     "options": [
       "Barış Manço",
       "Erkin Koray",
@@ -234,7 +207,7 @@
       "Yeni Türkü",
       "MFÖ",
       "Bulutsuzluk Özlemi",
-      "Mazhar-Fuat"
+      "Kurtalan Ekspres"
     ],
     "answerIndex": 1,
     "difficulty": "medium",
@@ -269,7 +242,7 @@
       "Cem Karaca"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Albüm, Manço'nun 1975 tarihli çalışmalarındandır.",
     "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
   },
@@ -365,7 +338,7 @@
       "Özdemir Erdoğan"
     ],
     "answerIndex": 0,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "Albüm 1991'de yayımlandı ve sanatçının bilinen çalışmalarındandır.",
     "source": "https://en.wikipedia.org/wiki/Kayahan"
   },
@@ -413,7 +386,7 @@
       "Apaşlar"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Grup, Barış Manço'ya uzun süre eşlik etmiştir.",
     "source": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres"
   },
@@ -445,24 +418,200 @@
       "Rafet El Roman"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Grup yarışmayı yedinci sırada tamamladı.",
     "source": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%96tesi"
   },
   {
-    "id": "turk-muzigi-123",
+    "id": "turk-muzigi-124",
     "category": "turk-muzigi",
     "type": "mcq",
-    "question": "“Sultan-ı Yegâh” şarkısını seslendiren sanatçı kimdir?",
+    "question": "“Bir Pesimistin Gözyaşları” albümünü yayımlayan rapçi kimdir?",
     "options": [
-      "Nükhet Duru",
-      "Nilüfer",
-      "Ajda Pekkan",
-      "Sezen Aksu"
+      "Sagopa Kajmer",
+      "Ceza",
+      "Fuat Ergin",
+      "Yener Çevik"
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Şarkının sözleri Attila İlhan’a aittir.",
-    "source": "https://tr.wikipedia.org/wiki/N%C3%BCkhet_Duru"
+    "explanation": "Albüm, Sagopa Kajmer’in 2004’te çıkan solo çalışmalarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Sagopa_Kajmer"
+  },
+  {
+    "id": "turk-muzigi-126",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Kardeş Türküler” projesi hangi üniversitede doğdu?",
+    "options": [
+      "Boğaziçi Üniversitesi",
+      "Ankara Üniversitesi",
+      "İstanbul Üniversitesi",
+      "Ege Üniversitesi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Proje, üniversitenin folklor kulübü bünyesinde başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Karde%C5%9F_T%C3%BCrk%C3%BCler"
+  },
+  {
+    "id": "turk-muzigi-128",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Sarı Çizmeli Mehmet Ağa” şarkısını kim seslendirmiştir?",
+    "options": [
+      "Barış Manço",
+      "Erol Evgin",
+      "Edip Akbayram",
+      "Fikret Kızılok"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkı, Barış Manço’nun 1979 tarihli aynı adlı albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-129",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Fikrimin İnce Gülü” hangi müzik türünde bir eserdir?",
+    "options": [
+      "Türk halk müziği",
+      "Türk sanat müziği",
+      "Arabesk",
+      "Türk pop müziği"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Eser, klasik Türk müziğinin sevilen şarkılarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Klasik_T%C3%BCrk_m%C3%BCzi%C4%9Fi"
+  },
+  {
+    "id": "turk-muzigi-130",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Kuzu Kuzu” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Kenan Doğulu",
+      "Mustafa Sandal",
+      "Tarkan",
+      "Emre Altuğ"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Şarkı, Tarkan’ın 2001 tarihli Karma albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "id": "turk-muzigi-131",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Dönence” şarkısının yer aldığı albüm hangisidir?",
+    "options": [
+      "Yeni Bir Gün",
+      "Sözüm Meclisten Dışarı",
+      "Sakla Samanı Gelir Zamanı",
+      "Nick the Chopper"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Albüm, Kurtalan Ekspres ile kaydedilen şarkılar içerir.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-132",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Nilüfer, 1978 Eurovision'da hangi grupla Türkiye'yi temsil etti?",
+    "options": [
+      "Nazar",
+      "Modern Folk Üçlüsü",
+      "Grup Çamlıca",
+      "Moğollar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Yarışmada Nilüfer, Nazar grubuyla sahne aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Nazar"
+  },
+  {
+    "id": "turk-muzigi-133",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Sarı Çizmeli Mehmet Ağa” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Erol Evgin",
+      "Edip Akbayram",
+      "Cem Karaca"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Şarkı, sanatçının 1979 tarihli albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-134",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“İstanbul'da Sonbahar” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Bulutsuzluk Özlemi",
+      "Yeni Türkü",
+      "Bülent Ortaçgil",
+      "Teoman"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, sanatçının “O” albümünde yayımlandı.",
+    "source": "https://tr.wikipedia.org/wiki/Teoman"
+  },
+  {
+    "id": "turk-muzigi-135",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Benimle Oynar mısın?” albümünü çıkaran sanatçı kimdir?",
+    "options": [
+      "Fikret Kızılok",
+      "Bülent Ortaçgil",
+      "Erkan Oğur",
+      "İlhan İrem"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Albüm, Bülent Ortaçgil'in ilk solo albümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/B%C3%BClent_Orta%C3%A7gil"
+  },
+  {
+    "id": "turk-muzigi-136",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Dönence” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Cem Karaca",
+      "Erkin Koray",
+      "Erol Evgin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Şarkı, Barış Manço'nun 1981 tarihli Sözüm Meclisten Dışarı albümündedir.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-138",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Gönül Dağı” türküsünün bestecisi kimdir?",
+    "options": [
+      "Neşet Ertaş",
+      "Muharrem Ertaş",
+      "Hacı Taşan",
+      "Çekiç Ali"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Neşet Ertaş, bozlak geleneğinin önemli temsilcilerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Ne%C5%9Fet_Erta%C5%9F"
   }
 ]

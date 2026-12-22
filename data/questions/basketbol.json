@@ -1,107 +1,9 @@
 [
   {
-    "id": "spor-002",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "Basketbolda başarılı bir serbest atış kaç sayıdır?",
-    "options": [
-      "4",
-      "2",
-      "3",
-      "1"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "spor-019",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "Basketbol potasının yerden yüksekliği kaç metredir?",
-    "options": [
-      "2,85",
-      "3,50",
-      "3,05",
-      "3,25"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "spor-021",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "Michael Jordan Chicago Bulls'ta hangi numarayla özdeşleşti?",
-    "options": [
-      "33",
-      "23",
-      "32",
-      "8"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium"
-  },
-  {
-    "id": "spor-022",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "2010 FIBA Dünya Şampiyonası finalinde Türkiye'yi yenen takım?",
-    "options": [
-      "ABD",
-      "İspanya",
-      "Litvanya",
-      "Sırbistan"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "spor-026",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "NBA takımı Lakers hangi şehrin takımıdır?",
-    "options": [
-      "Los Angeles",
-      "New York",
-      "Boston",
-      "Chicago"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "spor-030",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "Basketbolda hücum süresi kaç saniyedir?",
-    "options": [
-      "35",
-      "30",
-      "24",
-      "20"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "spor-042",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "FIBA kurallarında oyuncu kaç kişisel faulde oyundan çıkar?",
-    "options": [
-      "7",
-      "5",
-      "4",
-      "6"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard"
-  },
-  {
     "id": "basketbol-101",
     "category": "basketbol",
     "type": "mcq",
-    "question": "Basketbolda üç sayı çizgisinin gerisinden atılan isabet kaç sayı kazandırır?",
+    "question": "Basketbolda 6,75 metrelik çizginin gerisinden atılan isabetli atış kaç sayı kazandırır?",
     "options": [
       "Bir sayı",
       "İki sayı",
@@ -141,7 +43,7 @@
       "Shaquille O'Neal"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Bu atış, onun kariyerinin simgelerinden biri oldu.",
     "source": "https://tr.wikipedia.org/wiki/Kareem_Abdul-Jabbar"
   },
@@ -189,7 +91,7 @@
       "1976"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Kural, maçların temposunu artırmak için getirildi.",
     "source": "https://tr.wikipedia.org/wiki/National_Basketball_Association"
   },
@@ -197,7 +99,7 @@
     "id": "basketbol-107",
     "category": "basketbol",
     "type": "mcq",
-    "question": "NBA'in Boston Celtics takımı hangi şehrin adını taşır?",
+    "question": "NBA takımı Celtics hangi şehrin takımıdır?",
     "options": [
       "Chicago",
       "Boston",
@@ -205,7 +107,7 @@
       "Dallas"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Celtics, Massachusetts eyaletinin başkentinde kurulmuştur.",
     "source": "https://en.wikipedia.org/wiki/Boston_Celtics"
   },
@@ -237,7 +139,7 @@
       "Mirsad Türkcan"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Türkcan, NBA'de kısa süre forma giydikten sonra Avrupa'ya döndü.",
     "source": "https://tr.wikipedia.org/wiki/Mirsad_T%C3%BCrkcan"
   },
@@ -261,7 +163,7 @@
     "id": "basketbol-111",
     "category": "basketbol",
     "type": "mcq",
-    "question": "NBA'de Chicago Bulls hangi şehrin takımıdır?",
+    "question": "NBA takımı Bulls hangi şehrin takımıdır?",
     "options": [
       "Detroit",
       "Chicago",
@@ -290,54 +192,6 @@
     "source": "https://tr.wikipedia.org/wiki/Fenerbah%C3%A7e_Basketbol"
   },
   {
-    "id": "basketbol-113",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "EuroLeague'in 2001-02 şampiyonluğunu hangi Yunan kulübü kazandı?",
-    "options": [
-      "Olympiacos",
-      "Aris",
-      "Panathinaikos",
-      "AEK"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Panathinaikos, Bologna'daki finalde Kinder Bologna'yı yendi.",
-    "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_EuroLeague"
-  },
-  {
-    "id": "basketbol-114",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "NBA'de ilk üç sayı çizgisi hangi sezonda kullanılmaya başlandı?",
-    "options": [
-      "1967-68",
-      "1979-80",
-      "1986-87",
-      "1992-93"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "NBA, üç sayılık atışı 1979'da kural kitabına ekledi.",
-    "source": "https://en.wikipedia.org/wiki/Three-point_field_goal"
-  },
-  {
-    "id": "basketbol-115",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "NBA'de Toronto Raptors hangi ülkenin takımıdır?",
-    "options": [
-      "ABD",
-      "Kanada",
-      "Meksika",
-      "Bahamalar"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Takım, Toronto kentinde kurulmuştur.",
-    "source": "https://tr.wikipedia.org/wiki/Toronto_Raptors"
-  },
-  {
     "id": "basketbol-116",
     "category": "basketbol",
     "type": "mcq",
@@ -354,49 +208,17 @@
     "source": "https://tr.wikipedia.org/wiki/Karşıyaka_SK"
   },
   {
-    "id": "basketbol-117",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "NBA'de Portland Trail Blazers'ın ilk şampiyonluğu hangi yıldaydı?",
-    "options": [
-      "1974",
-      "1977",
-      "1980",
-      "1983"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Portland final serisinde Philadelphia 76ers'ı geçti.",
-    "source": "https://en.wikipedia.org/wiki/1977_NBA_Finals"
-  },
-  {
-    "id": "basketbol-118",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "EuroLeague'de 2004-05 sezonunun MVP'si kimdi?",
-    "options": [
-      "Dejan Bodiroga",
-      "Anthony Parker",
-      "Dimitris Diamantidis",
-      "Arvydas Sabonis"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Parker, Maccabi Tel Aviv formasıyla ödülü aldı.",
-    "source": "https://en.wikipedia.org/wiki/2004%E2%80%9305_EuroLeague"
-  },
-  {
     "id": "basketbol-119",
     "category": "basketbol",
     "type": "mcq",
-    "question": "NBA'de 'King James' lakabıyla tanınan oyuncu kimdir?",
+    "question": "NBA'de 'Black Mamba' lakabıyla tanınan oyuncu kimdir?",
     "options": [
       "Kobe Bryant",
       "LeBron James",
       "Stephen Curry",
       "Kevin Durant"
     ],
-    "answerIndex": 1,
+    "answerIndex": 0,
     "difficulty": "easy",
     "explanation": "Lakabı, oyuncunun adı ve soyadındaki James ile ilişkilidir.",
     "source": "https://en.wikipedia.org/wiki/LeBron_James"
@@ -418,33 +240,17 @@
     "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_mill%C3%AE_basketbol_tak%C4%B1m%C4%B1"
   },
   {
-    "id": "basketbol-121",
-    "category": "basketbol",
-    "type": "mcq",
-    "question": "2009-10 EuroLeague Final Four MVP'si kimdi?",
-    "options": [
-      "Miloš Teodosić",
-      "Juan Carlos Navarro",
-      "Vassilis Spanoulis",
-      "Linas Kleiza"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Navarro, Barcelona'nın şampiyon olduğu turnuvada ödülü aldı.",
-    "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Euroleague"
-  },
-  {
     "id": "basketbol-122",
     "category": "basketbol",
     "type": "mcq",
-    "question": "NBA'in kurucularından olan New York Knicks hangi şehirle özdeşleşir?",
+    "question": "NBA'in kurucu takımlarından Celtics hangi şehrin takımıdır?",
     "options": [
       "Boston",
       "Chicago",
       "New York",
       "Miami"
     ],
-    "answerIndex": 2,
+    "answerIndex": 0,
     "difficulty": "easy",
     "explanation": "Knicks, ligin ilk sezonunda mücadele eden takımlardandır.",
     "source": "https://tr.wikipedia.org/wiki/New_York_Knicks"
@@ -464,5 +270,374 @@
     "difficulty": "easy",
     "explanation": "Beşiktaş'ın basketbol takımı kulübün çok branşlı yapısının parçasıdır.",
     "source": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_(basketbol_tak%C4%B1m%C4%B1)"
+  },
+  {
+    "id": "basketbol-124",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Bir NBA maçında sahada her takımdan kaç oyuncu bulunur?",
+    "options": [
+      "4 oyuncu",
+      "5 oyuncu",
+      "6 oyuncu",
+      "7 oyuncu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Takımların kadrolarında yedek oyuncular da yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Basketbol"
+  },
+  {
+    "id": "basketbol-127",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda topu sürmeden yürümeye ne ad verilir?",
+    "options": [
+      "Blok",
+      "Turnike",
+      "Adımlama",
+      "Ribaunt"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Bu ihlalden sonra top rakip takıma geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Kolbast%C4%B1"
+  },
+  {
+    "id": "basketbol-128",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türkiye, 2010 FIBA Dünya Şampiyonası'nda hangi madalyayı kazandı?",
+    "options": [
+      "Altın",
+      "Gümüş",
+      "Bronz",
+      "Madalyasız"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Türkiye, finalde ABD'ye yenilerek turnuvayı ikinci sırada bitirdi.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+  },
+  {
+    "id": "basketbol-129",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda top çembere değmeden şut saati dolarsa ne olur?",
+    "options": [
+      "Oyun sürer",
+      "Şut saati ihlali",
+      "Serbest atış",
+      "Hakem atışı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Top, savunma takımına verilir.",
+    "source": "https://en.wikipedia.org/wiki/Shot_clock"
+  },
+  {
+    "id": "basketbol-130",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda bir takım sahada aynı anda kaç oyuncuyla yer alır?",
+    "options": [
+      "4 oyuncu",
+      "5 oyuncu",
+      "6 oyuncu",
+      "7 oyuncu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Takımlar maç kadrosunda daha fazla oyuncu bulundurabilir.",
+    "source": "https://tr.wikipedia.org/wiki/Basketbol"
+  },
+  {
+    "id": "basketbol-131",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda 'slam dunk' terimi hangi hareketi ifade eder?",
+    "options": [
+      "Serbest atış",
+      "Üçlük atış",
+      "Smaç basma",
+      "Top sürme"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Bu harekette oyuncu topu doğrudan çemberden geçirir."
+  },
+  {
+    "id": "basketbol-132",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de üç saniye kuralı hangi alanla ilgilidir?",
+    "options": [
+      "Orta saha",
+      "Boyalı alan",
+      "Üçlük çizgisi",
+      "Kenar çizgisi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Hücum oyuncusu bu alanda üç saniyeden uzun kalamaz.",
+    "source": "https://en.wikipedia.org/wiki/Three-second_rule"
+  },
+  {
+    "id": "basketbol-136",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türkiye erkek millî basketbol takımı 2010 Dünya Şampiyonası'nda hangi madalyayı aldı?",
+    "options": [
+      "Altın",
+      "Gümüş",
+      "Bronz",
+      "Madalya alamadı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Finalde ABD'ye yenilen Türkiye, turnuvayı ikinci tamamladı.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+  },
+  {
+    "id": "basketbol-137",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbol Süper Ligi kulübü Beşiktaş hangi şehrin takımıdır?",
+    "options": [
+      "Ankara",
+      "İzmir",
+      "İstanbul",
+      "Bursa"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kulüp 1903 yılında İstanbul'da kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul"
+  },
+  {
+    "id": "basketbol-140",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda topu sektirerek ilerletme hareketine ne denir?",
+    "options": [
+      "Blok",
+      "Ribaunt",
+      "Dripling",
+      "Perdeleme"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Dripling, oyuncunun topu kontrol ederek hareket etmesini sağlar.",
+    "source": "https://tr.wikipedia.org/wiki/Basketbol_pozisyonlar%C4%B1"
+  },
+  {
+    "id": "basketbol-142",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'in kurulduğu yıl hangisidir?",
+    "options": [
+      "1946",
+      "1950",
+      "1956",
+      "1960"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Lig, ilk sezonunu 1946-47'de BAA adıyla oynadı.",
+    "source": "https://en.wikipedia.org/wiki/National_Basketball_Association"
+  },
+  {
+    "id": "basketbol-143",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de bir takım sahada kaç oyuncuyla yer alır?",
+    "options": [
+      "Dört",
+      "Beş",
+      "Altı",
+      "Yedi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Beş oyuncunun görevleri arasında oyun kuruculuk da bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/5_(anlam_ayr%C4%B1m%C4%B1)"
+  },
+  {
+    "id": "basketbol-144",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türkiye'nin 2010 Dünya Şampiyonası'ndaki madalyası neydi?",
+    "options": [
+      "Bronz",
+      "Gümüş",
+      "Altın",
+      "Madalyasız"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Türkiye turnuvayı ev sahibi olarak tamamladı.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+  },
+  {
+    "id": "basketbol-145",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "1992 Olimpiyatları'nda ABD'nin ünlü basketbol takımına ne denirdi?",
+    "options": [
+      "Dream Team",
+      "Fab Five",
+      "Showtime",
+      "Bad Boys"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Takımda Michael Jordan ve Magic Johnson da yer aldı.",
+    "source": "https://en.wikipedia.org/wiki/1992_United_States_men%27s_Olympic_basketball_team"
+  },
+  {
+    "id": "spor-002",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda başarılı bir serbest atış kaç sayıdır?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-019",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbol potasının yerden yüksekliği kaç metredir?",
+    "options": [
+      "2,85",
+      "3,50",
+      "3,05",
+      "3,25"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-021",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Michael Jordan Chicago Bulls'ta hangi numarayla özdeşleşti?",
+    "options": [
+      "33",
+      "23",
+      "32",
+      "8"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-022",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2010 FIBA Dünya Şampiyonası finalinde Türkiye'yi yenen takım?",
+    "options": [
+      "ABD",
+      "İspanya",
+      "Litvanya",
+      "Sırbistan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-026",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA takımı Lakers hangi şehrin takımıdır?",
+    "options": [
+      "Los Angeles",
+      "New York",
+      "Boston",
+      "Chicago"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-030",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda hücum süresi kaç saniyedir?",
+    "options": [
+      "35",
+      "30",
+      "24",
+      "20"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-042",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "FIBA kurallarında oyuncu kaç kişisel faulde oyundan çıkar?",
+    "options": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "basketbol-113",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2002 EuroLeague Dörtlü Finali MVP’si kim seçildi?",
+    "options": [
+      "Manu Ginóbili",
+      "Dejan Bodiroga",
+      "İbrahim Kutluay",
+      "Mirsad Türkcan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Panathinaikos finalde Kinder Bologna’yı yenerek kupayı aldı.",
+    "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_Euroleague"
+  },
+  {
+    "id": "basketbol-114",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2017 EuroLeague finalinde Fenerbahçe adına beş blok yapan oyuncu kimdi?",
+    "options": [
+      "Nikola Kalinić",
+      "Jan Veselý",
+      "Ekpe Udoh",
+      "Bogdan Bogdanović"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Udoh aynı maçta dokuz ribaunt da aldı.",
+    "source": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Fenerbah%C3%A7e_S.K._%28basketball%29_season"
+  },
+  {
+    "id": "basketbol-115",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2001 EuroLeague finalinde Kinder Bologna’yı şampiyonluğa taşıyan MVP kimdi?",
+    "options": [
+      "Dejan Bodiroga",
+      "Manu Ginóbili",
+      "Predrag Stojaković",
+      "Šarūnas Jasikevičius"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Ginóbili, final serisinde Bologna forması giydi.",
+    "source": "https://en.wikipedia.org/wiki/EuroLeague_Final_Four_MVP"
   }
 ]

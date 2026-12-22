@@ -27,7 +27,7 @@
       "Bari"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Kalıntılar, Bari'li denizciler tarafından Myra'dan kaçırılarak götürüldü.",
     "source": "https://tr.wikipedia.org/wiki/Aziz_Nikolaos"
   },
@@ -59,25 +59,9 @@
       "Duran Duran"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Şarkıyı grubun üyesi George Michael yazıp 1984'te yayımladı.",
     "source": "https://tr.wikipedia.org/wiki/Last_Christmas"
-  },
-  {
-    "id": "yilbasi-105",
-    "category": "yilbasi",
-    "type": "mcq",
-    "question": "\"Sessiz Gece\" (Stille Nacht) ilahisinin bestecisi kimdir?",
-    "options": [
-      "Johann Strauss",
-      "Franz Schubert",
-      "Joseph Haydn",
-      "Franz Xaver Gruber"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "İlahi ilk kez 1818'de Avusturya'nın Oberndorf kasabasında söylendi.",
-    "source": "https://en.wikipedia.org/wiki/Silent_Night"
   },
   {
     "id": "yilbasi-106",
@@ -190,22 +174,6 @@
     "source": "https://en.wikipedia.org/wiki/January"
   },
   {
-    "id": "yilbasi-113",
-    "category": "yilbasi",
-    "type": "mcq",
-    "question": "Gregoryen takvimi 1582'de hangi papa tarafından ilan edilmiştir?",
-    "options": [
-      "V. Sixtus",
-      "XIII. Gregorius",
-      "X. Leo",
-      "III. Paulus"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Takvim, Jülyen takviminde biriken kaymayı düzeltmek için getirildi.",
-    "source": "https://tr.wikipedia.org/wiki/Gregoryen_takvimi"
-  },
-  {
     "id": "yilbasi-114",
     "category": "yilbasi",
     "type": "mcq",
@@ -222,22 +190,6 @@
     "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
   },
   {
-    "id": "yilbasi-115",
-    "category": "yilbasi",
-    "type": "mcq",
-    "question": "Kırmızı burunlu ren geyiği Rudolph 1939'da hangi mağaza zinciri için yaratıldı?",
-    "options": [
-      "Sears, Roebuck",
-      "Woolworth's",
-      "Montgomery Ward",
-      "Marshall Field's"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Karakteri, şirket çalışanı Robert L. May bir çocuk kitapçığı için yazdı.",
-    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer"
-  },
-  {
     "id": "yilbasi-116",
     "category": "yilbasi",
     "type": "mcq",
@@ -249,25 +201,9 @@
       "Howard Hawks"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Filmde James Stewart, George Bailey karakterini canlandırır.",
     "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life"
-  },
-  {
-    "id": "yilbasi-117",
-    "category": "yilbasi",
-    "type": "mcq",
-    "question": "\"Jingle Bells\" şarkısını kim yazmıştır?",
-    "options": [
-      "Lowell Mason",
-      "John Philip Sousa",
-      "Stephen Collins Foster",
-      "James Lord Pierpont"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Şarkı 1857'de \"One Horse Open Sleigh\" adıyla yayımlandı.",
-    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
   },
   {
     "id": "yilbasi-118",
@@ -287,7 +223,7 @@
     "id": "yilbasi-119",
     "category": "yilbasi",
     "type": "mcq",
-    "question": "Noel, Hristiyanlıkta hangi peygamberin doğumu olarak kutlanır?",
+    "question": "Noel, Hristiyanlıkta kimin doğumu olarak kutlanır?",
     "options": [
       "Musa",
       "Yahya",
@@ -311,7 +247,7 @@
       "Paris"
     ],
     "answerIndex": 3,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Devam filminde ise Kevin yanlışlıkla New York'a gider.",
     "source": "https://en.wikipedia.org/wiki/Home_Alone"
   },
@@ -332,22 +268,6 @@
     "source": "https://tr.wikipedia.org/wiki/Noel_ağacı"
   },
   {
-    "id": "yilbasi-122",
-    "category": "yilbasi",
-    "type": "mcq",
-    "question": "1931'den itibaren Coca-Cola reklamlarında Noel Baba'yı kim resmetti?",
-    "options": [
-      "Thomas Nast",
-      "J. C. Leyendecker",
-      "Andrew Loomis",
-      "Haddon Sundblom"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard",
-    "explanation": "Bu reklamlar Noel Baba'nın neşeli ve tombul imajını yaygınlaştırdı.",
-    "source": "https://en.wikipedia.org/wiki/Haddon_Sundblom"
-  },
-  {
     "id": "yilbasi-123",
     "category": "yilbasi",
     "type": "mcq",
@@ -359,40 +279,136 @@
       "Bergama"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Patara antik kenti bugün Antalya'nın Kaş ilçesi sınırlarındadır.",
     "source": "https://tr.wikipedia.org/wiki/Aziz_Nikolaos"
   },
   {
-    "id": "yilbasi-124",
+    "id": "yilbasi-129",
     "category": "yilbasi",
     "type": "mcq",
-    "question": "\"White Christmas\" şarkısının söz ve müziği kime aittir?",
+    "question": "Noel Baba'nın kızağını geleneksel olarak hangi hayvanlar çeker?",
     "options": [
-      "Irving Berlin",
-      "Cole Porter",
-      "George Gershwin",
-      "Johnny Marks"
+      "Atlar",
+      "Kurtlar",
+      "Ren geyikleri",
+      "Köpekler"
     ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Şarkıyı ilk kez Bing Crosby, 1942 yapımı Holiday Inn filminde söyledi.",
-    "source": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Geleneğe göre kızak Kuzey Kutbu'ndan yola çıkıp gökyüzünde uçar.",
+    "source": "https://tr.wikipedia.org/wiki/Noel_Baba"
   },
   {
-    "id": "yilbasi-126",
+    "id": "yilbasi-132",
     "category": "yilbasi",
     "type": "mcq",
-    "question": "\"A Visit from St. Nicholas\" şiiri 1823'te ilk kez hangi gazetede yayımlandı?",
+    "question": "Dickens'ın \"Bir Noel Şarkısı\" eseri ilk kez hangi yıl yayımlandı?",
     "options": [
-      "New-York Mirror",
-      "Troy Sentinel",
-      "Albany Argus",
-      "Boston Gazette"
+      "1836",
+      "1859",
+      "1871",
+      "1843"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Kitap aralıkta çıktı ve ilk baskısı Noel arifesine dek tükendi.",
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
+  },
+  {
+    "id": "yilbasi-135",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Japonya'da yılbaşı gecesi Budist tapınak çanları geleneksel olarak kaç kez çalınır?",
+    "options": [
+      "72",
+      "99",
+      "144",
+      "108"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Joya no Kane denen bu gelenek Budizm'deki 108 dünyevi arzuyu simgeler.",
+    "source": "https://en.wikipedia.org/wiki/108"
+  },
+  {
+    "id": "yilbasi-137",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Birinci Dünya Savaşı'nda Batı Cephesi'ndeki ünlü Noel Ateşkesi hangi yıl yaşandı?",
+    "options": [
+      "1916",
+      "1915",
+      "1914",
+      "1917"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Ateşkeste bazı askerler siperler arasında buluşup hediyeleşti ve şarkı söyledi.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_truce"
+  },
+  {
+    "id": "yilbasi-138",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "İtalyan folklorunda 6 Ocak gecesi çocuklara hediye getiren cadı hangisidir?",
+    "options": [
+      "Krampus",
+      "Perchta",
+      "Befana",
+      "Grýla"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Befana'nın Epifani gecesi süpürgesiyle evleri dolaştığına inanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Santa_Claus"
+  },
+  {
+    "id": "yilbasi-139",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Dickens'ın \"Bir Noel Şarkısı\" adlı kitabı ilk kez hangi yıl yayımlandı?",
+    "options": [
+      "1836",
+      "1843",
+      "1851",
+      "1859"
     ],
     "answerIndex": 1,
     "difficulty": "hard",
-    "explanation": "Şiir anonim yayımlandı ve Noel Baba'nın sekiz ren geyiğini adlarıyla tanıttı.",
-    "source": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
+    "explanation": "Kitap Aralık 1843'te yayımlandı ve ilk baskısı Noel'den önce tükendi.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Noel_Şarkısı"
+  },
+  {
+    "id": "yilbasi-140",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Çaykovski'nin \"Fındıkkıran\" balesi hangi yazarın öyküsüne dayanır?",
+    "options": [
+      "Hans Christian Andersen",
+      "E. T. A. Hoffmann",
+      "Grimm Kardeşler",
+      "Wilhelm Hauff"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Bale, Hoffmann'ın öyküsünün Dumas uyarlaması temel alınarak yazıldı.",
+    "source": "https://tr.wikipedia.org/wiki/Fındıkkıran_(bale)"
+  },
+  {
+    "id": "yilbasi-144",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel Baba Köyü (Santa Claus Village) hangi Fin kentinde yer alır?",
+    "options": [
+      "Rovaniemi",
+      "Jyväskylä",
+      "Lappeenranta",
+      "Oulu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Köy, Kuzey Kutup Dairesi çizgisi üzerinde, Laponya bölgesinde kurulmuştur.",
+    "source": "https://en.wikipedia.org/wiki/Santa_Claus_Village"
   }
 ]

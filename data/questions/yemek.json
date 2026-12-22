@@ -8,10 +8,10 @@
       "Basmati",
       "Arborio",
       "Jasmine",
-      "Baldo"
+      "Bomba"
     ],
     "answerIndex": 1,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "Arborio, yüksek nişastasıyla kremamsı kıvam elde etmeye yardımcı olur.",
     "source": "https://en.wikipedia.org/wiki/Risotto"
   },
@@ -43,7 +43,7 @@
       "Sütlü kahve"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Kedi dili bisküviler kahveye batırılarak tatlıya katman oluşturur.",
     "source": "https://tr.wikipedia.org/wiki/Tiramisu"
   },
@@ -83,7 +83,7 @@
     "id": "yemek-106",
     "category": "yemek",
     "type": "mcq",
-    "question": "Japon miso çorbasına lezzet veren fermente soya ezmesi hangisidir?",
+    "question": "Japon mutfağında çorba ve soslara lezzet veren fermente soya fasulyesi ezmesi hangisidir?",
     "options": [
       "Tempeh",
       "Miso",
@@ -107,25 +107,9 @@
       "Maydanoz"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Klasik tarifte çam fıstığı ve parmesan da bulunur.",
     "source": "https://tr.wikipedia.org/wiki/Pesto"
-  },
-  {
-    "id": "yemek-108",
-    "category": "yemek",
-    "type": "mcq",
-    "question": "Japon mutfağında “dashi” çoğunlukla hangi deniz yosunuyla hazırlanır?",
-    "options": [
-      "Nori",
-      "Kombu",
-      "Wakame",
-      "Hijiki"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Kombu, dashiye umami tadı veren temel malzemeler arasındadır.",
-    "source": "https://en.wikipedia.org/wiki/Dashi"
   },
   {
     "id": "yemek-109",
@@ -142,22 +126,6 @@
     "difficulty": "easy",
     "explanation": "Yemekte döner etinin yanında domates sosu ve tereyağı da bulunur.",
     "source": "https://tr.wikipedia.org/wiki/İskender_kebap"
-  },
-  {
-    "id": "yemek-110",
-    "category": "yemek",
-    "type": "mcq",
-    "question": "Mole sosunun koyu renginde kullanılan Meksika biberlerinden biri hangisidir?",
-    "options": [
-      "Ancho",
-      "Serrano",
-      "Jalapeño",
-      "Poblano"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Ancho, kurutulmuş poblano biberine verilen addır.",
-    "source": "https://en.wikipedia.org/wiki/Ancho_chile"
   },
   {
     "id": "yemek-111",
@@ -187,7 +155,7 @@
       "Hindi"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kebap, zırhla çekilmiş etin şişte pişirilmesiyle hazırlanır.",
     "source": "https://tr.wikipedia.org/wiki/Adana_kebab%C4%B1"
   },
@@ -231,11 +199,11 @@
     "options": [
       "Toskana",
       "Sicilya",
-      "Lombardiya",
+      "Liguria",
       "Emilia-Romagna"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Peynir, adını Parma çevresindeki üretim geleneğinden alır.",
     "source": "https://en.wikipedia.org/wiki/Parmigiano-Reggiano"
   },
@@ -299,7 +267,7 @@
       "Limon suyu"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Klasik tarifte un ve tereyağıyla roux hazırlanır.",
     "source": "https://tr.wikipedia.org/wiki/Be%C5%9Famel_sos"
   },
@@ -395,7 +363,7 @@
       "Pilav"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Tahdig sözcüğü Farsçada tencerenin dibini ifade eder.",
     "source": "https://en.wikipedia.org/wiki/Tahdig"
   },
@@ -416,38 +384,6 @@
     "source": "https://en.wikipedia.org/wiki/Stir_frying"
   },
   {
-    "id": "yemek-127",
-    "category": "yemek",
-    "type": "mcq",
-    "question": "Hırvatistan'ın Pag adasıyla özdeşleşen sert koyun sütü peyniri hangisidir?",
-    "options": [
-      "Pecorino",
-      "Manchego",
-      "Paški sir",
-      "Kefalotyri"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Ada bitkileriyle beslenen koyunların sütünden üretilir.",
-    "source": "https://en.wikipedia.org/wiki/Pa%C5%A1ki_sir"
-  },
-  {
-    "id": "yemek-128",
-    "category": "yemek",
-    "type": "mcq",
-    "question": "Endonezya mutfağındaki kluwek hangi yemeğe koyu rengini verir?",
-    "options": [
-      "Rendang",
-      "Rawon",
-      "Gado-gado",
-      "Soto ayam"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Kluwek, olgunlaşmamışken zehirli olabilen bir tohumdur.",
-    "source": "https://en.wikipedia.org/wiki/Rawon"
-  },
-  {
     "id": "yemek-129",
     "category": "yemek",
     "type": "mcq",
@@ -459,7 +395,7 @@
       "Farfalle"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Bu makarnanın içi ince, kenarları daha kalındır.",
     "source": "https://en.wikipedia.org/wiki/Orecchiette"
   },
@@ -478,5 +414,229 @@
     "difficulty": "medium",
     "explanation": "Peynir, İsviçre'deki Gruyères kasabasının adını taşır.",
     "source": "https://tr.wikipedia.org/wiki/Gravyer_peyniri"
+  },
+  {
+    "id": "yemek-131",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İskender kebabında etin üzerine genellikle hangi sos dökülür?",
+    "options": [
+      "Yoğurt sosu",
+      "Acı biber sosu",
+      "Sıcak domates sosu",
+      "Sarımsaklı mayonez"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Pide ve eritilmiş tereyağı da yemeğin geleneksel sunumunda yer alır.",
+    "source": "https://en.wikipedia.org/wiki/%C4%B0skender_kebap"
+  },
+  {
+    "id": "yemek-132",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Risottoyu pişirirken pirinçlere azar azar hangi sıvı eklenir?",
+    "options": [
+      "Et suyu",
+      "Soğuk süt",
+      "Domates suyu",
+      "Limon suyu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Sıvıyı azar azar eklemek risottonun kremamsı dokusunu sağlar.",
+    "source": "https://en.wikipedia.org/wiki/Risotto"
+  },
+  {
+    "id": "yemek-133",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Sushi yapımında kullanılan pirincin temel özelliği nedir?",
+    "options": [
+      "Uzun taneli olması",
+      "Kırmızı renkli olması",
+      "Yapışkan olması",
+      "Önceden kavrulması"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Pirince çoğunlukla sirke, şeker ve tuzla tat verilir.",
+    "source": "https://tr.wikipedia.org/wiki/Suşi"
+  },
+  {
+    "id": "yemek-134",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Parmesan peyniri hangi ülkeyle özdeşleşmiştir?",
+    "options": [
+      "İspanya",
+      "İtalya",
+      "Fransa",
+      "Yunanistan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Parmigiano Reggiano, Emilia-Romagna bölgesiyle de ilişkilidir.",
+    "source": "https://en.wikipedia.org/wiki/Parmesan"
+  },
+  {
+    "id": "yemek-135",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Risotto alla milanese'ye sarı rengini veren baharat hangisidir?",
+    "options": [
+      "Kimyon",
+      "Safran",
+      "Zerdeçal",
+      "Kakule"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Safran, yemeğe kendine özgü bir aroma da katar.",
+    "source": "https://en.wikipedia.org/wiki/Risotto"
+  },
+  {
+    "id": "yemek-136",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Tempura hazırlanırken malzemeler hangi yöntemle pişirilir?",
+    "options": [
+      "Közlenir",
+      "Buharda pişirilir",
+      "Hamura bulanıp kızartılır",
+      "Tütsülenir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Soğuk suyla hafifçe karıştırılan hamur gevrek bir kaplama verir.",
+    "source": "https://en.wikipedia.org/wiki/Tempura"
+  },
+  {
+    "id": "yemek-137",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Beşamel sosun temel malzemeleri hangi seçenekte birlikte verilmiştir?",
+    "options": [
+      "Un, tereyağı, süt",
+      "Yoğurt, un, su",
+      "Domates, yağ, sarımsak",
+      "Krema, yumurta, peynir"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Un ve tereyağı önce kavrularak sosun temel karışımı hazırlanır.",
+    "source": "https://tr.wikipedia.org/wiki/Gaziler_helvas%C4%B1"
+  },
+  {
+    "id": "yemek-141",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Fransız mutfağında ratatuyun başlıca sebzelerinden biri hangisidir?",
+    "options": [
+      "Kabak",
+      "Pırasa",
+      "Şalgam",
+      "Kereviz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu sebze yemeği Provence mutfağıyla ilişkilendirilir.",
+    "source": "https://en.wikipedia.org/wiki/Ratatouille"
+  },
+  {
+    "id": "yemek-142",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İtalyan sert peyniri Parmigiano Reggiano hangi sütten yapılır?",
+    "options": [
+      "Keçi sütü",
+      "Koyun sütü",
+      "İnek sütü",
+      "Manda sütü"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Peynir en az 12 ay olgunlaştırılır.",
+    "source": "https://en.wikipedia.org/wiki/Parmesan"
+  },
+  {
+    "id": "yemek-147",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Za'atar karışımında yaygın olarak bulunan baharat hangisidir?",
+    "options": [
+      "Tarçın",
+      "Kakule",
+      "Sumak",
+      "Safran"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Karışımın ot kısmında kekik benzeri bitkiler de kullanılır.",
+    "source": "https://en.wikipedia.org/wiki/Za'atar"
+  },
+  {
+    "id": "yemek-151",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimdedir?",
+    "options": [
+      "İnce şeritler",
+      "Küçük küpler",
+      "Kalın halkalar",
+      "Uzun dilimler"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bu kesim çoğunlukla sebzelerde uygulanır.",
+    "source": "https://en.wikipedia.org/wiki/Julienning"
+  },
+  {
+    "id": "yemek-152",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Ossobuco yemeğinde kullanılan et parçası hangisidir?",
+    "options": [
+      "Kuzu pirzola",
+      "Dana incik",
+      "Tavuk göğsü",
+      "Domuz kaburga"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Ossobuco, kemikli incik dilimleriyle ağır ağır pişirilir.",
+    "source": "https://en.wikipedia.org/wiki/Ossobuco"
+  },
+  {
+    "id": "yemek-153",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Fransız mutfağındaki “confit” yönteminde et nasıl pişirilir?",
+    "options": [
+      "Tuz yatağında",
+      "Açık ateşte",
+      "Yağ içinde",
+      "Buharda"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Ördek confit, bu yöntemin bilinen örneklerindendir.",
+    "source": "https://en.wikipedia.org/wiki/Confit"
+  },
+  {
+    "id": "yemek-161",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Tayland mutfağında kullanılan galangal hangi bitki ailesindendir?",
+    "options": [
+      "Zencefilgiller",
+      "Maydanozgiller",
+      "Lahanagiller",
+      "Baklagiller"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Galangal, zencefile benzeyen aromatik bir köksaptır.",
+    "source": "https://en.wikipedia.org/wiki/Galangal"
   }
 ]

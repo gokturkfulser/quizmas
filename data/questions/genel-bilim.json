@@ -95,7 +95,7 @@
       "Ag"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-021",
@@ -109,7 +109,7 @@
       "Robert Koch"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-022",
@@ -123,7 +123,7 @@
       "3 milyon km/sn"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-023",
@@ -137,7 +137,7 @@
       "Antoine Lavoisier"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-024",
@@ -151,7 +151,7 @@
       "Charles Darwin"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-027",
@@ -165,7 +165,7 @@
       "Hava"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-028",
@@ -179,7 +179,7 @@
       "Ada Lovelace"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-030",
@@ -193,7 +193,7 @@
       "Cıva"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-031",
@@ -207,7 +207,7 @@
       "Sodyum bikarbonat"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-035",
@@ -221,7 +221,7 @@
       "-273,15"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-039",
@@ -235,7 +235,7 @@
       "Korindon"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "bilim-doga-040",
@@ -249,7 +249,7 @@
       "Subsonik"
     ],
     "answerIndex": 1,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-041",
@@ -263,7 +263,7 @@
       "Bohr ve Rutherford"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-042",
@@ -277,7 +277,7 @@
       "Oksijen"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "genel-bilim-101",
@@ -371,25 +371,9 @@
       "Bor"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Karbon atomunun çekirdeğinde altı proton bulunur.",
     "source": "https://tr.wikipedia.org/wiki/Karbon"
-  },
-  {
-    "id": "genel-bilim-107",
-    "category": "genel-bilim",
-    "type": "mcq",
-    "question": "Elektrik direncinin birimi nedir?",
-    "options": [
-      "Tesla",
-      "Ohm",
-      "Joule",
-      "Pascal"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Ohm yasası, gerilim, akım ve direnç arasındaki ilişkiyi açıklar.",
-    "source": "https://tr.wikipedia.org/wiki/Ohm"
   },
   {
     "id": "genel-bilim-108",
@@ -408,35 +392,211 @@
     "source": "https://tr.wikipedia.org/wiki/Alfred_Wegener"
   },
   {
-    "id": "genel-bilim-109",
+    "id": "genel-bilim-110",
     "category": "genel-bilim",
     "type": "mcq",
-    "question": "Bir saatin 60'ta biri olan zaman birimi nedir?",
+    "question": "Radyoaktiviteyi 1896'da keşfeden fizikçi kimdir?",
     "options": [
-      "Saniye",
-      "Saat",
-      "Dakika",
-      "Gün"
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "Henri Becquerel",
+      "Max Planck"
     ],
     "answerIndex": 2,
-    "difficulty": "easy",
-    "explanation": "Dakika, SI sisteminde zaman birimi olan saniyeyle tanımlanır.",
-    "source": "https://tr.wikipedia.org/wiki/Dakika"
+    "difficulty": "medium",
+    "explanation": "Becquerel, keşfini uranyum tuzlarıyla yaptığı deneylerde gözledi.",
+    "source": "https://tr.wikipedia.org/wiki/Henri_Becquerel"
   },
   {
-    "id": "genel-bilim-111",
+    "id": "genel-bilim-113",
     "category": "genel-bilim",
     "type": "mcq",
-    "question": "Hangi elementin Curie sıcaklığı oda sıcaklığına en yakındır?",
+    "question": "Hangi izotopun atom çekirdeğinde hiç nötron bulunmaz?",
     "options": [
-      "Gadolinyum",
-      "Dysprosiyum",
-      "Terbiyum",
-      "Holmiyum"
+      "Helyum-4",
+      "Hidrojen-1",
+      "Lityum-7",
+      "Karbon-12"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Protonyum, hidrojenin en yaygın izotopudur.",
+    "source": "https://tr.wikipedia.org/wiki/Hidrojen_izotoplar%C4%B1"
+  },
+  {
+    "id": "genel-bilim-115",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Mohorovičić süreksizliği hangi iki katman arasındadır?",
+    "options": [
+      "Manto ve çekirdek",
+      "İç ve dış çekirdek",
+      "Yer kabuğu ve manto",
+      "Troposfer ve stratosfer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Sismik dalgaların hızındaki değişimle belirlenmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Mohorovi%C4%8Di%C4%87_s%C3%BCreksizli%C4%9Fi"
+  },
+  {
+    "id": "genel-bilim-116",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Elektronun yükünü hassas biçimde ölçen deney hangisidir?",
+    "options": [
+      "Rutherford deneyi",
+      "Millikan deneyi",
+      "Franck-Hertz deneyi",
+      "Stern-Gerlach deneyi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Deney, yağ damlacıklarının elektrik yükünü ölçmeye dayanıyordu.",
+    "source": "https://tr.wikipedia.org/wiki/Ya%C4%9F_damlas%C4%B1_deneyi"
+  },
+  {
+    "id": "genel-bilim-117",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Heisenberg belirsizlik ilkesi hangi iki niceliğin ölçümünü ilişkilendirir?",
+    "options": [
+      "Konum ve momentum",
+      "Kütle ve enerji",
+      "Basınç ve hacim",
+      "Elektrik yükü ve akım"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "İlke, bu niceliklerin belirsizliklerinin çarpımına alt sınır koyar.",
+    "source": "https://tr.wikipedia.org/wiki/Belirsizlik_ilkesi"
+  },
+  {
+    "id": "genel-bilim-118",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bir elementin izotopları hangi parçacık sayıları bakımından farklıdır?",
+    "options": [
+      "Proton",
+      "Elektron",
+      "Nötron",
+      "Pozitron"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "İzotopların proton sayısı aynı, kütle numaraları farklıdır.",
+    "source": "https://tr.wikipedia.org/wiki/İzotop"
+  },
+  {
+    "id": "genel-bilim-119",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya'nın manyetik alanının büyük bölümü hangi katmanda üretilir?",
+    "options": [
+      "Manto",
+      "İç çekirdek",
+      "Yer kabuğu",
+      "Dış çekirdek"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Sıvı demir alaşımının hareketi jeodinamo etkisini oluşturur.",
+    "source": "https://tr.wikipedia.org/wiki/D%C4%B1%C5%9F_%C3%A7ekirdek"
+  },
+  {
+    "id": "genel-bilim-122",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya'nın dış çekirdeğinin sıvı olduğunu hangi sismik dalga gözlemi gösterir?",
+    "options": [
+      "P dalgalarının yavaşlaması",
+      "S dalgalarının yokluğu",
+      "Yüzey dalgalarının kırılması",
+      "P dalgalarının yansıması"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "S dalgaları sıvılarda yayılamaz; bu, dış çekirdeğin hâlini gösterir.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya'n%C4%B1n_i%C3%A7_%C3%A7ekirde%C4%9Fi"
+  },
+  {
+    "id": "genel-bilim-124",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya'nın manyetik alanındaki tersinmeleri kaydeden kayaçlar hangileridir?",
+    "options": [
+      "Bazaltlar",
+      "Granitler",
+      "Kireç taşları",
+      "Kuvarsitler"
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Bu sıcaklığın üstünde gadolinyum ferromanyetik özelliğini yitirir.",
-    "source": "https://tr.wikipedia.org/wiki/Gadolinyum"
+    "explanation": "Soğuyan bazalt, oluştuğu dönemin manyetik yönünü kaydeder.",
+    "source": "https://tr.wikipedia.org/wiki/Bazalt"
+  },
+  {
+    "id": "genel-bilim-125",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Hangi elementin allotroplarından biri fulleren olarak bilinir?",
+    "options": [
+      "Bor",
+      "Fosfor",
+      "Karbon",
+      "Silisyum"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Fullerenler, futbol topunu andıran kafes yapılı moleküller oluşturabilir.",
+    "source": "https://tr.wikipedia.org/wiki/Karbon"
+  },
+  {
+    "id": "genel-bilim-128",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Matematikte dört renk teoremini kanıtlayan yöntem hangisidir?",
+    "options": [
+      "İndüksiyon",
+      "Varyasyon hesabı",
+      "Bilgisayar destekli kanıt",
+      "Çelişki yöntemi"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Kanıt, olası harita durumlarının bilgisayarla incelenmesini içerir.",
+    "source": "https://tr.wikipedia.org/wiki/Bilgisayar_bilimi"
+  },
+  {
+    "id": "genel-bilim-129",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Hangi elementin allotropu olan fullerenler futbol topu biçimli moleküller oluşturur?",
+    "options": [
+      "Fosfor",
+      "Karbon",
+      "Kükürt",
+      "Silisyum"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "C₆₀ molekülünde 12 beşgen ve 20 altıgen bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Karbon"
+  },
+  {
+    "id": "genel-bilim-130",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Matematikte 1 + 1/4 + 1/9 + … toplamı hangi değere yakınsar?",
+    "options": [
+      "π²/6",
+      "π²/4",
+      "π²/8",
+      "π²/12"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bu sonuç, Basel problemi olarak bilinen toplamın çözümüdür.",
+    "source": "https://en.wikipedia.org/wiki/Pi"
   }
 ]

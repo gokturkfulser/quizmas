@@ -1,33 +1,5 @@
 [
   {
-    "id": "tarih-001",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "İstanbul hangi yılda fethedilmiştir?",
-    "options": [
-      "1071",
-      "1299",
-      "1453",
-      "1517"
-    ],
-    "answerIndex": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-002",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",
-    "options": [
-      "1920",
-      "1938",
-      "1922",
-      "1923"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "tarih-003",
     "category": "turk-tarihi",
     "type": "mcq",
@@ -53,34 +25,6 @@
       "1453"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-005",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "İstanbul'u fetheden Osmanlı padişahı kimdir?",
-    "options": [
-      "Fatih Sultan Mehmet",
-      "Kanuni",
-      "Yavuz Sultan Selim",
-      "II. Murat"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-006",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "Mustafa Kemal Samsun'a hangi tarihte çıkmıştır?",
-    "options": [
-      "29 Ekim 1923",
-      "23 Nisan 1920",
-      "30 Ağustos 1922",
-      "19 Mayıs 1919"
-    ],
-    "answerIndex": 3,
     "difficulty": "easy"
   },
   {
@@ -112,20 +56,6 @@
     "difficulty": "easy"
   },
   {
-    "id": "tarih-013",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "Atatürk hangi şehirde doğmuştur?",
-    "options": [
-      "Üsküp",
-      "İstanbul",
-      "Manastır",
-      "Selanik"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "tarih-016",
     "category": "turk-tarihi",
     "type": "mcq",
@@ -151,7 +81,7 @@
       "1932"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-020",
@@ -165,7 +95,7 @@
       "1920"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-021",
@@ -179,7 +109,7 @@
       "Viyana"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-023",
@@ -193,7 +123,7 @@
       "Venedik"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-024",
@@ -207,7 +137,7 @@
       "Memlükler"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-025",
@@ -249,7 +179,7 @@
       "Yavuz"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-030",
@@ -263,7 +193,7 @@
       "I. Selim"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-031",
@@ -291,7 +221,7 @@
       "İsmet İnönü"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-034",
@@ -305,7 +235,7 @@
       "Bumin Kağan"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-035",
@@ -319,7 +249,7 @@
       "Cengiz Han"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-037",
@@ -333,7 +263,7 @@
       "Haçlılar"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "tarih-038",
@@ -347,7 +277,7 @@
       "Evliya Çelebi"
     ],
     "answerIndex": 1,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-039",
@@ -361,7 +291,7 @@
       "IV. Murat"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-040",
@@ -375,7 +305,7 @@
       "II. Mahmut"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "tarih-042",
@@ -389,23 +319,7 @@
       "1808"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
-  },
-  {
-    "id": "turk-tarihi-101",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı kimdir?",
-    "options": [
-      "İsmet İnönü",
-      "Mustafa Kemal Atatürk",
-      "Celâl Bayar",
-      "Kazım Karabekir"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Atatürk, 1923'te cumhuriyetin ilanından sonra bu göreve seçildi.",
-    "source": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+    "difficulty": "medium"
   },
   {
     "id": "turk-tarihi-102",
@@ -422,5 +336,101 @@
     "difficulty": "easy",
     "explanation": "Zaferin ardından Mustafa Kemal'e mareşallik rütbesi ve gazilik unvanı verildi.",
     "source": "https://tr.wikipedia.org/wiki/Sakarya_Meydan_Muharebesi"
+  },
+  {
+    "id": "turk-tarihi-103",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Küçük Kaynarca Antlaşması'nda Osmanlı adına imza atan sadrazam kimdi?",
+    "options": [
+      "Koca Yusuf Paşa",
+      "Muhsinzade Mehmed Paşa",
+      "Silahdar Mehmed Paşa",
+      "Baltacı Mehmet Paşa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Antlaşma, 1768-1774 Osmanlı-Rus Savaşı'nı sona erdirdi.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCk_Kaynarca_Antla%C5%9Fmas%C4%B1"
+  },
+  {
+    "id": "turk-tarihi-104",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Nizamiye medreseleri hangi Selçuklu vezirinin adıyla anılır?",
+    "options": [
+      "Amidülmülk Kündürî",
+      "Nizamülmülk",
+      "Sahib Ata",
+      "Pervane Muineddin"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Nizamülmülk, Büyük Selçuklu Devleti'nin güçlü vezirlerindendi.",
+    "source": "https://tr.wikipedia.org/wiki/Nizamiye_Medreseleri"
+  },
+  {
+    "id": "turk-tarihi-105",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Küçük Kaynarca Antlaşması hangi yıl imzalandı?",
+    "options": [
+      "1768",
+      "1774",
+      "1789",
+      "1792"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Antlaşma, Osmanlı-Rus Savaşı'nı sona erdirdi.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%BC%C3%A7%C3%BCk_Kaynarca_Antla%C5%9Fmas%C4%B1"
+  },
+  {
+    "id": "turk-tarihi-106",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'nın 1718'de Avusturya ile imzaladığı antlaşma hangisidir?",
+    "options": [
+      "Ziştovi",
+      "Pasarofça",
+      "Karlofça",
+      "Belgrad"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Pasarofça ile Osmanlı, Belgrad'ı Avusturya'ya bıraktı.",
+    "source": "https://tr.wikipedia.org/wiki/Pasarof%C3%A7a_Antla%C5%9Fmas%C4%B1"
+  },
+  {
+    "id": "turk-tarihi-107",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'da ilk daimî elçilik hangi padişah döneminde açıldı?",
+    "options": [
+      "III. Selim",
+      "II. Mahmut",
+      "III. Ahmet",
+      "I. Abdülhamit"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "III. Selim, Avrupa başkentlerinde daimî elçilikler kurdu.",
+    "source": "https://tr.wikipedia.org/wiki/III._Selim"
+  },
+  {
+    "id": "turk-tarihi-108",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Dandanakan Savaşı’nda Gaznelileri yenen Selçuklu hükümdarı kimdi?",
+    "options": [
+      "Tuğrul Bey",
+      "Alp Arslan",
+      "Melikşah",
+      "Sencer"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Bu zafer, Büyük Selçuklu Devleti'nin kuruluşunu hızlandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Dandanakan_Muharebesi"
   }
 ]
