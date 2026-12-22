@@ -21,8 +21,8 @@ export const QUESTION_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'em
 
 /** Puan çarpanı (hız puanından sonra uygulanır; seri bonusu çarpandan bağımsız). */
 export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { easy: 1, medium: 1.5, hard: 2 };
-/** Altın soru (son soru) çarpanı, zorluk çarpanının üstüne. */
-export const GOLDEN_MULTIPLIER = 2;
+/** Altın soru (son soru) çarpanı: zorluk çarpanının YERİNE sabit ×3 (orta da zor da ×3). */
+export const GOLDEN_MULTIPLIER = 3;
 /** Zor sorulara eklenen süre. */
 export const HARD_EXTRA_MS = 5000;
 
@@ -42,7 +42,7 @@ export interface Settings {
   questionCount: QuestionCount;
   durationSec: DurationSec;
   preset: Preset;
-  /** Son soru altın soru (×2) olsun mu. */
+  /** Son soru altın soru (sabit ×3) olsun mu. */
   golden: boolean;
 }
 
@@ -74,7 +74,7 @@ export interface QuestionPublic {
   categoryName: string;
   type: QuestionType;
   difficulty: Difficulty;
-  /** Son soru, ×2 puan. */
+  /** Son soru, sabit ×3 puan. */
   golden: boolean;
   text: string;
   /** mcq/flag/emoji: 4 şık · tf: 2 şık (Doğru/Yanlış). */
