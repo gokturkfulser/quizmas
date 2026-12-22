@@ -3,6 +3,7 @@ import { ROOM_IDLE_TTL_MS } from '../config.js';
 import type { QuestionBank, Rng } from './questionBank.js';
 import { Room, realClock, type Clock, type RoomSink } from './room.js';
 import { GAME_TIMINGS, type GameTimings } from '../config.js';
+import { nullStats, type StatsSink } from './stats.js';
 
 export class RoomManager {
   private rooms = new Map<string, Room>();
@@ -14,6 +15,7 @@ export class RoomManager {
     private timings: GameTimings = GAME_TIMINGS,
     private rng: Rng = Math.random,
     private onDispose: (code: string) => void = () => {},
+    private stats: StatsSink = nullStats,
   ) {}
 
   create(): Room {
@@ -26,7 +28,7 @@ export class RoomManager {
       }
     }
     if (!code) throw new Error('Boş oda kodu bulunamadı');
-    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng);
+    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng, this.stats);
     this.rooms.set(code, room);
     return room;
   }

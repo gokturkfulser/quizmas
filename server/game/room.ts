@@ -1,12 +1,15 @@
 // Oda state machine: transport'tan bağımsız, saat ve zamanlayıcı enjekte edilir (testler için).
 // Fazlar: lobby → (countdown → question → reveal → leaderboard)×N → podium → (again) lobby
+// Altın soru açıksa son sorudan önce: leaderboard → golden (giriş ekranı) → countdown → question …
 
 import { randomBytes, randomUUID } from 'node:crypto';
 import {
-  CHOICE_COUNT,
   DURATIONS_SEC,
+  HARD_EXTRA_MS,
   NICKNAME_MAX,
+  PRESETS,
   QUESTION_COUNTS,
+  type Difficulty,
   type ErrorCode,
   type HostView,
   type LastResult,
@@ -20,8 +23,9 @@ import {
   type Settings,
 } from '../../shared/protocol.js';
 import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.js';
-import { pickQuestions, shuffleOptions, type QuestionBank, type Rng } from './questionBank.js';
-import { assignRanks, speedPoints, streakBonus } from './scoring.js';
+import { isTestCategory, pickQuestions, playableSubs, shuffleOptions, type QuestionBank, type Rng } from './questionBank.js';
+import { assignRanks, multiplierFor, questionPoints, streakBonus } from './scoring.js';
+import { nullStats, type StatsSink } from './stats.js';
 
 export interface Clock {
   /** Monoton milisaniye (performance.now()). Duvar saati değil, istemci saati hiç değil. */
@@ -70,6 +74,8 @@ interface LiveQuestion {
   id: string;
   public: QuestionPublic;
   answerIndex: number;
+  difficulty: Difficulty;
+  explanation?: string;
 }
 
 interface Answer {
@@ -77,10 +83,15 @@ interface Answer {
   elapsedMs: number;
 }
 
+/** Varsayılan: tüm seçilebilir gerçek alt kategoriler (test hariç), Dengeli, altın soru açık. */
 export const DEFAULT_SETTINGS = (bank: QuestionBank): Settings => ({
-  categories: bank.categories.map((c) => c.id),
+  categories: playableSubs(bank)
+    .filter((c) => !c.test)
+    .map((c) => c.id),
   questionCount: 10,
   durationSec: 20,
+  preset: 'balanced',
+  golden: true,
 });
 
 export function normalizeNickname(raw: unknown): string | null {
@@ -108,6 +119,8 @@ export class Room {
   private timer: unknown = null;
   private askedIds = new Set<string>();
   private disposed = false;
+  /** Bu oyun test kategorisiyle mi oynanıyor (istatistik yazılmaz, askedIds'e eklenmez). */
+  private testGame = false;
 
   constructor(
     code: string,
@@ -116,6 +129,7 @@ export class Room {
     private clock: Clock = realClock,
     private timings: GameTimings = GAME_TIMINGS,
     private rng: Rng = Math.random,
+    private stats: StatsSink = nullStats,
   ) {
     this.code = code;
     this.settings = DEFAULT_SETTINGS(bank);
@@ -211,9 +225,20 @@ export class Room {
     const next: Settings = { ...this.settings };
     if (patch.categories !== undefined) {
       if (!Array.isArray(patch.categories)) throw new RoomError('bad_request');
-      const known = new Set(this.bank.categories.map((c) => c.id));
+      // Yalnızca seçilebilir alt kategoriler ("yakında" olanlar ve üst kategori id'leri yok sayılır)
+      const known = new Set(playableSubs(this.bank).map((c) => c.id));
       const cats = [...new Set(patch.categories.filter((c) => typeof c === 'string' && known.has(c)))];
+      const tests = cats.filter((c) => isTestCategory(this.bank, c));
+      if (tests.length && tests.length !== cats.length) throw new RoomError('test_exclusive');
       next.categories = cats;
+    }
+    if (patch.preset !== undefined) {
+      if (!PRESETS.includes(patch.preset)) throw new RoomError('bad_request');
+      next.preset = patch.preset;
+    }
+    if (patch.golden !== undefined) {
+      if (typeof patch.golden !== 'boolean') throw new RoomError('bad_request');
+      next.golden = patch.golden;
     }
     if (patch.questionCount !== undefined) {
       if (!QUESTION_COUNTS.includes(patch.questionCount)) throw new RoomError('bad_request');
@@ -235,27 +260,34 @@ export class Room {
     if (this.phase !== 'lobby') throw new RoomError('wrong_phase');
     if (!this.settings.categories.length) throw new RoomError('no_categories');
     if (!this.players.size) throw new RoomError('no_players');
-    const picked = pickQuestions(this.bank, this.settings.categories, this.settings.questionCount, this.askedIds, this.rng);
+    this.testGame = this.settings.categories.every((c) => isTestCategory(this.bank, c));
+    const { questions: picked, golden } = pickQuestions(this.bank, this.settings.categories, this.settings.questionCount, this.askedIds, this.rng, {
+      preset: this.settings.preset,
+      golden: this.settings.golden,
+    });
     if (!picked.length) throw new RoomError('no_categories');
     const names = new Map(this.bank.categories.map((c) => [c.id, c.name]));
-    const durationMs = this.settings.durationSec * 1000;
+    const baseMs = this.settings.durationSec * 1000;
     // Şıklar her soru için sunucuda bir kez karıştırılır: bu oyunda tüm oyuncular aynı sırayı görür.
     this.questions = picked.map((q, i) => {
       const { options, answerIndex } = shuffleOptions(q, this.rng);
-      this.askedIds.add(q.id);
-      return {
-        id: q.id,
-        answerIndex,
-        public: {
-          index: i,
-          total: picked.length,
-          category: q.category,
-          categoryName: names.get(q.category) ?? q.category,
-          text: q.question,
-          options,
-          durationMs,
-        },
+      // Test oyunları "daha önce soruldu" hafızasını etkilemez
+      if (!this.testGame) this.askedIds.add(q.id);
+      const pub: QuestionPublic = {
+        index: i,
+        total: picked.length,
+        category: q.category,
+        categoryName: names.get(q.category) ?? q.category,
+        type: q.type,
+        difficulty: q.difficulty,
+        golden: golden && i === picked.length - 1,
+        text: q.question,
+        options,
+        durationMs: baseMs + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0),
+        ...(q.type === 'flag' && q.flag ? { flag: q.flag } : {}),
+        ...(q.type === 'emoji' && q.emoji ? { emoji: q.emoji } : {}),
       };
+      return { id: q.id, answerIndex, difficulty: q.difficulty, public: pub, ...(q.explanation ? { explanation: q.explanation } : {}) };
     });
     for (const p of this.players.values()) {
       p.score = 0;
@@ -272,6 +304,8 @@ export class Room {
   skip(): void {
     this.touch();
     switch (this.phase) {
+      case 'golden':
+        return this.beginCountdown();
       case 'countdown':
         return this.beginQuestion();
       case 'question':
@@ -313,7 +347,8 @@ export class Room {
     const now = this.clock.now();
     this.touch();
     if (!this.players.has(playerId)) throw new RoomError('invalid_token');
-    if (!Number.isInteger(choice) || (choice as number) < 0 || (choice as number) >= CHOICE_COUNT)
+    const optCount = this.questions[this.index]?.public.options.length ?? 0;
+    if (!Number.isInteger(choice) || (choice as number) < 0 || (choice as number) >= Math.max(optCount, 1))
       throw new RoomError('bad_request');
     if (!Number.isInteger(index)) throw new RoomError('bad_request');
     if (this.answers.has(playerId) && index === this.index) throw new RoomError('already_answered');
@@ -321,7 +356,7 @@ export class Room {
       throw new RoomError(index === this.index || (index as number) < this.index ? 'too_late' : 'wrong_phase');
     }
     const elapsed = now - this.questionStartedAt;
-    const durationMs = this.settings.durationSec * 1000;
+    const durationMs = this.questions[this.index]!.public.durationMs;
     if (elapsed > durationMs + this.timings.answerGraceMs) throw new RoomError('too_late');
     // Puan hesabında süre toplam süreyi aşamaz (tolerans penceresi yalnızca kabul içindir).
     this.answers.set(playerId, { choice: choice as number, elapsedMs: Math.min(elapsed, durationMs) });
@@ -333,12 +368,18 @@ export class Room {
     this.index++;
     if (this.index >= this.questions.length) return this.toPodium();
     this.answers.clear();
+    // Altın soru: önce kısa giriş ekranı, sonra her zamanki geri sayım
+    if (this.questions[this.index]!.public.golden) return this.setPhase('golden', this.timings.goldenIntroMs, () => this.beginCountdown());
+    this.beginCountdown();
+  }
+
+  private beginCountdown(): void {
     this.setPhase('countdown', this.timings.countdownMs, () => this.beginQuestion());
   }
 
   private beginQuestion(): void {
     this.answers.clear();
-    const durationMs = this.settings.durationSec * 1000;
+    const durationMs = this.questions[this.index]!.public.durationMs;
     this.questionStartedAt = this.clock.now();
     // Soru, süre + tolerans boyunca açık kalır; ekrandaki süre çubuğu durationMs'e göre biter.
     this.setPhase('question', durationMs, () => this.endQuestion(), durationMs + this.timings.answerGraceMs);
@@ -360,16 +401,38 @@ export class Room {
     const q = this.questions[this.index];
     if (!q) return;
     const durationMs = q.public.durationMs;
+    const golden = q.public.golden;
+    const multiplier = multiplierFor(q.difficulty, golden);
+    let correctCount = 0;
     for (const p of this.players.values()) {
       const a = this.answers.get(p.id);
       const correct = !!a && a.choice === q.answerIndex;
-      const points = a ? speedPoints(correct, a.elapsedMs, durationMs) : 0;
+      if (correct) correctCount++;
+      const points = a ? questionPoints(correct, a.elapsedMs, durationMs, q.difficulty, golden) : 0;
       p.streak = correct ? p.streak + 1 : 0;
       const bonus = correct ? streakBonus(p.streak) : 0;
       p.score += points + bonus;
-      p.last = { choice: a?.choice ?? null, correct, points, bonus, gained: points + bonus };
+      p.last = { choice: a?.choice ?? null, correct, points, bonus, gained: points + bonus, multiplier, golden };
     }
     this.recomputeRanks(true);
+    this.recordStats(q.id, correctCount);
+  }
+
+  /** İstatistik satırı. Test oyunları yazılmaz; yazma hatası oyunu asla durdurmaz. */
+  private recordStats(questionId: string, correct: number): void {
+    if (this.testGame) return;
+    try {
+      const times = [...this.answers.values()].map((a) => a.elapsedMs);
+      this.stats.record({
+        questionId,
+        shown: this.players.size,
+        correct,
+        avgMs: times.length ? Math.round(times.reduce((s, t) => s + t, 0) / times.length) : null,
+        ts: new Date().toISOString(),
+      });
+    } catch (e) {
+      console.warn('[quizmas] istatistik kaydı atlandı:', (e as Error).message);
+    }
   }
 
   private afterReveal(): void {
@@ -443,6 +506,8 @@ export class Room {
     switch (this.phase) {
       case 'lobby':
         return { ...base, phase: 'lobby', settings: this.settings, roster: this.roster() };
+      case 'golden':
+        return { ...base, phase: 'golden', index: this.index, total: this.questions.length, remainingMs: this.remaining() };
       case 'countdown':
         return {
           ...base,
@@ -450,7 +515,9 @@ export class Room {
           index: this.index,
           total: this.questions.length,
           categoryName: q?.public.categoryName ?? '',
+          golden: !!q?.public.golden,
           remainingMs: this.remaining(),
+          ...(q?.public.flag ? { preload: { flag: q.public.flag } } : {}),
         };
       case 'question':
         return {
@@ -461,7 +528,7 @@ export class Room {
           answered: this.answers.size,
         };
       case 'reveal': {
-        const counts = new Array<number>(CHOICE_COUNT).fill(0);
+        const counts = new Array<number>(q!.public.options.length).fill(0);
         for (const a of this.answers.values()) counts[a.choice]!++;
         return {
           ...base,
@@ -470,6 +537,7 @@ export class Room {
           total: this.questions.length,
           answerIndex: q!.answerIndex,
           counts,
+          ...(q!.explanation ? { explanation: q!.explanation } : {}),
           remainingMs: this.remaining(),
           ...(full ? { question: q!.public } : {}),
         };
