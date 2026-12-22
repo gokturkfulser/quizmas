@@ -18,7 +18,7 @@ const GRACE = 400;
 const server = createServer({
   config: { port: 0, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot() },
   serveClient: false,
-  timings: { countdownMs: 300, answerGraceMs: GRACE, revealMs: 300, leaderboardMs: 300 },
+  timings: { countdownMs: 300, answerGraceMs: GRACE, revealMs: 300, leaderboardMs: 300, goldenIntroMs: 300 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;

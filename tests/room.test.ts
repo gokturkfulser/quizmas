@@ -3,7 +3,7 @@ import type { GameTimings } from '../server/config.js';
 import { Room, RoomError } from '../server/game/room.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded } from './helpers.js';
 
-const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000 };
+const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 300 };
 const DUR = 20_000;
 
 function setup(n = 3) {
