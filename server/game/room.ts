@@ -262,6 +262,8 @@ export class Room {
   private removePlayer(playerId: string): void {
     const p = this.players.get(playerId);
     if (!p) return;
+    const removedRemote = this.remoteId === playerId;
+    if (removedRemote) this.remoteId = null;
     this.players.delete(playerId);
     this.tokens.delete(p.token);
     this.answers.delete(playerId);
@@ -271,6 +273,37 @@ export class Room {
       this.emitAnswered();
       this.maybeEndEarly();
     }
+    if (removedRemote) this.broadcast();
+  }
+
+  private remoteId: string | null = null;
+  private stepId = 0;
+
+  assignRemote(playerId: unknown): void {
+    if (playerId !== null && (typeof playerId !== 'string' || !this.players.has(playerId))) throw new RoomError('bad_request');
+    this.touch();
+    this.remoteId = playerId;
+    this.broadcast();
+  }
+
+  advance(stepId: unknown, playerId?: string): void {
+    this.checkRemote(playerId);
+    if (this.isCurrentStep(stepId)) this.skip();
+  }
+
+  overrideAt(stepId: unknown, accept: unknown, playerId?: string): void {
+    this.checkRemote(playerId);
+    if (playerId !== undefined && this.final?.finalists.includes(playerId)) throw new RoomError('unauthorized');
+    if (this.isCurrentStep(stepId)) this.finalOverride(accept);
+  }
+
+  private checkRemote(playerId?: string): void {
+    if (playerId !== undefined && this.remoteId !== playerId) throw new RoomError('unauthorized');
+  }
+
+  private isCurrentStep(stepId: unknown): boolean {
+    if (typeof stepId !== 'number' || !Number.isSafeInteger(stepId) || stepId < 0 || stepId > this.stepId) throw new RoomError('bad_request');
+    return stepId === this.stepId;
   }
 
   hasPlayer(id: string): boolean {
@@ -529,19 +562,20 @@ export class Room {
     this.index++;
     if (this.index >= this.questions.length) return this.plan.length ? this.nextRound() : this.toPodium();
     this.answers.clear();
-    // Altın soru: önce kısa giriş ekranı, sonra her zamanki geri sayım
-    if (this.questions[this.index]!.public.golden) return this.setPhase('golden', this.timings.goldenIntroMs, () => this.beginCountdown());
+    // Altın soru: önce kısa giriş ekranı (host "devam" ile geçilir), sonra her zamanki geri sayım
+    if (this.questions[this.index]!.public.golden) return this.setPhase('golden', 0, () => this.beginCountdown());
     this.beginCountdown();
   }
 
   private beginCountdown(): void {
-    this.setPhase('countdown', this.timings.countdownMs, () => this.beginReading());
+    this.setPhase('countdown', 0, () => this.beginReading());
   }
 
-  /** Okuma kilidi: soru şıksız görünür; readMs sonra şıklar açılır ve süre o an başlar. */
+  /** Okuma kilidi: soru şıksız görünür; host "devam" edince şıklar açılır ve süre o an başlar. */
   private beginReading(): void {
     this.answers.clear();
     const readMs = this.questions[this.index]!.readMs;
+    // readScale=0 (test/simülasyon): okuma fazı atlanır, doğrudan soruya geçilir
     if (readMs <= 0) return this.beginQuestion();
     this.setPhase('reading', readMs, () => this.beginQuestion());
   }
@@ -564,8 +598,7 @@ export class Room {
   private endQuestion(): void {
     if (this.phase !== 'question') return;
     this.scoreQuestion();
-    const isNumber = !!this.questions[this.index]?.number;
-    this.setPhase('reveal', isNumber ? (this.timings.numberRevealMs ?? this.timings.revealMs) : this.timings.revealMs, () => this.afterReveal());
+    this.setPhase('reveal', 0, () => this.afterReveal());
   }
 
   private scoreQuestion(): void {
@@ -644,12 +677,12 @@ export class Room {
   private afterReveal(): void {
     if (!this.plan.length) {
       if (this.index >= this.questions.length - 1) return this.toPodium();
-      return this.setPhase('leaderboard', this.timings.leaderboardMs, () => this.nextQuestion());
+      return this.setPhase('leaderboard', 0, () => this.nextQuestion());
     }
-    if (!this.isLastInRound()) return this.setPhase('leaderboard', this.timings.leaderboardMs, () => this.nextQuestion());
+    if (!this.isLastInRound()) return this.setPhase('leaderboard', 0, () => this.nextQuestion());
     // Turun sonu: genel sıralama, ardından sıradaki tur (son turdan sonra podyum)
     if (this.roundIdx >= this.plan.length - 1) return this.toPodium();
-    this.setPhase('leaderboard', this.timings.leaderboardMs, () => this.nextRound());
+    this.setPhase('leaderboard', 0, () => this.nextRound());
   }
 
   private isLastInRound(): boolean {
@@ -663,7 +696,7 @@ export class Room {
     const r = this.plan[this.roundIdx];
     if (!r) return this.toPodium();
     if (r.setting.kind === 'final' && !this.setupFinal()) return this.toPodium();
-    this.setPhase('round', this.timings.roundIntroMs ?? 6000, () => (r.setting.kind === 'final' ? this.beginFinalBoard() : this.nextQuestion()));
+    this.setPhase('round', 0, () => (r.setting.kind === 'final' ? this.beginFinalBoard() : this.nextQuestion()));
   }
 
   // ---------------------------------------------------------------- final
@@ -771,7 +804,7 @@ export class Room {
   }
 
   private judge(): void {
-    this.setPhase('final-judge', this.timings.finalJudgeMs ?? 6000, () => this.resolveAttempt());
+    this.setPhase('final-judge', 0, () => this.resolveAttempt());
   }
 
   private resolveAttempt(): void {
@@ -801,7 +834,7 @@ export class Room {
   }
 
   private finalReveal(): void {
-    this.setPhase('final-reveal', this.timings.finalRevealMs ?? 5500, () => {
+    this.setPhase('final-reveal', 0, () => {
       this.final!.turn++;
       this.beginFinalBoard();
     });
@@ -812,7 +845,7 @@ export class Room {
     const [a, b] = f.finalists.map((id) => this.players.get(id)?.score ?? -1);
     f.tie = a === b && a! >= 0;
     this.finalTie = f.tie;
-    if (f.tie) return this.setPhase('final-tie', this.timings.finalTieMs ?? 7000, () => this.toPodium());
+    if (f.tie) return this.setPhase('final-tie', 0, () => this.toPodium());
     this.toPodium();
   }
 
@@ -820,14 +853,19 @@ export class Room {
     this.setPhase('podium', 0);
   }
 
-  private setPhase(phase: Phase, visibleMs: number, then?: () => void, timerMs = visibleMs): void {
+  /**
+   * Faz değişimi. `then` yalnızca elle ilerlemede (skip) çağrılan devamdır;
+   * yalnızca `timerMs` verilirse ek otomatik ilerleme zamanlayıcısı kurulur (soru fazı).
+   */
+  private setPhase(phase: Phase, visibleMs: number, then?: () => void, timerMs?: number): void {
     if (this.disposed) return;
     if (this.timer) this.clock.clearTimeout(this.timer);
     this.timer = null;
     this.then = then ?? null;
     this.phase = phase;
+    this.stepId++;
     this.phaseEndsAt = this.clock.now() + visibleMs;
-    if (then) {
+    if (then && timerMs !== undefined) {
       this.timer = this.clock.setTimeout(() => {
         this.timer = null;
         this.then = null;
@@ -927,7 +965,8 @@ export class Room {
    * Soru fazında answerIndex ASLA eklenmez; doğru cevap yalnızca reveal'de gider.
    */
   view(full = false): RoomView {
-    const base = { code: this.code, players: this.players.size };
+    const owner = this.remoteId && this.players.get(this.remoteId);
+    const base = { code: this.code, players: this.players.size, stepId: this.stepId, remote: owner ? { id: owner.id, nickname: owner.nickname } : null };
     const q = this.questions[this.index];
     const round = q?.public.round ? { round: q.public.round } : {};
     switch (this.phase) {

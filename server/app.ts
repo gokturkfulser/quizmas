@@ -347,10 +347,21 @@ export function createServer(opts: ServerOptions): QuizServer {
       guard(ack, () => ({ ok: true, settings: hostRoom(socket).updateSettings(p ?? {}) })),
     );
     socket.on('host:start', (ack) => guard(ack, () => (hostRoom(socket).start(), { ok: true })));
-    socket.on('host:next', (ack) => guard(ack, () => (hostRoom(socket).skip(), { ok: true })));
+    socket.on('host:next', (p, ack) => guard(ack, () => (hostRoom(socket).advance(p?.stepId), { ok: true })));
+    socket.on('host:remote', (p, ack) => guard(ack, () => (hostRoom(socket).assignRemote(p?.playerId), { ok: true })));
+    socket.on('player:remote-next', (p, ack) => guard(ack, () => {
+      const { room, playerId } = playerRoom(socket);
+      room.advance(p?.stepId, playerId);
+      return { ok: true };
+    }));
+    socket.on('player:remote-override', (p, ack) => guard(ack, () => {
+      const { room, playerId } = playerRoom(socket);
+      room.overrideAt(p?.stepId, p?.accept, playerId);
+      return { ok: true };
+    }));
     socket.on('host:end', (ack) => guard(ack, () => (hostRoom(socket).end(), { ok: true })));
     socket.on('host:final-pick', (p, ack) => guard(ack, () => (hostRoom(socket).finalPick('host', p?.category), { ok: true })));
-    socket.on('host:final-override', (p, ack) => guard(ack, () => (hostRoom(socket).finalOverride(p?.accept), { ok: true })));
+    socket.on('host:final-override', (p, ack) => guard(ack, () => (hostRoom(socket).overrideAt(p?.stepId, p?.accept), { ok: true })));
     // restart=true: aynı ayarlarla hemen yeni oyun · false: lobiye dön (kategori/ayar değiştirilebilir)
     socket.on('host:again', (p, ack) =>
       guard(ack, () => {

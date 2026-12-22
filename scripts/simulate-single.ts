@@ -22,7 +22,7 @@ const server = createServer({
   config: { port: 0, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot(), testMode: true, statsFile: null },
   stats: { record: (e: StatEntry) => statRows.push(e) },
   serveClient: false,
-  timings: { countdownMs: 300, answerGraceMs: GRACE, revealMs: 300, leaderboardMs: 300, goldenIntroMs: 300, readScale: 0.25 },
+  timings: { answerGraceMs: GRACE, readScale: 0.25 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -91,16 +91,7 @@ function wire(bot: Bot) {
       if (JSON.stringify(v).includes('answerIndex')) bot.sawAnswerEarly = true;
     }
     // Okuma kilidi: şık metni gelmemeli; kilitteyken basmaya çalışan "hızlı" bot reddedilmeli
-    if (v.phase === 'reading') {
-      if (v.question.options.some((o: string) => o !== '')) bot.sawAnswerEarly = true;
-      if (bot.style === 'hızlı' && !lockTried.has(v.question.index)) {
-        lockTried.add(v.question.index);
-        void emit(bot.s, 'player:answer', { index: v.question.index, choice: 0 }).then((r: any) => {
-          if (!r.ok && r.error === 'question_locked') lockRejected++;
-          else problems.push(`kilit sırasında cevap kabul edildi (soru ${v.question.index + 1})`);
-        });
-      }
-    }
+    if (v.phase === 'reading' && v.question.options.some((o: string) => o !== '')) bot.sawAnswerEarly = true;
     if (v.phase === 'question' && v.me.answered === null && !bot.answers.has(v.question.index)) void play(bot, v);
     if (v.phase === 'reveal') bot.reveals.set(v.index, v);
   });
@@ -147,40 +138,54 @@ check(!dup.ok && dup.error === 'nickname_taken', 'aynı isim reddedilmedi');
 // Kopan bot: 4. sorunun başında bağlantıyı keser, reveal'den sonra token ile döner.
 const kopan = bots.find((b) => b.style === 'kopan')!;
 let kopanBefore: { score: number; streak: number } | null = null;
-host.on('state', async (v: any) => {
-  if (v.phase === 'question' && v.question.index === 4 && !kopanBefore) {
-    const me = room().playerView(kopan.id).me;
-    kopanBefore = { score: me.score, streak: me.streak };
-    kopan.s.disconnect();
-  }
-  if (v.phase === 'leaderboard' && v.index === 4 && kopan.s.disconnected) {
-    kopan.s = await sock();
-    wire(kopan);
-    const back = await emit(kopan.s, 'player:resume', { code, token: kopan.token });
-    check(back.ok && back.playerId === kopan.id, 'kopan bot aynı oyuncu olarak dönemedi');
-    check(back.state.me.score === kopanBefore!.score, `kopan bot puanı değişti: ${kopanBefore!.score} → ${back.state.me.score}`);
-    // Cevapsız geçen soru seriyi sıfırlar (kural), puan korunur.
-    check(back.state.me.streak === 0, 'kopan botun serisi cevapsız soruda sıfırlanmalıydı');
-    console.log(`↺ ${kopan.name} geri döndü · puan ${back.state.me.score} korundu`);
-  }
-});
-
-// Host yenileme: 6. soruda host bağlantısını bırakıp yenisiyle izlemeye devam eder.
-const finished = new Promise<any>((resolve) => {
-  const attach = (h: C) =>
-    h.on('state', async (v: any) => {
-      if (v.phase === 'question' && v.question.index === 6 && h === hostRef.current) {
-        h.disconnect();
-        const h2 = await sock(cookie);
-        hostRef.current = h2;
-        const w = await emit(h2, 'host:watch', { code });
-        check(w.ok && w.state.phase === 'question' && w.state.question.index === 6, 'host yenilemesi sonrası state korunmadı');
-        console.log('↺ host yeniledi, oyun devam ediyor');
-        attach(h2);
-      }
-      if (v.phase === 'podium') resolve(v);
-    });
-  const hostRef = { current: host };
+const next = async (h: C, v: { phase: string; stepId: number }) => {
+  const r = await emit(h, 'host:next', { stepId: v.stepId });
+  if (!r.ok) throw new Error(`host:next (${v.phase}): ${r.message}`);
+};
+const finished = new Promise<any>((resolve, reject) => {
+  const attach = (h: C) => h.on('state', (v: any) => {
+    void drive(h, v).catch(reject);
+  });
+  const drive = async (h: C, v: any) => {
+    if (v.phase === 'question' && v.question.index === 4 && !kopanBefore) {
+      const me = room().playerView(kopan.id).me;
+      kopanBefore = { score: me.score, streak: me.streak };
+      kopan.s.disconnect();
+    }
+    if (v.phase === 'question' && v.question.index === 6 && h === host) {
+      h.disconnect();
+      const h2 = await sock(cookie);
+      attach(h2);
+      const w = await emit(h2, 'host:watch', { code });
+      check(w.ok && w.state.phase === 'question' && w.state.question.index === 6, 'host yenilemesi sonrası state korunmadı');
+      console.log('↺ host yeniledi, oyun devam ediyor');
+    }
+    if (v.phase === 'reading') {
+      const idx = v.question.index;
+      const fast = bots.find((b) => b.style === 'hızlı')!;
+      lockTried.add(idx);
+      const r = await emit(fast.s, 'player:answer', { index: idx, choice: 0 });
+      if (!r.ok && r.error === 'question_locked') lockRejected++;
+      else problems.push(`kilit sırasında cevap kabul edildi (soru ${idx + 1})`);
+      await next(h, v);
+    }
+    if (v.phase === 'leaderboard' && v.index === 4 && kopan.s.disconnected) {
+      kopan.s = await sock();
+      wire(kopan);
+      const back = await emit(kopan.s, 'player:resume', { code, token: kopan.token });
+      if (!back.ok) throw new Error(`player:resume: ${back.message}`);
+      check(back.playerId === kopan.id, 'kopan bot aynı oyuncu olarak dönemedi');
+      check(back.state.me.score === kopanBefore!.score, `kopan bot puanı değişti: ${kopanBefore!.score} → ${back.state.me.score}`);
+      check(back.state.me.streak === 0, 'kopan botun serisi cevapsız soruda sıfırlanmalıydı');
+      console.log(`↺ ${kopan.name} geri döndü · puan ${back.state.me.score} korundu`);
+    }
+    if (v.phase === 'reveal' && v.index === 3) {
+      // Tolerans dışı deneme, bu sorunun reveal'i sırasında sunucuya ulaşsın.
+      await sleep(500);
+    }
+    if (['golden', 'countdown', 'reveal', 'leaderboard'].includes(v.phase)) await next(h, v);
+    if (v.phase === 'podium') resolve(v);
+  };
   attach(host);
 });
 

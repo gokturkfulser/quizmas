@@ -16,15 +16,18 @@ import { DifficultyBadge, EmojiLine, Flag, GoldenIntro, visualIndex } from '../c
 import { Keypad, LyricQuote, QuestionImage, RoundIntro, formatNumber, roundLabel, withUnit } from '../components/RoundBits';
 import { AttemptLadder, FinalBoard, FinalScores, HintBoxes, TieScreen, Tries, TypedReveal, finalName } from '../components/FinalBits';
 import { LAST_NICK_KEY, store } from '../lib/storage';
+import { PhoneRemoteBar } from '../components/RemoteBits';
 import { useSecondsLeft } from '../lib/time';
 import { useWakeLock } from '../lib/wakeLock';
 import { usePlayer, type PlayerState } from './usePlayer';
 
 export default function Play() {
-  const { s, join, answer, guess, finalPick, finalAnswer, leave, reset } = usePlayer();
+  const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset } = usePlayer();
   // Final ekranında oyun bitmiştir; kopma bandı gösterilmez, arka planda sessizce yeniden bağlanır
   const showBanner = s.status === 'in' && !s.connected && s.view?.phase !== 'podium';
   useWakeLock(s.status === 'in');
+  // Kumanda sahibi: sabit kumanda çubuğu görünür, içerik altta çubuk kadar boşluk bırakır
+  const remoteBar = !!s.view && s.view.remote?.id === s.view.me.id;
 
   let body;
   if (s.status === 'boot') body = <Spinner label="Bağlanıyor…" />;
@@ -49,9 +52,16 @@ export default function Play() {
     );
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
+    <main
+      className={`mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] ${
+        remoteBar ? 'pb-[calc(max(env(safe-area-inset-bottom),1rem)+4.75rem)]' : 'pb-[max(env(safe-area-inset-bottom),1rem)]'
+      }`}
+    >
       <ConnectionBanner show={showBanner} />
       {body}
+      {s.view && remoteBar && (
+        <PhoneRemoteBar view={s.view} connected={s.connected} onNext={(stepId) => void remoteNext(stepId)} onOverride={(accept, stepId) => void remoteOverride(accept, stepId)} />
+      )}
     </main>
   );
 }
@@ -176,7 +186,7 @@ function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerVie
         </div>
       );
     case 'countdown':
-      return <Countdown view={view} deadline={s.deadline} />;
+      return <Countdown view={view} />;
     case 'reading':
       return view.question.type === 'number' ? <NumberScreen s={s} onGuess={actions.onGuess} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'question':
@@ -241,6 +251,11 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
             <li key={p.id} className={`anim-pop flex items-center gap-2 rounded-full bg-white/6 py-1 pr-3 pl-1 text-sm font-semibold ${p.connected ? '' : 'opacity-40'}`}>
               <Avatar name={p.nickname} className="size-7 text-xs" />
               {p.nickname}
+              {view.remote?.id === p.id && (
+                <span className="text-xs" title="Kumanda sahibi" aria-label="Kumanda sahibi">
+                  🎮
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -252,8 +267,8 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
   );
 }
 
-function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'countdown' }>; deadline: number | null }) {
-  const left = Math.max(1, useSecondsLeft(deadline));
+/** Geri sayım ekranı: otomatik zamanlayıcı yok; host/kumanda "Devam" deyince okuma ya da soru gelir. */
+function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }> }) {
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
@@ -263,12 +278,10 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
         </p>
         <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
         {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
-        <div className="relative mt-10 grid size-48 place-items-center">
+        <div className="relative mt-10 grid size-44 place-items-center">
           <div className="absolute inset-0 rounded-full border border-gold-300/30" />
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
-          <span key={left} className="anim-count font-display text-[7rem] leading-none font-black gold-text">
-            {left}
-          </span>
+          <Snowflake className="anim-spin relative size-20 text-gold-300 [animation-duration:14s]" />
         </div>
         <p className="mt-10 text-ink-300">Hazır ol…</p>
       </div>

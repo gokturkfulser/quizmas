@@ -3,45 +3,23 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * Oyun zamanlamaları. Yalnızca soru fazı zamanlıdır (süre + tolerans sonunda otomatik reveal);
+ * geri sayım, okuma, reveal, sıralama, tur girişi, final karar/reveal/beraberlik ve podyum
+ * yalnızca host "devam" (skip) ile ilerler — bu fazlar için otomatik ilerleme süresi yoktur.
+ */
 export interface GameTimings {
-  /** Soru öncesi 3-2-1 geri sayım. */
-  countdownMs: number;
   /** Süre bittikten sonra ağ gecikmesi için cevap kabul toleransı (puan yine toplam süreyle sınırlı). */
   answerGraceMs: number;
-  /** Doğru cevabın gösterildiği süre. */
-  revealMs: number;
-  /** Mini leaderboard süresi; ardından sonraki soruya otomatik geçilir (host beklemeden geçebilir). */
-  leaderboardMs: number;
-  /** Altın soru giriş ekranı. */
-  goldenIntroMs: number;
   /**
-   * Okuma kilidi ölçeği: 1 = gerçek formül (varsayılan), 0 = kilit yok.
+   * Okuma kilidi ölçeği: 1 = gerçek formül (varsayılan), 0 = kilit yok (okuma fazı atlanır).
    * Yalnızca testler/simülasyon için küçültülür; prod'da her zaman 1.
    */
   readScale?: number;
-  /** Tur giriş ekranı (tur adı, kural, soru sayısı). */
-  roundIntroMs?: number;
-  /** Sayı tahmini reveal'i (sayı doğrusu animasyonu daha uzun sürer). */
-  numberRevealMs?: number;
-  /** Final: yazılan cevabın harf harf açıldığı ve kararın göründüğü süre (host override edebilir). */
-  finalJudgeMs?: number;
-  /** Final: doğru cevabın gösterildiği süre, ardından tahta. */
-  finalRevealMs?: number;
-  /** Final berabere ekranı, ardından podyum. */
-  finalTieMs?: number;
 }
 
 export const GAME_TIMINGS: GameTimings = {
-  countdownMs: 3000,
   answerGraceMs: 400,
-  revealMs: 4500,
-  leaderboardMs: 9000,
-  goldenIntroMs: 3200,
-  roundIntroMs: 6000,
-  numberRevealMs: 8000,
-  finalJudgeMs: 6000,
-  finalRevealMs: 5500,
-  finalTieMs: 7000,
 };
 
 // ------------------------------------------------------------------ puanlama ayarları (kolay değişsin)

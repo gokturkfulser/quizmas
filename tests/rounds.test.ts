@@ -16,17 +16,8 @@ import { checkQuestionBank } from '../scripts/validate-questions.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeRoundsBank, seeded, type RoundsBankSpec } from './helpers.js';
 
 const T: GameTimings = {
-  countdownMs: 3000,
   answerGraceMs: 400,
-  revealMs: 4500,
-  leaderboardMs: 5000,
-  goldenIntroMs: 3200,
   readScale: 0,
-  roundIntroMs: 6000,
-  numberRevealMs: 8000,
-  finalJudgeMs: 6000,
-  finalRevealMs: 5000,
-  finalTieMs: 7000,
 };
 
 const R = (kind: RoundSetting['kind'], count: number, categories: string[] = [], golden = false): RoundSetting => ({ kind, count, categories, preset: 'balanced', golden });
@@ -109,8 +100,11 @@ describe('tur yapısı', () => {
     const v = ctx.sink.lastState('host');
     expect(v.round).toMatchObject({ no: 1, of: 4, kind: 'classic', name: 'Klasik', count: 5 });
     expect(v.round.rule).toBeTruthy();
-    // giriş ekranı zamanlayıcıyla da biter
-    ctx.clock.advance(T.roundIntroMs!);
+    // giriş ekranı elle biter; uzun beklemede kendiliğinden geçmez
+    ctx.clock.advance(3_600_000);
+    expect(ctx.room.phase).toBe('round');
+    expect(ctx.clock.pending).toBe(0);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('countdown');
     expect(ctx.sink.lastState('host').round).toMatchObject({ no: 1, qNo: 1, qOf: 5 });
 
@@ -203,7 +197,10 @@ describe('tur yapısı', () => {
       for (const id of ids.filter((id) => !finalists.includes(id))) expect(ctx.sink.lastState(`p:${id}`).me.score).toBe(afterNumber![id]);
       ctx.room.skip();
     }
+    // Podyumdan önceki faz: son turun final-reveal'i; eşitlikte arada final-tie
+    const beforePodium = ctx.room.phase === 'final-tie' ? 'final-tie' : 'final-reveal';
     if (ctx.room.phase === 'final-tie') ctx.room.skip();
+    expect(['final-reveal', 'final-tie']).toContain(beforePodium);
     expect(ctx.room.phase).toBe('podium');
     const pod = ctx.sink.lastState('host').ranking;
     for (const id of ids) {
@@ -226,11 +223,12 @@ describe('tur yapısı', () => {
     expect(lb.finalists).toEqual(lb.top.slice(0, 2).map((r: any) => r.id));
   });
 
-  it('son tur normal turdaysa son sorudan sonra doğrudan podyum', () => {
+  it('son tur normal turdaysa son sorudan sonra doğrudan podyum (podyumdan önceki faz reveal)', () => {
     const ctx = setup({ rounds: [R('number', 3), R('classic', 5, ['k1'], true)] });
     ctx.room.start();
-    playToFinal(ctx);
+    const phases = playToFinal(ctx);
     expect(ctx.room.phase).toBe('podium');
+    expect(phases.at(-1)).toBe('reveal');
     expect(I(ctx).questions.at(-1).public.golden).toBe(true);
   });
 
@@ -369,14 +367,21 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     expectError(() => ctx.room.guess(id, q.public.index, 13), 'already_answered');
   });
 
-  it('okuma kilidinde tahmin reddedilir (question_locked)', () => {
+  it('okuma kilidinde tahmin reddedilir (question_locked); kilit uzun beklemede kendiliğinden açılmaz', () => {
     const ctx = setup({ rounds: [R('number', 3)] });
     I(ctx).timings = { ...T, readScale: 1 };
     ctx.room.start();
     ctx.room.skip(); // giriş
+    expect(ctx.room.phase).toBe('countdown');
     ctx.room.skip(); // geri sayım
     expect(ctx.room.phase).toBe('reading');
-    expectError(() => ctx.room.guess(ctx.players[0]!.id, live(ctx).public.index, 5), 'question_locked');
+    expect(ctx.clock.pending).toBe(0);
+    const q = live(ctx);
+    ctx.clock.advance(q.readMs + 3_600_000); // okuma süresi + uzun bekleme: yine reading
+    expect(ctx.room.phase).toBe('reading');
+    expectError(() => ctx.room.guess(ctx.players[0]!.id, q.public.index, 5), 'question_locked');
+    ctx.room.skip(); // host kilidi açar
+    expect(ctx.room.phase).toBe('question');
   });
 });
 
@@ -494,7 +499,7 @@ describe('final', () => {
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 800, answer: answerOf(ctx) });
     expect(I(ctx).players.get(L.id).score).toBe(before + 800);
     expect(order).toEqual([L.id, S.id, L.id]);
-    ctx.clock.advance(T.finalRevealMs!);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('final-board');
     expect(fv(ctx).picker).toBe(S.id);
   });
@@ -506,7 +511,8 @@ describe('final', () => {
     for (let a = 0; a < 4; a++) {
       by.push(fv(ctx).attempter);
       ctx.room.finalAnswer(fv(ctx).attempter, 'bilmiyorum');
-      ctx.clock.advance(T.finalJudgeMs!);
+      expect(ctx.room.phase).toBe('final-judge');
+      ctx.room.skip();
     }
     expect(by).toEqual([L.id, S.id, L.id, S.id]);
     expect(ctx.room.phase).toBe('final-reveal');
@@ -522,25 +528,25 @@ describe('final', () => {
     expect(fv(ctx)).toMatchObject({ verdict: false, overridden: false });
     ctx.room.finalOverride(true);
     expect(fv(ctx)).toMatchObject({ verdict: true, overridden: true, typed: 'Galata Kulsi' });
-    ctx.clock.advance(T.finalJudgeMs!);
+    ctx.room.skip();
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 1000 });
-    ctx.clock.advance(T.finalRevealMs!);
+    ctx.room.skip();
     // 2. tur: S seçer; doğru yazar ama host reddeder → sıra L'ye geçer
     ctx.room.finalPick(S.id, 'f1');
     ctx.room.finalAnswer(S.id, answerOf(ctx));
     expect(fv(ctx).verdict).toBe(true);
     ctx.room.finalOverride(false);
-    ctx.clock.advance(T.finalJudgeMs!);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('final-say');
     expect(fv(ctx).attempter).toBe(L.id);
     // yazmadan, söylediği cevabı host kabul eder (telefon kapalı vb.)
     ctx.room.finalOverride(true);
     expect(ctx.room.phase).toBe('final-judge');
     expect(fv(ctx).typed).toBeUndefined();
-    ctx.clock.advance(T.finalJudgeMs!);
+    ctx.room.skip();
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 900 });
     expectError(() => ctx.room.finalOverride('evet' as any), 'bad_request');
-    ctx.clock.advance(T.finalRevealMs!);
+    ctx.room.skip();
     expectError(() => ctx.room.finalOverride(true), 'wrong_phase');
   });
 
@@ -553,7 +559,7 @@ describe('final', () => {
     ctx.room.finalOverride(false);
     expect(fv(ctx)).toMatchObject({ verdict: false, overridden: true });
     expect(fv(ctx).typed).toBeUndefined();
-    ctx.clock.advance(T.finalJudgeMs!);
+    ctx.room.skip();
     expect(fv(ctx).attempter).toBe(S.id);
     expect(fv(ctx).tries).toEqual([{ by: L.id, typed: null, correct: false }]);
     // rakip telefondan yazar: typed gelir, tek dokunuşla override edilebilir
@@ -573,7 +579,10 @@ describe('final', () => {
     }
     expect(ctx.room.phase).toBe('final-tie');
     expect(fv(ctx).tie).toBe(true);
-    ctx.clock.advance(T.finalTieMs!);
+    ctx.clock.advance(3_600_000);
+    expect(ctx.room.phase).toBe('final-tie'); // beraberlik ekranı da elle geçer
+    expect(ctx.clock.pending).toBe(0);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('podium');
     const v = ctx.sink.lastState('host');
     expect(v.finalTie).toBe(true);
@@ -584,13 +593,14 @@ describe('final', () => {
     expect(v.ranking[2].rank).toBe(3);
   });
 
-  it('eşitlik yoksa final doğrudan podyuma gider', () => {
+  it('eşitlik yoksa final doğrudan podyuma gider (podyumdan önceki faz final-reveal)', () => {
     const { ctx, L } = toFinal();
     for (let t = 0; t < 4; t++) {
       ctx.room.finalPick(fv(ctx).picker, fv(ctx).board.find((c: any) => !c.taken).id);
       ctx.room.finalAnswer(fv(ctx).attempter, answerOf(ctx));
-      ctx.room.skip();
-      ctx.room.skip();
+      ctx.room.skip(); // final-judge → final-reveal
+      expect(ctx.room.phase).toBe('final-reveal');
+      ctx.room.skip(); // final-reveal → sonraki tahta; son turda podyum
     }
     expect(ctx.room.phase).toBe('podium');
     expect(ctx.sink.lastState('host').ranking[0].id).toBe(L.id);

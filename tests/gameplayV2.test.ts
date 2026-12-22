@@ -12,7 +12,8 @@ import { multiplierFor, questionPoints, speedPoints, streakBonus } from '../serv
 import { JsonlStats, type StatEntry, type StatsSink } from '../server/game/stats.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded, type CatSpec } from './helpers.js';
 
-const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 3200 };
+// Zamanlı tek faz soru; diğer fazlar host "devam" (skip) ile ilerler. readScale yok → gerçek okuma kilidi.
+const T: GameTimings = { answerGraceMs: 400 };
 
 class MemStats implements StatsSink {
   rows: StatEntry[] = [];
@@ -205,12 +206,20 @@ describe('altın soru', () => {
     }
     expect(ctx.room.phase).toBe('golden');
     expect(ctx.sink.lastState('host')).toMatchObject({ phase: 'golden', index: 9, total: 10 });
-    ctx.clock.advance(T.goldenIntroMs);
+    // Altın giriş ekranı, geri sayım ve okuma kilidi elle ilerler
+    ctx.clock.advance(60_000);
+    expect(ctx.room.phase).toBe('golden');
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('countdown');
     expect(ctx.sink.lastState('host').golden).toBe(true);
-    ctx.clock.advance(T.countdownMs);
+    ctx.clock.advance(60_000);
+    expect(ctx.room.phase).toBe('countdown');
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('reading');
-    ctx.clock.advance(live(ctx).readMs);
+    ctx.clock.advance(60_000);
+    expect(ctx.room.phase).toBe('reading');
+    ctx.room.skip();
+    expect(ctx.room.phase).toBe('question');
     answerAll(ctx, 0);
     const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
     expect(last.golden).toBe(true);

@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { io as connect, type Socket } from 'socket.io-client';
 import { createServer } from '../server/app.js';
-import { GAME_TIMINGS, findRoot } from '../server/config.js';
+import { findRoot } from '../server/config.js';
 import { nullStats } from '../server/game/stats.js';
 
 const root = findRoot();
@@ -21,8 +21,7 @@ const PORT = Number(process.env.PORT ?? 3100);
 const server = createServer({
   config: { port: PORT, hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root, testMode: true, statsFile: null },
   stats: nullStats,
-  // Geçişleri script yapar: reveal/sıralama/final kararları çekim için bekler (gerçek zamanlamalar ekranda görünmez)
-  timings: { ...GAME_TIMINGS, revealMs: 120_000, leaderboardMs: 120_000, numberRevealMs: 120_000, roundIntroMs: 120_000, finalJudgeMs: 120_000, finalRevealMs: 120_000, finalTieMs: 120_000 },
+  // Soru dışındaki ekranlar çekim boyunca bir sonraki komutu bekler.
 });
 await new Promise<void>((r) => server.http.listen(PORT, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -57,8 +56,13 @@ const cookie = (await desk.cookies()).map((c) => `${c.name}=${c.value}`).join(';
 const ctl: Socket = connect(url, { transports: ['websocket'], forceNew: true, extraHeaders: { cookie } });
 await new Promise<void>((r) => ctl.on('connect', () => r()));
 const emit = (s: Socket, ev: string, ...args: unknown[]) => new Promise<any>((r) => (s.emit as any)(ev, ...args, r));
-await emit(ctl, 'host:watch', { code });
-const next = () => emit(ctl, 'host:next');
+const watched = await emit(ctl, 'host:watch', { code });
+if (!watched.ok) throw new Error(watched.message);
+const next = async () => {
+  const v = room().view();
+  const ack = await emit(ctl, 'host:next', { stepId: v.stepId });
+  if (!ack.ok) throw new Error(`host:next (${v.phase}): ${ack.message}`);
+};
 const waitPhase = async (phase: string | string[], timeout = 20000) => {
   const want = Array.isArray(phase) ? phase : [phase];
   const t0 = Date.now();
@@ -128,11 +132,30 @@ await shot(host, '01-host-lobi-tur-kurulumu', 900);
 await host.click('[role=button][aria-pressed]:has-text("Eğlenceli")');
 await shot(host, '02-host-lobi-eglenceli-tur', 700);
 
+// Noel Baba'ya lobi oyuncu çipinden kumandayı ver; iki cihazda da sahiplik görünmeli.
+const remoteBar = phone.locator('[data-remote-bar]');
+const ownerBadge = host.locator('[data-remote-owner]');
+const chip = host.locator('li').filter({ has: host.getByText('Noel Baba', { exact: true }) });
+await chip.getByRole('button', { name: 'Kumandayı ver', exact: true }).click();
+await ownerBadge.waitFor({ state: 'visible' });
+if (!(await ownerBadge.innerText()).includes('Noel Baba')) throw new Error('host yanlış kumanda sahibini gösteriyor');
+if (room().view().remote?.nickname !== 'Noel Baba') throw new Error('kumanda sunucuda verilmedi');
+await remoteBar.waitFor({ state: 'visible' });
+await spectator.locator('[data-remote-bar]').waitFor({ state: 'hidden' });
+await shot(host, '32-host-lobi-kumanda-verildi', 500);
+
 // ---- başlat → tur girişi
 await host.click('button:has-text("Başlat")');
 await waitPhase('round');
+if (room().questions.some((q: any) => !q.id.startsWith('test-'))) throw new Error('test dışı soru seçildi');
 await shot(host, '03-host-tur-girisi', 1600);
 await shot(phone, '04-telefon-tur-girisi', 0);
+await host.locator('body').click({ position: { x: 3, y: 3 } });
+await host.keyboard.press('ArrowRight');
+await waitPhase('countdown');
+await host.getByText('Hazır ol · Devam ile soruyu aç', { exact: true }).waitFor();
+await host.keyboard.press('Space');
+await waitPhase('reading');
 
 const tapChoice = async (p: Page, choice: number) => {
   await p.locator('button[aria-label*=": "]').nth(choice).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
@@ -194,6 +217,20 @@ for (let guard = 0; guard < 600; guard++) {
   if (ph === 'question') {
     const q = room().questions[room().index];
     const type = q.public.type;
+    if (q.public.index === 0) {
+      const finish = remoteBar.getByRole('button', { name: 'Süreyi bitir' });
+      await finish.waitFor();
+      await shot(phone, '33-telefon-kumanda-soru', 350);
+      await tapChoice(phone, q.answerIndex);
+      await ecePlays(q);
+      await finish.click();
+      await waitPhase('reveal');
+      await shot(phone, '34-telefon-kumanda-reveal', 850);
+      await shot(host, '35-host-kumanda-rozeti', 0);
+      await remoteBar.getByRole('button', { name: /Devam/ }).click();
+      await waitPhase('leaderboard');
+      continue;
+    }
     if (type === 'image' && want.has('image')) {
       await phone.waitForSelector('button:not([disabled])[aria-label*=": "]');
       await shot(host, '05-host-fotograf-sorusu', 1200);

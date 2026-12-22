@@ -279,6 +279,8 @@ export interface Me {
 }
 
 interface Base {
+  stepId: number;
+  remote: { id: string; nickname: string } | null;
   code: string;
   players: number;
 }
@@ -391,12 +393,15 @@ export interface ClientToServerEvents {
   'player:final-answer': (p: { text: string }, ack: (r: Ack) => void) => void;
   'host:final-pick': (p: { category: string }, ack: (r: Ack) => void) => void;
   /** Final: host kararı (kabul/ret). final-say'de (yazılmadan) ve final-judge'da geçerli. */
-  'host:final-override': (p: { accept: boolean }, ack: (r: Ack) => void) => void;
+  'host:final-override': (p: { accept: boolean; stepId: number }, ack: (r: Ack) => void) => void;
+  'host:remote': (p: { playerId: string | null }, ack: (r: Ack) => void) => void;
+  'player:remote-next': (p: { stepId: number }, ack: (r: Ack) => void) => void;
+  'player:remote-override': (p: { accept: boolean; stepId: number }, ack: (r: Ack) => void) => void;
   'host:create': (ack: (r: Ack<{ code: string; state: HostView }>) => void) => void;
   'host:watch': (p: { code: string }, ack: (r: Ack<{ code: string; state: HostView }>) => void) => void;
   'host:settings': (p: Partial<Settings>, ack: (r: Ack<{ settings: Settings }>) => void) => void;
   'host:start': (ack: (r: Ack) => void) => void;
-  'host:next': (ack: (r: Ack) => void) => void;
+  'host:next': (p: { stepId: number }, ack: (r: Ack) => void) => void;
   'host:end': (ack: (r: Ack) => void) => void;
   'host:again': (p: { restart?: boolean }, ack: (r: Ack) => void) => void;
   'host:kick': (p: { playerId: string }, ack: (r: Ack) => void) => void;

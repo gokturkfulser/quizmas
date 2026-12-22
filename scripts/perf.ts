@@ -4,12 +4,11 @@ import type { AddressInfo } from 'node:net';
 import { chromium, type Page } from 'playwright';
 import { io as connect } from 'socket.io-client';
 import { createServer } from '../server/app.js';
-import { GAME_TIMINGS, findRoot } from '../server/config.js';
+import { findRoot } from '../server/config.js';
 
 const THROTTLE = Number(process.env.CPU_THROTTLE ?? 4);
 const server = createServer({
   config: { port: 0, hostPassword: 'p', publicUrl: null, transports: ['websocket'], production: true, root: findRoot() },
-  timings: { ...GAME_TIMINGS, revealMs: 60_000 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -72,9 +71,17 @@ const bots = await Promise.all(
     s.on('connect', () => s.emit('player:join', { code, nickname: `Bot${i}` }, () => res(s)));
   })),
 );
+await host.click('button[role=radio]:has-text("Tek tur")');
 await host.click('button:has-text("Başlat")');
+await phone.waitForSelector('text=Hazır ol');
 const countdownFrames = await frames(phone, 2000);
-await phone.waitForSelector('button[aria-label^="Üçgen"]');
+const openQuestion = async (p: Page) => {
+  await host.locator('[data-host-advance]').click(); // countdown → reading
+  await p.waitForSelector('button[disabled][aria-label*=": "]');
+  await host.locator('[data-host-advance]').click(); // reading → question
+  await p.waitForSelector('button:not([disabled])[aria-label*=": "]');
+};
+await openQuestion(phone);
 const questionFrames = await frames(phone, 4000);
 
 // Dokunma → "Cevabın alındı" görünene kadar geçen süre
@@ -106,7 +113,8 @@ await host.click('button:has-text("Tekrar oyna")');
 await rm.goto(`${url}/?code=${code}`);
 await rm.fill('input[autocomplete=nickname]', 'Sakin');
 await rm.click('button:has-text("Katıl")');
-await rm.waitForSelector('button[aria-label^="Üçgen"]', { timeout: 15000 });
+await rm.waitForSelector('text=Hazır ol');
+await openQuestion(rm);
 const bar = () => rm.evaluate(`new DOMMatrix(getComputedStyle(document.querySelector('[data-timer-bar]')).transform).a`) as Promise<number>;
 const b1 = await bar();
 await sleep(1500);
