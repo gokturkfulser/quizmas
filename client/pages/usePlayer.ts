@@ -3,6 +3,7 @@ import type { JoinOk, PlayerPublic, PlayerView, QuestionPublic } from '../../sha
 import { call, createSocket, type QSocket } from '../lib/socket';
 import { LAST_NICK_KEY, PLAYER_KEY, store, type PlayerSession } from '../lib/storage';
 import { deadlineFrom } from '../lib/time';
+import { preloadFlag } from '../components/QuestionBits';
 
 export type PlayerStatus = 'boot' | 'form' | 'in' | 'kicked' | 'closed';
 
@@ -55,8 +56,12 @@ export function usePlayer() {
       } else if (v.phase === 'reveal') {
         if (v.question) next.question = v.question;
         next.deadline = null;
+      } else if (v.phase === 'golden') {
+        next.deadline = deadlineFrom(v.remainingMs);
+        next.myChoice = null;
       } else if (v.phase === 'countdown') {
         lockedIndex.current = null;
+        preloadFlag(v.preload?.flag);
         next.deadline = deadlineFrom(v.remainingMs);
         next.myChoice = null;
         next.notice = null;

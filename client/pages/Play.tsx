@@ -11,6 +11,7 @@ import { ANSWERS, Shape } from '../components/Shapes';
 import { ConnectionBanner, FullMessage, Spinner } from '../components/Status';
 import { TimerBar } from '../components/TimerBar';
 import { Confetti } from '../components/Confetti';
+import { DifficultyBadge, EmojiLine, Flag, GoldenIntro, visualIndex } from '../components/QuestionBits';
 import { LAST_NICK_KEY, store } from '../lib/storage';
 import { useSecondsLeft } from '../lib/time';
 import { useWakeLock } from '../lib/wakeLock';
@@ -144,6 +145,13 @@ function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerVi
   switch (view.phase) {
     case 'lobby':
       return <Lobby s={s} view={view} onLeave={onLeave} />;
+    case 'golden':
+      return (
+        <div className="flex flex-1 flex-col">
+          <Header view={view} />
+          <GoldenIntro compact index={view.index} total={view.total} />
+        </div>
+      );
     case 'countdown':
       return <Countdown view={view} deadline={s.deadline} />;
     case 'question':
@@ -226,6 +234,7 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
           Soru {view.index + 1} / {view.total}
         </p>
         <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
+        {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×2 PUAN</p>}
         <div className="relative mt-10 grid size-48 place-items-center">
           <div className="absolute inset-0 rounded-full border border-gold-300/30" />
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
@@ -242,27 +251,35 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
 function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number) => void }) {
   const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const q = view.question;
+  const tf = q.type === 'tf';
+  const visual = q.type === 'flag' || q.type === 'emoji';
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} right={<Clock deadline={s.deadline} durationMs={q.durationMs} />} />
       <div className="anim-fade mt-2">
-        <div className="mb-2 flex items-center justify-between text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
-          <span>
+        <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
+          <span className="shrink-0">
             {q.index + 1} / {q.total}
           </span>
-          <span className="text-gold-300">{q.categoryName}</span>
+          <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
+          <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
         </div>
         <TimerBar deadline={s.deadline} durationMs={q.durationMs} />
       </div>
-      {/* Soru, süre çubuğu ile şıklar arasındaki alanın tam ortasında */}
-      <div className="flex min-h-0 flex-1 items-center justify-center py-4">
-        <h1 key={q.index} className="anim-rise line-clamp-6 w-full font-display text-[clamp(1.55rem,7vw,2rem)] leading-[1.16] font-semibold tracking-tight text-balance">
+      {/* Soru (ve varsa bayrak/emoji), süre çubuğu ile şıklar arasındaki alanın tam ortasında */}
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 py-3">
+        {q.type === 'flag' && q.flag && <Flag key={`f${q.index}`} code={q.flag} className="anim-pop h-[min(17dvh,8.5rem)]" />}
+        {q.type === 'emoji' && q.emoji && <EmojiLine key={`e${q.index}`} text={q.emoji} className="anim-pop text-[min(13vw,3.6rem)]" />}
+        <h1
+          key={q.index}
+          className={`anim-rise w-full font-display leading-[1.16] font-semibold tracking-tight text-balance ${visual ? 'line-clamp-3 text-[clamp(1.2rem,5.4vw,1.5rem)]' : 'line-clamp-6 text-[clamp(1.55rem,7vw,2rem)]'}`}
+        >
           {q.text}
         </h1>
       </div>
-      <div className="grid h-[min(50dvh,25rem)] shrink-0 grid-cols-2 grid-rows-2 gap-3">
+      <div className={`grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
         {q.options.map((opt, i) => (
-          <AnswerButton key={i} i={i} label={opt} onPress={() => onAnswer(i)} />
+          <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} onPress={() => onAnswer(i)} />
         ))}
       </div>
       {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
@@ -270,7 +287,8 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
   );
 }
 
-function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim' }) {
+/** `i` renk/şekil indeksidir (D/Y'de visualIndex ile eşlenir); basılınca onPress gerçek şık indeksini yollar. */
+function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim'; big?: boolean }) {
   const a = ANSWERS[i]!;
   return (
     <button
@@ -281,7 +299,7 @@ function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label:
       }}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
       aria-label={`${a.name}: ${label}`}
-      className="group relative flex h-full min-h-0 flex-col items-start justify-between overflow-hidden rounded-3xl p-4 text-left active:scale-[0.96]"
+      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
       style={{
         background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
         color: a.ink,
@@ -290,21 +308,22 @@ function AnswerButton({ i, label, onPress, state = 'idle' }: { i: number; label:
         opacity: state === 'dim' ? 0.35 : 1,
       }}
     >
-      <Shape i={i} className="size-8 drop-shadow-sm" />
-      <span className="mt-3 line-clamp-3 text-[1.05rem] leading-tight font-bold">{label}</span>
+      <Shape i={i} className={`drop-shadow-sm ${big ? 'size-11' : 'size-8'}`} />
+      <span className={big ? 'font-display text-[2.1rem] leading-none font-bold' : 'mt-3 line-clamp-3 text-[1.05rem] leading-tight font-bold'}>{label}</span>
     </button>
   );
 }
 
 function Answered({ s }: { s: PlayerState }) {
   const view = s.view as Extract<PlayerView, { phase: 'question' }>;
-  const a = ANSWERS[s.myChoice!]!;
+  const vi = visualIndex(view.question.type, s.myChoice!);
+  const a = ANSWERS[vi]!;
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} right={<Clock deadline={s.deadline} durationMs={view.question.durationMs} />} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div className="anim-pop relative grid size-36 place-items-center rounded-[2.25rem]" style={{ background: a.color, color: a.ink, boxShadow: `0 24px 60px -20px ${a.color}` }}>
-          <Shape i={s.myChoice!} className="size-16" />
+          <Shape i={vi} className="size-16" />
         </div>
         <h1 className="anim-rise mt-8 font-display text-3xl font-bold tracking-tight" style={{ animationDelay: '80ms' }}>
           Cevabın alındı
@@ -326,6 +345,7 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
   const last = view.me.last;
   const q = s.question;
   const correctText = q?.options[view.answerIndex];
+  const cvi = visualIndex(q?.type ?? 'mcq', view.answerIndex);
   const status = !last || last.choice === null ? 'none' : last.correct ? 'right' : 'wrong';
   const tone = {
     right: { bg: 'from-[#22b07d]/35', title: 'Doğru!', emoji: '✓', ring: 'bg-[#22b07d]' },
@@ -345,6 +365,11 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
+            {(last.multiplier !== 1 || last.golden) && (
+              <span className="anim-pop mt-2 text-sm font-bold text-ink-300" style={{ animationDelay: '350ms' }}>
+                {last.golden ? 'Altın soru · ' : ''}×{String(last.multiplier).replace('.', ',')} puan
+              </span>
+            )}
             {last.bonus > 0 && (
               <span className="anim-pop mt-3 rounded-full bg-[#f0506e]/15 px-3 py-1.5 text-sm font-bold text-[#ff9aa9]" style={{ animationDelay: '500ms' }}>
                 🔥 {view.me.streak}'li seri · {formatScore(last.bonus, { sign: true })} bonus
@@ -354,8 +379,8 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
         ) : (
           correctText && (
             <div className="anim-rise mt-5 flex max-w-xs items-center gap-3 rounded-2xl bg-white/6 px-4 py-3 text-left" style={{ animationDelay: '120ms' }}>
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: ANSWERS[view.answerIndex]!.color, color: ANSWERS[view.answerIndex]!.ink }}>
-                <Shape i={view.answerIndex} className="size-5" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: ANSWERS[cvi]!.color, color: ANSWERS[cvi]!.ink }}>
+                <Shape i={cvi} className="size-5" />
               </span>
               <span>
                 <span className="block text-xs font-bold tracking-wider text-ink-400 uppercase">Doğru cevap</span>
