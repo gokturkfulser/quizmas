@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { DURATIONS_SEC, PRESET_SHARES, QUESTION_COUNTS, type HostView, type Preset, type QuestionPublic } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CategoryTree } from '../components/CategoryTree';
@@ -165,11 +165,11 @@ function Game({ h, view }: { h: H; view: HostView }) {
           </ConfirmButton>
         )}
       </TopBar>
-      <div key={view.phase === 'question' || view.phase === 'reveal' ? 'stage' : `${view.phase}:${'index' in view ? view.index : ''}`} className="anim-phase flex flex-1 flex-col px-8 pb-8">
+      <div key={view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal' ? 'stage' : `${view.phase}:${'index' in view ? view.index : ''}`} className="anim-phase flex flex-1 flex-col px-8 pb-8">
         {view.phase === 'lobby' && <Lobby h={h} view={view} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
         {view.phase === 'countdown' && <Countdown view={view} deadline={h.s.deadline} />}
-        {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
+        {(view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
         {view.phase === 'leaderboard' && <Standings h={h} view={view} />}
         {view.phase === 'podium' && <Final h={h} view={view} />}
       </div>
@@ -401,9 +401,11 @@ function Countdown({ view, deadline }: { view: Extract<HostView, { phase: 'count
   );
 }
 
-function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
+function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; q: QuestionPublic }) {
   const reveal = view.phase === 'reveal';
-  const left = useSecondsLeft(reveal ? null : h.s.deadline);
+  // Okuma kilidi: soru şıksız; şık alanı yer tutar ama görünmez, ince "okuma" çubuğu akar
+  const reading = view.phase === 'reading';
+  const left = useSecondsLeft(reveal || reading ? null : h.s.deadline);
   const counts = reveal ? view.counts : null;
   const maxCount = counts ? Math.max(1, ...counts) : 1;
   const answered = reveal ? counts!.reduce((a, b) => a + b, 0) : h.s.answered.count;
@@ -436,7 +438,13 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           </h1>
         </div>
         <div className="grid size-28 shrink-0 place-items-center rounded-full bg-night-950/60 ring-1 ring-white/10">
-          {reveal ? <span className="anim-pop text-4xl">✓</span> : <span className={`font-display text-5xl font-black tabular-nums ${left <= 5 ? 'text-[#ff8a9c]' : ''}`}>{left}</span>}
+          {reveal ? (
+            <span className="anim-pop text-4xl">✓</span>
+          ) : reading ? (
+            <span className="text-sm font-bold tracking-[0.2em] text-silver-200 uppercase">Oku</span>
+          ) : (
+            <span key="clock" className={`anim-pop font-display text-5xl font-black tabular-nums ${left <= 5 ? 'text-[#ff8a9c]' : ''}`}>{left}</span>
+          )}
         </div>
       </div>
       {visual && (
@@ -445,9 +453,16 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           {q.type === 'emoji' && q.emoji && <EmojiLine text={q.emoji} className="text-[clamp(4.5rem,11vh,8rem)]" />}
         </div>
       )}
-      <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />
+      {reading ? (
+        <div className="mt-5 flex items-center gap-3" data-reading-bar>
+          <span className="shrink-0 text-xs font-bold tracking-[0.2em] text-ink-400 uppercase">Okuma</span>
+          <ReadBar deadline={h.s.deadline} readMs={view.readMs} />
+        </div>
+      ) : (
+        <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />
+      )}
 
-      <div className={`mt-6 grid flex-1 gap-4 ${tf ? 'grid-cols-2' : 'grid-cols-2'}`}>
+      <div className={`mt-6 grid flex-1 gap-4 ${tf ? 'grid-cols-2' : 'grid-cols-2'}`} style={{ visibility: reading ? 'hidden' : 'visible' }}>
         {q.options.map((opt, i) => {
           const vi = visualIndex(q.type, i);
           const a = ANSWERS[vi]!;
@@ -455,7 +470,8 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           const dim = reveal && !correct;
           return (
             // Dış katman giriş animasyonu; iç katman reveal soldurması (animasyon fill'i inline opacity'yi ezmesin)
-            <div key={`${q.index}-${i}`} className="anim-rise relative flex" style={{ animationDelay: `${120 + i * 70}ms`, zIndex: correct ? 1 : 0 }}>
+            // Okuma kilidinde gizli; kilit açılınca (key değişir) giriş animasyonu o an oynar
+            <div key={`${q.index}-${i}-${reading ? 'r' : 'o'}`} className="anim-rise relative flex" style={{ animationDelay: `${i * 60}ms`, zIndex: correct ? 1 : 0 }}>
               <div
                 className={`relative flex flex-1 items-center overflow-hidden rounded-[1.75rem] ${tf ? 'min-h-40 flex-col justify-center gap-3 px-8 text-center' : visual ? 'min-h-20 gap-5 px-7' : 'min-h-28 gap-5 px-7'}`}
                 style={{
@@ -511,9 +527,33 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           <span className="ml-1">cevapladı</span>
         </div>
         <button onClick={() => void h.next()} className="btn-ghost h-12 rounded-full px-6">
-          {reveal ? 'Devam →' : 'Süreyi bitir'}
+          {reveal ? 'Devam →' : reading ? 'Şıkları aç' : 'Süreyi bitir'}
         </button>
       </div>
+    </div>
+  );
+}
+
+/** İnce okuma çubuğu: soluk gümüş, soldan sağa dolar (yalnız transform). */
+function ReadBar({ deadline, readMs }: { deadline: number | null; readMs: number }) {
+  const fill = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = fill.current;
+    if (!el) return;
+    const remaining = deadline === null ? 0 : Math.max(0, deadline - performance.now());
+    el.style.transition = 'none';
+    el.style.transform = `scaleX(${1 - Math.min(1, remaining / Math.max(1, readMs))})`;
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        el.style.transition = `transform ${remaining}ms linear`;
+        el.style.transform = 'scaleX(1)';
+      }),
+    );
+    return () => cancelAnimationFrame(id);
+  }, [deadline, readMs]);
+  return (
+    <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/8" role="progressbar" aria-label="Okuma süresi">
+      <div ref={fill} className="absolute inset-0 origin-left rounded-full bg-silver-200/70 will-change-transform" style={{ transform: 'scaleX(0)' }} />
     </div>
   );
 }
