@@ -148,6 +148,15 @@ Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up 
 - **İstatistik:** gösterilen her soru için `/data/stats.jsonl`'e bir satır eklenir: `{ questionId, shown, correct, avgMs, ts }` (`shown` = odadaki oyuncu, `avgMs` = cevap verenlerin ortalama süresi). Yazma hatası oyunu durdurmaz, yalnızca loglanır. `npm run stats:report -- stats.jsonl` gerçek doğru oranını etiketle yan yana koyar ve etiketi yanlış görünen soruları listeler (≥ %70 kolay · %40–70 orta · < %40 zor, en az 8 gösterim).
 - **Test kategorisi** (`TEST_MODE=true`): "🧪 Test" grubu lobide ayrı görünür; gerçek kategorilerle birlikte seçilemez. Soruların metni doğru cevabı söyler ("Test sorusu 7 (zor): doğru şık "B""), puan/seri/yanlış cevap akışını bilerek denemek içindir. Test oyunları istatistiğe yazılmaz ve "daha önce soruldu" hafızasını etkilemez.
 
+## Turlar, sayı tahmini ve final
+
+- **Oyun biçimi** (lobi): **Turlu oyun** (varsayılan) ya da **Tek tur** (eski tek turluk oyun, ayarları aynı). Turlu oyunda host turları ekler, sıralar (↑ ↓), kaldırır ve her turun soru sayısını seçer. Varsayılan akış: **Klasik 10 → Eğlenceli 10 → Sayı tahmini 5 → Final** (havuzunda soru olmayan tur varsayılan akışa girmez, lobide "yakında" görünür). Puanlar turlar boyunca birikir.
+- **Klasik** turu bilgi kategorilerini, **Eğlenceli** turu **Eğlence Turu** grubunu (Müzik, Dizi & sinema, Ünlüler, İnternet, Nostalji) kullanır. Kategori seçimi, zorluk preseti ve altın soru ayarı her turda ayrı tutulur; altın soru yalnızca **son normal turun son sorusunda** uygulanır. Üst kategorinin hangi turda kullanıldığı `categories.json`'da `"round": "fun" | "final"` ile belirlenir (yoksa klasik).
+- Her turun başında tur giriş ekranı (ad, kural, soru sayısı), turun son sorusundan sonra **genel sıralama** gelir.
+- **Sayı tahmini:** telefonda büyük tuş takımı (sil + onay, binlik ayırıcı canlı). Hız puanı yok, okuma kilidi var; süre `NUMBER_DURATION_MS` (30 sn, zorda +5). Tahminler süre bitince ya da herkes onaylayınca aynı anda açılır. Kazanan hepsini alır: soru puanı 1000 × zorluk çarpanı; **tam isabet** (yılda aynı yıl, miktarda ±%1 = `NUMBER_EXACT_TOLERANCE`) yapan herkes 2 katını alır ve başka kimse puan almaz; yoksa mutlak farkı en küçük olan(lar) alır. Cevap vermeyen yarışa katılmaz. Seri ne bozulur ne artar.
+- **Final:** toplam puanda ilk iki kişi (beraberlikte sıralama kuralı) finale kalır, puanlar taşınır. 10 kategorilik tahtadan finalistler sırayla birer kategori seçer (ilkini lider), 4 tur oynanır; her kategoriden rastgele 1 soru. Her soruda en fazla 4 deneme: 1) seçen, ipucu yok · 2) rakip, harf kutuları · 3) seçen, +1 harf · 4) rakip, +1 harf (ilk harf en son açılır). Puan `FINAL_BASE − deneme × FINAL_STEP` (1000 / 900 / 800 / 700; `server/config.ts`). Finalist cevabı önce söyler, sonra telefonuna yazar; kontrol büyük/küçük harf, Türkçe/İngilizce karakter (ı/i, ş/s, ğ/g, ü/u, ö/o, ç/c), baştaki/sondaki boşluk ve noktalamayı yok sayar, `aliases` dışında tolerans yoktur. Host her denemede **Kabul et / Reddet** ile kararı değiştirebilir (yazmadan sözlü cevap da kabul edilebilir). Eşitlikte "BERABERE!" ekranı, iki finalist de 1. olur. Seyirciler telefonda tahtayı, ipuçlarını ve sıradakini izler.
+- **Göç:** eski Özel alt kategorileri `scripts/migrate-rounds.ts` ile taşınır (`Emojiyle tahmin → Emojiyle film/dizi`, `2000'ler nostaljisi → 2000'ler çocukluğu`; id'ler korunur). İdempotent; `npm run migrate:rounds -- --dry-run` yalnızca yapılacakları yazar.
+
 ## Soru ekleme
 
 Sorular `data/questions/<alt-kategori>.json` dosyalarında. Şema:
@@ -172,10 +181,15 @@ Sorular `data/questions/<alt-kategori>.json` dosyalarında. Şema:
 | `tf` | 2: tam olarak `["Doğru", "Yanlış"]` | — | 2 büyük buton (karıştırılmaz) |
 | `flag` | 4 | `flag`: ISO 3166-1 alpha-2, küçük harf (`"jp"`) | Bayrak host'ta büyük, telefonda soru alanında |
 | `emoji` | 4 | `emoji`: emoji dizisi (`"🚢🧊💔"`) | Emojiler büyük punto, sistem emoji fontu |
+| `image` | 4 | `image`: `data/images/` altındaki dosya (`"unluler/x.jpg"`), opsiyonel `imageFocus` (`"50% 20%"`, `"top"`) | Fotoğraf host'ta büyük, telefonda soru alanında; `object-fit: cover`, `imageFocus` = `object-position` |
+| `lyric` | 4 | `lyric`: en fazla 2 satır (`\n`), satır başına ≤ 60 karakter | Büyük, italik, tırnak içinde |
+| `number` | yok | `answer` (sayı ≥ 0), `kind`: `year` \| `quantity`, opsiyonel `unit` (`"metre"`) | Sayı tahmini turunda tuş takımı |
+| `final` | yok | `answer` (metin ≤ 40), opsiyonel `aliases` | Yalnızca final kategorilerinde |
 
 - `category` alt kategori id'si; `answerIndex` şık sayısına göre 0–3 ya da 0–1; `difficulty` `easy` · `medium` · `hard`.
 - Soru en fazla 90, şık en fazla 28, açıklama en fazla 110 karakter (tek satır). Zamana bağlı ("şu anki", "en son", rekor, nüfus) ve "hepsi / hiçbiri" ifadeleri reddedilir.
 - 4 şıklı sorularda şık sırası oyunda sunucu tarafından karıştırılır; dosyadaki doğru-şık konumu önemli değil.
+- Fotoğraflar self-host: build sırasında (`sharp`) ~800 px genişliğe küçültülüp webp'ye çevrilir (hedef ≤ 120 KB, gerekirse kalite düşürülür) ve `dist/client/images/<içerik-hash>.webp` olarak yazılır. Adres dosya adını içermez (cevap sızmaz). İstemci fotoğrafı geri sayımda önden yükler.
 - Bayraklar [flag-icons](https://github.com/lipis/flag-icons) (MIT) SVG'lerinden gelir, self-host edilir: build sırasında yalnızca soru bankasında geçen bayraklar `dist/client/flags/` altına kopyalanır, istemci bayrağı geri sayımda önden yükler.
 
 **Yeni alt kategori:** `data/questions/<id>.json` dosyasını oluştur ve `data/categories.json`'a bir satır ekle:
@@ -203,7 +217,10 @@ Denetleyici tipe göre şık sayısını, `tf` şıklarını, bayrak kodunun ge�
 | `npm run build` / `npm start` | Production build ve çalıştırma |
 | `npm test` | Vitest: puanlama, cevap sızıntısı, geç/çift cevap, reconnect, host yenileme, soru bankası |
 | `npm run typecheck` | Sunucu + istemci tip kontrolü |
-| `npm run simulate` | 8 sahte oyuncuyla, yalnızca test kategorisiyle uçtan uca oyun: çarpanlı puan, seri, +5 sn, altın soru, reconnect (`SIM_QUESTIONS=20` ile dört tip de gelir) |
+| `npm run simulate` | 8 sahte oyuncuyla, yalnızca test kategorileriyle 4 turlu uçtan uca oyun (Klasik → Eğlenceli → Sayı tahmini → Final): şıklı puan + seri, sayı tahmini puanı, altın soru yeri, final seçim/deneme sırası, deneme puanı, host override, cevap sızıntısı, reconnect |
+| `npm run simulate:single` | Eski tek turluk akışın simülasyonu (`SIM_QUESTIONS=20` ile dört tip de gelir) |
+| `npm run migrate:rounds [-- --dry-run]` | Özel → Eğlence Turu soru göçü (idempotent) |
+| `npm run screenshots:rounds` | Turlu oyun ekran görüntüleri (`artifacts/screens-rounds`), yalnızca test kategorileriyle |
 | `npm run validate:questions` | Soru bankası denetimi |
 | `npm run screenshots` | Playwright ekran görüntüleri (`artifacts/`), yalnızca test kategorisinin sorularıyla |
 | `npm run perf` | Yavaşlatılmış mobil CPU'da kare süreleri, CLS, dokunma gecikmesi, reduced-motion |

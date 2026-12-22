@@ -136,6 +136,14 @@ docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv TEST_MO
 - İkisi de konteyneri yeniden oluşturur: **açık odalar kapanır**, oyun yokken yap. Host sayfasını yenileyip yeni oda aç.
 - Sonraki her güncellemede (`git pull && … up -d --build`) `TEST_MODE` yazmazsan test modu kendiliğinden kapanır.
 
+## 10. Turlu oyun ve final
+
+- Lobide üstte **Turlu oyun / Tek tur** seçimi var. Turlu oyunda **Tur akışı** listesinden tur ekle (+ Klasik, + Eğlenceli, + Sayı tahmini, + Final), sırala (↑ ↓), kaldır (×) ve her turun soru sayısını seç. Bir tura tıklayınca altında o turun kategorileri, sağda zorluk preseti ve altın soru anahtarı açılır (altın soru yalnızca son Klasik/Eğlenceli turun son sorusunda geçerli). Süre tüm turlar için ortaktır.
+- Her tur bir giriş ekranıyla başlar (**Başla →** ile hemen geç), turun sonunda genel sıralama gelir (**Sıradaki tur →**).
+- **Sayı tahmini:** oyuncular telefondaki tuş takımıyla sayıyı yazıp onaylar. Herkes onaylayınca ya da süre bitince tahminler sayı doğrusunda isimleriyle belirir, doğru cevap çizgisi düşer, en yakın(lar) puanı alır; tam isabette "TAM İSABET! ×2".
+- **Final:** ilk iki kişi finale kalır. Sırası gelen finalist telefonundan kategori seçer (telefonu yoksa host ekranında kategoriye tıkla). Ekranda "🎤 İsim, cevabını SÖYLE!" çıkınca finalist cevabı yüksek sesle söyler, sonra telefonuna yazar. Yazılan cevap harf harf açılır, yeşil (doğru) ya da kırmızı (yanlış) olur. **Kabul et / Reddet** ile kararı değiştirebilirsin; yazma beklenirken **Kabul et** sözlü cevabı doğru sayar, **Reddet** o denemeyi yanlış sayar. Her yanlışta sıra rakibe geçer, harf kutuları ve ipucu harfleri açılır, puan 100 düşer. Kategori seçimi ve yazma beklenirken süre yoktur.
+- Final sonunda puanlar eşitse "BERABERE!" ekranı gelir, iki finalist de 1. olur.
+
 ## Gece öncesi kontrol listesi
 
 - [ ] Şifreyi gör ya da değiştir (2. bölüm), parola yöneticine kaydet.
