@@ -1,0 +1,1067 @@
+[
+  {
+    "subcategory": "sinema",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "“Ahlat Ağacı” filminin görüntü yönetmeni kimdir?",
+      "options": [
+        "Gökhan Tiryaki",
+        "Ersin Gök",
+        "Meryem Yavuz",
+        "Uğur İçbak"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Tiryaki, Nuri Bilge Ceylan'ın birçok filminde çalıştı.",
+      "source": "https://tr.wikipedia.org/wiki/Ahlat_A%C4%9Fac%C4%B1",
+      "evidence": "Görüntü yönetmeni Gökhan Tiryaki",
+      "topic": "Ahlat Ağacı"
+    },
+    "correctAnswer": "Gökhan Tiryaki",
+    "verdict": {
+      "n": 1,
+      "answer": "Gökhan Tiryaki",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 5
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "sinema",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "“Bir Zamanlar Anadolu'da” filminin senaryosunu kim yazdı?",
+      "options": [
+        "Ebru Ceylan",
+        "Ercan Kesal",
+        "Nuri Bilge Ceylan",
+        "Özcan Alper"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Senaryo, Ebru Ceylan ve Ercan Kesal'la birlikte yazıldı.",
+      "source": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_Anadolu%27da",
+      "evidence": "Nuri Bilge Ceylan, Ebru Ceylan",
+      "topic": "Bir Zamanlar Anadolu'da"
+    },
+    "correctAnswer": "Nuri Bilge Ceylan",
+    "verdict": {
+      "n": 2,
+      "answer": "Nuri Bilge Ceylan",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 35
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "sinema",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "“Chinatown” filminin senaryosunu kim yazdı?",
+      "options": [
+        "William Goldman",
+        "Robert Towne",
+        "Paul Schrader",
+        "Francis Ford Coppola"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Towne, bu senaryoyla En İyi Özgün Senaryo Oscar'ını kazandı.",
+      "source": "https://en.wikipedia.org/wiki/Chinatown_(1974_film)",
+      "evidence": "screenplay by Robert Towne",
+      "topic": "Chinatown"
+    },
+    "correctAnswer": "Robert Towne",
+    "verdict": {
+      "n": 4,
+      "answer": "Robert Towne",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 5
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin ilk millî parkı ilan edilen Yedigöller hangi ilimizdedir?",
+      "options": [
+        "Bolu",
+        "Düzce",
+        "Karabük",
+        "Zonguldak"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Park, Batı Karadeniz'de heyelan set göllerini barındırır.",
+      "source": "https://tr.wikipedia.org/wiki/Yedig%C3%B6ller_Mill%C3%AE_Park%C4%B1",
+      "evidence": "Bolu ilinin",
+      "topic": "Yedigöller Millî Parkı"
+    },
+    "correctAnswer": "Bolu",
+    "verdict": {
+      "n": 1,
+      "answer": "Bolu",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 65
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "çok obskür (%5)"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'deki en büyük sodalı göl olan Van Gölü'nün çıkış suyu nereye akar?",
+      "options": [
+        "Karasu Çayı",
+        "Murat Nehri",
+        "Dicle Nehri",
+        "Aras Nehri"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Gölün fazla suyu, bu akarsu aracılığıyla havza dışına taşar.",
+      "source": "https://tr.wikipedia.org/wiki/Van_G%C3%B6l%C3%BC",
+      "evidence": "Karasu Çayı'na dökülür",
+      "topic": "Van Gölü"
+    },
+    "correctAnswer": "Karasu Çayı",
+    "verdict": {
+      "n": 2,
+      "answer": "Murat Nehri",
+      "confidence": 1,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 5
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "basketbol",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "2002 NBA draftında ikinci sıradan seçilen Yao Ming’i hangi takım aldı?",
+      "options": [
+        "Chicago Bulls",
+        "Houston Rockets",
+        "Memphis Grizzlies",
+        "Golden State Warriors"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Yao, NBA’deki kariyerinin tamamını bu takımda geçirdi.",
+      "source": "https://en.wikipedia.org/wiki/2002_NBA_draft",
+      "evidence": "Houston Rockets selected",
+      "topic": "2002 NBA draftı"
+    },
+    "correctAnswer": "Houston Rockets",
+    "verdict": {
+      "n": 3,
+      "answer": "Houston Rockets",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 40
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "basketbol",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "çok obskür (%8)",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "NBA’de 1980’lerin başında üç sayılık çizgiyi ilk uygulayan takım hangisiydi?",
+      "options": [
+        "Boston Celtics",
+        "New York Knicks",
+        "San Diego Clippers",
+        "Golden State Warriors"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "NBA, üç sayılık atışı 1979-80 sezonunda kullanmaya başladı.",
+      "source": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+      "evidence": "San Diego Clippers",
+      "topic": "NBA üç sayılık atış çizgisi"
+    },
+    "correctAnswer": "San Diego Clippers",
+    "verdict": {
+      "n": 4,
+      "answer": "Boston Celtics",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 8
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı Devleti'nde ilk kaptan-ı derya kim kabul edilir?",
+      "options": [
+        "Barbaros Hayreddin Paşa",
+        "Karamürsel Bey",
+        "Piri Reis",
+        "Turgut Reis"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Karamürsel Bey, Osmanlı donanmasının ilk amirali sayılır.",
+      "source": "https://tr.wikipedia.org/wiki/Karam%C3%BCrsel_Bey",
+      "evidence": "ilk kaptan-ı derya",
+      "topic": "Karamürsel Bey"
+    },
+    "correctAnswer": "Karamürsel Bey",
+    "verdict": {
+      "n": 4,
+      "answer": "Barbaros Hayreddin Paşa",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 40
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da Ekber ve Erşed sistemi hangi padişah döneminde başladı?",
+      "options": [
+        "I. Ahmet",
+        "II. Osman",
+        "IV. Murat",
+        "I. Mustafa"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Bu uygulamayla hanedanın en yaşlı erkeği tahta geçti.",
+      "source": "https://tr.wikipedia.org/wiki/Ekber_ve_er%C5%9Fed",
+      "evidence": "I. Ahmed döneminde",
+      "topic": "Ekber ve Erşed sistemi"
+    },
+    "correctAnswer": "I. Ahmet",
+    "verdict": {
+      "n": 5,
+      "answer": "I. Ahmet",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Büyük Taarruz'un başkomutanı olarak görev yapan Mareşal kimdi?",
+      "options": [
+        "Fevzi Çakmak",
+        "İsmet İnönü",
+        "Mustafa Kemal",
+        "Kazım Karabekir"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Taarruz, 30 Ağustos'ta Başkomutanlık Meydan Muharebesi'yle sonuçlandı.",
+      "source": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Taarruz",
+      "evidence": "Başkomutan Mustafa Kemal",
+      "topic": "Büyük Taarruz"
+    },
+    "correctAnswer": "Mustafa Kemal",
+    "verdict": {
+      "n": 6,
+      "answer": "Mustafa Kemal",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "1921 Ankara Antlaşması'yla Fransa ile sınır hangi bölge üzerinden belirlendi?",
+      "options": [
+        "Ceyhan Nehri",
+        "Sakarya Nehri",
+        "Fırat Nehri",
+        "Meriç Nehri"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Antlaşmayla Hatay, Türkiye sınırları dışında kaldı.",
+      "source": "https://tr.wikipedia.org/wiki/Ankara_Antla%C5%9Fmas%C4%B1_(1921)",
+      "evidence": "Ceyhan Nehri sınır",
+      "topic": "1921 Ankara Antlaşması"
+    },
+    "correctAnswer": "Ceyhan Nehri",
+    "verdict": {
+      "n": 7,
+      "answer": "Fırat Nehri",
+      "confidence": 1,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Cumhuriyet döneminde Türk Tarih Kurumu hangi adla kuruldu?",
+      "options": [
+        "Türk Tarihi Heyeti",
+        "Türk Tarih Encümeni",
+        "Türk Tarihi Tetkik Cemiyeti",
+        "Türk Tarih Araştırmaları"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Cemiyet, 1931'de kuruldu ve sonra bugünkü adını aldı.",
+      "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_Tarih_Kurumu",
+      "evidence": "Türk Tarihi Tetkik Cemiyeti",
+      "topic": "Türk Tarih Kurumu"
+    },
+    "correctAnswer": "Türk Tarihi Tetkik Cemiyeti",
+    "verdict": {
+      "n": 8,
+      "answer": "Türk Tarihi Tetkik Cemiyeti",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Ankara Antlaşması’nı 1921’de TBMM adına kim imzaladı?",
+      "options": [
+        "Yusuf Kemal Tengirşenk",
+        "Rıza Nur",
+        "Bekir Sami Kunduh",
+        "Fethi Okyar"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Antlaşma, Fransa ile Güney Cephesi’ndeki çatışmaları bitirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Ankara_Antla%C5%9Fmas%C4%B1_(1921)",
+      "evidence": "Yusuf Kemal Bey",
+      "topic": "Ankara Antlaşması"
+    },
+    "correctAnswer": "Yusuf Kemal Tengirşenk",
+    "verdict": {
+      "n": 3,
+      "answer": "Yusuf Kemal Tengirşenk",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 25
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zamana bağlı",
+      "çok obskür (%5)",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun karstik mağaralarından Pınargözü Mağarası hangi ilçededir?",
+      "options": [
+        "Sütçüler",
+        "Eğirdir",
+        "Aksu",
+        "Yalvaç"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Mağara, Çandır köyü yakınlarında, Dedegöl Dağı'ndadır.",
+      "source": "https://tr.wikipedia.org/wiki/P%C4%B1narg%C3%B6z%C3%BC_Ma%C4%9Faras%C4%B1",
+      "evidence": "Sütçüler ilçesi",
+      "topic": "Pınargözü Mağarası"
+    },
+    "correctAnswer": "Sütçüler",
+    "verdict": {
+      "n": 3,
+      "answer": "Eğirdir",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": true,
+      "estimatedDifficulty": "hard",
+      "knowPct": 5
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türk tarihindeki ilk yazılı antlaşma kabul edilen metin hangisidir?",
+      "options": [
+        "Kadeş Antlaşması",
+        "Ziştovi Antlaşması",
+        "Küçük Kaynarca",
+        "Pasarofça Antlaşması"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Metin, Mısır ile Hititler arasındaki savaşı sona erdirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Kade%C5%9F_Antla%C5%9Fmas%C4%B1",
+      "evidence": "ilk yazılı antlaşma",
+      "topic": "Kadeş Antlaşması"
+    },
+    "correctAnswer": "Kadeş Antlaşması",
+    "verdict": {
+      "n": 5,
+      "answer": "Kadeş Antlaşması",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da ilk kâğıt para hangi padişah döneminde çıkarıldı?",
+      "options": [
+        "Abdülmecit",
+        "Abdülaziz",
+        "II. Mahmut",
+        "II. Abdülhamit"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Kaime adı verilen para 1840'ta dolaşıma girdi.",
+      "source": "https://tr.wikipedia.org/wiki/Kaime",
+      "evidence": "Abdülmecid döneminde",
+      "topic": "Kaime"
+    },
+    "correctAnswer": "Abdülmecit",
+    "verdict": {
+      "n": 9,
+      "answer": "Abdülmecit",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın Mısır'ı kesin olarak kaybettiği antlaşma hangisidir?",
+      "options": [
+        "Karlofça",
+        "Yaş",
+        "Zitvatorok",
+        "Küçük Kaynarca"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Yaş Antlaşması, Osmanlı-Rus Savaşı'nı sona erdirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Ya%C5%9F_Antla%C5%9Fmas%C4%B1",
+      "evidence": "Mısır'ı kesin olarak kaybetti",
+      "topic": "Yaş Antlaşması"
+    },
+    "correctAnswer": "Yaş",
+    "verdict": {
+      "n": 3,
+      "answer": "Yaş",
+      "confidence": 1,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 10
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Ankara Antlaşması'nı 1921'de TBMM adına kim imzaladı?",
+      "options": [
+        "Rauf Orbay",
+        "Yusuf Kemal Tengirşenk",
+        "Bekir Sami Kunduh",
+        "İsmet İnönü"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Antlaşma Fransa ile Güney Cephesi'ndeki çatışmaları bitirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Ankara_Antla%C5%9Fmas%C4%B1_(1921)",
+      "evidence": "Yusuf Kemal Bey",
+      "topic": "Ankara Antlaşması"
+    },
+    "correctAnswer": "Yusuf Kemal Tengirşenk",
+    "verdict": {
+      "n": 7,
+      "answer": "Yusuf Kemal Tengirşenk",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 25
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Saklıkent Kanyonu, Muğla'da hangi ilçenin sınırları içindedir?",
+      "options": [
+        "Seydikemer",
+        "Fethiye",
+        "Kaş",
+        "Dalaman"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Kanyon, Eşen Çayı'nın oluşturduğu dar bir geçittir.",
+      "source": "https://tr.wikipedia.org/wiki/Saklıkent_Kanyonu",
+      "evidence": "Seydikemer ilçesi",
+      "topic": "Saklıkent Kanyonu"
+    },
+    "correctAnswer": "Seydikemer",
+    "verdict": {
+      "n": 1,
+      "answer": "Seydikemer",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 20
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "zamana bağlı"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun mağarası olan Pınargözü Mağarası hangi ildedir?",
+      "options": [
+        "Antalya",
+        "Isparta",
+        "Burdur",
+        "Konya"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Mağara, Yenişarbademli ilçesi yakınlarındadır.",
+      "source": "https://tr.wikipedia.org/wiki/Pınargözü_Mağarası",
+      "evidence": "Isparta ilinin",
+      "topic": "Pınargözü Mağarası"
+    },
+    "correctAnswer": "Isparta",
+    "verdict": {
+      "n": 2,
+      "answer": "Isparta",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": true,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Yedigöller Millî Parkı, hangi iki ilin sınırlarına yayılır?",
+      "options": [
+        "Bolu ve Zonguldak",
+        "Bolu ve Düzce",
+        "Bolu ve Karabük",
+        "Bolu ve Ankara"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Parkın gölleri heyelan setleriyle oluşmuştur.",
+      "source": "https://tr.wikipedia.org/wiki/Yedigöller_Millî_Parkı",
+      "evidence": "Bolu ve Zonguldak",
+      "topic": "Yedigöller Millî Parkı"
+    },
+    "correctAnswer": "Bolu ve Zonguldak",
+    "verdict": {
+      "n": 3,
+      "answer": "Bolu ve Zonguldak",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Orta Asya'da Uygur Kağanlığı'nın başkenti hangi şehirdi?",
+      "options": [
+        "Balasagun",
+        "Ötüken",
+        "Karabalgasun",
+        "Kaşgar"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Karabalgasun, Orhun kıyısındaki Uygur başkentiydi.",
+      "source": "https://tr.wikipedia.org/wiki/Uygur_Ka%C4%9Fanl%C4%B1%C4%9F%C4%B1",
+      "evidence": "başkent Karabalgasun",
+      "topic": "Uygur Kağanlığı"
+    },
+    "correctAnswer": "Karabalgasun",
+    "verdict": {
+      "n": 5,
+      "answer": "Karabalgasun",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın ilk deniz savaşı hangi devletle yapıldı?",
+      "options": [
+        "Ceneviz",
+        "Venedik",
+        "Bizans",
+        "Rodos"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "1416'daki mücadele, Osmanlı donanmasının denizlerdeki ilk büyük sınavıydı.",
+      "source": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1-Venedik_Sava%C5%9F%C4%B1_(1416)",
+      "evidence": "Osmanlı-Venedik Savaşı",
+      "topic": "Osmanlı-Venedik Savaşı"
+    },
+    "correctAnswer": "Venedik",
+    "verdict": {
+      "n": 6,
+      "answer": "Venedik",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "diger-sporlar",
+    "generator": "opus",
+    "verifier": "codex",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Dick Fosbury'nin adını taşıyan teknik hangi atletizm branşında kullanılır?",
+      "options": [
+        "Sırıkla atlama",
+        "Uzun atlama",
+        "Üç adım atlama",
+        "Yüksek atlama"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Fosbury, sırtüstü atlama tekniğiyle 1968 Meksiko'da altın kazandı.",
+      "source": "https://tr.wikipedia.org/wiki/Dick_Fosbury",
+      "evidence": "yüksek atlama",
+      "topic": "Dick Fosbury"
+    },
+    "correctAnswer": "Yüksek atlama",
+    "verdict": {
+      "n": 2,
+      "answer": "Yüksek atlama",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en büyük sodalı gölü olan Van Gölü'nün en derin noktası kaç metredir?",
+      "options": [
+        "451 metre",
+        "461 metre",
+        "471 metre",
+        "481 metre"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Gölün suyu sodalı ve tuzludur; dışarıya akışı yoktur.",
+      "source": "https://tr.wikipedia.org/wiki/Van_G%C3%B6l%C3%BC",
+      "evidence": "471 m derinliğe",
+      "topic": "Van Gölü"
+    },
+    "correctAnswer": "471 metre",
+    "verdict": {
+      "n": 1,
+      "answer": "451 metre",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 10
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "çok obskür (%8)"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun mağarası olan Peynirlikönü Mağarası hangi ilimizdedir?",
+      "options": [
+        "Antalya",
+        "Mersin",
+        "Muğla",
+        "Karaman"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Mağara, Anamur ilçesindeki Kırkkavak köyü yakınındadır.",
+      "source": "https://tr.wikipedia.org/wiki/Peynirlik%C3%B6n%C3%BC_Ma%C4%9Faras%C4%B1",
+      "evidence": "Mersin ilinin Anamur",
+      "topic": "Peynirlikönü Mağarası"
+    },
+    "correctAnswer": "Mersin",
+    "verdict": {
+      "n": 2,
+      "answer": "Mersin",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 8
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "diger-sporlar",
+    "generator": "opus",
+    "verifier": "codex",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Yüksek atlamada sırt üstü atlama tekniği hangi sporcunun adıyla anılır?",
+      "options": [
+        "Dick Fosbury",
+        "Bob Beamon",
+        "Carl Lewis",
+        "Dwight Stones"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Fosbury bu teknikle 1968 Meksiko Olimpiyatları'nda altın madalya aldı.",
+      "source": "https://tr.wikipedia.org/wiki/Dick_Fosbury",
+      "evidence": "Fosbury Flop",
+      "topic": "Dick Fosbury"
+    },
+    "correctAnswer": "Dick Fosbury",
+    "verdict": {
+      "n": 2,
+      "answer": "Dick Fosbury",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 65
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  }
+]
