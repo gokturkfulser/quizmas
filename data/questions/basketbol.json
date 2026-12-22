@@ -1,0 +1,100 @@
+[
+  {
+    "id": "spor-002",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda başarılı bir serbest atış kaç sayıdır?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-019",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbol potasının yerden yüksekliği kaç metredir?",
+    "options": [
+      "2,85",
+      "3,50",
+      "3,05",
+      "3,25"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-021",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Michael Jordan Chicago Bulls'ta hangi numarayla özdeşleşti?",
+    "options": [
+      "33",
+      "23",
+      "32",
+      "8"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-022",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2010 FIBA Dünya Şampiyonası finalinde Türkiye'yi yenen takım?",
+    "options": [
+      "ABD",
+      "İspanya",
+      "Litvanya",
+      "Sırbistan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-026",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA takımı Lakers hangi şehrin takımıdır?",
+    "options": [
+      "Los Angeles",
+      "New York",
+      "Boston",
+      "Chicago"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-030",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda hücum süresi kaç saniyedir?",
+    "options": [
+      "35",
+      "30",
+      "24",
+      "20"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-042",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "FIBA kurallarında oyuncu kaç kişisel faulde oyundan çıkar?",
+    "options": [
+      "7",
+      "5",
+      "4",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  }
+]

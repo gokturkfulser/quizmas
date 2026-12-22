@@ -1,0 +1,356 @@
+[
+  {
+    "id": "test-mcq-01",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 1 (kolay): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-mcq-02",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 2 (kolay): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Test açıklaması 2: reveal ekranında tek satır görünür."
+  },
+  {
+    "id": "test-mcq-03",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 3 (orta): doğru şık \"C\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-mcq-04",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 4 (zor): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-mcq-05",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 5 (kolay): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-mcq-06",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 6 (orta): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-mcq-07",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 7 (zor): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Test açıklaması 7: reveal ekranında tek satır görünür."
+  },
+  {
+    "id": "test-mcq-08",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 8 (orta): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-mcq-09",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 9 (kolay): doğru şık \"C\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-mcq-10",
+    "category": "test-sorulari",
+    "type": "mcq",
+    "question": "Test sorusu 10 (zor): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-tf-01",
+    "category": "test-sorulari",
+    "type": "tf",
+    "question": "Test D/Y 1 (kolay): doğru cevap \"Doğru\"",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-tf-02",
+    "category": "test-sorulari",
+    "type": "tf",
+    "question": "Test D/Y 2 (orta): doğru cevap \"Yanlış\"",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Test açıklaması: D/Y sorusunun açıklama satırı."
+  },
+  {
+    "id": "test-tf-03",
+    "category": "test-sorulari",
+    "type": "tf",
+    "question": "Test D/Y 3 (zor): doğru cevap \"Doğru\"",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "test-tf-04",
+    "category": "test-sorulari",
+    "type": "tf",
+    "question": "Test D/Y 4 (kolay): doğru cevap \"Yanlış\"",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "test-tf-05",
+    "category": "test-sorulari",
+    "type": "tf",
+    "question": "Test D/Y 5 (orta): doğru cevap \"Doğru\"",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "test-flag-01",
+    "category": "test-sorulari",
+    "type": "flag",
+    "question": "Test bayrak 1 (kolay): doğru şık \"C\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "flag": "jp"
+  },
+  {
+    "id": "test-flag-02",
+    "category": "test-sorulari",
+    "type": "flag",
+    "question": "Test bayrak 2 (orta): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "flag": "ca"
+  },
+  {
+    "id": "test-flag-03",
+    "category": "test-sorulari",
+    "type": "flag",
+    "question": "Test bayrak 3 (zor): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "flag": "np"
+  },
+  {
+    "id": "test-flag-04",
+    "category": "test-sorulari",
+    "type": "flag",
+    "question": "Test bayrak 4 (orta): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "flag": "cy"
+  },
+  {
+    "id": "test-flag-05",
+    "category": "test-sorulari",
+    "type": "flag",
+    "question": "Test bayrak 5 (kolay): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "flag": "tr"
+  },
+  {
+    "id": "test-emoji-01",
+    "category": "test-sorulari",
+    "type": "emoji",
+    "question": "Test emoji 1 (kolay): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "emoji": "🎄🎅🎁"
+  },
+  {
+    "id": "test-emoji-02",
+    "category": "test-sorulari",
+    "type": "emoji",
+    "question": "Test emoji 2 (orta): doğru şık \"D\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "❄️⛄🧣"
+  },
+  {
+    "id": "test-emoji-03",
+    "category": "test-sorulari",
+    "type": "emoji",
+    "question": "Test emoji 3 (zor): doğru şık \"C\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "emoji": "🦁👑🌅",
+    "explanation": "Test açıklaması: emoji sorusunun açıklama satırı."
+  },
+  {
+    "id": "test-emoji-04",
+    "category": "test-sorulari",
+    "type": "emoji",
+    "question": "Test emoji 4 (kolay): doğru şık \"A\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "emoji": "🚀🌕👨‍🚀"
+  },
+  {
+    "id": "test-emoji-05",
+    "category": "test-sorulari",
+    "type": "emoji",
+    "question": "Test emoji 5 (zor): doğru şık \"B\"",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "emoji": "🍕🇮🇹🍝"
+  }
+]

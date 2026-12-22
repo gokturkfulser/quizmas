@@ -1,32 +1,214 @@
 [
   {
-    "id": "cografya",
-    "name": "Coğrafya",
-    "icon": "globe"
-  },
-  {
     "id": "eglence",
     "name": "Eğlence",
-    "icon": "film"
+    "icon": "film",
+    "parent": null
   },
   {
-    "id": "tarih",
-    "name": "Tarih",
-    "icon": "scroll"
+    "id": "sinema",
+    "name": "Sinema",
+    "icon": "film",
+    "parent": "eglence"
   },
   {
-    "id": "sanat-edebiyat",
-    "name": "Sanat & Edebiyat",
-    "icon": "palette"
+    "id": "diziler",
+    "name": "Diziler",
+    "icon": "tv",
+    "parent": "eglence"
   },
   {
-    "id": "bilim-doga",
-    "name": "Bilim & Doğa",
-    "icon": "atom"
+    "id": "turk-muzigi",
+    "name": "Türk müziği",
+    "icon": "music",
+    "parent": "eglence"
+  },
+  {
+    "id": "yabanci-muzik",
+    "name": "Yabancı müzik",
+    "icon": "music",
+    "parent": "eglence"
+  },
+  {
+    "id": "video-oyunlari",
+    "name": "Video oyunları",
+    "icon": "gamepad",
+    "parent": "eglence"
   },
   {
     "id": "spor",
     "name": "Spor",
-    "icon": "trophy"
+    "icon": "trophy",
+    "parent": null
+  },
+  {
+    "id": "futbol",
+    "name": "Futbol",
+    "icon": "trophy",
+    "parent": "spor"
+  },
+  {
+    "id": "basketbol",
+    "name": "Basketbol",
+    "icon": "trophy",
+    "parent": "spor"
+  },
+  {
+    "id": "diger-sporlar",
+    "name": "Diğer sporlar",
+    "icon": "trophy",
+    "parent": "spor"
+  },
+  {
+    "id": "cografya",
+    "name": "Coğrafya",
+    "icon": "globe",
+    "parent": null
+  },
+  {
+    "id": "baskentler",
+    "name": "Başkentler",
+    "icon": "globe",
+    "parent": "cografya"
+  },
+  {
+    "id": "bayraklar",
+    "name": "Bayraklar",
+    "icon": "flag",
+    "parent": "cografya"
+  },
+  {
+    "id": "turkiye",
+    "name": "Türkiye",
+    "icon": "globe",
+    "parent": "cografya"
+  },
+  {
+    "id": "dunya-cografyasi",
+    "name": "Dünya coğrafyası",
+    "icon": "globe",
+    "parent": "cografya"
+  },
+  {
+    "id": "tarih",
+    "name": "Tarih",
+    "icon": "scroll",
+    "parent": null
+  },
+  {
+    "id": "turk-tarihi",
+    "name": "Türk tarihi",
+    "icon": "scroll",
+    "parent": "tarih"
+  },
+  {
+    "id": "dunya-tarihi",
+    "name": "Dünya tarihi",
+    "icon": "scroll",
+    "parent": "tarih"
+  },
+  {
+    "id": "bilim",
+    "name": "Bilim",
+    "icon": "atom",
+    "parent": null
+  },
+  {
+    "id": "uzay",
+    "name": "Uzay",
+    "icon": "atom",
+    "parent": "bilim"
+  },
+  {
+    "id": "insan-vucudu",
+    "name": "İnsan vücudu",
+    "icon": "atom",
+    "parent": "bilim"
+  },
+  {
+    "id": "hayvanlar",
+    "name": "Hayvanlar",
+    "icon": "atom",
+    "parent": "bilim"
+  },
+  {
+    "id": "teknoloji",
+    "name": "Teknoloji & İnternet",
+    "icon": "atom",
+    "parent": "bilim"
+  },
+  {
+    "id": "genel-bilim",
+    "name": "Genel bilim",
+    "icon": "atom",
+    "parent": "bilim"
+  },
+  {
+    "id": "kultur",
+    "name": "Kültür",
+    "icon": "palette",
+    "parent": null
+  },
+  {
+    "id": "edebiyat",
+    "name": "Edebiyat",
+    "icon": "palette",
+    "parent": "kultur"
+  },
+  {
+    "id": "sanat",
+    "name": "Sanat",
+    "icon": "palette",
+    "parent": "kultur"
+  },
+  {
+    "id": "mitoloji",
+    "name": "Mitoloji",
+    "icon": "palette",
+    "parent": "kultur"
+  },
+  {
+    "id": "yemek",
+    "name": "Yemek & Mutfak",
+    "icon": "palette",
+    "parent": "kultur"
+  },
+  {
+    "id": "ozel",
+    "name": "Özel",
+    "icon": "star",
+    "parent": null
+  },
+  {
+    "id": "emoji-tahmin",
+    "name": "Emojiyle tahmin",
+    "icon": "star",
+    "parent": "ozel"
+  },
+  {
+    "id": "nostalji-2000",
+    "name": "2000'ler nostaljisi",
+    "icon": "star",
+    "parent": "ozel"
+  },
+  {
+    "id": "yilbasi",
+    "name": "Yılbaşı özel",
+    "icon": "gift",
+    "parent": "ozel"
+  },
+  {
+    "id": "test",
+    "name": "Test",
+    "icon": "flask",
+    "parent": null,
+    "testOnly": true
+  },
+  {
+    "id": "test-sorulari",
+    "name": "Test soruları",
+    "icon": "flask",
+    "parent": "test",
+    "file": "test.json"
   }
 ]

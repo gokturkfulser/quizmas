@@ -1,0 +1,86 @@
+[
+  {
+    "id": "eglence-007",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Thriller\" albümü hangi sanatçıya aittir?",
+    "options": [
+      "Stevie Wonder",
+      "Michael Jackson",
+      "Prince",
+      "Madonna"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-008",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Bohemian Rhapsody\" hangi grubun şarkısıdır?",
+    "options": [
+      "Pink Floyd",
+      "Led Zeppelin",
+      "The Beatles",
+      "Queen"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-018",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "The Beatles hangi şehirde kurulmuştur?",
+    "options": [
+      "Birmingham",
+      "Manchester",
+      "Liverpool",
+      "Londra"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-031",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"The Dark Side of the Moon\" albümü hangi gruba aittir?",
+    "options": [
+      "Pink Floyd",
+      "The Who",
+      "Genesis",
+      "Yes"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-032",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "ABBA grubu hangi ülkedendir?",
+    "options": [
+      "Danimarka",
+      "Hollanda",
+      "Norveç",
+      "İsveç"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-041",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Purple Rain\" albümü hangi sanatçıya aittir?",
+    "options": [
+      "Lionel Richie",
+      "George Michael",
+      "Prince",
+      "David Bowie"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  }
+]

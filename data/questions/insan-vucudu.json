@@ -1,0 +1,100 @@
+[
+  {
+    "id": "bilim-doga-014",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kanı vücuda pompalayan organ hangisidir?",
+    "options": [
+      "Böbrek",
+      "Karaciğer",
+      "Kalp",
+      "Akciğer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-018",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Sağlıklı bir insanın vücut hücresinde kaç kromozom bulunur?",
+    "options": [
+      "23",
+      "46",
+      "44",
+      "48"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-019",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsan vücudunun en büyük organı hangisidir?",
+    "options": [
+      "Karaciğer",
+      "Akciğer",
+      "Deri",
+      "Beyin"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-026",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Yirmilik dişler dahil yetişkin bir insanın kaç dişi vardır?",
+    "options": [
+      "28",
+      "36",
+      "30",
+      "32"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-032",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsülin hormonunu hangi organ üretir?",
+    "options": [
+      "Karaciğer",
+      "Böbrek",
+      "Pankreas",
+      "Dalak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-034",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kana kırmızı rengini veren protein hangisidir?",
+    "options": [
+      "Hemoglobin",
+      "Kolajen",
+      "Melanin",
+      "Keratin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-036",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsan vücudunun en küçük kemiği nerededir?",
+    "options": [
+      "El parmağında",
+      "Kulakta",
+      "Ayak parmağında",
+      "Burunda"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  }
+]

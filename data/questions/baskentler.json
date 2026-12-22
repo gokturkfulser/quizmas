@@ -1,0 +1,198 @@
+[
+  {
+    "id": "cografya-001",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Türkiye'nin başkenti neresidir?",
+    "options": [
+      "İstanbul",
+      "Bursa",
+      "İzmir",
+      "Ankara"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-003",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Japonya'nın başkenti neresidir?",
+    "options": [
+      "Kyoto",
+      "Tokyo",
+      "Osaka",
+      "Seul"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-004",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Mısır'ın başkenti neresidir?",
+    "options": [
+      "Amman",
+      "İskenderiye",
+      "Kahire",
+      "Tunus"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-012",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "İtalya'nın başkenti neresidir?",
+    "options": [
+      "Napoli",
+      "Roma",
+      "Milano",
+      "Venedik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-018",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Avustralya'nın başkenti neresidir?",
+    "options": [
+      "Sidney",
+      "Melbourne",
+      "Perth",
+      "Kanberra"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-019",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Kanada'nın başkenti neresidir?",
+    "options": [
+      "Ottava",
+      "Montreal",
+      "Vancouver",
+      "Toronto"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-022",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "İsviçre'nin başkenti neresidir?",
+    "options": [
+      "Bern",
+      "Zürih",
+      "Basel",
+      "Cenevre"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-023",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Fas'ın başkenti neresidir?",
+    "options": [
+      "Fes",
+      "Marakeş",
+      "Kazablanka",
+      "Rabat"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-026",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Başkenti Lizbon olan ülke hangisidir?",
+    "options": [
+      "İspanya",
+      "Brezilya",
+      "Portekiz",
+      "İtalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-028",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Arjantin'in başkenti neresidir?",
+    "options": [
+      "Buenos Aires",
+      "Montevideo",
+      "Santiago",
+      "Lima"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-035",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Moğolistan'ın başkenti neresidir?",
+    "options": [
+      "Taşkent",
+      "Duşanbe",
+      "Ulan Batur",
+      "Bişkek"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-037",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Yeni Zelanda'nın başkenti neresidir?",
+    "options": [
+      "Christchurch",
+      "Auckland",
+      "Hobart",
+      "Wellington"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-040",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Kenya'nın başkenti neresidir?",
+    "options": [
+      "Nairobi",
+      "Kampala",
+      "Mombasa",
+      "Addis Ababa"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-042",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Vietnam'ın başkenti neresidir?",
+    "options": [
+      "Bangkok",
+      "Ho Chi Minh",
+      "Hanoi",
+      "Phnom Penh"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "cografya-002",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Dünyanın en büyük okyanusu hangisidir?",
+    "options": [
+      "Büyük Okyanus",
+      "Atlas Okyanusu",
+      "Arktik Okyanusu",
+      "Hint Okyanusu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-005",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Hangi kıta \"Kara Kıta\" olarak da anılır?",
+    "options": [
+      "Güney Amerika",
+      "Asya",
+      "Avustralya",
+      "Afrika"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-009",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Eyfel Kulesi hangi şehirdedir?",
+    "options": [
+      "Paris",
+      "Brüksel",
+      "Lyon",
+      "Marsilya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-011",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "İstanbul Boğazı hangi iki denizi birbirine bağlar?",
+    "options": [
+      "Akdeniz ve Ege",
+      "Karadeniz ve Ege",
+      "Karadeniz ve Marmara",
+      "Ege ve Marmara"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-013",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Deniz seviyesinden yüksekliğe göre dünyanın en yüksek dağı hangisidir?",
+    "options": [
+      "Everest",
+      "Kilimanjaro",
+      "Mont Blanc",
+      "K2"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-015",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Sahra Çölü hangi kıtadadır?",
+    "options": [
+      "Asya",
+      "Avustralya",
+      "Güney Amerika",
+      "Afrika"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-016",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Kıbrıs Adası hangi denizdedir?",
+    "options": [
+      "Ege Denizi",
+      "Kızıldeniz",
+      "Akdeniz",
+      "Karadeniz"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "cografya-020",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Kilimanjaro Dağı hangi ülkededir?",
+    "options": [
+      "Kenya",
+      "Tanzanya",
+      "Uganda",
+      "Etiyopya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-021",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Brezilya'nın resmî dili nedir?",
+    "options": [
+      "Fransızca",
+      "Portekizce",
+      "İspanyolca",
+      "İngilizce"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-024",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Irak'ın başkenti Bağdat'tan hangi nehir geçer?",
+    "options": [
+      "Nil",
+      "Ürdün",
+      "Dicle",
+      "Fırat"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-025",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Machu Picchu antik kenti hangi ülkededir?",
+    "options": [
+      "Bolivya",
+      "Meksika",
+      "Şili",
+      "Peru"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-027",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "\"Bin Göller Ülkesi\" olarak bilinen ülke hangisidir?",
+    "options": [
+      "Norveç",
+      "Finlandiya",
+      "İsveç",
+      "İzlanda"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-029",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Avrupa ile Afrika'yı ayıran boğaz hangisidir?",
+    "options": [
+      "Bab-ül Mendeb",
+      "Macellan Boğazı",
+      "Cebelitarık Boğazı",
+      "Hürmüz Boğazı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-030",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Panama Kanalı hangi iki okyanusu birleştirir?",
+    "options": [
+      "Atlas ve Hint Okyanusu",
+      "Arktik ve Atlas Okyanusu",
+      "Hint ve Büyük Okyanus",
+      "Atlas ve Büyük Okyanus"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-034",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Grönland hangi ülkeye bağlıdır?",
+    "options": [
+      "Kanada",
+      "İzlanda",
+      "Norveç",
+      "Danimarka"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "cografya-036",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Aşağıdaki ülkelerden hangisinin denize kıyısı yoktur?",
+    "options": [
+      "Kolombiya",
+      "Paraguay",
+      "Uruguay",
+      "Ekvador"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "cografya-039",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Atacama Çölü büyük ölçüde hangi ülkededir?",
+    "options": [
+      "Peru",
+      "Arjantin",
+      "Şili",
+      "Meksika"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "eglence-009",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "\"Şımarık\" şarkısı hangi sanatçıya aittir?",
+    "options": [
+      "Serdar Ortaç",
+      "Tarkan",
+      "Kenan Doğulu",
+      "Mustafa Sandal"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-010",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "\"Minik Serçe\" lakabıyla bilinen sanatçı kimdir?",
+    "options": [
+      "Nilüfer",
+      "Sertab Erener",
+      "Sezen Aksu",
+      "Ajda Pekkan"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-013",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "2003 Eurovision Şarkı Yarışması'nı kazanan Türk sanatçı kimdir?",
+    "options": [
+      "Şebnem Paker",
+      "Sertab Erener",
+      "Gökhan Özoğuz",
+      "Hadise"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-027",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "\"Bu Akşam\" şarkısıyla tanınan rock grubu hangisidir?",
+    "options": [
+      "maNga",
+      "Duman",
+      "Mor ve Ötesi",
+      "Pinhani"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "eglence-042",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Zeki Müren hangi lakapla anılır?",
+    "options": [
+      "Kral",
+      "Arabeskin Babası",
+      "Assolist",
+      "Sanat Güneşi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "sanat-edebiyat-010",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Bağlama hangi tür çalgıdır?",
+    "options": [
+      "Vurmalı",
+      "Üflemeli",
+      "Tuşlu",
+      "Telli"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-015",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "\"Uzun İnce Bir Yoldayım\" türküsü kime aittir?",
+    "options": [
+      "Âşık Mahzuni",
+      "Pir Sultan Abdal",
+      "Neşet Ertaş",
+      "Âşık Veysel"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  }
+]

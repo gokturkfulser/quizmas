@@ -1,0 +1,100 @@
+[
+  {
+    "id": "bilim-doga-002",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'nin en büyük gezegeni hangisidir?",
+    "options": [
+      "Satürn",
+      "Neptün",
+      "Jüpiter",
+      "Uranüs"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-003",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş'e en yakın gezegen hangisidir?",
+    "options": [
+      "Venüs",
+      "Merkür",
+      "Dünya",
+      "Mars"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-004",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "\"Kızıl Gezegen\" olarak bilinen gezegen hangisidir?",
+    "options": [
+      "Mars",
+      "Jüpiter",
+      "Venüs",
+      "Merkür"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-013",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Belirgin halkalarıyla ünlü gezegen hangisidir?",
+    "options": [
+      "Satürn",
+      "Mars",
+      "Venüs",
+      "Merkür"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-029",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Uzaya çıkan ilk insan kimdir?",
+    "options": [
+      "Alan Shepard",
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "John Glenn"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-033",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Işık yılı neyin birimidir?",
+    "options": [
+      "Parlaklık",
+      "Zaman",
+      "Uzaklık",
+      "Hız"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "bilim-doga-038",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Halley Kuyruklu Yıldızı yaklaşık kaç yılda bir görülür?",
+    "options": [
+      "76",
+      "100",
+      "50",
+      "120"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  }
+]

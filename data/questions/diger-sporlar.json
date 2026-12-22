@@ -1,0 +1,324 @@
+[
+  {
+    "id": "spor-003",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Olimpiyat bayrağında kaç halka vardır?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-004",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Voleybolda bir takım sahada kaç oyuncuyla oynar?",
+    "options": [
+      "5",
+      "8",
+      "6",
+      "7"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-005",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Wimbledon tenis turnuvası hangi ülkede düzenlenir?",
+    "options": [
+      "Fransa",
+      "Avustralya",
+      "ABD",
+      "İngiltere"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-006",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Tour de France hangi spor dalının yarışıdır?",
+    "options": [
+      "Formula 1",
+      "Atletizm",
+      "Bisiklet",
+      "Yelken"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-009",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Satranç başlangıcında her oyuncunun kaç piyonu vardır?",
+    "options": [
+      "6",
+      "16",
+      "8",
+      "10"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-011",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Naim Süleymanoğlu hangi spor dalında yarışmıştır?",
+    "options": [
+      "Halter",
+      "Boks",
+      "Judo",
+      "Güreş"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-012",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Edirne'deki Kırkpınar hangi sporla ünlüdür?",
+    "options": [
+      "Deve güreşi",
+      "Cirit",
+      "Okçuluk",
+      "Yağlı güreş"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-013",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Muhammed Ali hangi spor dalında efsaneleşmiştir?",
+    "options": [
+      "Karate",
+      "Güreş",
+      "Atletizm",
+      "Boks"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-014",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Usain Bolt hangi ülkenin sporcusudur?",
+    "options": [
+      "Kenya",
+      "Jamaika",
+      "Kanada",
+      "ABD"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-017",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Satrançta yalnızca çapraz hareket eden taş hangisidir?",
+    "options": [
+      "Vezir",
+      "Fil",
+      "Kale",
+      "At"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-018",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Maraton koşusu kaç kilometredir?",
+    "options": [
+      "40",
+      "50",
+      "21,1",
+      "42,195"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-023",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Teniste kaç Grand Slam turnuvası vardır?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-024",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Voleybolda (5. set hariç) bir set kaç sayıda biter?",
+    "options": [
+      "21",
+      "15",
+      "30",
+      "25"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-025",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Stanley Kupası hangi sporda verilir?",
+    "options": [
+      "Basketbol",
+      "Buz hokeyi",
+      "Amerikan futbolu",
+      "Beyzbol"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-029",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Hentbolda bir takım sahada kaleci dahil kaç kişidir?",
+    "options": [
+      "6",
+      "11",
+      "9",
+      "7"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-031",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Teniste bir seti kazanmak için en az kaç oyun gerekir?",
+    "options": [
+      "6",
+      "10",
+      "7",
+      "4"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-032",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Satrançta rok hangi iki taşla yapılır?",
+    "options": [
+      "Vezir ve at",
+      "Şah ve kale",
+      "Kale ve fil",
+      "Şah ve vezir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-033",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Standart bir golf turu kaç delikten oluşur?",
+    "options": [
+      "21",
+      "12",
+      "18",
+      "9"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-035",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Golfte bir deliği par'ın bir vuruş altında bitirmeye ne denir?",
+    "options": [
+      "Birdie",
+      "Eagle",
+      "Bogey",
+      "Albatross"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-037",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Olimpiyatlarda altın madalya kazanan ilk Türk sporcu kimdir?",
+    "options": [
+      "Naim Süleymanoğlu",
+      "Hamit Kaplan",
+      "Yaşar Erkan",
+      "Hamza Yerlikaya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-039",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Formula 1 pisti İstanbul Park hangi ilçededir?",
+    "options": [
+      "Pendik",
+      "Tuzla",
+      "Çatalca",
+      "Silivri"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-040",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "İlk modern Olimpiyat Oyunları 1896'da hangi şehirde yapıldı?",
+    "options": [
+      "Roma",
+      "Londra",
+      "Paris",
+      "Atina"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-041",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Halterde koparma dışındaki diğer kaldırış hangisidir?",
+    "options": [
+      "İtme",
+      "Basma",
+      "Silkme",
+      "Çekme"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  }
+]

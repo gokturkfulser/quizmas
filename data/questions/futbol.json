@@ -1,0 +1,170 @@
+[
+  {
+    "id": "spor-001",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
+    "options": [
+      "12",
+      "11",
+      "10",
+      "9"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-007",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Galatasaray Mayıs 2000'de hangi Avrupa kupasını kazandı?",
+    "options": [
+      "UEFA Kupası",
+      "Kupa Galipleri Kupası",
+      "Şampiyonlar Ligi",
+      "Intertoto Kupası"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-008",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Türkiye 2002 FIFA Dünya Kupası'nı kaçıncı sırada bitirdi?",
+    "options": [
+      "Dördüncü",
+      "Üçüncü",
+      "Beşinci",
+      "İkinci"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-010",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Pelé hangi ülkenin milli futbolcusudur?",
+    "options": [
+      "Arjantin",
+      "Brezilya",
+      "Uruguay",
+      "Portekiz"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-015",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "\"Sarı Kanarya\" lakaplı futbol kulübü hangisidir?",
+    "options": [
+      "Beşiktaş",
+      "Ankaragücü",
+      "Fenerbahçe",
+      "Galatasaray"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-016",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "\"Kara Kartallar\" lakaplı futbol kulübü hangisidir?",
+    "options": [
+      "Beşiktaş",
+      "Trabzonspor",
+      "Fenerbahçe",
+      "Bursaspor"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "spor-020",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "İlk FIFA Dünya Kupası 1930'da hangi ülkede yapıldı?",
+    "options": [
+      "Uruguay",
+      "İtalya",
+      "Brezilya",
+      "Arjantin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-027",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Futbolda penaltı noktası kale çizgisinden kaç metredir?",
+    "options": [
+      "9",
+      "16,5",
+      "11",
+      "12"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-028",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Fenerbahçe hangi yıl kurulmuştur?",
+    "options": [
+      "1905",
+      "1903",
+      "1967",
+      "1907"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-034",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Trabzonspor'un renkleri nelerdir?",
+    "options": [
+      "Sarı-kırmızı",
+      "Sarı-lacivert",
+      "Siyah-beyaz",
+      "Bordo-mavi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "spor-036",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Hakan Şükür 2002'de Güney Kore'ye golünü kaçıncı saniyede attı?",
+    "options": [
+      "37",
+      "11",
+      "59",
+      "24"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "id": "spor-038",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "\"La Albiceleste\" hangi ülkenin milli futbol takımıdır?",
+    "options": [
+      "Arjantin",
+      "Şili",
+      "Kolombiya",
+      "Uruguay"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard"
+  }
+]
