@@ -25,7 +25,7 @@
       "48"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-019",
@@ -39,7 +39,7 @@
       "Beyin"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-026",
@@ -53,7 +53,7 @@
       "32"
     ],
     "answerIndex": 3,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-032",
@@ -67,7 +67,7 @@
       "Dalak"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-034",
@@ -81,7 +81,7 @@
       "Keratin"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-036",
@@ -95,7 +95,7 @@
       "Burunda"
     ],
     "answerIndex": 1,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "insan-vucudu-101",
@@ -128,22 +128,6 @@
     "difficulty": "easy",
     "explanation": "Bu vitamin, bağırsaktan kalsiyum emilimini destekler.",
     "source": "https://tr.wikipedia.org/wiki/D_vitamini"
-  },
-  {
-    "id": "insan-vucudu-103",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "Penisilini 1928'de keşfeden bilim insanı kimdir?",
-    "options": [
-      "Fleming",
-      "Pasteur",
-      "Koch",
-      "Jenner"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Keşif, bir küf mantarının bakteri üremesini durdurduğunun görülmesiyle oldu.",
-    "source": "https://tr.wikipedia.org/wiki/Penisilin"
   },
   {
     "id": "insan-vucudu-104",
@@ -189,7 +173,7 @@
       "Lizozom"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Bu organelin kendine ait DNA'sı vardır ve ATP üretiminde görev alır.",
     "source": "https://tr.wikipedia.org/wiki/Mitokondri"
   },
@@ -205,7 +189,7 @@
       "Andreas Vesalius"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Bu keşif ona 1930 Nobel Fizyoloji veya Tıp Ödülü'nü kazandırdı.",
     "source": "https://tr.wikipedia.org/wiki/Karl_Landsteiner"
   },
@@ -301,25 +285,9 @@
       "E vitamini"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Havuç gibi turuncu sebzelerdeki beta karoten bu vitamine dönüşür.",
     "source": "https://tr.wikipedia.org/wiki/A_vitamini"
-  },
-  {
-    "id": "insan-vucudu-114",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "Denge ve hareket koordinasyonundan sorumlu beyin bölümü hangisidir?",
-    "options": [
-      "Hipofiz",
-      "Beyincik",
-      "Omurilik",
-      "Talamus"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Bu bölüm, beynin arka alt kısmında, büyük beynin altında yer alır.",
-    "source": "https://tr.wikipedia.org/wiki/Beyincik"
   },
   {
     "id": "insan-vucudu-115",
@@ -333,57 +301,9 @@
       "Joseph Lister"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "İngiliz hekim, kanın kalp tarafından pompalanıp döndüğünü gösterdi.",
     "source": "https://tr.wikipedia.org/wiki/William_Harvey"
-  },
-  {
-    "id": "insan-vucudu-116",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "Yetişkin bir insanın iskeletinde kaç kemik bulunur?",
-    "options": [
-      "186",
-      "206",
-      "226",
-      "246"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Yeni doğan bebekte daha fazla kemik vardır, bazıları büyüdükçe kaynaşır.",
-    "source": "https://tr.wikipedia.org/wiki/İnsan_iskeleti"
-  },
-  {
-    "id": "insan-vucudu-117",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "Kanın pıhtılaşmasında görev alan kan hücreleri hangileridir?",
-    "options": [
-      "Alyuvarlar",
-      "Lenfositler",
-      "Trombositler",
-      "Monositler"
-    ],
-    "answerIndex": 2,
-    "difficulty": "easy",
-    "explanation": "Kan pulcukları da denen bu hücreler kemik iliğinde üretilir.",
-    "source": "https://tr.wikipedia.org/wiki/Trombosit"
-  },
-  {
-    "id": "insan-vucudu-118",
-    "category": "insan-vucudu",
-    "type": "mcq",
-    "question": "İnsan vücudundaki en büyük atardamar hangisidir?",
-    "options": [
-      "Aort",
-      "Şah damarı",
-      "Böbrek atardamarı",
-      "Köprücük altı atardamarı"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Kalbin sol karıncığından çıkan aort, kanı tüm vücuda dağıtır.",
-    "source": "https://tr.wikipedia.org/wiki/Aort"
   },
   {
     "id": "insan-vucudu-119",
@@ -402,6 +322,54 @@
     "source": "https://tr.wikipedia.org/wiki/B12_vitamini"
   },
   {
+    "id": "insan-vucudu-121",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Beyin ve omuriliği saran koruyucu zarların ortak adı nedir?",
+    "options": [
+      "Periost",
+      "Plevra",
+      "Perikard",
+      "Meninks"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bu zarların iltihaplanmasına menenjit adı verilir.",
+    "source": "https://tr.wikipedia.org/wiki/Meninks"
+  },
+  {
+    "id": "insan-vucudu-122",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsülini 1921'de Charles Best ile birlikte keşfeden hekim kimdir?",
+    "options": [
+      "Christiaan Barnard",
+      "Joseph Lister",
+      "Frederick Banting",
+      "Paul Ehrlich"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Banting bu keşifle 1923'te Nobel Fizyoloji veya Tıp Ödülü'nü aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Frederick_Banting"
+  },
+  {
+    "id": "insan-vucudu-123",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "\"Hücre\" terimini ilk kez 1665'te kullanan bilim insanı kimdir?",
+    "options": [
+      "Rudolf Virchow",
+      "Robert Hooke",
+      "Matthias Schleiden",
+      "Isaac Newton"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Hooke, mantar dokusunu mikroskopla inceleyip Micrographia'da tanımladı.",
+    "source": "https://tr.wikipedia.org/wiki/Robert_Hooke"
+  },
+  {
     "id": "insan-vucudu-124",
     "category": "insan-vucudu",
     "type": "mcq",
@@ -418,51 +386,239 @@
     "source": "https://tr.wikipedia.org/wiki/Marcello_Malpighi"
   },
   {
-    "id": "insan-vucudu-125",
+    "id": "insan-vucudu-128",
     "category": "insan-vucudu",
     "type": "mcq",
-    "question": "K vitaminini keşfeden Danimarkalı biyokimyacı kimdir?",
+    "question": "İç kulakta işitme reseptörlerini taşıyan yapı hangisidir?",
     "options": [
-      "Casimir Funk",
-      "Edward Doisy",
-      "Christiaan Eijkman",
-      "Henrik Dam"
+      "Corti organı",
+      "Yarım daire kanalları",
+      "Utrikulus",
+      "Sakkulus"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Salyangozun içinde yer alır ve tüylü hücreleri ses titreşimini sinyale çevirir.",
+    "source": "https://tr.wikipedia.org/wiki/Corti_organı"
+  },
+  {
+    "id": "insan-vucudu-129",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Gözün retinasında renkli görmeyi sağlayan hücreler hangileridir?",
+    "options": [
+      "Çubuk hücreleri",
+      "Schwann hücreleri",
+      "Purkinje hücreleri",
+      "Koni hücreleri"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Çubuk hücreleri ise loş ışıkta görmeyi sağlar.",
+    "source": "https://tr.wikipedia.org/wiki/Koni_h%C3%BCcreleri"
+  },
+  {
+    "id": "insan-vucudu-130",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Sol kulakçık ile sol karıncık arasındaki kalp kapakçığı hangisidir?",
+    "options": [
+      "Triküspit kapak",
+      "Aort kapağı",
+      "Pulmoner kapak",
+      "Mitral kapak"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İki yaprakçıktan oluştuğu için biküspit kapak olarak da adlandırılır.",
+    "source": "https://tr.wikipedia.org/wiki/Shprintzen-Goldberg_sendromu"
+  },
+  {
+    "id": "insan-vucudu-132",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsan vücudunun en uzun kası hangisidir?",
+    "options": [
+      "Terzi kası",
+      "Deltoid kası",
+      "Baldır kası",
+      "Biseps kası"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Sartorius da denen bu kas kalçadan dizin iç yüzüne uzanır.",
+    "source": "https://tr.wikipedia.org/wiki/Terzi_(dizi)"
+  },
+  {
+    "id": "insan-vucudu-133",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "B12 vitamininin yapısında bulunan metal element hangisidir?",
+    "options": [
+      "Demir",
+      "Çinko",
+      "Kobalt",
+      "Magnezyum"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Bu yüzden B12 vitaminine kobalamin adı da verilir.",
+    "source": "https://tr.wikipedia.org/wiki/B12_vitamini"
+  },
+  {
+    "id": "insan-vucudu-135",
+    "category": "insan-vucudu",
+    "type": "tf",
+    "question": "Kanı akciğerlere pompalayan kalp bölümü sol karıncıktır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Akciğerlere kanı sağ karıncık, vücuda ise sol karıncık pompalar.",
+    "source": "https://tr.wikipedia.org/wiki/Kalp"
+  },
+  {
+    "id": "insan-vucudu-136",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "options": [
+      "B1 vitamini",
+      "B12 vitamini",
+      "C vitamini",
+      "K vitamini"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "B1 vitamininin diğer adı tiamindir ve sinir sistemi için gereklidir.",
+    "source": "https://tr.wikipedia.org/wiki/Wheat_Bran_Flakes"
+  },
+  {
+    "id": "insan-vucudu-139",
+    "category": "insan-vucudu",
+    "type": "tf",
+    "question": "Kalsitonin hormonu tiroit bezinden salgılanır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Kalsitonin, kandaki kalsiyum düzeyini düşürmeye yardımcı olur.",
+    "source": "https://tr.wikipedia.org/wiki/Hormon"
+  },
+  {
+    "id": "insan-vucudu-141",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Bir alyuvarın kandaki ortalama ömrü yaklaşık kaç gündür?",
+    "options": [
+      "40",
+      "80",
+      "120",
+      "200"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Yaşlanan alyuvarlar başta dalak olmak üzere parçalanarak yok edilir.",
+    "source": "https://tr.wikipedia.org/wiki/Alyuvar"
+  },
+  {
+    "id": "insan-vucudu-142",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Ağızda nişastanın sindirimini başlatan tükürük enzimi hangisidir?",
+    "options": [
+      "Amilaz",
+      "Pepsin",
+      "Lipaz",
+      "Tripsin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu enzim pankreas tarafından da üretilip ince bağırsağa salgılanır.",
+    "source": "https://tr.wikipedia.org/wiki/Amilaz"
+  },
+  {
+    "id": "insan-vucudu-143",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kan basıncını ölçmek için kullanılan aletin tıbbi adı nedir?",
+    "options": [
+      "Stetoskop",
+      "Spirometre",
+      "Elektrokardiyograf",
+      "Sfigmomanometre"
     ],
     "answerIndex": 3,
     "difficulty": "hard",
-    "explanation": "Dam bu buluşla 1943 Nobel Tıp Ödülü'nü Edward Doisy ile paylaştı.",
-    "source": "https://tr.wikipedia.org/wiki/Henrik_Dam"
+    "explanation": "Halk arasında tansiyon aleti diye bilinir; ölçüm milimetre cıva ile yapılır.",
+    "source": "https://tr.wikipedia.org/wiki/Tansiyon_aleti"
   },
   {
-    "id": "insan-vucudu-126",
+    "id": "insan-vucudu-145",
     "category": "insan-vucudu",
     "type": "mcq",
-    "question": "1906 Nobel Tıp Ödülü'nü Camillo Golgi ile paylaşan İspanyol bilim insanı kimdir?",
+    "question": "Bir alyuvarın dolaşımdaki ortalama ömrü yaklaşık ne kadardır?",
     "options": [
-      "Severo Ochoa",
-      "Miguel Servet",
-      "Ramón y Cajal",
-      "Gregorio Marañón"
+      "30 gün",
+      "60 gün",
+      "120 gün",
+      "365 gün"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Yaşlanan alyuvarlar büyük ölçüde dalakta ve karaciğerde parçalanır.",
+    "source": "https://tr.wikipedia.org/wiki/Alyuvar"
+  },
+  {
+    "id": "insan-vucudu-147",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Beyinde konuşmanın üretilmesinden sorumlu bölge hangisidir?",
+    "options": [
+      "Wernicke alanı",
+      "Broca alanı",
+      "Hipokampus",
+      "Talamus"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Adını 1861'de bu bölgeyi tanımlayan Fransız hekim Paul Broca'dan alır.",
+    "source": "https://tr.wikipedia.org/wiki/Broca_alanı"
+  },
+  {
+    "id": "insan-vucudu-149",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Pellagra hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "options": [
+      "Tiamin",
+      "Riboflavin",
+      "Niasin",
+      "Piridoksin"
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Sinir sisteminin ayrı hücrelerden oluştuğunu gösterdi; nörobilimin kurucusu sayılır.",
-    "source": "https://tr.wikipedia.org/wiki/Santiago_Ramón_y_Cajal"
+    "explanation": "Hastalık deride iltihap, ishal ve bunama belirtileriyle tanınır.",
+    "source": "https://en.wikipedia.org/wiki/Niasan"
   },
   {
-    "id": "insan-vucudu-127",
+    "id": "insan-vucudu-150",
     "category": "insan-vucudu",
     "type": "mcq",
-    "question": "1924 Nobel Tıp Ödülü'nü elektrokardiyogram çalışmalarıyla alan hekim kimdir?",
+    "question": "Kafatasını taşıyan birinci boyun omurunun adı nedir?",
     "options": [
-      "Augustus Desiré Waller",
-      "Hans Berger",
-      "Willem Einthoven",
-      "Thomas Lewis"
+      "Aksis",
+      "Sakrum",
+      "Atlas",
+      "Koksiks"
     ],
     "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Hollandalı hekim, telli galvanometreyle kalbin elektriğini kaydetti.",
-    "source": "https://tr.wikipedia.org/wiki/Willem_Einthoven"
+    "difficulty": "medium",
+    "explanation": "Adını gökyüzünü omuzlarında taşıyan mitolojik titan Atlas'tan alır.",
+    "source": "https://tr.wikipedia.org/wiki/Atlas_(anatomi)"
   }
 ]

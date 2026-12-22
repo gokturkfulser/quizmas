@@ -1,215 +1,5 @@
 [
   {
-    "id": "sanat-edebiyat-001",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Mona Lisa\" tablosunu kim yapmıştır?",
-    "options": [
-      "Michelangelo",
-      "Donatello",
-      "Rafael",
-      "Leonardo da Vinci"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "sanat-edebiyat-006",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?",
-    "options": [
-      "Claude Monet",
-      "Pablo Picasso",
-      "Paul Cézanne",
-      "Vincent van Gogh"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "sanat-edebiyat-016",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Standart bir piyanoda kaç tuş vardır?",
-    "options": [
-      "88",
-      "64",
-      "76",
-      "96"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "sanat-edebiyat-019",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Sistine Şapeli'nin tavan fresklerini kim yapmıştır?",
-    "options": [
-      "Leonardo da Vinci",
-      "Botticelli",
-      "Michelangelo",
-      "Rafael"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-020",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Beethoven kaç senfoni tamamlamıştır?",
-    "options": [
-      "5",
-      "7",
-      "12",
-      "9"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-022",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Kaplumbağa Terbiyecisi\" tablosunun ressamı kimdir?",
-    "options": [
-      "Osman Hamdi Bey",
-      "İbrahim Çallı",
-      "Şeker Ahmet Paşa",
-      "Fikret Mualla"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-023",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Guernica\" tablosunun ressamı kimdir?",
-    "options": [
-      "Salvador Dalí",
-      "Francisco Goya",
-      "Joan Miró",
-      "Pablo Picasso"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-024",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Kuğu Gölü\" balesinin bestecisi kimdir?",
-    "options": [
-      "Mozart",
-      "Chopin",
-      "Çaykovski",
-      "Stravinski"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-027",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Mimar Sinan'ın \"ustalık eserim\" dediği cami hangisidir?",
-    "options": [
-      "Şehzade Camii",
-      "Sultanahmet Camii",
-      "Selimiye Camii",
-      "Süleymaniye Camii"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-032",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Eriyen saatleriyle ünlü tablonun ressamı kimdir?",
-    "options": [
-      "Max Ernst",
-      "Joan Miró",
-      "René Magritte",
-      "Salvador Dalí"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-034",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Claude Monet hangi akımın öncülerindendir?",
-    "options": [
-      "Barok",
-      "Kübizm",
-      "İzlenimcilik",
-      "Gerçeküstücülük"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-035",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Sultanahmet Camii'nin mimarı kimdir?",
-    "options": [
-      "Davud Ağa",
-      "Mimar Kemaleddin",
-      "Mimar Sinan",
-      "Sedefkâr Mehmed Ağa"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-037",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Mozart hangi şehirde doğmuştur?",
-    "options": [
-      "Viyana",
-      "Prag",
-      "Salzburg",
-      "Münih"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-039",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Leonardo'nun \"Son Akşam Yemeği\" freski hangi şehirdedir?",
-    "options": [
-      "Roma",
-      "Venedik",
-      "Floransa",
-      "Milano"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-042",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "\"Gece Devriyesi\" tablosunun ressamı kimdir?",
-    "options": [
-      "Rubens",
-      "Vermeer",
-      "Rembrandt",
-      "Frans Hals"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard"
-  },
-  {
     "id": "sanat-101",
     "category": "sanat",
     "type": "mcq",
@@ -253,7 +43,7 @@
       "Alfred Stieglitz"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Niépce, görüntüyü heliografi yöntemiyle sabitledi.",
     "source": "https://tr.wikipedia.org/wiki/Nic%C3%A9phore_Ni%C3%A9pce"
   },
@@ -269,7 +59,7 @@
       "Haydn"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Eser, dört konçertodan oluşan bir dizidir.",
     "source": "https://tr.wikipedia.org/wiki/D%C3%B6rt_Mevsim_(Vivaldi)"
   },
@@ -317,7 +107,7 @@
       "Donatello"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Rodin'in eseri, bir şiir destanından esinlenmiştir.",
     "source": "https://tr.wikipedia.org/wiki/Düşünen_Adam"
   },
@@ -333,7 +123,7 @@
       "Robert Schumann"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Eser, Beethoven'ın yaşamı sırasında yayımlanmamıştır.",
     "source": "https://tr.wikipedia.org/wiki/Für_Elise"
   },
@@ -370,22 +160,6 @@
     "source": "https://tr.wikipedia.org/wiki/Siyah_Kare"
   },
   {
-    "id": "sanat-111",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "“Mavi Süvari” sanatçı grubunu kuran ressamlardan biri kimdir?",
-    "options": [
-      "Franz Marc",
-      "Paul Gauguin",
-      "Henri Matisse",
-      "Édouard Manet"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Grup, dışavurumculuğun gelişiminde etkili olmuştur.",
-    "source": "https://tr.wikipedia.org/wiki/Mavi_Süvari"
-  },
-  {
     "id": "sanat-112",
     "category": "sanat",
     "type": "mcq",
@@ -397,7 +171,7 @@
       "Édouard Manet"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Munch, Norveçli dışavurumcu bir sanatçıdır.",
     "source": "https://tr.wikipedia.org/wiki/Edvard_Munch"
   },
@@ -413,7 +187,7 @@
       "Avusturya"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Bach, org ve klavsen için de çok sayıda eser besteledi.",
     "source": "https://tr.wikipedia.org/wiki/Johann_Sebastian_Bach"
   },
@@ -429,24 +203,346 @@
       "Franz Schubert"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Eser, her biri üç bölümden oluşan dört konçertoluk bir dizidir.",
     "source": "https://tr.wikipedia.org/wiki/D%C3%B6rt_Mevsim_(Vivaldi)"
   },
   {
-    "id": "sanat-115",
+    "id": "sanat-116",
     "category": "sanat",
     "type": "mcq",
-    "question": "“Çığlık” tablosunun ressamı kimdir?",
+    "question": "“Aida” operasının bestecisi kimdir?",
     "options": [
-      "Edvard Munch",
-      "Edgar Degas",
-      "Paul Cézanne",
-      "Gustav Klimt"
+      "Puccini",
+      "Verdi",
+      "Rossini",
+      "Bizet"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Opera, 1871'de Kahire'de prömiyer yapmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Aida"
+  },
+  {
+    "id": "sanat-120",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Carmen” operasının bestecisi kimdir?",
+    "options": [
+      "Giuseppe Verdi",
+      "Giacomo Puccini",
+      "Georges Bizet",
+      "Richard Wagner"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Opera, Prosper Mérimée'nin aynı adlı novellasına dayanır.",
+    "source": "https://tr.wikipedia.org/wiki/Georges_Bizet"
+  },
+  {
+    "id": "sanat-121",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Venüs’ün Doğuşu” tablosunu kim yapmıştır?",
+    "options": [
+      "Sandro Botticelli",
+      "Raffaello",
+      "Titian",
+      "Caravaggio"
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Munch, eserin birden fazla versiyonunu üretmiştir.",
-    "source": "https://tr.wikipedia.org/wiki/Çığlık_(tablo)"
+    "explanation": "Eser, Floransa’daki Uffizi Galerisi’nde sergilenir.",
+    "source": "https://tr.wikipedia.org/wiki/Sandro_Botticelli"
+  },
+  {
+    "id": "sanat-122",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Dört Mevsim” tablolarını hangi ressam yapmıştır?",
+    "options": [
+      "Vermeer",
+      "El Greco",
+      "Rubens",
+      "Arcimboldo"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Dizide mevsimler, meyve ve bitkilerle oluşturulmuş portrelerdir.",
+    "source": "https://tr.wikipedia.org/wiki/Giuseppe_Arcimboldo"
+  },
+  {
+    "id": "sanat-123",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Romeo ve Juliet” balesinin bestecisi kimdir?",
+    "options": [
+      "Prokofyev",
+      "Stravinski",
+      "Ravel",
+      "Şostakoviç"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Prokofyev’in bale müziği Shakespeare’in oyunundan esinlenir.",
+    "source": "https://tr.wikipedia.org/wiki/Romeo_ve_Juliet_(Prokofyev)"
+  },
+  {
+    "id": "sanat-124",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Dört Mevsim” tablosunun ressamı kimdir?",
+    "options": [
+      "Édouard Manet",
+      "Gustav Klimt",
+      "Henri Matisse",
+      "Giuseppe Arcimboldo"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Arcimboldo, portrelerinde meyve ve bitkileri biçim olarak kullanır.",
+    "source": "https://tr.wikipedia.org/wiki/Giuseppe_Arcimboldo"
+  },
+  {
+    "id": "sanat-125",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Ayasofya'nın mimarları olarak bilinen iki isim kimdir?",
+    "options": [
+      "Sinan ve Davut",
+      "Antemius ve İsidoros",
+      "Brunelleschi ve Alberti",
+      "Vitruvius ve Apollodoros"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Yapı, Bizans İmparatoru I. Justinianus döneminde inşa edildi.",
+    "source": "https://tr.wikipedia.org/wiki/Ayasofya"
+  },
+  {
+    "id": "sanat-126",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Venüs'ün Doğuşu” tablosunun ressamı kimdir?",
+    "options": [
+      "Sandro Botticelli",
+      "Raffaello",
+      "Tiziano",
+      "Caravaggio"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Tabloda Venüs'ün denizden doğuşu mitolojik bir sahneyle anlatılır.",
+    "source": "https://tr.wikipedia.org/wiki/Sandro_Botticelli"
+  },
+  {
+    "id": "sanat-edebiyat-001",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Mona Lisa\" tablosunu kim yapmıştır?",
+    "options": [
+      "Michelangelo",
+      "Donatello",
+      "Rafael",
+      "Leonardo da Vinci"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-006",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?",
+    "options": [
+      "Claude Monet",
+      "Pablo Picasso",
+      "Paul Cézanne",
+      "Vincent van Gogh"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-016",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Standart bir piyanoda kaç tuş vardır?",
+    "options": [
+      "88",
+      "64",
+      "76",
+      "96"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-019",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Sistine Şapeli'nin tavan fresklerini kim yapmıştır?",
+    "options": [
+      "Leonardo da Vinci",
+      "Botticelli",
+      "Michelangelo",
+      "Rafael"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-020",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Beethoven kaç senfoni tamamlamıştır?",
+    "options": [
+      "5",
+      "7",
+      "12",
+      "9"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-022",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Kaplumbağa Terbiyecisi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Osman Hamdi Bey",
+      "İbrahim Çallı",
+      "Şeker Ahmet Paşa",
+      "Fikret Mualla"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-023",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Guernica\" tablosunun ressamı kimdir?",
+    "options": [
+      "Salvador Dalí",
+      "Francisco Goya",
+      "Joan Miró",
+      "Pablo Picasso"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-024",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Kuğu Gölü\" balesinin bestecisi kimdir?",
+    "options": [
+      "Mozart",
+      "Chopin",
+      "Çaykovski",
+      "Stravinski"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-027",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Mimar Sinan'ın \"ustalık eserim\" dediği cami hangisidir?",
+    "options": [
+      "Şehzade Camii",
+      "Sultanahmet Camii",
+      "Selimiye Camii",
+      "Süleymaniye Camii"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-032",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Eriyen saatleriyle ünlü tablonun ressamı kimdir?",
+    "options": [
+      "Max Ernst",
+      "Joan Miró",
+      "René Magritte",
+      "Salvador Dalí"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-034",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Claude Monet hangi akımın öncülerindendir?",
+    "options": [
+      "Barok",
+      "Kübizm",
+      "İzlenimcilik",
+      "Gerçeküstücülük"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "sanat-edebiyat-035",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Sultanahmet Camii'nin mimarı kimdir?",
+    "options": [
+      "Davud Ağa",
+      "Mimar Kemaleddin",
+      "Mimar Sinan",
+      "Sedefkâr Mehmed Ağa"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-037",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Mozart hangi şehirde doğmuştur?",
+    "options": [
+      "Viyana",
+      "Prag",
+      "Salzburg",
+      "Münih"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-039",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Leonardo'nun \"Son Akşam Yemeği\" freski hangi şehirdedir?",
+    "options": [
+      "Roma",
+      "Venedik",
+      "Floransa",
+      "Milano"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
+  },
+  {
+    "id": "sanat-edebiyat-042",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "\"Gece Devriyesi\" tablosunun ressamı kimdir?",
+    "options": [
+      "Rubens",
+      "Vermeer",
+      "Rembrandt",
+      "Frans Hals"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium"
   }
 ]

@@ -67,7 +67,7 @@
       "John Glenn"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-033",
@@ -81,7 +81,7 @@
       "Hız"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-038",
@@ -95,7 +95,7 @@
       "120"
     ],
     "answerIndex": 0,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "uzay-101",
@@ -160,22 +160,6 @@
     "difficulty": "medium",
     "explanation": "Güneş'in de yaşamının sonunda beyaz cüceye dönüşmesi beklenir.",
     "source": "https://tr.wikipedia.org/wiki/Beyaz_c%C3%BCce"
-  },
-  {
-    "id": "uzay-105",
-    "category": "uzay",
-    "type": "mcq",
-    "question": "Voyager 1'in Jüpiter'in yanından geçiş yılı hangisidir?",
-    "options": [
-      "1977",
-      "1979",
-      "1981",
-      "1986"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Yakın geçiş, Jüpiter'in uydularının görüntülenmesini sağladı.",
-    "source": "https://tr.wikipedia.org/wiki/Voyager_1"
   },
   {
     "id": "uzay-106",
@@ -253,7 +237,7 @@
       "Mars yörüngesi"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Atmosferin üzerinde bulunması gözlemlerini kolaylaştırır.",
     "source": "https://tr.wikipedia.org/wiki/Hubble_Uzay_Teleskobu"
   },
@@ -269,7 +253,7 @@
       "Elektrik boşalması"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Bu süreçte hafif atom çekirdekleri birleşerek enerji açığa çıkarır.",
     "source": "https://tr.wikipedia.org/wiki/N%C3%BCkleer_f%C3%BCzyon"
   },
@@ -293,7 +277,7 @@
     "id": "uzay-113",
     "category": "uzay",
     "type": "mcq",
-    "question": "Bir nötron yıldızının çevresinde düzenli radyo atımları yayan türüne ne denir?",
+    "question": "Düzenli radyo atımları yayan, hızla dönen nötron yıldızına ne denir?",
     "options": [
       "Kuazar",
       "Süpernova",
@@ -301,7 +285,7 @@
       "Bulutsu"
     ],
     "answerIndex": 2,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "Atımlar, yıldızın dönüşüyle belirli aralıklarla gözlenir.",
     "source": "https://tr.wikipedia.org/wiki/Pulsar"
   },
@@ -325,15 +309,15 @@
     "id": "uzay-115",
     "category": "uzay",
     "type": "mcq",
-    "question": "Dünya'nın atmosferinde en çok bulunan gaz hangisidir?",
+    "question": "Mars'ın atmosferinde en çok bulunan gaz hangisidir?",
     "options": [
       "Oksijen",
       "Azot",
       "Argon",
       "Karbondioksit"
     ],
-    "answerIndex": 1,
-    "difficulty": "easy",
+    "answerIndex": 3,
+    "difficulty": "medium",
     "explanation": "Azot, kuru havanın yaklaşık yüzde 78'ini oluşturur.",
     "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya%27n%C4%B1n_atmosferi"
   },
@@ -421,7 +405,7 @@
     "id": "uzay-121",
     "category": "uzay",
     "type": "mcq",
-    "question": "Güneş Sistemi'ndeki en büyük uydusu olmayan Plüton'un büyük uydusu hangisidir?",
+    "question": "Cüce gezegen Plüton'un en büyük uydusu hangisidir?",
     "options": [
       "Enceladus",
       "Charon",
@@ -450,19 +434,195 @@
     "source": "https://tr.wikipedia.org/wiki/J%C3%BCpiter"
   },
   {
-    "id": "uzay-123",
+    "id": "uzay-124",
     "category": "uzay",
     "type": "mcq",
-    "question": "Güneş Sistemi'nin dışındaki ilk gezegen hangi yıldızın çevresinde bulundu?",
+    "question": "Samanyolu hangi tür gökadadır?",
     "options": [
-      "Vega",
-      "Barnard yıldızı",
-      "51 Pegasi",
-      "Sirius"
+      "Eliptik gökada",
+      "Düzensiz gökada",
+      "Sarmal gökada",
+      "Merceksi gökada"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Samanyolu'nun merkezinde çubuk biçimli bir yapı bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Sarmal_galaksi"
+  },
+  {
+    "id": "uzay-125",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Jüpiter'in Büyük Kırmızı Leke'si nedir?",
+    "options": [
+      "Dev bir fırtına",
+      "Bir krater",
+      "Bir uydu",
+      "Bir halka"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu atmosfer olayı yüzyıllardır gözlemlenmektedir.",
+    "source": "https://tr.wikipedia.org/wiki/Rangitatahi"
+  },
+  {
+    "id": "uzay-126",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Hubble Uzay Teleskobu hangi yörüngede görev yapar?",
+    "options": [
+      "Ay yörüngesinde",
+      "Dünya yörüngesinde",
+      "Mars yörüngesinde",
+      "Güneş yörüngesinde"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Teleskop, Dünya atmosferinin üzerinde gözlem yapar.",
+    "source": "https://tr.wikipedia.org/wiki/Al%C3%A7ak_D%C3%BCnya_y%C3%B6r%C3%BCngesi"
+  },
+  {
+    "id": "uzay-128",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş ışığının Dünya'ya ulaşması yaklaşık ne kadar sürer?",
+    "options": [
+      "8 dakika",
+      "1 dakika",
+      "1 saat",
+      "1 gün"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Güneş ile Dünya arasındaki ortalama uzaklık yaklaşık 150 milyon kilometredir.",
+    "source": "https://tr.wikipedia.org/wiki/20_Dakika_b%C3%B6l%C3%BCmleri_listesi"
+  },
+  {
+    "id": "uzay-129",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir yıldızın tayfında görülen karanlık çizgiler neyi gösterir?",
+    "options": [
+      "Yüzey sıcaklığını",
+      "Soğurulan dalga boylarını",
+      "Dönme eksenini",
+      "Yıldızın yaşını"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Elementler, belirli dalga boylarındaki ışığı soğurur.",
+    "source": "https://tr.wikipedia.org/wiki/Emerson_etkisi"
+  },
+  {
+    "id": "uzay-130",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş benzeri yıldızların çekirdeğinde başlıca hangi element oluşur?",
+    "options": [
+      "Karbon",
+      "Oksijen",
+      "Helyum",
+      "Demir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Hidrojen füzyonuyla helyum çekirdekleri meydana gelir.",
+    "source": "https://tr.wikipedia.org/wiki/Helyum"
+  },
+  {
+    "id": "uzay-131",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir yıldızın tayf sınıflandırmasında O sınıfı hangi renkle ilişkilidir?",
+    "options": [
+      "Kırmızı",
+      "Sarı",
+      "Mavi",
+      "Turuncu"
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "51 Pegasi b, Güneş benzeri bir yıldızın çevresinde bulundu.",
-    "source": "https://tr.wikipedia.org/wiki/51_Pegasi_b"
+    "explanation": "O sınıfı yıldızlar tayf dizisinin en sıcak ucundadır.",
+    "source": "https://tr.wikipedia.org/wiki/Mavi"
+  },
+  {
+    "id": "uzay-134",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Yıldız tayfında görülen karanlık çizgiler çoğunlukla neyi gösterir?",
+    "options": [
+      "Yıldızın yaşı",
+      "Dönüş yönü",
+      "Soğurulan dalga boyları",
+      "Gezegen sayısı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Çizgiler, yıldız atmosferindeki elementlerin ışığı soğurmasıyla oluşur.",
+    "source": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k"
+  },
+  {
+    "id": "uzay-135",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir gök cisminin Dünya'dan bakıldığında Güneş'in önünden geçmesine ne denir?",
+    "options": [
+      "Kavuşum",
+      "Örtülme",
+      "Karşı konum",
+      "Geçiş"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Merkür ve Venüs, Dünya'dan bakıldığında Güneş'in önünden geçebilir.",
+    "source": "https://tr.wikipedia.org/wiki/Ge%C3%A7i%C5%9F"
+  },
+  {
+    "id": "uzay-138",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Gök cisimlerinin tayfındaki kırmızıya kayma genellikle neyi gösterir?",
+    "options": [
+      "Yaklaşmayı",
+      "Uzaklaşmayı",
+      "Soğumayı",
+      "Dönmeyi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Uzak galaksilerin ışığında bu etki evrenin genişlemesiyle ilişkilidir.",
+    "source": "https://tr.wikipedia.org/wiki/Chokito"
+  },
+  {
+    "id": "uzay-139",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Kuzeyden bakıldığında Venüs kendi ekseni etrafında hangi yönde döner?",
+    "options": [
+      "Saat yönünün tersine",
+      "Saat yönünde",
+      "Kuzeyden güneye",
+      "Dönmez"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Bu ters yönlü dönüş, Venüs'te Güneş'in batıdan doğmasına yol açar.",
+    "source": "https://tr.wikipedia.org/wiki/Saat_y%C3%B6n%C3%BC"
+  },
+  {
+    "id": "uzay-140",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Kozmik mikrodalga arka plan ışınımı hangi döneme aittir?",
+    "options": [
+      "Yıldız oluşumları",
+      "Evrenin erken dönemi",
+      "Güneş Sistemi'nin oluşumu",
+      "Galaksilerin çarpışması"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu ışınım, evrenin yaklaşık 380 bin yaşındaki hâlinin kalıntısıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Evrenin_kronolojisi"
   }
 ]

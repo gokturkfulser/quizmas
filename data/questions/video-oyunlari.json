@@ -48,22 +48,6 @@
     "source": "https://tr.wikipedia.org/wiki/CD_Projekt_Red"
   },
   {
-    "id": "video-oyunlari-104",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Portal oyunlarında oyuncunun kullandığı aygıtın adı nedir?",
-    "options": [
-      "Gravity Gun",
-      "Portal Gun",
-      "Sonic Screwdriver",
-      "BFG 9000"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Aygıt, birbirine bağlı iki geçit açar.",
-    "source": "https://en.wikipedia.org/wiki/Portal_(video_game)"
-  },
-  {
     "id": "video-oyunlari-105",
     "category": "video-oyunlari",
     "type": "mcq",
@@ -75,57 +59,9 @@
       "Sobee"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "TaleWorlds, Ankara merkezli bir oyun şirketidir.",
     "source": "https://tr.wikipedia.org/wiki/TaleWorlds_Entertainment"
-  },
-  {
-    "id": "video-oyunlari-106",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Türk yapımı Monochroma oyununun geliştiricisi hangi stüdyodur?",
-    "options": [
-      "MildMania",
-      "Cultic Games",
-      "Nowhere Studios",
-      "Masomo"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Oyun, kardeşlik temalı bulmaca platform türündedir.",
-    "source": "https://en.wikipedia.org/wiki/Monochroma"
-  },
-  {
-    "id": "video-oyunlari-107",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Katamari Damacy serisinin yaratıcısı kimdir?",
-    "options": [
-      "Hideo Kojima",
-      "Keita Takahashi",
-      "Shinji Mikami",
-      "Yoko Taro"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Takahashi, oyunun özgün yuvarlanma mekaniğini tasarladı.",
-    "source": "https://en.wikipedia.org/wiki/Katamari_Damacy"
-  },
-  {
-    "id": "video-oyunlari-108",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Pac-Man'in Japonya'da kullanılan ilk adı neydi?",
-    "options": [
-      "Pac Boy",
-      "Puck Man",
-      "Munch Man",
-      "Dot Eater"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Adı, Japoncada iştahla yeme sesini çağrıştıran bir ifadeden türemiştir.",
-    "source": "https://en.wikipedia.org/wiki/Pac-Man"
   },
   {
     "id": "video-oyunlari-109",
@@ -171,31 +107,15 @@
       "Lara Croft"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Samus, ilk Metroid oyununda Nintendo Entertainment System'de tanıtıldı.",
     "source": "https://en.wikipedia.org/wiki/Samus_Aran"
-  },
-  {
-    "id": "video-oyunlari-112",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Pac-Man'i tasarlayan oyun tasarımcısı kimdir?",
-    "options": [
-      "Shigeru Miyamoto",
-      "Toru Iwatani",
-      "Hideo Kojima",
-      "Yu Suzuki"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Iwatani, oyunu farklı oyuncu kitlelerine de hitap etsin diye tasarladı.",
-    "source": "https://en.wikipedia.org/wiki/Pac-Man"
   },
   {
     "id": "video-oyunlari-113",
     "category": "video-oyunlari",
     "type": "mcq",
-    "question": "Nintendo'nun ilk ev konsolu hangi adla bilinir?",
+    "question": "Nintendo Entertainment System (NES) Japonya'da hangi adla piyasaya çıktı?",
     "options": [
       "Atari 2600",
       "Sega Master System",
@@ -203,7 +123,7 @@
       "Nintendo 64"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Famicom, Kuzey Amerika'da NES adıyla piyasaya sunuldu.",
     "source": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System"
   },
@@ -256,22 +176,6 @@
     "source": "https://tr.wikipedia.org/wiki/Sonic_the_Hedgehog"
   },
   {
-    "id": "video-oyunlari-117",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "The Sims serisinde oyuncuların yönettiği karakterlere ne denir?",
-    "options": [
-      "Avatarlara",
-      "Sim'lere",
-      "Miilere",
-      "Piyonlara"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Serinin adı da bu karakterlerin adından gelir.",
-    "source": "https://tr.wikipedia.org/wiki/The_Sims"
-  },
-  {
     "id": "video-oyunlari-118",
     "category": "video-oyunlari",
     "type": "mcq",
@@ -283,25 +187,9 @@
       "1996"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Game Boy, taşınabilir oyun konsollarını geniş kitlelere tanıttı.",
     "source": "https://tr.wikipedia.org/wiki/Game_Boy"
-  },
-  {
-    "id": "video-oyunlari-119",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Türk yapımı Pusu: Uyanış oyununun geliştiricisi kimdir?",
-    "options": [
-      "TaleWorlds",
-      "Crytek",
-      "Sobee",
-      "Peak Games"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Sobee, İstanbul merkezli bir video oyunu geliştiricisidir.",
-    "source": "https://en.wikipedia.org/wiki/Sobee_Studios"
   },
   {
     "id": "video-oyunlari-120",
@@ -331,57 +219,9 @@
       "Nathan Drake"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kratos, Yunan mitolojisinden tanrı ve savaşçılarla karşılaşır.",
     "source": "https://tr.wikipedia.org/wiki/Kratos_(God_of_War)"
-  },
-  {
-    "id": "video-oyunlari-122",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Grand Theft Auto serisinin kısaltması hangisidir?",
-    "options": [
-      "GTA",
-      "FPS",
-      "RPG",
-      "MMO"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Seri, açık dünya aksiyon oyunlarıyla bilinir.",
-    "source": "https://tr.wikipedia.org/wiki/Grand_Theft_Auto"
-  },
-  {
-    "id": "video-oyunlari-123",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Ico oyununu yöneten Japon oyun tasarımcısı kimdir?",
-    "options": [
-      "Fumito Ueda",
-      "Hidetaka Miyazaki",
-      "Tetsuya Nomura",
-      "Yoko Taro"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Ueda, daha sonra The Last Guardian üzerinde de çalıştı.",
-    "source": "https://en.wikipedia.org/wiki/Ico"
-  },
-  {
-    "id": "video-oyunlari-124",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Papers, Please oyununu geliştiren bağımsız stüdyo hangisidir?",
-    "options": [
-      "Lucas Pope",
-      "Team Cherry",
-      "ConcernedApe",
-      "Playdead"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Lucas Pope daha önce Naughty Dog'da oyun tasarımcısıydı.",
-    "source": "https://en.wikipedia.org/wiki/Papers,_Please"
   },
   {
     "id": "video-oyunlari-125",
@@ -411,25 +251,9 @@
       "Virtua Fighter"
     ],
     "answerIndex": 2,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Ryu, serinin ilk oyunundan beri yer alır.",
     "source": "https://en.wikipedia.org/wiki/Ryu_(Street_Fighter)"
-  },
-  {
-    "id": "video-oyunlari-127",
-    "category": "video-oyunlari",
-    "type": "mcq",
-    "question": "Kirby oyunlarında pembe, yuvarlak kahramanın adı nedir?",
-    "options": [
-      "Yoshi",
-      "Kirby",
-      "Pikachu",
-      "Donkey Kong"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Kirby düşmanlarını yutarak onların yeteneklerini kopyalayabilir.",
-    "source": "https://tr.wikipedia.org/wiki/Kirby_(karakter)"
   },
   {
     "id": "video-oyunlari-128",
@@ -451,7 +275,7 @@
     "id": "video-oyunlari-129",
     "category": "video-oyunlari",
     "type": "mcq",
-    "question": "Sarı elektrikli Pokémon Pikachu hangi oyun serisindendir?",
+    "question": "Sarı, elektrikli karakter Pikachu hangi oyun serisinin maskotudur?",
     "options": [
       "Digimon",
       "Pokémon",
@@ -462,6 +286,22 @@
     "difficulty": "easy",
     "explanation": "Pikachu, serinin maskotu olarak da tanınır.",
     "source": "https://tr.wikipedia.org/wiki/Pikachu"
+  },
+  {
+    "id": "video-oyunlari-130",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Angry Birds oyunlarını geliştiren Finlandiyalı şirket hangisidir?",
+    "options": [
+      "Remedy",
+      "Rovio",
+      "Supercell",
+      "Housemarque"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Rovio'nun kuş karakterleri, mobil oyunların simgeleri arasına girdi.",
+    "source": "https://en.wikipedia.org/wiki/Rovio_Entertainment"
   },
   {
     "id": "video-oyunlari-131",
@@ -478,5 +318,229 @@
     "difficulty": "easy",
     "explanation": "Lara Croft, serinin ikonik İngiliz arkeoloğudur.",
     "source": "https://tr.wikipedia.org/wiki/Tomb_Raider"
+  },
+  {
+    "id": "video-oyunlari-132",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Sonic karakteri hangi hayvan türündendir?",
+    "options": [
+      "Kirpi",
+      "Tilki",
+      "Rakun",
+      "Yarasa"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Sonic'in en belirgin özelliği olağanüstü hızıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Kirpi"
+  },
+  {
+    "id": "video-oyunlari-133",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Minecraft'ta dünyalar hangi tür bloklardan oluşur?",
+    "options": [
+      "Piksel",
+      "Küp",
+      "Üçgen",
+      "Silindir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Oyuncular bu blokları kullanarak yapılar inşa edebilir.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%BCp"
+  },
+  {
+    "id": "video-oyunlari-134",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Super Mario oyunları çoğunlukla hangi krallıkta geçer?",
+    "options": [
+      "Mantar Krallığı",
+      "Hyrule Krallığı",
+      "Dream Land",
+      "Azeroth"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Mario'nun kardeşi Luigi de bu krallıktaki maceralara katılır.",
+    "source": "https://en.wikipedia.org/wiki/Super_Mario"
+  },
+  {
+    "id": "video-oyunlari-136",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Tetris'in temel parçalarına verilen ad nedir?",
+    "options": [
+      "Tetromino",
+      "Domino",
+      "Pentomino",
+      "Triomino"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Her parça dört kareden oluşur.",
+    "source": "https://tr.wikipedia.org/wiki/Tetris"
+  },
+  {
+    "id": "video-oyunlari-137",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Street Fighter serisinin dövüşçüsü Ryu hangi ülkedendir?",
+    "options": [
+      "Çin",
+      "Japonya",
+      "Tayland",
+      "Güney Kore"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ryu, seride gezgin bir Japon dövüşçü olarak tanıtılır.",
+    "source": "https://tr.wikipedia.org/wiki/Japonya_imparatorluk_m%C3%BChr%C3%BC"
+  },
+  {
+    "id": "video-oyunlari-138",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Atari 2600 hangi tür elektronik cihazdır?",
+    "options": [
+      "Ev konsolu",
+      "El konsolu",
+      "Oyun kolu",
+      "Arcade kabini"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Atari 2600, değiştirilebilir kartuşlarla oyun çalıştırıyordu.",
+    "source": "https://tr.wikipedia.org/wiki/Atari_2600"
+  },
+  {
+    "id": "video-oyunlari-139",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Tetris oyununu tasarlayan Sovyet yazılım mühendisi kimdir?",
+    "options": [
+      "Alexey Pajitnov",
+      "Hideo Kojima",
+      "Sid Meier",
+      "John Carmack"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Pajitnov oyunu 1984'te Sovyetler Birliği'nde geliştirdi.",
+    "source": "https://en.wikipedia.org/wiki/Alexey_Pajitnov"
+  },
+  {
+    "id": "video-oyunlari-140",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Resident Evil serisinin Japonya'daki adı nedir?",
+    "options": [
+      "Biohazard",
+      "Silent Hill",
+      "Fatal Frame",
+      "Devil May Cry"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Seri Japonya dışında Resident Evil adıyla yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/Resident_Evil"
+  },
+  {
+    "id": "video-oyunlari-141",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Kirby karakterinin en belirgin rengi hangisidir?",
+    "options": [
+      "Pembe",
+      "Mavi",
+      "Yeşil",
+      "Sarı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Kirby, Nintendo'nun yıldız biçimli düşmanları yuttuğu karakteridir.",
+    "source": "https://en.wikipedia.org/wiki/Kirby_(character)"
+  },
+  {
+    "id": "video-oyunlari-143",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Türk yapımı Zula oyunu hangi türdedir?",
+    "options": [
+      "Bulmaca",
+      "Birinci şahıs nişancı",
+      "Yarış",
+      "Platform"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Oyunda oyuncular çevrim içi çatışmalara katılır.",
+    "source": "https://tr.wikipedia.org/wiki/Birinci_%C5%9Fah%C4%B1s_ni%C5%9Fanc%C4%B1"
+  },
+  {
+    "id": "video-oyunlari-144",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "DOOM serisinde oyuncunun karşısına çıkan başlıca düşmanlar kimlerdir?",
+    "options": [
+      "Robotlar",
+      "Uzaylılar",
+      "Zombiler",
+      "Şeytanlar"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Seri, Mars'ta iblislerle yapılan çatışmaları konu alır.",
+    "source": "https://tr.wikipedia.org/wiki/Melekler_ve_%C5%9Eeytanlar_(film)"
+  },
+  {
+    "id": "video-oyunlari-147",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "1981 yapımı Donkey Kong oyununda Mario'nun ilk adı neydi?",
+    "options": [
+      "Jumpman",
+      "Stanley",
+      "Pauline",
+      "Cranky Kong"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Mario, ilk görünümünde Donkey Kong'dan Pauline'i kurtarmaya çalışır.",
+    "source": "https://tr.wikipedia.org/wiki/Donkey_Kong"
+  },
+  {
+    "id": "video-oyunlari-148",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Kirby oyunlarını yayımlayan Japon şirket hangisidir?",
+    "options": [
+      "Sega",
+      "Nintendo",
+      "Capcom",
+      "Bandai Namco"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Kirby, ilk kez Game Boy için yayımlanan bir platform oyununda göründü.",
+    "source": "https://tr.wikipedia.org/wiki/Nintendo"
+  },
+  {
+    "id": "video-oyunlari-149",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Atari 2600 oyun konsolunun ilk adı neydi?",
+    "options": [
+      "Atari 5200",
+      "Atari VCS",
+      "Atari Lynx",
+      "Atari Jaguar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Konsol, daha sonra Atari 2600 adını aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Atari_2600"
   }
 ]

@@ -81,7 +81,7 @@
       "David Bowie"
     ],
     "answerIndex": 2,
-    "difficulty": "hard"
+    "difficulty": "medium"
   },
   {
     "id": "yabanci-muzik-101",
@@ -95,7 +95,7 @@
       "Janet Jackson"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "1984'te çıkan albüm, Madonna'nın ikinci stüdyo albümüdür.",
     "source": "https://en.wikipedia.org/wiki/Like_a_Virgin_(album)"
   },
@@ -127,7 +127,7 @@
       "Nirvana"
     ],
     "answerIndex": 3,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Şarkı, grubun 1991 tarihli \"Nevermind\" albümünün açılış parçasıdır.",
     "source": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
   },
@@ -199,7 +199,7 @@
     "id": "yabanci-muzik-108",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "Caz albümü \"Kind of Blue\" hangi trompetçiye aittir?",
+    "question": "Caz albümü \"Kind of Blue\" hangi müzisyene aittir?",
     "options": [
       "Miles Davis",
       "Charles Mingus",
@@ -207,7 +207,7 @@
       "Thelonious Monk"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "1959'da kaydedilen albüm, modal cazın en ünlü örneklerindendir.",
     "source": "https://en.wikipedia.org/wiki/Kind_of_Blue"
   },
@@ -271,7 +271,7 @@
       "Radiohead"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Şarkı, grubun 1995 tarihli ikinci stüdyo albümünde yer alır.",
     "source": "https://tr.wikipedia.org/wiki/Oasis_(grup)"
   },
@@ -287,7 +287,7 @@
       "Galler"
     ],
     "answerIndex": 2,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "U2, 1976 yılında İrlanda'nın başkenti Dublin'de kurulmuştur.",
     "source": "https://tr.wikipedia.org/wiki/U2"
   },
@@ -317,7 +317,7 @@
       "Jefferson Airplane"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Albüm 1977'de yayımlandı ve \"Dreams\" gibi şarkılar içerir.",
     "source": "https://tr.wikipedia.org/wiki/Fleetwood_Mac"
   },
@@ -365,7 +365,7 @@
       "Bird"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "New Orleans doğumlu Armstrong'a \"Pops\" lakabıyla da seslenilirdi.",
     "source": "https://tr.wikipedia.org/wiki/Louis_Armstrong"
   },
@@ -402,67 +402,209 @@
     "source": "https://tr.wikipedia.org/wiki/Gangnam_Style"
   },
   {
-    "id": "yabanci-muzik-125",
+    "id": "yabanci-muzik-121",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "Krautrock grubu Can'ın Japon asıllı solisti kimdir?",
+    "question": "2000 yılında çıkan \"Kid A\" albümü hangi gruba aittir?",
     "options": [
-      "Damo Suzuki",
-      "Holger Czukay",
-      "Irmin Schmidt",
-      "Malcolm Mooney"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Suzuki, Münih'te sokakta şarkı söylerken grup üyelerince keşfedildi.",
-    "source": "https://en.wikipedia.org/wiki/Can_(band)"
-  },
-  {
-    "id": "yabanci-muzik-126",
-    "category": "yabanci-muzik",
-    "type": "mcq",
-    "question": "Krautrock grubu Neu!'yu Klaus Dinger ile birlikte kim kurmuştur?",
-    "options": [
-      "Holger Czukay",
-      "Klaus Schulze",
-      "Michael Rother",
-      "Florian Schneider"
+      "Coldplay",
+      "Massive Attack",
+      "Radiohead",
+      "Portishead"
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Neu!, 1971'de Düsseldorf'ta kuruldu ve motorik ritmiyle tanındı.",
-    "source": "https://en.wikipedia.org/wiki/Neu!"
+    "explanation": "Kid A, grubun elektronik müziğe yöneldiği dördüncü stüdyo albümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/Radiohead"
   },
   {
-    "id": "yabanci-muzik-127",
+    "id": "yabanci-muzik-122",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "1987 tarihli techno klasiği \"Strings of Life\" hangi yapımcıya aittir?",
+    "question": "\"Bad Romance\" hangi sanatçının şarkısıdır?",
     "options": [
-      "Derrick May",
-      "Juan Atkins",
-      "Jeff Mills",
-      "Kevin Saunderson"
+      "Katy Perry",
+      "Rihanna",
+      "Beyoncé",
+      "Lady Gaga"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, sanatçının 2009 tarihli The Fame Monster albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bad_Romance"
+  },
+  {
+    "id": "yabanci-muzik-123",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
+    "options": [
+      "John Coltrane",
+      "Sonny Rollins",
+      "Charlie Parker",
+      "Ornette Coleman"
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "May, parçayı Rhythim Is Rhythim takma adıyla yayımladı.",
-    "source": "https://en.wikipedia.org/wiki/Strings_of_Life"
+    "explanation": "1965'te yayımlanan albüm dört bölümlük bir süit olarak tasarlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/A_Love_Supreme"
   },
   {
-    "id": "yabanci-muzik-128",
+    "id": "yabanci-muzik-124",
     "category": "yabanci-muzik",
     "type": "mcq",
-    "question": "Caz müzisyeni Sun Ra'nın yönettiği orkestranın adı nedir?",
+    "question": "Hip-hop topluluğu Wu-Tang Clan hangi şehirde kurulmuştur?",
     "options": [
-      "Arkestra",
-      "Jazz Messengers",
-      "Mahavishnu Orchestra",
-      "Jazz Crusaders"
+      "Los Angeles",
+      "Atlanta",
+      "Detroit",
+      "New York"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Grup, 1992'de New York'un Staten Island ilçesinde bir araya gelmiştir.",
+    "source": "https://en.wikipedia.org/wiki/Wu-Tang_Clan"
+  },
+  {
+    "id": "yabanci-muzik-129",
+    "category": "yabanci-muzik",
+    "type": "tf",
+    "question": "U2 grubu İrlanda'nın başkenti Dublin'de kurulmuştur.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Grup 1976'da Dublin'de, aynı okulda okuyan dört gençle kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/Berlin"
+  },
+  {
+    "id": "yabanci-muzik-130",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Ziggy Stardust adlı sahne karakterini hangi sanatçı yarattı?",
+    "options": [
+      "Alice Cooper",
+      "David Bowie",
+      "Marc Bolan",
+      "Iggy Pop"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Karakter, 1972 tarihli bir konsept albümle glam rock'ın simgesi oldu.",
+    "source": "https://en.wikipedia.org/wiki/Ziggy_Stardust_(character)"
+  },
+  {
+    "id": "yabanci-muzik-131",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Afrobeat türünün öncüsü Fela Kuti hangi ülkedendir?",
+    "options": [
+      "Gana",
+      "Senegal",
+      "Kamerun",
+      "Nijerya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Fela, cazı, funk'ı ve Yoruba müziğini harmanlayarak Afrobeat'i geliştirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Fela_Kuti"
+  },
+  {
+    "id": "yabanci-muzik-132",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Morrissey ve Johnny Marr'ın kurduğu The Smiths hangi şehirde kurulmuştur?",
+    "options": [
+      "Liverpool",
+      "Sheffield",
+      "Birmingham",
+      "Manchester"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Grup 1980'lerin İngiliz bağımsız rock sahnesinin öncülerindendir.",
+    "source": "https://en.wikipedia.org/wiki/The_Smiths"
+  },
+  {
+    "id": "yabanci-muzik-133",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "1997 tarihli \"OK Computer\" albümü hangi gruba aittir?",
+    "options": [
+      "Radiohead",
+      "Coldplay",
+      "Suede",
+      "Portishead"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Albüm, grubun üçüncü stüdyo albümüdür ve Grammy ödülü kazanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/OK_Computer"
+  },
+  {
+    "id": "yabanci-muzik-134",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Pet Sounds\" albümü hangi gruba aittir?",
+    "options": [
+      "The Beach Boys",
+      "The Byrds",
+      "The Zombies",
+      "The Lovin' Spoonful"
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Sun Ra'nın kozmik temalı big band'i onlarca yıl Arkestra adıyla çaldı.",
-    "source": "https://en.wikipedia.org/wiki/Sun_Ra"
+    "explanation": "1966 tarihli albümün yapımcılığını grubun lideri Brian Wilson üstlendi.",
+    "source": "https://tr.wikipedia.org/wiki/Pet_Sounds"
+  },
+  {
+    "id": "yabanci-muzik-135",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "1994 tarihli hip-hop albümü \"Illmatic\" hangi rapçiye aittir?",
+    "options": [
+      "Jay-Z",
+      "Rakim",
+      "Nas",
+      "KRS-One"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Albüm, rapçinin Queensbridge'deki gençlik yıllarını anlatır.",
+    "source": "https://en.wikipedia.org/wiki/Illmatic"
+  },
+  {
+    "id": "yabanci-muzik-136",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Post-punk grubu Joy Division'ın solisti kimdir?",
+    "options": [
+      "Ian Curtis",
+      "Robert Smith",
+      "Peter Murphy",
+      "Morrissey"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Grubun kalan üyeleri Curtis'in ölümünden sonra New Order'ı kurdu.",
+    "source": "https://en.wikipedia.org/wiki/Joy_Division"
+  },
+  {
+    "id": "yabanci-muzik-138",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Glam rock karakteri Ziggy Stardust'ı hangi sanatçı yaratmıştır?",
+    "options": [
+      "Marc Bolan",
+      "David Bowie",
+      "Elton John",
+      "Freddie Mercury"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bowie bu karakteri 1972 tarihli konsept albümünde canlandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/David_Bowie"
   }
 ]

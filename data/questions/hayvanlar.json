@@ -95,7 +95,7 @@
       "Yunus"
     ],
     "answerIndex": 2,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "bilim-doga-037",
@@ -109,7 +109,7 @@
       "Ekolokasyon"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "hayvanlar-101",
@@ -187,7 +187,7 @@
       "Hymenoptera"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Lepidoptera adı, kanatlarındaki pul örtüsüne gönderme yapar.",
     "source": "https://tr.wikipedia.org/wiki/Lepidoptera"
   },
@@ -219,7 +219,7 @@
       "Hava kesesi"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Dilde toplanan parçacıklar bu duyu organına aktarılır.",
     "source": "https://tr.wikipedia.org/wiki/Jacobson_organ%C4%B1"
   },
@@ -267,7 +267,7 @@
       "Kemik iliği"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Depolanan yağ, besin kıtlığında enerji kaynağı olarak kullanılır.",
     "source": "https://tr.wikipedia.org/wiki/Deve"
   },
@@ -283,7 +283,7 @@
       "Güney Afrika"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Koalalar çoğunlukla okaliptüs ormanlarında yaşar.",
     "source": "https://tr.wikipedia.org/wiki/Koala"
   },
@@ -299,7 +299,7 @@
       "Melanin"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Bu yağ tabakası soğuk sularda vücut ısısının korunmasına yardım eder.",
     "source": "https://en.wikipedia.org/wiki/Blubber"
   },
@@ -315,25 +315,9 @@
       "Antikorlar"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Feromon izleri, besin kaynaklarına giden yolları işaretleyebilir.",
     "source": "https://tr.wikipedia.org/wiki/Feromon"
-  },
-  {
-    "id": "hayvanlar-114",
-    "category": "hayvanlar",
-    "type": "mcq",
-    "question": "Tardigradların kuruma koşullarında girdiği dayanıklı hâlin adı nedir?",
-    "options": [
-      "Pupa",
-      "Kist",
-      "Tün",
-      "Nimf"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Tün hâlinde metabolik faaliyetleri büyük ölçüde yavaşlar.",
-    "source": "https://en.wikipedia.org/wiki/Tardigrade"
   },
   {
     "id": "hayvanlar-115",
@@ -363,7 +347,7 @@
       "Denizatı"
     ],
     "answerIndex": 1,
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Yengeç büyümek için eski dış iskeletini değiştirir.",
     "source": "https://tr.wikipedia.org/wiki/Yenge%C3%A7"
   },
@@ -379,7 +363,7 @@
       "Fotosentez"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Tozlaşma, çiçekli bitkilerin üremesinde rol oynar.",
     "source": "https://tr.wikipedia.org/wiki/Tozlaşma"
   },
@@ -400,22 +384,6 @@
     "source": "https://tr.wikipedia.org/wiki/Denizyıldızı"
   },
   {
-    "id": "hayvanlar-119",
-    "category": "hayvanlar",
-    "type": "mcq",
-    "question": "Balinalar hangi memeli takımında sınıflandırılır?",
-    "options": [
-      "Etçiller",
-      "Primatlar",
-      "Deniz memelileri",
-      "Cetacea"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Bu takım yunusları da kapsar.",
-    "source": "https://tr.wikipedia.org/wiki/Balina"
-  },
-  {
     "id": "hayvanlar-120",
     "category": "hayvanlar",
     "type": "mcq",
@@ -432,22 +400,6 @@
     "source": "https://tr.wikipedia.org/wiki/Kabuklular"
   },
   {
-    "id": "hayvanlar-121",
-    "category": "hayvanlar",
-    "type": "mcq",
-    "question": "Hangi hayvan yavrusunu kesesinde taşır?",
-    "options": [
-      "Kirpi",
-      "Kanguru",
-      "Tilki",
-      "Porsuk"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Kangurular yavrularını gelişimlerinin bir bölümünde kesede büyütür.",
-    "source": "https://tr.wikipedia.org/wiki/Kanguru"
-  },
-  {
     "id": "hayvanlar-122",
     "category": "hayvanlar",
     "type": "mcq",
@@ -462,5 +414,213 @@
     "difficulty": "hard",
     "explanation": "Melon, yunusların ekolokasyon seslerini yönlendirmesine katkı sağlar.",
     "source": "https://en.wikipedia.org/wiki/Melon_(cetacean)"
+  },
+  {
+    "id": "hayvanlar-123",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yılanların çatallı dilleri en çok hangi duyuda rol oynar?",
+    "options": [
+      "İşitme",
+      "Dokunma",
+      "Koku alma",
+      "Görme"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dil, havadaki kimyasal parçacıkları ağız içindeki organa taşır.",
+    "source": "https://tr.wikipedia.org/wiki/Yılan"
+  },
+  {
+    "id": "hayvanlar-125",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kloak adı verilen ortak açıklık hangi canlı grubunda görülür?",
+    "options": [
+      "Sürüngenler",
+      "Kedigiller",
+      "Balinalar",
+      "Maymunlar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Kloak, sindirim ve üreme yollarının açıldığı ortak bölgedir.",
+    "source": "https://tr.wikipedia.org/wiki/Kloak"
+  },
+  {
+    "id": "hayvanlar-129",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Arıların çiçeklerden topladığı nektarı taşıdığı yapı hangisidir?",
+    "options": [
+      "Ağız kesesi",
+      "Polen sepeti",
+      "Bal midesi",
+      "Solunum borusu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Nektar, kovanda bala dönüştürülmeden önce burada taşınır.",
+    "source": "https://tr.wikipedia.org/wiki/Bal"
+  },
+  {
+    "id": "hayvanlar-130",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Karıncaların kolonideki görevleri çoğunlukla neye göre belirlenir?",
+    "options": [
+      "Yaşlarına",
+      "Renklerine",
+      "Cinsiyetlerine",
+      "Kanat uzunluğuna"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bazı karınca türlerinde iş bölümü yaşla birlikte değişebilir.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0lk_kazand%C4%B1klar%C4%B1_ya%C5%9Flar%C4%B1na_g%C3%B6re_Grand_Slam_%C5%9Fampiyonlar%C4%B1_listesi"
+  },
+  {
+    "id": "hayvanlar-133",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Köpek balıklarının iskeleti başlıca hangi dokudan oluşur?",
+    "options": [
+      "Kemik",
+      "Kıkırdak",
+      "Kitin",
+      "Diş minesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Köpek balıkları kıkırdaklı balıklar sınıfında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%B6pek_bal%C4%B1%C4%9F%C4%B1"
+  },
+  {
+    "id": "hayvanlar-135",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Deniz kaplumbağalarında yavruların cinsiyetini başlıca hangi etken belirler?",
+    "options": [
+      "Yumurtanın boyutu",
+      "Kuluçka sıcaklığı",
+      "Yuva derinliği",
+      "Ay ışığının süresi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Sıcaklığa bağlı cinsiyet belirlenmesi bazı sürüngenlerde görülür.",
+    "source": "https://en.wikipedia.org/wiki/Temperature-dependent_sex_determination"
+  },
+  {
+    "id": "hayvanlar-141",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Flamingoların pembe rengini almasına hangi besin bileşeni katkı sağlar?",
+    "options": [
+      "Karotenoidler",
+      "Klorofiller",
+      "Melatonin",
+      "Keratin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu pigmentler, flamingoların yediği küçük canlılarda da bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Karotenoid"
+  },
+  {
+    "id": "hayvanlar-142",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yusufçukların larva evresi genellikle hangi ortamda yaşar?",
+    "options": [
+      "Tatlı suda",
+      "Kuru toprakta",
+      "Ağaç kovuğunda",
+      "Deniz buzunda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Larva evresi, yusufçuğun yaşam döngüsünün sucul bölümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/Tatl%C4%B1_su_bal%C4%B1%C4%9F%C4%B1"
+  },
+  {
+    "id": "hayvanlar-144",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Zürafaların boynunda genellikle kaç omur bulunur?",
+    "options": [
+      "Yedi",
+      "Beş",
+      "Dokuz",
+      "On bir"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "İnsanlarda da boyun omuru sayısı genellikle yedidir.",
+    "source": "https://tr.wikipedia.org/wiki/Z%C3%BCrafa"
+  },
+  {
+    "id": "hayvanlar-147",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Sürüngenlerin keratinli pulları derinin hangi tabakasından oluşur?",
+    "options": [
+      "Epidermis",
+      "Dermis",
+      "Hipodermis",
+      "Kas dokusu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Epidermis, derinin vücut dışına bakan tabakasıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Epidermis"
+  },
+  {
+    "id": "hayvanlar-149",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yunusların nefes alırken kullandığı açıklığın adı nedir?",
+    "options": [
+      "Ağız açıklığı",
+      "Soluk deliği",
+      "Solungaç",
+      "Hava kesesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Yunuslar bu açıklıkla su yüzeyinde hava alır.",
+    "source": "https://tr.wikipedia.org/wiki/Burun"
+  },
+  {
+    "id": "hayvanlar-154",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Köpeklerin gebelik süresi yaklaşık kaç aydır?",
+    "options": [
+      "Dört ay",
+      "İki ay",
+      "Altı ay",
+      "Sekiz ay"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Doğum çoğunlukla 58–68 gün arasında gerçekleşir.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%B6pek"
+  },
+  {
+    "id": "hayvanlar-155",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Karıncayiyenlerin dişleri bulunur mu?",
+    "options": [
+      "Alt çenede bulunur",
+      "Hiç dişleri yoktur",
+      "Üst çenede bulunur",
+      "Yalnız yavrularda bulunur"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dişsiz ağızlarını uzun ve yapışkan dilleri tamamlar.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0nsan_di%C5%9Fi"
   }
 ]

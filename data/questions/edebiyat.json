@@ -1,5 +1,325 @@
 [
   {
+    "id": "edebiyat-101",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Moby Dick\" romanında beyaz balinayı kovalayan kaptanın adı nedir?",
+    "options": [
+      "Nemo",
+      "Hook",
+      "Ahab",
+      "Flint"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Melville'in 1851 romanında Ahab, bacağını Moby Dick'e kaptırmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Moby_Dick"
+  },
+  {
+    "id": "edebiyat-102",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Dokuzuncu Hariciye Koğuşu\" romanının yazarı kimdir?",
+    "options": [
+      "Peyami Safa",
+      "Refik Halit Karay",
+      "Kemal Tahir",
+      "Sait Faik Abasıyanık"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1930'da yayımlanan roman, yazarın kendi hastalık deneyiminden izler taşır.",
+    "source": "https://tr.wikipedia.org/wiki/Dokuzuncu_Hariciye_Koğuşu"
+  },
+  {
+    "id": "edebiyat-107",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Gogol'ün \"Ölü Canlar\" romanının baş kahramanı kimdir?",
+    "options": [
+      "Çiçikov",
+      "Oblomov",
+      "Peçorin",
+      "Bazarov"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "1842 tarihli romanda kahraman, ölü serfleri satın alarak zengin olmak ister.",
+    "source": "https://tr.wikipedia.org/wiki/Ölü_Canlar"
+  },
+  {
+    "id": "edebiyat-108",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Türk edebiyatının ilk psikolojik romanı sayılan \"Eylül\"ün yazarı kimdir?",
+    "options": [
+      "Ahmet Mithat",
+      "Nabizade Nazım",
+      "Hüseyin Rahmi",
+      "Mehmet Rauf"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Servet-i Fünun döneminde yayımlanan roman, bir yasak aşkı işler.",
+    "source": "https://tr.wikipedia.org/wiki/Mehmet_Rauf"
+  },
+  {
+    "id": "edebiyat-109",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Madame Bovary\" romanının yazarı kimdir?",
+    "options": [
+      "Honoré de Balzac",
+      "Émile Zola",
+      "Gustave Flaubert",
+      "Guy de Maupassant"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Roman, yayımlanınca ahlaka aykırılık gerekçesiyle dava konusu oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Madame_Bovary"
+  },
+  {
+    "id": "edebiyat-110",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Tanpınar'ın \"Huzur\" romanında Mümtaz'ın âşık olduğu kadının adı nedir?",
+    "options": [
+      "Feride",
+      "Bihter",
+      "Nihal",
+      "Nuran"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Huzur 1949'da yayımlandı ve İstanbul'da geçen bir aşkı anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Huzur_(roman)"
+  },
+  {
+    "id": "edebiyat-111",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "James Joyce'un \"Ulysses\" romanı hangi şehirde geçer?",
+    "options": [
+      "Londra",
+      "Dublin",
+      "Paris",
+      "Trieste"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Roman, Leopold Bloom'un 16 Haziran 1904'teki tek bir gününü anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Ulysses_(roman)"
+  },
+  {
+    "id": "edebiyat-112",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Godot'yu Beklerken\" adlı oyunun yazarı kimdir?",
+    "options": [
+      "Samuel Beckett",
+      "Eugène Ionesco",
+      "Harold Pinter",
+      "Jean-Paul Sartre"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Absürt tiyatronun simgesi olan oyun ilk kez 1953'te Paris'te sahnelendi.",
+    "source": "https://tr.wikipedia.org/wiki/Godot'yu_Beklerken"
+  },
+  {
+    "id": "edebiyat-113",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Camus'nün \"Yabancı\" romanının baş karakterinin adı nedir?",
+    "options": [
+      "Rieux",
+      "Roquentin",
+      "Julien Sorel",
+      "Meursault"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Roman, Meursault'nun annesinin ölüm haberini almasıyla açılır.",
+    "source": "https://tr.wikipedia.org/wiki/Meursault"
+  },
+  {
+    "id": "edebiyat-115",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "James Joyce'un \"Ulysses\" romanının olayları hangi şehirde geçer?",
+    "options": [
+      "Londra",
+      "Dublin",
+      "Edinburgh",
+      "Belfast"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Roman tek bir günde, 16 Haziran 1904'te geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Ulysses_(roman)"
+  },
+  {
+    "id": "edebiyat-117",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Mai ve Siyah\" romanının baş kahramanı kimdir?",
+    "options": [
+      "Ahmet Cemil",
+      "Hüseyin Nazmi",
+      "Behlül",
+      "Mümtaz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Halit Ziya'nın romanı, genç bir edebiyatçının hayallerinin yıkılışını anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Mai_ve_Siyah"
+  },
+  {
+    "id": "edebiyat-118",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Hangi şair Garip akımının kurucuları arasında yer alır?",
+    "options": [
+      "Cahit Sıtkı Tarancı",
+      "Necip Fazıl Kısakürek",
+      "Ziya Osman Saba",
+      "Oktay Rifat"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Akım, adını 1941'de yayımlanan ortak Garip kitabından alır.",
+    "source": "https://tr.wikipedia.org/wiki/Garip_akımı"
+  },
+  {
+    "id": "edebiyat-119",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Bülbülü Öldürmek\" romanının yazarı kimdir?",
+    "options": [
+      "Carson McCullers",
+      "Flannery O'Connor",
+      "Harper Lee",
+      "Willa Cather"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Roman 1961'de Pulitzer Ödülü'nü kazanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Bülbülü_Öldürmek"
+  },
+  {
+    "id": "edebiyat-120",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Tanpınar'ın \"Huzur\" romanında Mümtaz'ın âşık olduğu kadın kimdir?",
+    "options": [
+      "Feride",
+      "Bihter",
+      "Macide",
+      "Nuran"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Roman, İkinci Dünya Savaşı arifesinde İstanbul'da geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Huzur_(roman)"
+  },
+  {
+    "id": "edebiyat-121",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "James Joyce'un \"Ulysses\" romanının baş karakteri kimdir?",
+    "options": [
+      "Leopold Bloom",
+      "Jay Gatsby",
+      "Clarissa Dalloway",
+      "Holden Caulfield"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Roman, Dublin'de 16 Haziran 1904'teki tek bir günü anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Ulysses_(roman)"
+  },
+  {
+    "id": "edebiyat-123",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Yakup Kadri'nin \"Yaban\" romanının anlatıcı kahramanı kimdir?",
+    "options": [
+      "Hayri İrdal",
+      "Selim Işık",
+      "Ömer Kanat",
+      "Ahmet Celal"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "1932 tarihli roman, Kurtuluş Savaşı yıllarında Anadolu'da bir köyde geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Yaban_(roman)"
+  },
+  {
+    "id": "edebiyat-124",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Yakup Kadri'nin \"Kiralık Konak\" romanında konağın sahibi olan yaşlı adam kimdir?",
+    "options": [
+      "Servet Bey",
+      "Sırrı Bey",
+      "Naim Efendi",
+      "Hakkı Celis"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Roman, kuşaklar arası çatışmayı Naim Efendi'nin konağı üzerinden anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Kiral%C4%B1k_Konak"
+  },
+  {
+    "id": "edebiyat-125",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Dickens'ın \"Büyük Umutlar\" romanında Pip'in gizli hayırseveri kimdir?",
+    "options": [
+      "Joe Gargery",
+      "Mr. Jaggers",
+      "Herbert Pocket",
+      "Abel Magwitch"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Pip'in servetinin kaynağı, çocukken yardım ettiği kaçak bir mahkûmdur.",
+    "source": "https://en.wikipedia.org/wiki/Great_Expectations"
+  },
+  {
+    "id": "edebiyat-127",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Thomas Mann'ın \"Büyülü Dağ\" romanının baş kahramanı kimdir?",
+    "options": [
+      "Tonio Kröger",
+      "Gustav von Aschenbach",
+      "Adrian Leverkühn",
+      "Hans Castorp"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Kısa bir ziyaret için gittiği İsviçre'deki sanatoryumda yedi yıl kalır.",
+    "source": "https://tr.wikipedia.org/wiki/Thomas_Mann"
+  },
+  {
+    "id": "edebiyat-129",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Karamazov Kardeşler\"de baba Fyodor Karamazov'u öldüren karakter kimdir?",
+    "options": [
+      "Dmitri",
+      "İvan",
+      "Alyoşa",
+      "Smerdyakov"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Cinayetle suçlanıp mahkûm edilen ise ağabey Dmitri olur.",
+    "source": "https://tr.wikipedia.org/wiki/Karamazov_Kardeşler"
+  },
+  {
     "id": "sanat-edebiyat-002",
     "category": "edebiyat",
     "type": "mcq",
@@ -179,7 +499,7 @@
       "García Márquez"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "sanat-edebiyat-021",
@@ -193,7 +513,7 @@
       "Franz Kafka"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "sanat-edebiyat-025",
@@ -221,7 +541,7 @@
       "Bilge Karasu"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "sanat-edebiyat-028",
@@ -277,156 +597,6 @@
       "Can Yücel"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-033",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"İlyada\" destanının yazarı olarak kabul edilen şair kimdir?",
-    "options": [
-      "Sofokles",
-      "Homeros",
-      "Vergilius",
-      "Ovidius"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium"
-  },
-  {
-    "id": "sanat-edebiyat-036",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"İlahi Komedya\" kimin eseridir?",
-    "options": [
-      "Dante Alighieri",
-      "Petrarca",
-      "Machiavelli",
-      "Boccaccio"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-038",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"Aşk-ı Memnu\" romanının yazarı kimdir?",
-    "options": [
-      "Mehmet Rauf",
-      "Halit Ziya Uşaklıgil",
-      "Ahmet Mithat",
-      "Recaizade Mahmut Ekrem"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-040",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "Batılı anlamda ilk Türk tiyatro eseri \"Şair Evlenmesi\"nin yazarı kimdir?",
-    "options": [
-      "Şinasi",
-      "Ziya Paşa",
-      "Ahmet Mithat",
-      "Namık Kemal"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard"
-  },
-  {
-    "id": "sanat-edebiyat-041",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"Vatan yahut Silistre\" oyununun yazarı kimdir?",
-    "options": [
-      "Şinasi",
-      "Ziya Paşa",
-      "Abdülhak Hâmit",
-      "Namık Kemal"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
-    "id": "edebiyat-101",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"Moby Dick\" romanında beyaz balinayı kovalayan kaptanın adı nedir?",
-    "options": [
-      "Nemo",
-      "Hook",
-      "Ahab",
-      "Flint"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Melville'in 1851 romanında Ahab, bacağını Moby Dick'e kaptırmıştır.",
-    "source": "https://tr.wikipedia.org/wiki/Moby_Dick"
-  },
-  {
-    "id": "edebiyat-102",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"Dokuzuncu Hariciye Koğuşu\" romanının yazarı kimdir?",
-    "options": [
-      "Peyami Safa",
-      "Refik Halit Karay",
-      "Kemal Tahir",
-      "Sait Faik Abasıyanık"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "1930'da yayımlanan roman, yazarın kendi hastalık deneyiminden izler taşır.",
-    "source": "https://tr.wikipedia.org/wiki/Dokuzuncu_Hariciye_Koğuşu"
-  },
-  {
-    "id": "edebiyat-103",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "Gregor Samsa adlı karakter hangi eserin kahramanıdır?",
-    "options": [
-      "Dava",
-      "Şato",
-      "Yabancı",
-      "Dönüşüm"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Kafka'nın bu novellasında Gregor bir sabah dev bir böceğe dönüşür.",
-    "source": "https://tr.wikipedia.org/wiki/Dönüşüm"
-  },
-  {
-    "id": "edebiyat-104",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "\"Otuz Beş Yaş\" şiirinin şairi kimdir?",
-    "options": [
-      "Orhan Veli Kanık",
-      "Cahit Sıtkı Tarancı",
-      "Ahmet Muhip Dıranas",
-      "Necip Fazıl Kısakürek"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Şiir, \"Yaş otuz beş! Yolun yarısı eder\" dizesiyle başlar.",
-    "source": "https://tr.wikipedia.org/wiki/Cahit_Sıtkı_Tarancı"
-  },
-  {
-    "id": "edebiyat-106",
-    "category": "edebiyat",
-    "type": "mcq",
-    "question": "William Faulkner'ın pek çok eserinin geçtiği kurgusal ilçenin adı nedir?",
-    "options": [
-      "Santa Teresa",
-      "Yoknapatawpha",
-      "Winesburg, Ohio",
-      "Grover's Corners"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Faulkner, Mississippi'deki memleketinden esinlenerek bu ilçeyi kurgulamıştır.",
-    "source": "https://en.wikipedia.org/wiki/William_Faulkner"
+    "difficulty": "easy"
   }
 ]

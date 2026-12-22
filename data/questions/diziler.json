@@ -1,89 +1,5 @@
 [
   {
-    "id": "eglence-002",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
-    "options": [
-      "Monk's Café",
-      "Central Perk",
-      "MacLaren's",
-      "The Max"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-017",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "\"La Casa de Papel\" hangi ülkenin dizisidir?",
-    "options": [
-      "İspanya",
-      "Arjantin",
-      "İtalya",
-      "Meksika"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "eglence-019",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "\"Breaking Bad\"de Walter White dizinin başında ne iş yapar?",
-    "options": [
-      "Avukat",
-      "Eczacı",
-      "Polis memuru",
-      "Kimya öğretmeni"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-025",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "Barış Manço'nun sunduğu çocuk programının adı nedir?",
-    "options": [
-      "7'den 77'ye",
-      "Bizimkiler",
-      "Susam Sokağı",
-      "Çarkıfelek"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-026",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "\"Game of Thrones\" hangi kitap serisine dayanır?",
-    "options": [
-      "Yüzüklerin Efendisi",
-      "Narnia Günlükleri",
-      "Buz ve Ateşin Şarkısı",
-      "Dune"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "eglence-030",
-    "category": "diziler",
-    "type": "mcq",
-    "question": "Simpsonlar ailesi hangi kasabada yaşar?",
-    "options": [
-      "Riverdale",
-      "Quahog",
-      "Springfield",
-      "Shelbyville"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
     "id": "diziler-101",
     "category": "diziler",
     "type": "mcq",
@@ -255,7 +171,7 @@
       "Connecticut"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Dizi, mafya babası Tony Soprano'nun aile ve suç hayatını anlatır.",
     "source": "https://tr.wikipedia.org/wiki/The_Sopranos"
   },
@@ -271,7 +187,7 @@
       "Laura Palmer"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Cinayeti FBI ajanı Dale Cooper soruşturur; dizi David Lynch imzası taşır.",
     "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
   },
@@ -282,7 +198,7 @@
     "question": "\"Muhteşem Yüzyıl\" dizisinde Hürrem Sultan'ı hangi oyuncu canlandırmıştır?",
     "options": [
       "Nur Fettahoğlu",
-      "Vahide Perçin",
+      "Selma Ergeç",
       "Meryem Uzerli",
       "Nebahat Çehre"
     ],
@@ -351,7 +267,7 @@
       "Peter Falk"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Peter Falk, bu rolüyle birden fazla Emmy ödülü kazanmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Columbo"
   },
@@ -415,23 +331,9 @@
       "Mondas"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Doktor, bu gezegenin yerlisi olan Zaman Lordları ırkındandır.",
     "source": "https://en.wikipedia.org/wiki/The_Doctor_(Doctor_Who)"
-  },
-  {
-    "id": "diziler-122",
-    "category": "diziler",
-    "type": "tf",
-    "question": "\"M*A*S*H\" dizisi Vietnam Savaşı sırasında geçer.",
-    "options": [
-      "Doğru",
-      "Yanlış"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Dizi, Kore Savaşı'nda bir seyyar cerrahi hastanesinde geçer.",
-    "source": "https://en.wikipedia.org/wiki/M*A*S*H_(TV_series)"
   },
   {
     "id": "diziler-123",
@@ -445,24 +347,289 @@
       "Cosmo"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Kramer'ı canlandıran Michael Richards bu rolle üç Emmy kazanmıştır.",
     "source": "https://en.wikipedia.org/wiki/Cosmo_Kramer"
   },
   {
-    "id": "diziler-125",
+    "id": "diziler-124",
     "category": "diziler",
     "type": "mcq",
-    "question": "1986 TRT yapımı \"Çalıkuşu\" dizisinin yönetmeni kimdir?",
+    "question": "\"Futurama\"da Philip J. Fry hangi yılın son gecesi dondurulur?",
     "options": [
-      "Osman F. Seden",
-      "Halit Refiğ",
-      "Atıf Yılmaz",
-      "Ertem Eğilmez"
+      "1999",
+      "2000",
+      "1989",
+      "2009"
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Dizi, Reşat Nuri Güntekin'in aynı adlı romanından uyarlanmıştır.",
-    "source": "https://tr.wikipedia.org/wiki/Çalıkuşu_(dizi,_1986)"
+    "explanation": "Fry, bin yıl sonra uyandığında kendini 3000 yılında bulur.",
+    "source": "https://en.wikipedia.org/wiki/Futurama"
+  },
+  {
+    "id": "diziler-127",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Seinfeld\" dizisinde George Costanza hangi beyzbol kulübünde çalışmıştır?",
+    "options": [
+      "Mets",
+      "Red Sox",
+      "Yankees",
+      "Phillies"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "George, dizide kulüp sahibi George Steinbrenner'ın emrinde çalışmıştı.",
+    "source": "https://en.wikipedia.org/wiki/George_Costanza"
+  },
+  {
+    "id": "diziler-130",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Leyla ile Mecnun\" dizisinde Mecnun'un soyadı nedir?",
+    "options": [
+      "Mecnun Yılmaz",
+      "Mecnun Kaya",
+      "Mecnun Çınar",
+      "Mecnun Demir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizi, Ayvalık ile İstanbul arasında geçen absürt bir komedi olarak yayımlandı.",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "id": "diziler-131",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Twin Peaks\" dizisinde cinayeti soruşturulan genç kızın adı nedir?",
+    "options": [
+      "Audrey Horne",
+      "Donna Hayward",
+      "Laura Palmer",
+      "Shelly Johnson"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Soruşturmayı kasabaya gelen FBI ajanı Dale Cooper yürütür.",
+    "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
+  },
+  {
+    "id": "diziler-132",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Taş Devri\" çizgi dizisinde Fred'in soyadı nedir?",
+    "options": [
+      "Moloztaş",
+      "Kayadelen",
+      "Taşyürek",
+      "Çakmaktaş"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Fred'in en yakın arkadaşı ve komşusu Barni Moloztaş'tır.",
+    "source": "https://tr.wikipedia.org/wiki/Fred_%C3%87akmakta%C5%9F"
+  },
+  {
+    "id": "diziler-134",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Lost\" dizisinde adaya düşen Oceanic uçağının sefer numarası kaçtır?",
+    "options": [
+      "316",
+      "714",
+      "815",
+      "923"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Uçak Sidney'den Los Angeles'a giderken Pasifik'teki gizemli bir adaya düşer.",
+    "source": "https://en.wikipedia.org/wiki/Lost_(TV_series)"
+  },
+  {
+    "id": "diziler-137",
+    "category": "diziler",
+    "type": "tf",
+    "question": "\"Kavak Yelleri\" dizisi, \"Dawson's Creek\" dizisinin Türk uyarlamasıdır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Gençlik dizisi Kavak Yelleri, Kanal D'de yayımlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/Kavak_Yelleri"
+  },
+  {
+    "id": "diziler-140",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Kavak Yelleri\" dizisi hangi Amerikan dizisinin uyarlamasıdır?",
+    "options": [
+      "Dawson's Creek",
+      "One Tree Hill",
+      "Gilmore Girls",
+      "Beverly Hills 90210"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Asıl dizi bir kıyı kasabasındaki gençlerin hayatını anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Dawson's_Creek"
+  },
+  {
+    "id": "diziler-143",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Avatar: Son Hava Bükücü\"de Aang'in uçan bizonunun adı nedir?",
+    "options": [
+      "Momo",
+      "Appa",
+      "Naga",
+      "Druk"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Momo ise Aang'in yanından ayırmadığı uçan lemurun adıdır.",
+    "source": "https://en.wikipedia.org/wiki/Aang"
+  },
+  {
+    "id": "diziler-145",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Yabancı Damat\" dizisinde Nikos karakteri hangi ülkenin vatandaşıdır?",
+    "options": [
+      "Bulgaristan",
+      "İtalya",
+      "Arnavutluk",
+      "Yunanistan"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Dizide Nikos'u Ozan Güven, Nazlı'yı Nehir Erdoğan canlandırmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Yabancı_Damat"
+  },
+  {
+    "id": "diziler-148",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Asmalı Konak\" dizisi Türkiye'nin hangi yöresinde geçer?",
+    "options": [
+      "Mardin",
+      "Safranbolu",
+      "Çukurova",
+      "Kapadokya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Seymen ile Bahar'ın hikâyesi Ürgüp'teki bağlar arasında anlatılır.",
+    "source": "https://tr.wikipedia.org/wiki/Asmalı_Konak"
+  },
+  {
+    "id": "diziler-150",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Yaprak Dökümü\" dizisi hangi yazarın romanından uyarlanmıştır?",
+    "options": [
+      "Halide Edib Adıvar",
+      "Peyami Safa",
+      "Yakup Kadri Karaosmanoğlu",
+      "Reşat Nuri Güntekin"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Roman, Ali Rıza Bey ailesinin dağılışını anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Yaprak_Dökümü_(dizi)"
+  },
+  {
+    "id": "diziler-151",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Asmalı Konak\" dizisinde Bahar karakterini hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Zerrin Tekindor",
+      "Bergüzar Korel",
+      "Nurgül Yeşilçay",
+      "Ceyda Düvenci"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizide Seymen karakterini ise Özcan Deniz canlandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Asmalı_Konak_(dizi)"
+  },
+  {
+    "id": "eglence-002",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
+    "options": [
+      "Monk's Café",
+      "Central Perk",
+      "MacLaren's",
+      "The Max"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Central_Perk"
+  },
+  {
+    "id": "eglence-017",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"La Casa de Papel\" hangi ülkenin dizisidir?",
+    "options": [
+      "İspanya",
+      "Arjantin",
+      "İtalya",
+      "Meksika"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Money_Heist"
+  },
+  {
+    "id": "eglence-019",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Breaking Bad\"de Walter White dizinin başında ne iş yapar?",
+    "options": [
+      "Avukat",
+      "Eczacı",
+      "Polis memuru",
+      "Kimya öğretmeni"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Walter_White_(Breaking_Bad)"
+  },
+  {
+    "id": "eglence-026",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Game of Thrones\" hangi kitap serisine dayanır?",
+    "options": [
+      "Yüzüklerin Efendisi",
+      "Narnia Günlükleri",
+      "Buz ve Ateşin Şarkısı",
+      "Dune"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Game_of_Thrones"
+  },
+  {
+    "id": "eglence-030",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "Simpsonlar ailesi hangi kasabada yaşar?",
+    "options": [
+      "Riverdale",
+      "Quahog",
+      "Springfield",
+      "Shelbyville"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Springfield_(The_Simpsons)"
   }
 ]

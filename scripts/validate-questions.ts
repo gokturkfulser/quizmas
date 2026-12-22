@@ -35,6 +35,13 @@ export function normalize(s: string): string {
     .trim();
 }
 
+/** Doğru cevabın normalize metni soru metninde (kelime sınırıyla) geçiyor mu. 2 karakterden kısa cevaplar sayılmaz. */
+export function answerInQuestion(question: string, answer: string): boolean {
+  const a = normalize(answer);
+  if ([...a].length < 2) return false;
+  return ` ${normalize(question)} `.includes(` ${a} `);
+}
+
 const STOP = new Set(['hangi', 'hangisi', 'hangisidir', 'nedir', 'kimdir', 'kim', 'kac', 'bir', 've', 'ile', 'mi', 'midir', 'de', 'da', 'olan', 'neresidir', 'yil', 'yilda', 'yilinda']);
 function words(s: string): Set<string> {
   return new Set(normalize(s).split(' ').filter((w) => w.length > 1 && !STOP.has(w)));
@@ -183,6 +190,9 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         for (const re of BANNED) {
           if ([q.question, ...q.options].some((t) => re.test(t))) errors.push(`${at}: yasak/zamana bağlı ifade (${re.source})`);
         }
+        // Cevap sızıntısı: doğru şıkkın (normalize) metni soru metninde geçiyorsa hata (D/Y hariç)
+        if (type !== 'tf' && Number.isInteger(q.answerIndex) && answerInQuestion(q.question, q.options[q.answerIndex] ?? ''))
+          errors.push(`${at}: doğru cevap soru metninde geçiyor`);
         if (n === 4 && Number.isInteger(q.answerIndex)) {
           rep.positions[q.answerIndex]!++;
           const lens = q.options.map((o) => [...o].length);

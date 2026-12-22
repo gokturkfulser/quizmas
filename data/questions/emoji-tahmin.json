@@ -79,7 +79,7 @@
       "Forrest Gump"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "emoji": "⛓️🔨🧱🌧️",
     "explanation": "Stephen King'in kısa romanından uyarlanan 1994 yapımı bir dramdır.",
     "source": "https://tr.wikipedia.org/wiki/Esaretin_Bedeli"
@@ -96,7 +96,7 @@
       "Strawberry Fields Forever"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "emoji": "🟡🚢🌊",
     "explanation": "The Beatles'ın 1966 tarihli bu şarkısını Ringo Starr seslendirmiştir.",
     "source": "https://en.wikipedia.org/wiki/Yellow_Submarine_(song)"
@@ -113,7 +113,7 @@
       "Game of Thrones"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "emoji": "🐉👑❄️⚔️",
     "explanation": "George R. R. Martin'in Buz ve Ateşin Şarkısı serisinden uyarlanmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Game_of_Thrones"
@@ -147,7 +147,7 @@
       "Resimdeki Gözyaşları"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "emoji": "🔧👦❤️",
     "explanation": "Cem Karaca'nın yoksul bir çırağın aşkını anlatan bilinen şarkısıdır.",
     "source": "https://tr.wikipedia.org/wiki/Cem_Karaca"
@@ -221,23 +221,6 @@
     "source": "https://tr.wikipedia.org/wiki/Yaprak_Dökümü_(dizi)"
   },
   {
-    "id": "emoji-tahmin-114",
-    "category": "emoji-tahmin",
-    "type": "emoji",
-    "question": "Bu emojiler hangi diziyi anlatıyor?",
-    "options": [
-      "Ozark",
-      "Narcos",
-      "Breaking Bad",
-      "Better Call Saul"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "emoji": "🧪💰🚐",
-    "explanation": "Kimya öğretmeni Walter White'ın uyuşturucu üreticisine dönüşümünü anlatır.",
-    "source": "https://tr.wikipedia.org/wiki/Breaking_Bad"
-  },
-  {
     "id": "emoji-tahmin-115",
     "category": "emoji-tahmin",
     "type": "emoji",
@@ -300,44 +283,10 @@
       "Lost"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "emoji": "🌲🌲☕🥧",
     "explanation": "Ajan Dale Cooper, Laura Palmer cinayetini araştırırken kahve ve turtayı över.",
     "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
-  },
-  {
-    "id": "emoji-tahmin-119",
-    "category": "emoji-tahmin",
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "options": [
-      "Oyuncak Hikâyesi",
-      "Kayıp Balık Nemo",
-      "Yukarı Bak",
-      "Canavarlar Şirketi"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "emoji": "🐠🔍🌊",
-    "explanation": "Pixar'ın 2003 yapımı filminde palyaço balığı Marlin oğlunu arar.",
-    "source": "https://tr.wikipedia.org/wiki/Kayıp_Balık_Nemo"
-  },
-  {
-    "id": "emoji-tahmin-120",
-    "category": "emoji-tahmin",
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "options": [
-      "Gangnam Style",
-      "Macarena",
-      "Despacito",
-      "The Ketchup Song"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "emoji": "🇰🇷🐴🕺",
-    "explanation": "Güney Koreli PSY'nin 2012 şarkısı, at binme dansıyla ünlendi.",
-    "source": "https://tr.wikipedia.org/wiki/Gangnam_Style"
   },
   {
     "id": "emoji-tahmin-121",
@@ -408,20 +357,156 @@
     "source": "https://tr.wikipedia.org/wiki/Am%C3%A9lie"
   },
   {
-    "id": "emoji-tahmin-125",
+    "id": "emoji-tahmin-126",
     "category": "emoji-tahmin",
     "type": "emoji",
     "question": "Bu emojiler hangi diziyi anlatıyor?",
     "options": [
-      "The Avengers",
-      "Danger Man",
-      "The Saint",
-      "The Prisoner"
+      "Kulüp",
+      "Masumlar Apartmanı",
+      "Bir Başkadır",
+      "Şahsiyet"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "👴🧠🔪📝",
+    "explanation": "Alzheimer teşhisi konan emekli adliye memurunu Haluk Bilginer oynadı.",
+    "source": "https://tr.wikipedia.org/wiki/Şahsiyet_(dizi)"
+  },
+  {
+    "id": "emoji-tahmin-128",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Masumiyet",
+      "Tabutta Rövaşata",
+      "Her Şey Çok Güzel Olacak",
+      "Ağır Roman"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "emoji": "⚰️⚽🚗🌊",
+    "explanation": "Derviş Zaim'in ilk uzun metrajı; araba hırsızı Mahsun'u anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Tabutta_Rövaşata"
+  },
+  {
+    "id": "emoji-tahmin-129",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Masumlar Apartmanı",
+      "Bir Başkadır",
+      "Etkileşim",
+      "Yeşilçam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🧕🛋️🧠🏙️",
+    "explanation": "Berkun Oya'nın dizisinde temizlikçi Meryem bir psikiyatriste gider.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Başkadır"
+  },
+  {
+    "id": "emoji-tahmin-130",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Kış Uykusu",
+      "İklimler",
+      "Üç Maymun",
+      "Uzak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "emoji": "🙈🙉🙊",
+    "explanation": "Nuri Bilge Ceylan bu filmle 2008'de Cannes'da En İyi Yönetmen oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Üç_Maymun"
+  },
+  {
+    "id": "emoji-tahmin-131",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Sapık",
+      "Kuşlar",
+      "Arka Pencere",
+      "İp"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🐦🐦🐦😱",
+    "explanation": "Hitchcock'un 1963 filmi, Daphne du Maurier'nin öyküsünden uyarlandı.",
+    "source": "https://tr.wikipedia.org/wiki/Kuşlar_(film)"
+  },
+  {
+    "id": "emoji-tahmin-146",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Süt",
+      "Bal",
+      "Yumurta",
+      "Üç Maymun"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "emoji": "🍯🐝🌲👦",
+    "explanation": "Yusuf üçlemesinin son çekilen filmidir ve Berlin'de Altın Ayı kazandı.",
+    "source": "https://tr.wikipedia.org/wiki/Bal_(film)"
+  },
+  {
+    "id": "emoji-tahmin-147",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Six Feet Under",
+      "The Sopranos",
+      "Boardwalk Empire",
+      "Mad Men"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "emoji": "⚰️🏠👨‍👩‍👧‍👦",
+    "explanation": "Alan Ball'un HBO dizisi, cenaze evi işleten Fisher ailesini anlatır.",
+    "source": "https://en.wikipedia.org/wiki/Six_Feet_Under_(TV_series)"
+  },
+  {
+    "id": "emoji-tahmin-149",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Here Comes the Sun",
+      "House of the Rising Sun",
+      "Walking on Sunshine",
+      "Black Hole Sun"
     ],
     "answerIndex": 3,
     "difficulty": "hard",
-    "emoji": "6️⃣🎈🏘️🔒",
-    "explanation": "Patrick McGoohan'ın 1967 dizisinde eski bir ajan Köy'e hapsedilir.",
-    "source": "https://en.wikipedia.org/wiki/The_Prisoner"
+    "emoji": "⚫🕳️☀️",
+    "explanation": "Soundgarden'ın 1994 tarihli Superunknown albümünden bir şarkıdır.",
+    "source": "https://en.wikipedia.org/wiki/Black_Hole_Sun"
+  },
+  {
+    "id": "emoji-tahmin-152",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Her Şey Her Yerde Aynı Anda",
+      "John Malkovich Olmak",
+      "Adaptasyon",
+      "Truman Show"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "emoji": "🚪🧠🎭🎎",
+    "explanation": "Gizli kapıdan ünlü bir aktörün zihnine girilen, Spike Jonze imzalı bir film.",
+    "source": "https://tr.wikipedia.org/wiki/John_Malkovich_Olmak"
   }
 ]

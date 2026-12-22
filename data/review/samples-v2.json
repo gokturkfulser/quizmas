@@ -1,0 +1,1251 @@
+{
+  "sinema": [
+    {
+      "id": "eglence-029",
+      "category": "sinema",
+      "type": "mcq",
+      "question": "\"Sapık\" (Psycho, 1960) filminin yönetmeni kimdir?",
+      "options": [
+        "Orson Welles",
+        "Alfred Hitchcock",
+        "Billy Wilder",
+        "Stanley Kubrick"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "id": "sinema-105",
+      "category": "sinema",
+      "type": "mcq",
+      "question": "“Forrest Gump” filminde Forrest Gump'ı kim canlandırır?",
+      "options": [
+        "Tom Hanks",
+        "Robin Williams",
+        "Kevin Costner",
+        "Bill Murray"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "Tom Hanks bu rolle En İyi Erkek Oyuncu Oscar'ını kazandı.",
+      "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    },
+    {
+      "id": "eglence-024",
+      "category": "sinema",
+      "type": "mcq",
+      "question": "\"Yüzüklerin Efendisi\" üçlemesinin yönetmeni kimdir?",
+      "options": [
+        "Ridley Scott",
+        "James Cameron",
+        "Sam Raimi",
+        "Peter Jackson"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium"
+    }
+  ],
+  "diziler": [
+    {
+      "id": "diziler-131",
+      "category": "diziler",
+      "type": "mcq",
+      "question": "\"Twin Peaks\" dizisinde cinayeti soruşturulan genç kızın adı nedir?",
+      "options": [
+        "Audrey Horne",
+        "Donna Hayward",
+        "Laura Palmer",
+        "Shelly Johnson"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Soruşturmayı kasabaya gelen FBI ajanı Dale Cooper yürütür.",
+      "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
+    },
+    {
+      "id": "diziler-110",
+      "category": "diziler",
+      "type": "mcq",
+      "question": "\"The Big Bang Theory\" dizisinde Sheldon Cooper'ın mesleği nedir?",
+      "options": [
+        "Teorik fizikçi",
+        "Astronom",
+        "Biyolog",
+        "Kimya mühendisi"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "Sheldon, Caltech'te çalışır ve Leonard Hofstadter ile aynı evi paylaşır.",
+      "source": "https://tr.wikipedia.org/wiki/The_Big_Bang_Theory"
+    },
+    {
+      "id": "diziler-113",
+      "category": "diziler",
+      "type": "mcq",
+      "question": "\"Muhteşem Yüzyıl\" dizisinde Hürrem Sultan'ı hangi oyuncu canlandırmıştır?",
+      "options": [
+        "Nur Fettahoğlu",
+        "Selma Ergeç",
+        "Meryem Uzerli",
+        "Nebahat Çehre"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy",
+      "explanation": "Meryem Uzerli, Almanya doğumlu ve Türk asıllı bir oyuncudur.",
+      "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+    }
+  ],
+  "turk-muzigi": [
+    {
+      "id": "eglence-042",
+      "category": "turk-muzigi",
+      "type": "mcq",
+      "question": "Zeki Müren hangi lakapla anılır?",
+      "options": [
+        "Kral",
+        "Arabeskin Babası",
+        "Assolist",
+        "Sanat Güneşi"
+      ],
+      "answerIndex": 3,
+      "difficulty": "easy"
+    },
+    {
+      "id": "eglence-009",
+      "category": "turk-muzigi",
+      "type": "mcq",
+      "question": "\"Şımarık\" şarkısı hangi sanatçıya aittir?",
+      "options": [
+        "Serdar Ortaç",
+        "Tarkan",
+        "Kenan Doğulu",
+        "Mustafa Sandal"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy",
+      "source": "https://en.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
+    },
+    {
+      "id": "turk-muzigi-116",
+      "category": "turk-muzigi",
+      "type": "mcq",
+      "question": "“Gözlerinin Hapsindeyim” ile Türkiye'yi Eurovision'da kim temsil etti?",
+      "options": [
+        "Kayahan",
+        "Erol Evgin",
+        "Neco",
+        "Alpay"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Kayahan, şarkıyla 1990 yarışmasında finale çıktı.",
+      "source": "https://en.wikipedia.org/wiki/Kayahan"
+    }
+  ],
+  "yabanci-muzik": [
+    {
+      "id": "yabanci-muzik-119",
+      "category": "yabanci-muzik",
+      "type": "mcq",
+      "question": "\"Despacito\" şarkısını Daddy Yankee ile birlikte hangi sanatçı seslendirdi?",
+      "options": [
+        "Enrique Iglesias",
+        "Luis Fonsi",
+        "Ricky Martin",
+        "Marc Anthony"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy",
+      "explanation": "2017'de çıkan şarkı İspanyolca söylenmiş, dünya çapında büyük hit olmuştur.",
+      "source": "https://tr.wikipedia.org/wiki/Despacito"
+    },
+    {
+      "id": "yabanci-muzik-129",
+      "category": "yabanci-muzik",
+      "type": "tf",
+      "question": "U2 grubu İrlanda'nın başkenti Dublin'de kurulmuştur.",
+      "options": [
+        "Doğru",
+        "Yanlış"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Grup 1976'da Dublin'de, aynı okulda okuyan dört gençle kuruldu.",
+      "source": "https://tr.wikipedia.org/wiki/Berlin"
+    },
+    {
+      "id": "yabanci-muzik-106",
+      "category": "yabanci-muzik",
+      "type": "mcq",
+      "question": "\"Hotel California\" hangi grubun şarkısıdır?",
+      "options": [
+        "The Doors",
+        "Fleetwood Mac",
+        "Lynyrd Skynyrd",
+        "Eagles"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium",
+      "explanation": "Şarkı, 1976'da aynı adı taşıyan albümde yayımlandı.",
+      "source": "https://en.wikipedia.org/wiki/Hotel_California"
+    }
+  ],
+  "video-oyunlari": [
+    {
+      "id": "video-oyunlari-110",
+      "category": "video-oyunlari",
+      "type": "mcq",
+      "question": "Half-Life serisinin sessiz başkahramanı kimdir?",
+      "options": [
+        "Gordon Freeman",
+        "Barney Calhoun",
+        "Isaac Clarke",
+        "Duke Nukem"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Freeman, Black Mesa'da çalışan bir teorik fizikçidir.",
+      "source": "https://en.wikipedia.org/wiki/Gordon_Freeman"
+    },
+    {
+      "id": "video-oyunlari-101",
+      "category": "video-oyunlari",
+      "type": "mcq",
+      "question": "PlayStation markasını geliştiren şirket hangisidir?",
+      "options": [
+        "Nintendo",
+        "Sega",
+        "Sony",
+        "Atari"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy",
+      "explanation": "İlk PlayStation, 1994'te Japonya'da piyasaya çıktı.",
+      "source": "https://tr.wikipedia.org/wiki/PlayStation"
+    },
+    {
+      "id": "video-oyunlari-144",
+      "category": "video-oyunlari",
+      "type": "mcq",
+      "question": "DOOM serisinde oyuncunun karşısına çıkan başlıca düşmanlar kimlerdir?",
+      "options": [
+        "Robotlar",
+        "Uzaylılar",
+        "Zombiler",
+        "Şeytanlar"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium",
+      "explanation": "Seri, Mars'ta iblislerle yapılan çatışmaları konu alır.",
+      "source": "https://tr.wikipedia.org/wiki/Melekler_ve_%C5%9Eeytanlar_(film)"
+    }
+  ],
+  "futbol": [
+    {
+      "id": "spor-027",
+      "category": "futbol",
+      "type": "mcq",
+      "question": "Futbolda penaltı noktası kale çizgisinden kaç metredir?",
+      "options": [
+        "9",
+        "16,5",
+        "11",
+        "12"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "id": "futbol-125",
+      "category": "futbol",
+      "type": "mcq",
+      "question": "1950 Dünya Kupası'ndaki \"Maracanazo\"da Brezilya'yı hangi takım yendi?",
+      "options": [
+        "Arjantin",
+        "Uruguay",
+        "İsveç",
+        "İspanya"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Rio'daki belirleyici maç Uruguay'ın 2-1 galibiyetiyle bitti.",
+      "source": "https://tr.wikipedia.org/wiki/1950_FIFA_Dünya_Kupası"
+    },
+    {
+      "id": "spor-001",
+      "category": "futbol",
+      "type": "mcq",
+      "question": "Bir futbol takımı sahaya kaç oyuncuyla çıkar?",
+      "options": [
+        "12",
+        "11",
+        "10",
+        "9"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    }
+  ],
+  "basketbol": [
+    {
+      "id": "basketbol-137",
+      "category": "basketbol",
+      "type": "mcq",
+      "question": "Basketbol Süper Ligi kulübü Beşiktaş hangi şehrin takımıdır?",
+      "options": [
+        "Ankara",
+        "İzmir",
+        "İstanbul",
+        "Bursa"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy",
+      "explanation": "Kulüp 1903 yılında İstanbul'da kuruldu.",
+      "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul"
+    },
+    {
+      "id": "spor-042",
+      "category": "basketbol",
+      "type": "mcq",
+      "question": "FIBA kurallarında oyuncu kaç kişisel faulde oyundan çıkar?",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "id": "basketbol-122",
+      "category": "basketbol",
+      "type": "mcq",
+      "question": "NBA'in kurucu takımlarından Celtics hangi şehrin takımıdır?",
+      "options": [
+        "Boston",
+        "Chicago",
+        "New York",
+        "Miami"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "Knicks, ligin ilk sezonunda mücadele eden takımlardandır.",
+      "source": "https://tr.wikipedia.org/wiki/New_York_Knicks"
+    }
+  ],
+  "diger-sporlar": [
+    {
+      "id": "spor-012",
+      "category": "diger-sporlar",
+      "type": "mcq",
+      "question": "Edirne'deki Kırkpınar hangi sporla ünlüdür?",
+      "options": [
+        "Deve güreşi",
+        "Cirit",
+        "Okçuluk",
+        "Yağlı güreş"
+      ],
+      "answerIndex": 3,
+      "difficulty": "easy"
+    },
+    {
+      "id": "spor-025",
+      "category": "diger-sporlar",
+      "type": "mcq",
+      "question": "Stanley Kupası hangi sporda verilir?",
+      "options": [
+        "Basketbol",
+        "Buz hokeyi",
+        "Amerikan futbolu",
+        "Beyzbol"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "id": "spor-009",
+      "category": "diger-sporlar",
+      "type": "mcq",
+      "question": "Satranç başlangıcında her oyuncunun kaç piyonu vardır?",
+      "options": [
+        "6",
+        "16",
+        "8",
+        "10"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy"
+    }
+  ],
+  "baskentler": [
+    {
+      "id": "cografya-022",
+      "category": "baskentler",
+      "type": "mcq",
+      "question": "İsviçre'nin başkenti neresidir?",
+      "options": [
+        "Bern",
+        "Zürih",
+        "Basel",
+        "Cenevre"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium"
+    },
+    {
+      "type": "mcq",
+      "question": "Stockholm hangi ülkenin başkentidir?",
+      "options": [
+        "İsveç",
+        "Gürcistan",
+        "Slovakya",
+        "Kuzey Makedonya"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/İsveç",
+      "id": "baskentler-113",
+      "category": "baskentler"
+    },
+    {
+      "id": "cografya-012",
+      "category": "baskentler",
+      "type": "mcq",
+      "question": "İtalya'nın başkenti neresidir?",
+      "options": [
+        "Napoli",
+        "Roma",
+        "Milano",
+        "Venedik"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    }
+  ],
+  "bayraklar": [
+    {
+      "id": "bayraklar-142",
+      "category": "bayraklar",
+      "type": "flag",
+      "question": "Bu bayrak hangi ülkenin?",
+      "options": [
+        "Palau",
+        "Japonya",
+        "Butan",
+        "Bangladeş"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy",
+      "flag": "jp",
+      "source": "https://tr.wikipedia.org/wiki/Japonya_bayrağı"
+    },
+    {
+      "id": "bayraklar-150",
+      "category": "bayraklar",
+      "type": "flag",
+      "question": "Bu bayrak hangi ülkenin?",
+      "options": [
+        "Birleşik Arap Emirlikleri",
+        "Kuveyt",
+        "Sudan",
+        "Ürdün"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "flag": "ae",
+      "source": "https://tr.wikipedia.org/wiki/Birleşik_Arap_Emirlikleri_bayrağı"
+    },
+    {
+      "type": "flag",
+      "question": "Bu bayrak hangi ülkenin?",
+      "options": [
+        "Arnavutluk",
+        "Slovenya",
+        "İrlanda",
+        "Gürcistan"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "flag": "al",
+      "source": "https://tr.wikipedia.org/wiki/Arnavutluk_bayrağı",
+      "id": "bayraklar-123",
+      "category": "bayraklar"
+    }
+  ],
+  "turkiye": [
+    {
+      "id": "turkiye-110",
+      "category": "turkiye",
+      "type": "mcq",
+      "question": "Türkiye'nin en büyük lagünü olan Akyatan Gölü hangi ilimizdedir?",
+      "options": [
+        "Mersin",
+        "Hatay",
+        "Adana",
+        "Antalya"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Akyatan, göçmen kuşlar için önemli bir sulak alandır.",
+      "source": "https://tr.wikipedia.org/wiki/Akyatan_Gölü"
+    },
+    {
+      "id": "turkiye-122",
+      "category": "turkiye",
+      "type": "mcq",
+      "question": "Türkiye'nin en yüksek ikinci dağı olan Cilo Dağı hangi ilimizdedir?",
+      "options": [
+        "Hakkâri",
+        "Van",
+        "Şırnak",
+        "Bitlis"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Cilo Dağları, Güneydoğu Toroslar'ın doğu uzantısındadır.",
+      "source": "https://tr.wikipedia.org/wiki/Hakk%C3%A2ri"
+    },
+    {
+      "id": "turkiye-105",
+      "category": "turkiye",
+      "type": "mcq",
+      "question": "Türkiye'nin en büyük adası hangisidir?",
+      "options": [
+        "Bozcaada",
+        "Gökçeada",
+        "Marmara Adası",
+        "Avşa Adası"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy",
+      "explanation": "Gökçeada, Çanakkale iline bağlıdır.",
+      "source": "https://tr.wikipedia.org/wiki/Gökçeada"
+    }
+  ],
+  "dunya-cografyasi": [
+    {
+      "id": "dunya-cografyasi-125",
+      "category": "dunya-cografyasi",
+      "type": "mcq",
+      "question": "Macaristan'ın para birimi nedir?",
+      "options": [
+        "Koruna",
+        "Zloti",
+        "Forint",
+        "Dinar"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Forint, 1946'da değerini yitiren pengőnün yerine tedavüle girmiştir.",
+      "source": "https://tr.wikipedia.org/wiki/Macar_forinti"
+    },
+    {
+      "id": "cografya-011",
+      "category": "dunya-cografyasi",
+      "type": "mcq",
+      "question": "İstanbul Boğazı hangi iki denizi birbirine bağlar?",
+      "options": [
+        "Akdeniz ve Ege",
+        "Karadeniz ve Ege",
+        "Karadeniz ve Marmara",
+        "Ege ve Marmara"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "id": "cografya-015",
+      "category": "dunya-cografyasi",
+      "type": "mcq",
+      "question": "Sahra Çölü hangi kıtadadır?",
+      "options": [
+        "Asya",
+        "Avustralya",
+        "Güney Amerika",
+        "Afrika"
+      ],
+      "answerIndex": 3,
+      "difficulty": "easy"
+    }
+  ],
+  "turk-tarihi": [
+    {
+      "id": "tarih-029",
+      "category": "turk-tarihi",
+      "type": "mcq",
+      "question": "Kanuni Sultan Süleyman Avrupa'da hangi sıfatla anılır?",
+      "options": [
+        "Fatih",
+        "Muhteşem",
+        "Yıldırım",
+        "Yavuz"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "id": "tarih-012",
+      "category": "turk-tarihi",
+      "type": "mcq",
+      "question": "18 Mart Çanakkale Deniz Zaferi hangi yıl kazanılmıştır?",
+      "options": [
+        "1918",
+        "1914",
+        "1915",
+        "1916"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "id": "turk-tarihi-107",
+      "category": "turk-tarihi",
+      "type": "mcq",
+      "question": "Osmanlı'da ilk daimî elçilik hangi padişah döneminde açıldı?",
+      "options": [
+        "III. Selim",
+        "II. Mahmut",
+        "III. Ahmet",
+        "I. Abdülhamit"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "III. Selim, Avrupa başkentlerinde daimî elçilikler kurdu.",
+      "source": "https://tr.wikipedia.org/wiki/III._Selim"
+    }
+  ],
+  "dunya-tarihi": [
+    {
+      "id": "tarih-018",
+      "category": "dunya-tarihi",
+      "type": "mcq",
+      "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
+      "options": [
+        "1985",
+        "1991",
+        "1961",
+        "1989"
+      ],
+      "answerIndex": 3,
+      "difficulty": "easy"
+    },
+    {
+      "id": "dunya-tarihi-114",
+      "category": "dunya-tarihi",
+      "type": "mcq",
+      "question": "Ninova'daki ünlü çivi yazılı tablet kütüphanesi hangi Asur kralının adını taşır?",
+      "options": [
+        "Sanherib",
+        "II. Sargon",
+        "III. Tiglat-Pileser",
+        "Asurbanipal"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Gılgamış Destanı'nın bilinen en önemli tabletleri bu kütüphanede bulundu.",
+      "source": "https://tr.wikipedia.org/wiki/Asurbanipal"
+    },
+    {
+      "id": "dunya-tarihi-122",
+      "category": "dunya-tarihi",
+      "type": "mcq",
+      "question": "İnka İmparatorluğu'nun başkenti hangi kentti?",
+      "options": [
+        "Quito",
+        "Tenochtitlan",
+        "Cusco",
+        "Machu Picchu"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "And Dağları'ndaki bu kent, 1533'te İspanyol Pizarro'nun eline geçti.",
+      "source": "https://tr.wikipedia.org/wiki/İnka_İmparatorluğu"
+    }
+  ],
+  "uzay": [
+    {
+      "id": "bilim-doga-004",
+      "category": "uzay",
+      "type": "mcq",
+      "question": "\"Kızıl Gezegen\" olarak bilinen gezegen hangisidir?",
+      "options": [
+        "Mars",
+        "Jüpiter",
+        "Venüs",
+        "Merkür"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy"
+    },
+    {
+      "id": "uzay-125",
+      "category": "uzay",
+      "type": "mcq",
+      "question": "Jüpiter'in Büyük Kırmızı Leke'si nedir?",
+      "options": [
+        "Dev bir fırtına",
+        "Bir krater",
+        "Bir uydu",
+        "Bir halka"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu atmosfer olayı yüzyıllardır gözlemlenmektedir.",
+      "source": "https://tr.wikipedia.org/wiki/Rangitatahi"
+    },
+    {
+      "id": "uzay-109",
+      "category": "uzay",
+      "type": "mcq",
+      "question": "Mars'ın iki küçük doğal uydusundan biri hangisidir?",
+      "options": [
+        "Titan",
+        "Triton",
+        "Ganymede",
+        "Phobos"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium",
+      "explanation": "Diğer küçük Mars uydusunun adı Deimos'tur.",
+      "source": "https://tr.wikipedia.org/wiki/Phobos_(uydu)"
+    }
+  ],
+  "insan-vucudu": [
+    {
+      "id": "insan-vucudu-124",
+      "category": "insan-vucudu",
+      "type": "mcq",
+      "question": "Kılcal damarları ilk kez mikroskopla gözlemleyen İtalyan hekim kimdir?",
+      "options": [
+        "Lazzaro Spallanzani",
+        "Marcello Malpighi",
+        "Santorio Santorio",
+        "Girolamo Fracastoro"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Malpighi 1661'de kurbağa akciğerinde kılcal damarları gözlemledi.",
+      "source": "https://tr.wikipedia.org/wiki/Marcello_Malpighi"
+    },
+    {
+      "id": "insan-vucudu-141",
+      "category": "insan-vucudu",
+      "type": "mcq",
+      "question": "Bir alyuvarın kandaki ortalama ömrü yaklaşık kaç gündür?",
+      "options": [
+        "40",
+        "80",
+        "120",
+        "200"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Yaşlanan alyuvarlar başta dalak olmak üzere parçalanarak yok edilir.",
+      "source": "https://tr.wikipedia.org/wiki/Alyuvar"
+    },
+    {
+      "id": "bilim-doga-018",
+      "category": "insan-vucudu",
+      "type": "mcq",
+      "question": "Sağlıklı bir insanın vücut hücresinde kaç kromozom bulunur?",
+      "options": [
+        "23",
+        "46",
+        "44",
+        "48"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    }
+  ],
+  "hayvanlar": [
+    {
+      "id": "hayvanlar-130",
+      "category": "hayvanlar",
+      "type": "mcq",
+      "question": "Karıncaların kolonideki görevleri çoğunlukla neye göre belirlenir?",
+      "options": [
+        "Yaşlarına",
+        "Renklerine",
+        "Cinsiyetlerine",
+        "Kanat uzunluğuna"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Bazı karınca türlerinde iş bölümü yaşla birlikte değişebilir.",
+      "source": "https://tr.wikipedia.org/wiki/%C4%B0lk_kazand%C4%B1klar%C4%B1_ya%C5%9Flar%C4%B1na_g%C3%B6re_Grand_Slam_%C5%9Fampiyonlar%C4%B1_listesi"
+    },
+    {
+      "id": "hayvanlar-120",
+      "category": "hayvanlar",
+      "type": "mcq",
+      "question": "Karides ve yengeçleri kapsayan eklem bacaklı alt şubesi hangisidir?",
+      "options": [
+        "Myriapoda",
+        "Hexapoda",
+        "Chelicerata",
+        "Crustacea"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Kabukluların çoğu sucul ortamlarda yaşar.",
+      "source": "https://tr.wikipedia.org/wiki/Kabuklular"
+    },
+    {
+      "id": "hayvanlar-133",
+      "category": "hayvanlar",
+      "type": "mcq",
+      "question": "Köpek balıklarının iskeleti başlıca hangi dokudan oluşur?",
+      "options": [
+        "Kemik",
+        "Kıkırdak",
+        "Kitin",
+        "Diş minesi"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Köpek balıkları kıkırdaklı balıklar sınıfında yer alır.",
+      "source": "https://tr.wikipedia.org/wiki/K%C3%B6pek_bal%C4%B1%C4%9F%C4%B1"
+    }
+  ],
+  "teknoloji": [
+    {
+      "id": "teknoloji-117",
+      "category": "teknoloji",
+      "type": "mcq",
+      "question": "Bilgisayar faresini icat eden kişi kimdir?",
+      "options": [
+        "Alan Kay",
+        "Douglas Engelbart",
+        "Ivan Sutherland",
+        "J. C. R. Licklider"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Engelbart'ın 1960'lardaki ilk faresi ahşap gövdeli bir prototipti.",
+      "source": "https://tr.wikipedia.org/wiki/Fare_(bilgisayar)"
+    },
+    {
+      "id": "teknoloji-103",
+      "category": "teknoloji",
+      "type": "mcq",
+      "question": "USB kısaltmasındaki \"U\" harfi hangi kelimeyi temsil eder?",
+      "options": [
+        "Universal",
+        "Underlying",
+        "Unified",
+        "Ultimate"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "USB, cihazları bilgisayara bağlamak için geliştirilmiş bir standarttır.",
+      "source": "https://tr.wikipedia.org/wiki/USB"
+    },
+    {
+      "id": "teknoloji-155",
+      "category": "teknoloji",
+      "type": "tf",
+      "question": "Python programlama dili adını bir yılan türünden almıştır.",
+      "options": [
+        "Doğru",
+        "Yanlış"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Guido van Rossum dile Monty Python gösterisinin adını vermiştir.",
+      "source": "https://tr.wikipedia.org/wiki/Python"
+    }
+  ],
+  "genel-bilim": [
+    {
+      "id": "bilim-doga-009",
+      "category": "genel-bilim",
+      "type": "mcq",
+      "question": "Su deniz seviyesinde kaç °C'de kaynar?",
+      "options": [
+        "80",
+        "90",
+        "120",
+        "100"
+      ],
+      "answerIndex": 3,
+      "difficulty": "easy"
+    },
+    {
+      "id": "bilim-doga-022",
+      "category": "genel-bilim",
+      "type": "mcq",
+      "question": "Işığın boşluktaki hızı yaklaşık ne kadardır?",
+      "options": [
+        "3.000 km/sn",
+        "300.000 km/sn",
+        "30.000 km/sn",
+        "3 milyon km/sn"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "id": "genel-bilim-122",
+      "category": "genel-bilim",
+      "type": "mcq",
+      "question": "Dünya'nın dış çekirdeğinin sıvı olduğunu hangi sismik dalga gözlemi gösterir?",
+      "options": [
+        "P dalgalarının yavaşlaması",
+        "S dalgalarının yokluğu",
+        "Yüzey dalgalarının kırılması",
+        "P dalgalarının yansıması"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "S dalgaları sıvılarda yayılamaz; bu, dış çekirdeğin hâlini gösterir.",
+      "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya'n%C4%B1n_i%C3%A7_%C3%A7ekirde%C4%9Fi"
+    }
+  ],
+  "edebiyat": [
+    {
+      "id": "edebiyat-111",
+      "category": "edebiyat",
+      "type": "mcq",
+      "question": "James Joyce'un \"Ulysses\" romanı hangi şehirde geçer?",
+      "options": [
+        "Londra",
+        "Dublin",
+        "Paris",
+        "Trieste"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Roman, Leopold Bloom'un 16 Haziran 1904'teki tek bir gününü anlatır.",
+      "source": "https://tr.wikipedia.org/wiki/Ulysses_(roman)"
+    },
+    {
+      "id": "sanat-edebiyat-017",
+      "category": "edebiyat",
+      "type": "mcq",
+      "question": "\"Kürk Mantolu Madonna\" romanının yazarı kimdir?",
+      "options": [
+        "Sait Faik",
+        "Sabahattin Ali",
+        "Orhan Kemal",
+        "Peyami Safa"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sanat-edebiyat-026",
+      "category": "edebiyat",
+      "type": "mcq",
+      "question": "\"Tutunamayanlar\" romanının yazarı kimdir?",
+      "options": [
+        "Oğuz Atay",
+        "Sait Faik",
+        "Yusuf Atılgan",
+        "Bilge Karasu"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy"
+    }
+  ],
+  "sanat": [
+    {
+      "id": "sanat-126",
+      "category": "sanat",
+      "type": "mcq",
+      "question": "“Venüs'ün Doğuşu” tablosunun ressamı kimdir?",
+      "options": [
+        "Sandro Botticelli",
+        "Raffaello",
+        "Tiziano",
+        "Caravaggio"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Tabloda Venüs'ün denizden doğuşu mitolojik bir sahneyle anlatılır.",
+      "source": "https://tr.wikipedia.org/wiki/Sandro_Botticelli"
+    },
+    {
+      "id": "sanat-edebiyat-034",
+      "category": "sanat",
+      "type": "mcq",
+      "question": "Claude Monet hangi akımın öncülerindendir?",
+      "options": [
+        "Barok",
+        "Kübizm",
+        "İzlenimcilik",
+        "Gerçeküstücülük"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "id": "sanat-edebiyat-037",
+      "category": "sanat",
+      "type": "mcq",
+      "question": "Mozart hangi şehirde doğmuştur?",
+      "options": [
+        "Viyana",
+        "Prag",
+        "Salzburg",
+        "Münih"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium"
+    }
+  ],
+  "mitoloji": [
+    {
+      "id": "mitoloji-127",
+      "category": "mitoloji",
+      "type": "mcq",
+      "question": "Mısır'da ölünün kalbi, hangi tanrıçanın tüyüyle tartılırdı?",
+      "options": [
+        "İsis",
+        "Maat",
+        "Hathor",
+        "Bastet"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Maat, Mısır inancında hakikati, adaleti ve evrensel düzeni simgeler.",
+      "source": "https://tr.wikipedia.org/wiki/Maat"
+    },
+    {
+      "id": "mitoloji-125",
+      "category": "mitoloji",
+      "type": "mcq",
+      "question": "Yunan mitolojisinde tanrıların habercisi olan kanatlı sandaletli tanrı kimdir?",
+      "options": [
+        "Apollon",
+        "Ares",
+        "Hermes",
+        "Hefaistos"
+      ],
+      "answerIndex": 2,
+      "difficulty": "easy",
+      "explanation": "Hermes'in Roma mitolojisindeki karşılığı Merkür'dür.",
+      "source": "https://tr.wikipedia.org/wiki/Hermes"
+    },
+    {
+      "id": "mitoloji-134",
+      "category": "mitoloji",
+      "type": "mcq",
+      "question": "Efsaneye göre Romulus ile Remus'u bulup büyüten çoban kimdir?",
+      "options": [
+        "Numitor",
+        "Faustulus",
+        "Amulius",
+        "Tarquinius"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "İkizleri karısı Acca Larentia ile birlikte kendi çocukları gibi büyüttü.",
+      "source": "https://tr.wikipedia.org/wiki/Romulus_ve_Remus"
+    }
+  ],
+  "yemek": [
+    {
+      "id": "yemek-141",
+      "category": "yemek",
+      "type": "mcq",
+      "question": "Fransız mutfağında ratatuyun başlıca sebzelerinden biri hangisidir?",
+      "options": [
+        "Kabak",
+        "Pırasa",
+        "Şalgam",
+        "Kereviz"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sebze yemeği Provence mutfağıyla ilişkilendirilir.",
+      "source": "https://en.wikipedia.org/wiki/Ratatouille"
+    },
+    {
+      "id": "yemek-116",
+      "category": "yemek",
+      "type": "mcq",
+      "question": "Çerkes tavuğunun sosunda geleneksel olarak hangi kuruyemiş kullanılır?",
+      "options": [
+        "Fındık",
+        "Badem",
+        "Ceviz",
+        "Antep fıstığı"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Ezilmiş ceviz, sarımsaklı sosuna belirgin bir kıvam verir.",
+      "source": "https://tr.wikipedia.org/wiki/Çerkes_tavuğu"
+    },
+    {
+      "id": "yemek-147",
+      "category": "yemek",
+      "type": "mcq",
+      "question": "Za'atar karışımında yaygın olarak bulunan baharat hangisidir?",
+      "options": [
+        "Tarçın",
+        "Kakule",
+        "Sumak",
+        "Safran"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Karışımın ot kısmında kekik benzeri bitkiler de kullanılır.",
+      "source": "https://en.wikipedia.org/wiki/Za'atar"
+    }
+  ],
+  "emoji-tahmin": [
+    {
+      "id": "emoji-tahmin-122",
+      "category": "emoji-tahmin",
+      "type": "emoji",
+      "question": "Bu emojiler hangi filmi anlatıyor?",
+      "options": [
+        "Ayla",
+        "Uçurtmayı Vurmasınlar",
+        "Babam ve Oğlum",
+        "Kelebeğin Rüyası"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium",
+      "emoji": "🦋💭✍️🫁",
+      "explanation": "Film, Zonguldaklı şairler Rüştü Onur ve Muzaffer Tayyip Uslu'yu anlatır.",
+      "source": "https://tr.wikipedia.org/wiki/Kelebeğin_Rüyası"
+    },
+    {
+      "id": "emoji-tahmin-121",
+      "category": "emoji-tahmin",
+      "type": "emoji",
+      "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+      "options": [
+        "Dönence",
+        "Gibi Gibi",
+        "Ahmet Bey'in Ceketi",
+        "Gülpembe"
+      ],
+      "answerIndex": 3,
+      "difficulty": "medium",
+      "emoji": "👵🌹💗",
+      "explanation": "Barış Manço'nun anneannesine adadığı bilinen duygusal şarkıdır.",
+      "source": "https://tr.wikipedia.org/wiki/Gülpembe"
+    },
+    {
+      "id": "emoji-tahmin-129",
+      "category": "emoji-tahmin",
+      "type": "emoji",
+      "question": "Bu emojiler hangi diziyi anlatıyor?",
+      "options": [
+        "Masumlar Apartmanı",
+        "Bir Başkadır",
+        "Etkileşim",
+        "Yeşilçam"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "emoji": "🧕🛋️🧠🏙️",
+      "explanation": "Berkun Oya'nın dizisinde temizlikçi Meryem bir psikiyatriste gider.",
+      "source": "https://tr.wikipedia.org/wiki/Bir_Başkadır"
+    }
+  ],
+  "nostalji-2000": [
+    {
+      "id": "nostalji-2000-130",
+      "category": "nostalji-2000",
+      "type": "mcq",
+      "question": "2000'lerdeki Bir İstanbul Masalı'nda Esma'yı kim canlandırdı?",
+      "options": [
+        "Ahu Türkpençe",
+        "Cansu Dere",
+        "Meltem Cumbul",
+        "Özgü Namal"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Ahu Türkpençe, dizide ailenin genç üyelerinden Esma'yı oynadı.",
+      "source": "https://tr.wikipedia.org/wiki/Bir_İstanbul_Masalı"
+    },
+    {
+      "id": "nostalji-2000-101",
+      "category": "nostalji-2000",
+      "type": "mcq",
+      "question": "Avrupa Yakası'nda Burhan Altıntop'u kim canlandırdı?",
+      "options": [
+        "Ata Demirer",
+        "Engin Günaydın",
+        "Tolga Çevik",
+        "Sarp Apak"
+      ],
+      "answerIndex": 1,
+      "difficulty": "easy",
+      "explanation": "Günaydın, dizide Burhan karakteriyle geniş kitlelerce tanındı.",
+      "source": "https://en.wikipedia.org/wiki/Avrupa_Yakas%C4%B1"
+    },
+    {
+      "id": "nostalji-2000-104",
+      "category": "nostalji-2000",
+      "type": "mcq",
+      "question": "Crazy Frog'un 2005'te hit olan parçasının adı neydi?",
+      "options": [
+        "Dragostea Din Tei",
+        "Blue (Da Ba Dee)",
+        "Axel F",
+        "Cotton Eye Joe"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Parça, Beverly Hills Cop filminin müziğinin yorumuydu.",
+      "source": "https://en.wikipedia.org/wiki/Crazy_Frog"
+    }
+  ],
+  "yilbasi": [
+    {
+      "id": "yilbasi-140",
+      "category": "yilbasi",
+      "type": "mcq",
+      "question": "Çaykovski'nin \"Fındıkkıran\" balesi hangi yazarın öyküsüne dayanır?",
+      "options": [
+        "Hans Christian Andersen",
+        "E. T. A. Hoffmann",
+        "Grimm Kardeşler",
+        "Wilhelm Hauff"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Bale, Hoffmann'ın öyküsünün Dumas uyarlaması temel alınarak yazıldı.",
+      "source": "https://tr.wikipedia.org/wiki/Fındıkkıran_(bale)"
+    },
+    {
+      "id": "yilbasi-106",
+      "category": "yilbasi",
+      "type": "mcq",
+      "question": "Dickens'ın \"Bir Noel Şarkısı\" eserindeki cimri karakterin adı nedir?",
+      "options": [
+        "Uriah Heep",
+        "Ebenezer Scrooge",
+        "Oliver Twist",
+        "Fagin"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Karakter, bir Noel gecesi üç hayaletin ziyaretiyle değişime uğrar.",
+      "source": "https://tr.wikipedia.org/wiki/Bir_Noel_Şarkısı"
+    },
+    {
+      "id": "yilbasi-132",
+      "category": "yilbasi",
+      "type": "mcq",
+      "question": "Dickens'ın \"Bir Noel Şarkısı\" eseri ilk kez hangi yıl yayımlandı?",
+      "options": [
+        "1836",
+        "1859",
+        "1871",
+        "1843"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Kitap aralıkta çıktı ve ilk baskısı Noel arifesine dek tükendi.",
+      "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
+    }
+  ]
+}

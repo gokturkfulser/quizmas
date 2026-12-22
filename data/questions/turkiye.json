@@ -11,7 +11,8 @@
       "6"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Geographical_regions_of_Turkey"
   },
   {
     "id": "cografya-007",
@@ -25,7 +26,8 @@
       "Karadeniz"
     ],
     "answerIndex": 0,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Cappadocia"
   },
   {
     "id": "cografya-008",
@@ -39,7 +41,8 @@
       "Muğla"
     ],
     "answerIndex": 2,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Pamukkale"
   },
   {
     "id": "cografya-014",
@@ -53,7 +56,8 @@
       "Uludağ"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ağrı_Dağı"
   },
   {
     "id": "cografya-017",
@@ -81,7 +85,8 @@
       "Erzurum"
     ],
     "answerIndex": 1,
-    "difficulty": "medium"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Artvin_Province"
   },
   {
     "id": "cografya-032",
@@ -95,7 +100,7 @@
       "İzmir"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy"
   },
   {
     "id": "cografya-033",
@@ -109,7 +114,8 @@
       "Ege Denizi"
     ],
     "answerIndex": 0,
-    "difficulty": "medium"
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Kızılırmak_River"
   },
   {
     "id": "cografya-038",
@@ -123,7 +129,8 @@
       "Van"
     ],
     "answerIndex": 1,
-    "difficulty": "hard"
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_extreme_points_of_Turkey"
   },
   {
     "id": "cografya-041",
@@ -137,13 +144,13 @@
       "Adıyaman"
     ],
     "answerIndex": 3,
-    "difficulty": "hard"
+    "difficulty": "easy"
   },
   {
     "id": "turkiye-101",
     "category": "turkiye",
     "type": "mcq",
-    "question": "Türkiye'nin en uzun nehri hangisidir?",
+    "question": "Tamamı Türkiye sınırları içinde kalan en uzun nehir hangisidir?",
     "options": [
       "Sakarya",
       "Fırat",
@@ -183,25 +190,9 @@
       "Artvin"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Manastır, Maçka ilçesindeki Altındere Vadisi'ndedir.",
     "source": "https://tr.wikipedia.org/wiki/Sümela_Manastırı"
-  },
-  {
-    "id": "turkiye-104",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Tuz Gölü hangi iki il arasında yer alır?",
-    "options": [
-      "Konya ve Aksaray",
-      "Ankara ve Eskişehir",
-      "Sivas ve Kayseri",
-      "Burdur ve Isparta"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "explanation": "Gölün bir bölümü Ankara il sınırlarına da uzanır.",
-    "source": "https://tr.wikipedia.org/wiki/Tuz_Gölü"
   },
   {
     "id": "turkiye-105",
@@ -215,7 +206,7 @@
       "Avşa Adası"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Gökçeada, Çanakkale iline bağlıdır.",
     "source": "https://tr.wikipedia.org/wiki/Gökçeada"
   },
@@ -231,7 +222,7 @@
       "Adana"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Şelale, Antalya kent merkezinin yakınındadır.",
     "source": "https://tr.wikipedia.org/wiki/Düden_Şelalesi"
   },
@@ -247,25 +238,9 @@
       "Çankırı"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Safranbolu'nun tarihi evleri UNESCO Dünya Mirası listesindedir.",
     "source": "https://tr.wikipedia.org/wiki/Safranbolu"
-  },
-  {
-    "id": "turkiye-108",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye'de çay tarımı en çok hangi ilimizle özdeşleşmiştir?",
-    "options": [
-      "Ordu",
-      "Giresun",
-      "Rize",
-      "Artvin"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium",
-    "explanation": "Doğu Karadeniz'in bol yağışlı iklimi çay tarımını destekler.",
-    "source": "https://tr.wikipedia.org/wiki/Rize"
   },
   {
     "id": "turkiye-109",
@@ -279,7 +254,7 @@
       "Ankara"
     ],
     "answerIndex": 2,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Konya, İç Anadolu Bölgesi'nde geniş bir alana yayılır.",
     "source": "https://tr.wikipedia.org/wiki/Konya_(il)"
   },
@@ -359,7 +334,7 @@
       "Akdeniz"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Nehir, Karasu ilçesi yakınlarında denize ulaşır.",
     "source": "https://tr.wikipedia.org/wiki/Sakarya_Nehri"
   },
@@ -407,7 +382,7 @@
       "Meriç"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Baraj, Güneydoğu Anadolu Projesi'nin önemli yapılarındandır.",
     "source": "https://tr.wikipedia.org/wiki/Atatürk_Barajı"
   },
@@ -455,8 +430,136 @@
       "Bilecik"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Uludağ, Marmara Bölgesi'nin önemli kış turizmi merkezlerindendir.",
     "source": "https://tr.wikipedia.org/wiki/Uludağ"
+  },
+  {
+    "id": "turkiye-121",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en güney noktası olan Yayladağı ilçesi hangi ilimizdedir?",
+    "options": [
+      "Mersin",
+      "Hatay",
+      "Şanlıurfa",
+      "Kilis"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "İlçe, Akdeniz kıyısında Suriye sınırına yakındır.",
+    "source": "https://tr.wikipedia.org/wiki/Yaylada%C4%9F%C4%B1"
+  },
+  {
+    "id": "turkiye-122",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en yüksek ikinci dağı olan Cilo Dağı hangi ilimizdedir?",
+    "options": [
+      "Hakkâri",
+      "Van",
+      "Şırnak",
+      "Bitlis"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Cilo Dağları, Güneydoğu Toroslar'ın doğu uzantısındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Hakk%C3%A2ri"
+  },
+  {
+    "id": "turkiye-123",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "İshak Paşa Sarayı, Ağrı'nın hangi ilçesindedir?",
+    "options": [
+      "Patnos",
+      "Doğubayazıt",
+      "Diyadin",
+      "Eleşkirt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Saray, Osmanlı döneminde inşa edilmiş önemli bir yapıdır.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1"
+  },
+  {
+    "id": "turkiye-124",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin tektonik göllerinden İznik Gölü hangi iki ilçe arasındadır?",
+    "options": [
+      "İznik ve Orhangazi",
+      "Gemlik ve Mudanya",
+      "İznik ve Yenişehir",
+      "Orhangazi ve Gemlik"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Göl, Marmara Bölgesi'nin güneyinde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0znik_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "turkiye-127",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "İshak Paşa Sarayı, hangi ilçemizin yakınında yer alır?",
+    "options": [
+      "Doğubayazıt",
+      "Patnos",
+      "Eleşkirt",
+      "Diyadin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Saray, Ağrı Dağı'nın güney yamacında konumlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1"
+  },
+  {
+    "id": "turkiye-129",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
+    "options": [
+      "Bafra, Alaçam, 19 Mayıs",
+      "Çarşamba, Terme, Salıpazarı",
+      "Vezirköprü, Havza, Ladik",
+      "Tekkeköy, Canik, Atakum"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Delta, Karadeniz kıyısında geniş sulak alanlar barındırır.",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak_Deltas%C4%B1"
+  },
+  {
+    "id": "turkiye-130",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en büyük krater gölü olan Nemrut Krater Gölü hangi ildedir?",
+    "options": [
+      "Van",
+      "Bitlis",
+      "Muş",
+      "Ağrı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Göl, Nemrut Dağı'nın kaldera çöküntüsü içinde oluşmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Bitlis"
+  },
+  {
+    "id": "turkiye-104",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en yüksek şelalelerinden Muradiye Şelalesi hangi akarsu üzerindedir?",
+    "options": [
+      "Bendimahi Çayı",
+      "Zap Suyu",
+      "Munzur Çayı",
+      "Murat Nehri"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Şelale, Van'ın Muradiye ilçesi yakınlarında bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Muradiye_%C5%9Eelalesi"
   }
 ]

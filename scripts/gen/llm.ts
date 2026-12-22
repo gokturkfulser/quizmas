@@ -77,7 +77,7 @@ export const GUIDE: Record<string, string> = {
 };
 
 const DIFF_TEXT =
-  'Zorluk, Türkiye\'deki ortalama yetişkin yarışmacıya göre: kolay (easy) = çoğu kişi bilir; orta (medium) = genel kültürü iyi olan bilir; zor (hard) = konuya meraklı olan bilir ama yine de adil ve tek cevaplı.';
+  'Zorluk ölçütü (kitle): "20-30 yaş arası, üniversite mezunu ortalama bir Türk genci bu soruyu bilme oranı yüzde kaç?" kolay (easy) ≥ %60; orta (medium) %30–60; zor (hard) %10–30 = grubun birkaç kişisinin bileceği, "bilinmesi imkânsız" DEĞİL. %10\'un altı (çok obskür) yazma. Her soru adil ve tek cevaplı olsun.';
 
 const RULES = `Kurallar:
 1. Dil Türkçe, yazım ve noktalama doğru; özel isimler Türkçe yaygın yazımıyla (Jüpiter, Satürn, Mısır, Shakespeare).
@@ -112,8 +112,11 @@ const loadState = (sub: string): SubState | null => (existsSync(statePath(sub)) 
 const saveState = (s: SubState) => writeFileSync(statePath(s.sub), JSON.stringify(s, null, 2));
 
 function deficits(existing: Question[], st: SubState): Record<Difficulty, number> {
-  const t = targetFor(st.sub);
   const have = countBy([...existing, ...st.accepted]);
+  // HARD_ONLY=n: yalnızca zor soru sayısını n'ye tamamla (denetim sonrası tamamlama)
+  const hardOnly = Number(process.env.HARD_ONLY ?? 0);
+  if (hardOnly > 0) return { easy: 0, medium: 0, hard: Math.max(0, hardOnly - have.hard) };
+  const t = targetFor(st.sub);
   return { easy: Math.max(0, t.easy - have.easy), medium: Math.max(0, t.medium - have.medium), hard: Math.max(0, t.hard - have.hard) };
 }
 

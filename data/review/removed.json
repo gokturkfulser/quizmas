@@ -1,0 +1,7061 @@
+[
+  {
+    "id": "flagged#52",
+    "subcategory": "bayraklar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zamana bağlı"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Afganistan"
+  },
+  {
+    "id": "flagged#53",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Neşeli Günler” filminde ailenin turşucusu kimdir?",
+    "answer": "Münir Özkul"
+  },
+  {
+    "id": "flagged#54",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Cemalim” türküsünü derleyip seslendiren sanatçı kimdir?",
+    "answer": "Neşet Ertaş"
+  },
+  {
+    "id": "flagged#55",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Kendine İyi Bak” şarkısı hangi sanatçının eseridir?",
+    "answer": "Fikret Kızılok"
+  },
+  {
+    "id": "flagged#56",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Kral” lakabıyla anılan arabesk sanatçısı kimdir?",
+    "answer": "Müslüm Gürses"
+  },
+  {
+    "id": "flagged#57",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Mırıldandıklarım” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Sagopa Kajmer"
+  },
+  {
+    "id": "flagged#58",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Makber” şiirini besteleyen Türk sanat müziği bestecisi kimdir?",
+    "answer": "Muallim İsmail Hakkı Bey"
+  },
+  {
+    "id": "flagged#61",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "1986 TRT yapımı \"Çalıkuşu\" dizisinde Feride'yi kim canlandırmıştır?",
+    "answer": "Aydan Şener"
+  },
+  {
+    "id": "flagged#63",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "ABD yapımı \"The Office\"teki Dunder Mifflin şubesi hangi şehirdedir?",
+    "answer": "Scranton"
+  },
+  {
+    "id": "flagged#66",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“İnci Tanem” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Mustafa Sandal"
+  },
+  {
+    "id": "flagged#67",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Yalnızlık Senfonisi” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Göksel"
+  },
+  {
+    "id": "flagged#68",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Aşkın Nur Yengi”nin ilk solo albümünün adı nedir?",
+    "answer": "Sevgiliye"
+  },
+  {
+    "id": "flagged#69",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Yol” albümünü yayımlayan Türk rock grubu hangisidir?",
+    "answer": "Kesmeşeker"
+  },
+  {
+    "id": "flagged#70",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısının söz yazarı kimdir?",
+    "answer": "Aysel Gürel"
+  },
+  {
+    "id": "flagged#71",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Köprüden Geçti Gelin” türküsünün kaynak kişisi kimdir?",
+    "answer": "Hacı Taşan"
+  },
+  {
+    "id": "flagged#72",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Ağla Sevdam” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Ferdi Tayfur"
+  },
+  {
+    "id": "flagged#73",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "“Neşeli Günler” filminde Turşucu Kazım Bey’i kim canlandırır?",
+    "answer": "Münir Özkul"
+  },
+  {
+    "id": "flagged#77",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "1986 yapımı TRT dizisi \"Çalıkuşu\"nda Feride'yi hangi oyuncu oynamıştır?",
+    "answer": "Aydan Şener"
+  },
+  {
+    "id": "flagged#80",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Tosun Paşa” filminde Tellioğulları ailesinin reisini kim canlandırır?",
+    "answer": "Şener Şen"
+  },
+  {
+    "id": "flagged#81",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Neşeli Günler” filminde Ziya karakterini kim canlandırır?",
+    "answer": "Şener Şen"
+  },
+  {
+    "id": "flagged#83",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Hatasız Kul Olmaz” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Müslüm Gürses"
+  },
+  {
+    "id": "flagged#86",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Barış Manço’nun “Arkadaşım Eşek” şarkısı hangi albümdedir?",
+    "answer": "Sözüm Meclisten Dışarı"
+  },
+  {
+    "id": "flagged#87",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Yalnızlık Senfonisi” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Göksel"
+  },
+  {
+    "id": "flagged#88",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "“Deli” adlı Eurovision şarkısıyla Türkiye’yi kim temsil etti?",
+    "answer": "Mor ve Ötesi"
+  },
+  {
+    "id": "flagged#89",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Kendine İyi Bak” şarkısının söz yazarı kimdir?",
+    "answer": "Bülent Ortaçgil"
+  },
+  {
+    "id": "flagged#90",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Aşkın Nur Yengi”nin ilk stüdyo albümünün adı nedir?",
+    "answer": "Sevgiliye"
+  },
+  {
+    "id": "flagged#91",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Bir Günah Gibi” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "flagged#93",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "Neşet Ertaş'a “Bozkırın Tezenesi” lakabını kim vermiştir?",
+    "answer": "Yaşar Kemal"
+  },
+  {
+    "id": "flagged#94",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Müslüm Gürses'in “Müslüm Baba” lakabındaki “Baba” hangi sanatçının lakabıdır?",
+    "answer": "Müslüm Gürses"
+  },
+  {
+    "id": "flagged#95",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“İnce İnce Bir Kar Yağar” türküsünün söz yazarı kimdir?",
+    "answer": "Âşık Mahzuni Şerif"
+  },
+  {
+    "id": "flagged#96",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“İsyan” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Bergen"
+  },
+  {
+    "id": "flagged#97",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "“Kara Sevda” albümünü yayımlayan rapçi kimdir?",
+    "answer": "Sagopa Kajmer"
+  },
+  {
+    "id": "flagged#98",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Babette'in Yemeği” filminin yönetmeni kimdir?",
+    "answer": "Gabriel Axel"
+  },
+  {
+    "id": "flagged#99",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Neşeli Günler” filminde turşuculuk yapan karakteri kim canlandırır?",
+    "answer": "Münir Özkul"
+  },
+  {
+    "id": "flagged#104",
+    "subcategory": "yabanci-muzik",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
+    "answer": "John Coltrane"
+  },
+  {
+    "id": "flagged#106",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Yalnızım Dostlarım” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Müslüm Gürses"
+  },
+  {
+    "id": "flagged#107",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“İnce İnce Bir Kar Yağar” türküsünü kim seslendirmiştir?",
+    "answer": "Neşet Ertaş"
+  },
+  {
+    "id": "flagged#108",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Aşkın Nur Yengi”nin ilk albümünün adı nedir?",
+    "answer": "Sevgiliye"
+  },
+  {
+    "id": "flagged#109",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Mektubun” şarkısının bestecisi kimdir?",
+    "answer": "Cengiz Kurtoğlu"
+  },
+  {
+    "id": "flagged#110",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "“Sultan-ı Yegâh” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "flagged#111",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Bir Mayıs” marşının bestecisi kimdir?",
+    "answer": "Zülfü Livaneli"
+  },
+  {
+    "id": "flagged#113",
+    "subcategory": "sinema",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Vizontele” filminde Deli Emin'i kim canlandırır?",
+    "answer": "Yılmaz Erdoğan"
+  },
+  {
+    "id": "flagged#114",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Kar Taneleri” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Nilüfer"
+  },
+  {
+    "id": "flagged#116",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Moğollar hangi müzik türüyle özdeşleşen bir gruptur?",
+    "answer": "Anadolu rock"
+  },
+  {
+    "id": "flagged#117",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "Kayahan'ın 1991'de yayımlanan albümü hangisidir?",
+    "answer": "Yemin Ettim"
+  },
+  {
+    "id": "flagged#121",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2006 yapımı \"Yaprak Dökümü\" dizisinde Ali Rıza Bey'i hangi oyuncu canlandırmıştır?",
+    "answer": "Halil Ergün"
+  },
+  {
+    "id": "flagged#126",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Mario serisindeki prensesin adı nedir?",
+    "answer": "Peach"
+  },
+  {
+    "id": "flagged#130",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türk yapımı Kabus 22'nin geliştiricisi hangi stüdyodur?",
+    "answer": "Son Işık"
+  },
+  {
+    "id": "flagged#132",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Deli” şarkısıyla 2008 Eurovision'da Türkiye'yi kim temsil etti?",
+    "answer": "Mor ve Ötesi"
+  },
+  {
+    "id": "flagged#133",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "“Mavi Mavi” şarkısıyla özdeşleşen sanatçı kimdir?",
+    "answer": "İbrahim Tatlıses"
+  },
+  {
+    "id": "flagged#134",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Aşkın Nur Yengi”nin ilk stüdyo albümünün adı nedir?",
+    "answer": "Sevgiliye"
+  },
+  {
+    "id": "flagged#135",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısının bestecisi kimdir?",
+    "answer": "Timur Selçuk"
+  },
+  {
+    "id": "flagged#136",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Köprüden Geçti Gelin” türküsünün derleyicisi kimdir?",
+    "answer": "Muzaffer Sarısözen"
+  },
+  {
+    "id": "flagged#137",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Yalnızlık Ömür Boyu” şarkısının söz yazarı kimdir?",
+    "answer": "Mazhar Alanson"
+  },
+  {
+    "id": "flagged#138",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Geceler” albümü hangi arabesk sanatçısının ilk albümüdür?",
+    "answer": "Ferdi Tayfur"
+  },
+  {
+    "id": "flagged#140",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Ağır Roman” filminin müziklerini besteleyen sanatçı kimdir?",
+    "answer": "Erkan Oğur"
+  },
+  {
+    "id": "flagged#142",
+    "subcategory": "yabanci-muzik",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
+    "answer": "John Coltrane"
+  },
+  {
+    "id": "flagged#144",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "İzmir Marşı'nı hafızalara kazıyan yorumuyla tanınan sanatçı kimdir?",
+    "answer": "Selda Bağcan"
+  },
+  {
+    "id": "flagged#145",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Kuzu Kuzu” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Tarkan"
+  },
+  {
+    "id": "flagged#146",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Senden Daha Güzel” şarkısının sahibi olan grup hangisidir?",
+    "answer": "Athena"
+  },
+  {
+    "id": "flagged#147",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“İnce İnce Bir Kar Yağar” türküsünün kaynağı olarak kim bilinir?",
+    "answer": "Âşık Mahzuni Şerif"
+  },
+  {
+    "id": "flagged#148",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“İstanbul'da Sonbahar” şarkısını yazıp seslendiren sanatçı kimdir?",
+    "answer": "Teoman"
+  },
+  {
+    "id": "flagged#149",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Gesi Bağları” türküsünü yorumlayan sanatçı kimdir?",
+    "answer": "Selda Bağcan"
+  },
+  {
+    "id": "flagged#153",
+    "subcategory": "yabanci-muzik",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Caz albümü \"A Love Supreme\", saksofoncu John Coltrane'e aittir.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#154",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Yaprak Dökümü\" (2006) dizisinde Ali Rıza Bey'i hangi oyuncu canlandırmıştır?",
+    "answer": "Halil Ergün"
+  },
+  {
+    "id": "flagged#155",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Aşk-ı Memnu\" (2008) dizisinde Adnan Ziyagil'i hangi oyuncu canlandırmıştır?",
+    "answer": "Selçuk Yöntem"
+  },
+  {
+    "id": "flagged#158",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Arka Sokaklar\" dizisinde Rıza Baba'yı hangi oyuncu canlandırmıştır?",
+    "answer": "Zafer Ergin"
+  },
+  {
+    "id": "flagged#160",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "\"M*A*S*H\" dizisi hangi savaş sırasında geçer?",
+    "answer": "Kore Savaşı"
+  },
+  {
+    "id": "flagged#164",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Undertale oyununda yeraltı dünyasına düşen insan çocuğun adı nedir?",
+    "answer": "Frisk"
+  },
+  {
+    "id": "flagged#169",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Yıldızların Altında” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Erol Büyükburç"
+  },
+  {
+    "id": "flagged#170",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“İnce İnce Bir Kar Yağar” türküsüyle tanınan halk ozanı kimdir?",
+    "answer": "Âşık Mahzuni Şerif"
+  },
+  {
+    "id": "flagged#171",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "“Mavi Mavi” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "İbrahim Tatlıses"
+  },
+  {
+    "id": "flagged#172",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Aldırma Gönül” şarkısının bestecisi kimdir?",
+    "answer": "Edip Akbayram"
+  },
+  {
+    "id": "flagged#173",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“An” albümünü yayımlayan Türk rock grubu hangisidir?",
+    "answer": "Pinhani"
+  },
+  {
+    "id": "flagged#174",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Bir Günah Gibi” şarkısının Türkçe sözlerini kim yazdı?",
+    "answer": "Fikret Şeneş"
+  },
+  {
+    "id": "flagged#175",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Köprüden Geçti Gelin” türküsünün derleyicisi kimdir?",
+    "answer": "Nida Tüfekçi"
+  },
+  {
+    "id": "flagged#176",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“İstanbul Geceleri” albümünü yayımlayan caz ve pop sanatçısı kimdir?",
+    "answer": "İlham Gencer"
+  },
+  {
+    "id": "flagged#180",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Türk yapımı İstanbul Kıyamet Vakti hangi tür oyundur?",
+    "answer": "Çevrimiçi rol yapma"
+  },
+  {
+    "id": "flagged#181",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "1975 TRT yapımı \"Aşk-ı Memnu\" dizisinde Bihter'i hangi oyuncu canlandırmıştır?",
+    "answer": "Müjde Ar"
+  },
+  {
+    "id": "flagged#185",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Seyyar askerî hastanede geçen \"M*A*S*H\" dizisi hangi savaş sırasında geçer?",
+    "answer": "Kore Savaşı"
+  },
+  {
+    "id": "flagged#186",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "\"Futurama\"da Fry'ın çalıştığı teslimat şirketinin adı nedir?",
+    "answer": "Planet Express"
+  },
+  {
+    "id": "flagged#187",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "\"Dallas\" dizisinde J.R. Ewing'i hangi oyuncu canlandırmıştır?",
+    "answer": "Larry Hagman"
+  },
+  {
+    "id": "flagged#188",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin ilk katıldığı FIFA Dünya Kupası hangi ülkede yapıldı?",
+    "answer": "İsviçre"
+  },
+  {
+    "id": "flagged#192",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Türk yapımı Fez oyununun başkahramanının adı nedir?",
+    "answer": "Gomez"
+  },
+  {
+    "id": "flagged#194",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "EuroLeague tarihinde ilk Final Four hangi şehirde düzenlendi?",
+    "answer": "Paris"
+  },
+  {
+    "id": "flagged#196",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Basketbol Süper Ligi'nin 1966-67 sezonundaki ilk şampiyonu kimdi?",
+    "answer": "Altınordu"
+  },
+  {
+    "id": "flagged#197",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Süper Baba\" dizisinde başrolü hangi oyuncu oynamıştır?",
+    "answer": "Şener Şen"
+  },
+  {
+    "id": "flagged#208",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "NBA'de smaç yarışmasının ilk kazananı kimdir?",
+    "answer": "Julius Erving"
+  },
+  {
+    "id": "flagged#210",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Resident Evil serisinin Japonya'daki adı nedir?",
+    "answer": "Biohazard"
+  },
+  {
+    "id": "flagged#214",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "Türkiye erkek basketbol millî takımının lakabı nedir?",
+    "answer": "12 Dev Adam"
+  },
+  {
+    "id": "flagged#215",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "EuroLeague'in 2000-01 sezonunda şampiyon olan takım hangisidir?",
+    "answer": "Virtus Bologna"
+  },
+  {
+    "id": "flagged#218",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye millî takımı ilk resmî maçını 1923'te hangi ülkeyle oynadı?",
+    "answer": "Romanya"
+  },
+  {
+    "id": "flagged#220",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Tetris'in temel parçalarına verilen ad nedir?",
+    "answer": "Tetromino"
+  },
+  {
+    "id": "flagged#222",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: HTTP 0"
+    ],
+    "question": "\"Kaynanalar\" dizisinde Nuri Kantar'ı hangi oyuncu canlandırmıştır?",
+    "answer": "Nejat Uygur"
+  },
+  {
+    "id": "flagged#223",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2006 yapımı \"Yaprak Dökümü\" dizisinde Ali Rıza Bey'i kim canlandırmıştır?",
+    "answer": "Halil Ergün"
+  },
+  {
+    "id": "flagged#224",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Süper Baba\" dizisinin başrol oyuncusu kimdir?",
+    "answer": "Şevket Altuğ"
+  },
+  {
+    "id": "flagged#225",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2008 yapımı \"Aşk-ı Memnu\" dizisinde Bihter'i Beren Saat canlandırmıştır.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#228",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "\"Futurama\"da Fry'ın çalıştığı teslimat şirketinin adı nedir?",
+    "answer": "Planet Express"
+  },
+  {
+    "id": "flagged#232",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Türkiye erkek basketbol millî takımının lakabı nedir?",
+    "answer": "Ay-Yıldızlılar"
+  },
+  {
+    "id": "flagged#233",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Türkiye, 2006 Dünya Basketbol Şampiyonası'nda hangi turda elendi?",
+    "answer": "Çeyrek final"
+  },
+  {
+    "id": "flagged#234",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "EuroLeague'in 2000-01 sezonunda şampiyon olan takım hangisiydi?",
+    "answer": "Virtus Bologna"
+  },
+  {
+    "id": "flagged#243",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "EuroLeague tarihinde dört kez şampiyon olan ilk başantrenör kimdir?",
+    "answer": "Željko Obradović"
+  },
+  {
+    "id": "flagged#244",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Bizimkiler\" dizisi hangi apartmanın sakinlerini konu alır?",
+    "answer": "Huzur Apartmanı"
+  },
+  {
+    "id": "flagged#247",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "\"Dallas\" dizisinde Ewing ailesinin yaşadığı çiftliğin adı nedir?",
+    "answer": "Southfork"
+  },
+  {
+    "id": "flagged#250",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Tetris oyununu tasarlayan Sovyet yazılım mühendisi kimdir?",
+    "answer": "Alexey Pajitnov"
+  },
+  {
+    "id": "flagged#251",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türk yapımı Crysis oyun serisini geliştiren şirket hangisidir?",
+    "answer": "Crytek"
+  },
+  {
+    "id": "flagged#252",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "tekrar: çok benzer"
+    ],
+    "question": "Resident Evil serisinin Japonya'daki adı hangisidir?",
+    "answer": "Biohazard"
+  },
+  {
+    "id": "flagged#253",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Trabzonspor hangi yıl kurulmuştur?",
+    "answer": "1967"
+  },
+  {
+    "id": "flagged#254",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye millî takımı ilk resmî maçını 1923'te hangi ülkeye karşı oynadı?",
+    "answer": "Romanya"
+  },
+  {
+    "id": "flagged#259",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "NBA'de üçlük çizgisini ilk kullanan takım hangisiydi?",
+    "answer": "New York Knicks"
+  },
+  {
+    "id": "flagged#261",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin en büyük deltası hangi nehrin ağzında oluşmuştur?",
+    "answer": "Kızılırmak"
+  },
+  {
+    "id": "flagged#262",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bafa Gölü'nün kıyısında bulunan antik kent hangisidir?",
+    "answer": "Priene"
+  },
+  {
+    "id": "flagged#265",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "NBA'de üçlük çizgisini ilk kez hangi takım kullandı?",
+    "answer": "San Diego Clippers"
+  },
+  {
+    "id": "flagged#266",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Trabzonspor hangi yıl kurulmuştur?",
+    "answer": "1967"
+  },
+  {
+    "id": "flagged#268",
+    "subcategory": "diger-sporlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Sumo güreşinde ulaşılabilecek en yüksek rütbe hangisidir?",
+    "answer": "Yokozuna"
+  },
+  {
+    "id": "flagged#270",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "zamana bağlı"
+    ],
+    "question": "Türkiye'nin en kalabalık şehri hangisidir?",
+    "answer": "İstanbul"
+  },
+  {
+    "id": "flagged#271",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye'nin en büyük yarımadası hangisidir?",
+    "answer": "Teke Yarımadası"
+  },
+  {
+    "id": "flagged#272",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Türkiye'nin en yüksek şelalelerinden Muradiye Şelalesi hangi akarsu üzerindedir?",
+    "answer": "Murat Nehri"
+  },
+  {
+    "id": "flagged#273",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye'nin en derin gölü olan Hazar Gölü hangi ilimizdedir?",
+    "answer": "Elazığ"
+  },
+  {
+    "id": "flagged#277",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Trabzonspor hangi yıl kurulmuştur?",
+    "answer": "1967"
+  },
+  {
+    "id": "flagged#280",
+    "subcategory": "diger-sporlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Profesyonel sumo güreşinde ulaşılabilecek en yüksek rütbe hangisidir?",
+    "answer": "Yokozuna"
+  },
+  {
+    "id": "flagged#282",
+    "subcategory": "basketbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "NBA'de smaçlarıyla tanınan eski yıldız Vince Carter hangi ülkedendir?",
+    "answer": "Kanada"
+  },
+  {
+    "id": "flagged#283",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin en büyük yüz ölçümlü yarımadası hangisidir?",
+    "answer": "Teke Yarımadası"
+  },
+  {
+    "id": "flagged#284",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'de en geniş delta ovası hangi nehrin ağzındadır?",
+    "answer": "Kızılırmak"
+  },
+  {
+    "id": "flagged#285",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Trabzonspor hangi yıl kurulmuştur?",
+    "answer": "1967"
+  },
+  {
+    "id": "flagged#286",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin katıldığı ilk FIFA Dünya Kupası hangi ülkede yapıldı?",
+    "answer": "İsviçre"
+  },
+  {
+    "id": "flagged#295",
+    "subcategory": "futbol",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Trabzonspor hangi yıl kurulmuştur?",
+    "answer": "1967"
+  },
+  {
+    "id": "flagged#297",
+    "subcategory": "diger-sporlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Kış sporu biatlon, kayaklı koşuyu hangi sporla birleştirir?",
+    "answer": "Atıcılık"
+  },
+  {
+    "id": "flagged#298",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin en derin gölü olarak bilinen göl hangisidir?",
+    "answer": "Hazar Gölü"
+  },
+  {
+    "id": "flagged#301",
+    "subcategory": "turk-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Osmanlı Devleti'nin ilk başkenti kabul edilen şehir hangisidir?",
+    "answer": "Söğüt"
+  },
+  {
+    "id": "flagged#304",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Pakistan'ın ulusal dili hangisidir?",
+    "answer": "Urduca"
+  },
+  {
+    "id": "flagged#305",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin en büyük kapalı havzası hangi göl çevresinde yer alır?",
+    "answer": "Van Gölü"
+  },
+  {
+    "id": "flagged#309",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Angkor Wat tapınak kompleksi hangi ülkededir?",
+    "answer": "Kamboçya"
+  },
+  {
+    "id": "flagged#310",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Güney Afrika Cumhuriyeti'nin para birimi nedir?",
+    "answer": "Rand"
+  },
+  {
+    "id": "flagged#313",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "Türkiye'nin en yüksek ikinci dağı olan Cilo Dağı hangi ildedir?",
+    "answer": "Hakkâri"
+  },
+  {
+    "id": "flagged#315",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Güney Afrika Cumhuriyeti'nin para birimi nedir?",
+    "answer": "Rand"
+  },
+  {
+    "id": "flagged#316",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "Ünlü tapınak kompleksi Angkor Wat hangi ülkededir?",
+    "answer": "Kamboçya"
+  },
+  {
+    "id": "flagged#321",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Güneş Sistemi'nde Güneş'in çevresinde dolanan yıldız hangisidir?",
+    "answer": "Güneş"
+  },
+  {
+    "id": "flagged#326",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye'nin en derin gölü hangisidir?",
+    "answer": "Hazar Gölü"
+  },
+  {
+    "id": "flagged#329",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Titikaka Gölü hangi iki ülkenin sınırında yer alır?",
+    "answer": "Peru ve Bolivya"
+  },
+  {
+    "id": "flagged#330",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Gobi Çölü hangi iki ülkenin topraklarında yer alır?",
+    "answer": "Çin ve Moğolistan"
+  },
+  {
+    "id": "flagged#333",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Lewis ve Clark Seferi'ni başlatan ABD başkanı kimdir?",
+    "answer": "Thomas Jefferson"
+  },
+  {
+    "id": "flagged#338",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Güneş Sistemi'ni terk eden ilk uzay aracı hangisidir?",
+    "answer": "Voyager 1"
+  },
+  {
+    "id": "flagged#339",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Türkiye'nin en derin gölü hangisidir?",
+    "answer": "Hazar Gölü"
+  },
+  {
+    "id": "flagged#343",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Güneş Sistemi'ndeki en büyük kraterlerden Caloris hangi gezegendedir?",
+    "answer": "Merkür"
+  },
+  {
+    "id": "flagged#344",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Mars'a ilk başarılı yumuşak inişi yapan uzay aracı hangisidir?",
+    "answer": "Mars 3"
+  },
+  {
+    "id": "flagged#352",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "Hürmüz Boğazı, Basra Körfezi'ni hangi körfeze bağlar?",
+    "answer": "Umman Körfezi"
+  },
+  {
+    "id": "flagged#353",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Güney Afrika Cumhuriyeti'nin para birimi nedir?",
+    "answer": "Rand"
+  },
+  {
+    "id": "flagged#356",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "Yetişkin bir insanın iskeletinde 206 kemik bulunur.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#363",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "1494 Tordesillas Antlaşması hangi iki ülke arasında imzalanmıştır?",
+    "answer": "İspanya ve Portekiz"
+  },
+  {
+    "id": "flagged#369",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Angel Şelalesi hangi ülkededir?",
+    "answer": "Venezuela"
+  },
+  {
+    "id": "flagged#370",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Titikaka Gölü, Peru ile Bolivya arasındaki sınırda yer alır.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#371",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "Yetişkin bir insanın iskeletinde 206 kemik bulunur.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#374",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "1494 Tordesillas Antlaşması hangi iki ülke arasında imzalanmıştır?",
+    "answer": "İspanya ve Portekiz"
+  },
+  {
+    "id": "flagged#377",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Macaristan'ın para birimi hangisidir?",
+    "answer": "Forint"
+  },
+  {
+    "id": "flagged#384",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Peloponez Savaşı'nda Atina'yı yenen şehir devleti hangisidir?",
+    "answer": "Sparta"
+  },
+  {
+    "id": "flagged#385",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Yunusların solunum yapabilmek için yüzeye çıkmasını sağlayan organ hangisidir?",
+    "answer": "Üfleç"
+  },
+  {
+    "id": "flagged#391",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Dünya'nın eksen eğikliğini ölçen açı hangi iki doğrultu arasındadır?",
+    "answer": "Eksen ve yörünge normali"
+  },
+  {
+    "id": "flagged#393",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "1494 Tordesillas Antlaşması yeni toprakları hangi iki ülke arasında paylaştırdı?",
+    "answer": "İspanya ve Portekiz"
+  },
+  {
+    "id": "flagged#401",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Penguenlerin vücutlarını sıcak tutmaya yardımcı olan yağ tabakası hangisidir?",
+    "answer": "Deri altı yağı"
+  },
+  {
+    "id": "flagged#405",
+    "subcategory": "uzay",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Mars'ın yüzeyine ilk başarılı gezgin robotu indiren görev hangisidir?",
+    "answer": "Pathfinder"
+  },
+  {
+    "id": "flagged#407",
+    "subcategory": "dunya-tarihi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "1494 tarihli Tordesillas Antlaşması hangi iki ülke arasında imzalanmıştır?",
+    "answer": "İspanya ve Portekiz"
+  },
+  {
+    "id": "flagged#408",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "B1 vitamini"
+  },
+  {
+    "id": "flagged#410",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Sol kulakçık ile sol karıncık arasındaki kalp kapağı hangisidir?",
+    "answer": "Mitral kapak"
+  },
+  {
+    "id": "flagged#411",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Gözde renkli görmeyi sağlayan reseptör hücreleri hangileridir?",
+    "answer": "Koni hücreleri"
+  },
+  {
+    "id": "flagged#419",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Sol kulakçık ile sol karıncık arasındaki kalp kapakçığı hangisidir?",
+    "answer": "Mitral kapak"
+  },
+  {
+    "id": "flagged#420",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "B1 vitamini"
+  },
+  {
+    "id": "flagged#421",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Olgun insan alyuvarlarında hücre çekirdeği bulunmaz.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#422",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Yunusların solunum yaparken kullandığı açıklık başlarının neresindedir?",
+    "answer": "Sırtlarında"
+  },
+  {
+    "id": "flagged#428",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "zamana bağlı"
+    ],
+    "question": "Balinaların ve yunusların sınıflandırıldığı memeli takımı hangisidir?",
+    "answer": "Deniz memelileri"
+  },
+  {
+    "id": "flagged#429",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Karıncayiyenlerin beslenmesinde başlıca hangi hayvanlar yer alır?",
+    "answer": "Karıncalar ve termitler"
+  },
+  {
+    "id": "flagged#431",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Bir elementin atom numarası neyi gösterir?",
+    "answer": "Proton sayısını"
+  },
+  {
+    "id": "flagged#432",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Dünya'nın iç çekirdeğinin başlıca bileşenleri hangileridir?",
+    "answer": "Nikel ve demir"
+  },
+  {
+    "id": "flagged#433",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "B1 vitamini"
+  },
+  {
+    "id": "flagged#435",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "Çiçek hastalığına karşı ilk aşıyı 1796'da geliştiren hekim kimdir?",
+    "answer": "Jenner"
+  },
+  {
+    "id": "flagged#437",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "İnsanda sağ akciğer üç lobdan, sol akciğer ise iki lobdan oluşur.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#438",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Bir cismin kütlesinin ışık hızının karesiyle çarpımını veren denklem hangisidir?",
+    "answer": "E = mc²"
+  },
+  {
+    "id": "flagged#442",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Balinaların ve yunusların ait olduğu memeli takımı hangisidir?",
+    "answer": "Balinalar"
+  },
+  {
+    "id": "flagged#446",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "Çiçek hastalığına karşı ilk aşıyı geliştiren hekim kimdir?",
+    "answer": "Edward Jenner"
+  },
+  {
+    "id": "flagged#448",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "B1 vitamini"
+  },
+  {
+    "id": "flagged#449",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Retinada renkli görmeyi sağlayan ışığa duyarlı hücreler hangileridir?",
+    "answer": "Koni hücreleri"
+  },
+  {
+    "id": "flagged#455",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "B12 vitamininin yapısında hangi metal element bulunur?",
+    "answer": "Kobalt"
+  },
+  {
+    "id": "flagged#456",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Gözde renkli görmeyi sağlayan retina hücreleri hangileridir?",
+    "answer": "Koni hücreleri"
+  },
+  {
+    "id": "flagged#457",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Beriberi hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "B1 vitamini"
+  },
+  {
+    "id": "flagged#460",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bir elementin izotoplarını ayırmada kullanılan kütle spektrometresini kim geliştirdi?",
+    "answer": "Francis Aston"
+  },
+  {
+    "id": "flagged#466",
+    "subcategory": "teknoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Pong video oyununu Nintendo şirketi piyasaya sürmüştür.",
+    "answer": "Yanlış"
+  },
+  {
+    "id": "flagged#467",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Albert Camus'nün \"Yabancı\" romanının baş kahramanı kimdir?",
+    "answer": "Meursault"
+  },
+  {
+    "id": "flagged#477",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Beyaz cücelerin kararlı kalabileceği üst kütle sınırı hangi adla bilinir?",
+    "answer": "Eddington sınırı"
+  },
+  {
+    "id": "flagged#481",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Albert Camus'nün \"Yabancı\" romanının baş karakterinin adı nedir?",
+    "answer": "Meursault"
+  },
+  {
+    "id": "flagged#485",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Deniz kaplumbağaları yumurtalarını genellikle nereye bırakır?",
+    "answer": "Kıyıdaki kumsala"
+  },
+  {
+    "id": "flagged#486",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Köstebeklerin ön ayakları kazmaya uyum sağlamış hangi şekildedir?",
+    "answer": "Kürek biçiminde"
+  },
+  {
+    "id": "flagged#487",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Bir mol maddede yaklaşık kaç temel tanecik bulunur?",
+    "answer": "6,02 × 10²³"
+  },
+  {
+    "id": "flagged#497",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Kuşlarda yumurta kabuğunun oluşumunda başlıca hangi mineral kullanılır?",
+    "answer": "Kalsiyum"
+  },
+  {
+    "id": "flagged#498",
+    "subcategory": "hayvanlar",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Kuşlarda tüylerin yenilenmesi sürecine ne ad verilir?",
+    "answer": "Tüy dökümü"
+  },
+  {
+    "id": "flagged#499",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Dünya'nın manyetik alanının varlığını deneysel olarak gösteren fizikçi kimdir?",
+    "answer": "Hans Christian Ørsted"
+  },
+  {
+    "id": "flagged#500",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bir elementin atom çekirdeğindeki nötron sayısını hangi sayı verir?",
+    "answer": "Kütle numarası"
+  },
+  {
+    "id": "flagged#501",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bir asal sayının pozitif bölen sayısı kaçtır?",
+    "answer": "İki"
+  },
+  {
+    "id": "flagged#508",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "\"Otuz Beş Yaş\" şiirinin şairi kimdir?",
+    "answer": "Cahit Sıtkı Tarancı"
+  },
+  {
+    "id": "flagged#511",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "İstanbul'daki Ayasofya'nın ilk yapımı hangi imparator dönemindedir?",
+    "answer": "I. Justinianus"
+  },
+  {
+    "id": "flagged#512",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Rodin'in ünlü heykeli Düşünen Adam'ın özgün adı nedir?",
+    "answer": "Düşünen Adam"
+  },
+  {
+    "id": "flagged#521",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Albert Camus'nün \"Yabancı\" romanının baş kahramanı kimdir?",
+    "answer": "Meursault"
+  },
+  {
+    "id": "flagged#522",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Akhilleus, Truva Savaşı'nda topuğuna isabet eden bir okla ölmüştür.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#523",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "Ergenekon Destanı'nda Türklere çıkış yolunu gösteren hayvan hangisidir?",
+    "answer": "Bozkurt"
+  },
+  {
+    "id": "flagged#526",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Ayasofya'nın ilk yapımı hangi imparator döneminde tamamlanmıştır?",
+    "answer": "I. Justinianus"
+  },
+  {
+    "id": "flagged#527",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Sefiller” operasının bestecisi kimdir?",
+    "answer": "Charles Gounod"
+  },
+  {
+    "id": "flagged#530",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Baklava yapımında ince hamur katmanları arasına sıkça hangi kuruyemiş konur?",
+    "answer": "Antep fıstığı"
+  },
+  {
+    "id": "flagged#536",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Kuru fasulye ve pilav hangi Türk yemeği eşleşmesini oluşturur?",
+    "answer": "Ana yemek ve pilav"
+  },
+  {
+    "id": "flagged#538",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "Albert Camus'nün \"Yabancı\" romanının baş kahramanı kimdir?",
+    "answer": "Meursault"
+  },
+  {
+    "id": "flagged#541",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Prometheus'un cezası olarak ciğerini her gün yiyen hayvan hangisidir?",
+    "answer": "Kartal"
+  },
+  {
+    "id": "flagged#543",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan Rönesans sanatçısı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#545",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Kırmızı ve Mavi Sandalye”yi tasarlayan sanatçı kimdir?",
+    "answer": "Gerrit Rietveld"
+  },
+  {
+    "id": "flagged#554",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Georgian mutfağında kullanılan otskhana peyniri hangi sütten yapılır?",
+    "answer": "Koyun sütü"
+  },
+  {
+    "id": "flagged#557",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs’ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#558",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Dört Mevsim” adlı oratoryonun bestecisi kimdir?",
+    "answer": "Handel"
+  },
+  {
+    "id": "flagged#559",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Kız Kulesi” tablosuyla tanınan Türk ressam kimdir?",
+    "answer": "Hoca Ali Rıza"
+  },
+  {
+    "id": "flagged#560",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Davut” heykelini yapan Rönesans sanatçısı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#562",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "İmam bayıldı yemeğinin temel sebzesi hangisidir?",
+    "answer": "Patlıcan"
+  },
+  {
+    "id": "flagged#564",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "Parmesan peyniri geleneksel olarak hangi hayvanın sütünden yapılır?",
+    "answer": "İnek"
+  },
+  {
+    "id": "flagged#567",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs’ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#568",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelinin sanatçısı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#569",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Carmen” operasının bestecisi kimdir?",
+    "answer": "Bizet"
+  },
+  {
+    "id": "flagged#580",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Jülyen kesime göre daha ince şeritler hangi kesimle hazırlanır?",
+    "answer": "Chiffonade"
+  },
+  {
+    "id": "flagged#583",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Sushi hazırlarken kullanılan Japon pirinç sirkesi hangi adla bilinir?",
+    "answer": "Mirin"
+  },
+  {
+    "id": "flagged#584",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Tandır kebabıyla özdeşleşen Anadolu şehri hangisidir?",
+    "answer": "Van"
+  },
+  {
+    "id": "flagged#585",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimdedir?",
+    "answer": "İnce şeritler"
+  },
+  {
+    "id": "flagged#589",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs'ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#590",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Romeo ve Juliet” balesinin bestecisi kimdir?",
+    "answer": "Sergei Prokofiev"
+  },
+  {
+    "id": "flagged#591",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "Theseus'a labirentten çıkması için ip yumağı veren prenses kimdir?",
+    "answer": "Ariadne"
+  },
+  {
+    "id": "flagged#595",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimdedir?",
+    "answer": "İnce şeritler"
+  },
+  {
+    "id": "flagged#599",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Türk mutfağında “mıhlama” hangi yöreyle özellikle özdeşleşmiştir?",
+    "answer": "Karadeniz"
+  },
+  {
+    "id": "flagged#600",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Eşkıya"
+  },
+  {
+    "id": "flagged#601",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs'ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#607",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimdedir?",
+    "answer": "İnce şerit"
+  },
+  {
+    "id": "flagged#613",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Gaziantep'in coğrafi işaretli bulgur yemeği hangisidir?",
+    "answer": "Yuvalama"
+  },
+  {
+    "id": "flagged#615",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimi ifade eder?",
+    "answer": "İnce şeritler"
+  },
+  {
+    "id": "flagged#620",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs'ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#622",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimdedir?",
+    "answer": "İnce şeritler"
+  },
+  {
+    "id": "flagged#624",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "İran mutfağındaki safranlı pilavın adı hangisidir?",
+    "answer": "Tahdig"
+  },
+  {
+    "id": "flagged#625",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Tayland mutfağında tom yum çorbasına ekşi tadı hangi meyve verir?",
+    "answer": "Misket limonu"
+  },
+  {
+    "id": "flagged#629",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Gülpembe"
+  },
+  {
+    "id": "flagged#630",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "Avrupa Yakası'ndaki kurgusal dergi hangi semtte bulunuyordu?",
+    "answer": "Nişantaşı"
+  },
+  {
+    "id": "flagged#631",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Popstar Türkiye'nin sunucularından biri kimdi?",
+    "answer": "Haldun Dormen"
+  },
+  {
+    "id": "flagged#632",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Avrupa Yakası hangi kanalda yayımlandı?",
+    "answer": "ATV"
+  },
+  {
+    "id": "flagged#633",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan Rönesans sanatçısı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#635",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Theseus'a labirentten çıkabilmesi için ip yumağı veren prenses kimdir?",
+    "answer": "Ariadne"
+  },
+  {
+    "id": "flagged#637",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerde yayımlanan Yılan Hikâyesi dizisinin başrol oyuncusu kimdi?",
+    "answer": "Meltem Cumbul"
+  },
+  {
+    "id": "flagged#638",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Fanta reklamlarında hangi karakter öne çıkıyordu?",
+    "answer": "Fanta Kızı"
+  },
+  {
+    "id": "flagged#640",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerde Türkiye'de yayımlanan Sihirli Annem'de Betüş'ü kim oynadı?",
+    "answer": "İnci Türkay"
+  },
+  {
+    "id": "flagged#644",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Roma mitolojisinde kapıların ve başlangıçların iki yüzlü tanrısı kimdir?",
+    "answer": "Janus"
+  },
+  {
+    "id": "flagged#645",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Yunan mitolojisinde İason, Altın Post'u aramak için Argo adlı gemiyle yola çıkmıştır.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "flagged#646",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Çocuklar Duymasın"
+  },
+  {
+    "id": "flagged#650",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Kuzey Güney"
+  },
+  {
+    "id": "flagged#653",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerde yayımlanan Yabancı Damat dizisinde Nazlı'yı kim oynadı?",
+    "answer": "Nurgül Yeşilçay"
+  },
+  {
+    "id": "flagged#654",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Türk Popstar yarışmasını sunan isim kimdi?",
+    "answer": "Hülya Avşar"
+  },
+  {
+    "id": "flagged#655",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Çocuklar Duymasın dizisinde Haluk'u kim oynadı?",
+    "answer": "Tamer Karadağlı"
+  },
+  {
+    "id": "flagged#656",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki reklam karakteri Turkcell'li Süper Can'ı kim seslendirdi?",
+    "answer": "Cem Yılmaz"
+  },
+  {
+    "id": "flagged#657",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Hayat Bilgisi dizisinde Afet Öğretmen'i kim oynadı?",
+    "answer": "Perran Kutman"
+  },
+  {
+    "id": "flagged#658",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Sihirli Annem dizisinde Betüş'ü kim canlandırdı?",
+    "answer": "İnci Türkay"
+  },
+  {
+    "id": "flagged#659",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "2003'te çıkan Warcraft III: The Frozen Throne hangi tür genişleme paketidir?",
+    "answer": "Warcraft III"
+  },
+  {
+    "id": "flagged#661",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Yabancı Damat dizisinde Nazlı karakterini kim canlandırdı?",
+    "answer": "Nehir Erdoğan"
+  },
+  {
+    "id": "flagged#662",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Yetenek Sizsiniz Türkiye'nin ilk sezonunu kim kazandı?",
+    "answer": "Bilal Göregen"
+  },
+  {
+    "id": "flagged#663",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerde Harika ve Güzide adlı reklam karakterleri hangi markayla anılırdı?",
+    "answer": "Ülker"
+  },
+  {
+    "id": "flagged#664",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Duman şarkısı 'Senden Daha Güzel' hangi albümde yer aldı?",
+    "answer": "Seni Kendime Sakladım"
+  },
+  {
+    "id": "flagged#666",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Bal"
+  },
+  {
+    "id": "flagged#669",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Çukur"
+  },
+  {
+    "id": "flagged#671",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Kuşlar"
+  },
+  {
+    "id": "flagged#672",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Sihirli Annem'de Betüş'ü hangi oyuncu canlandırdı?",
+    "answer": "İnci Türkay"
+  },
+  {
+    "id": "flagged#673",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Bez Bebek dizisinde Nana'yı kim canlandırdı?",
+    "answer": "Asena Keskinci"
+  },
+  {
+    "id": "flagged#674",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Selena dizisinde Selena'yı hangi oyuncu oynadı?",
+    "answer": "Sinem Kobal"
+  },
+  {
+    "id": "flagged#675",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Türk Malı dizisinde Abiye'yi hangi oyuncu oynadı?",
+    "answer": "Binnur Kaya"
+  },
+  {
+    "id": "flagged#676",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerde çıkan Knight Online'ı hangi şirket geliştirdi?",
+    "answer": "K2 Network"
+  },
+  {
+    "id": "flagged#681",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Sarı Çizmeli Mehmet Ağa"
+  },
+  {
+    "id": "flagged#683",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Çocuklar Duymasın"
+  },
+  {
+    "id": "flagged#684",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Lost"
+  },
+  {
+    "id": "flagged#685",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Sihirli Annem dizisinde Betüş'ü kim oynadı?",
+    "answer": "İnci Türkay"
+  },
+  {
+    "id": "flagged#692",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "2000'lerdeki Hayat Bilgisi dizisinde Afet Öğretmen'i kim oynadı?",
+    "answer": "Perran Kutman"
+  },
+  {
+    "id": "flagged#693",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Hayko Cepkin'in ilk albümünün adı neydi?",
+    "answer": "Sakin Olmam Lazım"
+  },
+  {
+    "id": "flagged#694",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Türkçe blog sitesi Blogcu'yu kim kurdu?",
+    "answer": "Hasan Yaşar"
+  },
+  {
+    "id": "flagged#697",
+    "subcategory": "yilbasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "\"White Christmas\" şarkısının söz ve müziğini kim yazmıştır?",
+    "answer": "Irving Berlin"
+  },
+  {
+    "id": "flagged#699",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinde Nurhayat'ı kim canlandırdı?",
+    "answer": "Gülse Birsel"
+  },
+  {
+    "id": "flagged#700",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk hard ↔ easy"
+    ],
+    "question": "2000'lerdeki Avrupa Yakası'nda Şahika'yı kim canlandırdı?",
+    "answer": "Binnur Kaya"
+  },
+  {
+    "id": "flagged#701",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Oyun Havaları reklam karakteri hangi markayla anılırdı?",
+    "answer": "Arçelik"
+  },
+  {
+    "id": "flagged#704",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Lost"
+  },
+  {
+    "id": "flagged#705",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Hotel California"
+  },
+  {
+    "id": "flagged#706",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Paint It Black"
+  },
+  {
+    "id": "flagged#707",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Gönül Yarası"
+  },
+  {
+    "id": "flagged#711",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinde Nurhayat karakterini kim oynadı?",
+    "answer": "Gupse Özay"
+  },
+  {
+    "id": "flagged#712",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Sihirli Annem'de Betüş'ü kim canlandırdı?",
+    "answer": "İnci Türkay"
+  },
+  {
+    "id": "flagged#713",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Avrupa Yakası'nda Makbule'yi kim canlandırdı?",
+    "answer": "Hasibe Eren"
+  },
+  {
+    "id": "flagged#715",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Hotel California"
+  },
+  {
+    "id": "flagged#718",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Yeşil Yol"
+  },
+  {
+    "id": "flagged#719",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Purple Rain"
+  },
+  {
+    "id": "flagged#723",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Gülpembe"
+  },
+  {
+    "id": "flagged#724",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Stairway to Heaven"
+  },
+  {
+    "id": "flagged#725",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Stranger Things"
+  },
+  {
+    "id": "flagged#726",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Gülpembe"
+  },
+  {
+    "id": "flagged#728",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Stairway to Heaven"
+  },
+  {
+    "id": "flagged#730",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Stranger Things"
+  },
+  {
+    "id": "flagged#732",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Süper kahraman Batman'i konu alan Arkham oyunlarını kim geliştirdi?",
+    "answer": "Rocksteady Studios"
+  },
+  {
+    "id": "flagged#733",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Seni Seviyorum” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Nilüfer"
+  },
+  {
+    "id": "flagged#734",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Çakkıdı” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Kenan Doğulu"
+  },
+  {
+    "id": "flagged#735",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Kara Sevda” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Erol Evgin"
+  },
+  {
+    "id": "flagged#736",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Olmasa Mektubun” şarkısıyla tanınan grup hangisidir?",
+    "answer": "Yeni Türkü"
+  },
+  {
+    "id": "flagged#737",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Bir Günah Gibi” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Nilüfer"
+  },
+  {
+    "id": "flagged#738",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1"
+    ],
+    "question": "“Kendi Kendime” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Candan Erçetin"
+  },
+  {
+    "id": "flagged#741",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2008 yapımı \"Aşk-ı Memnu\" dizisinde Adnan Ziyagil'i hangi oyuncu canlandırmıştır?",
+    "answer": "Selçuk Yöntem"
+  },
+  {
+    "id": "flagged#742",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Bizimkiler\" dizisinde apartman kapıcısı Cafer'i hangi oyuncu canlandırmıştır?",
+    "answer": "Cengiz Küçükayvaz"
+  },
+  {
+    "id": "flagged#743",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk hard ↔ easy"
+    ],
+    "question": "\"Yabancı Damat\" dizisinde Nazlı'nın âşık olduğu Yunan gencin adı nedir?",
+    "answer": "Niko"
+  },
+  {
+    "id": "flagged#744",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Simpsonlar\"da Homer'ın nükleer santralde çalıştığı sektörün kodu nedir?",
+    "answer": "7G"
+  },
+  {
+    "id": "flagged#748",
+    "subcategory": "yabanci-muzik",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Afrobeat türünün öncüsü Fela Kuti hangi ülkedendir?",
+    "answer": "Nijerya"
+  },
+  {
+    "id": "flagged#753",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Salla” şarkısıyla 1997 Eurovision'da Türkiye'yi kim temsil etti?",
+    "answer": "Şebnem Paker"
+  },
+  {
+    "id": "flagged#754",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Rakkas” şarkısının sözlerini kim yazmıştır?",
+    "answer": "Aysel Gürel"
+  },
+  {
+    "id": "flagged#755",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Şahane Bir Şey Yaşamak” albümünü hangi sanatçı yayımladı?",
+    "answer": "Sezen Aksu"
+  },
+  {
+    "id": "flagged#756",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "flagged#758",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Seni Kendime Sakladım” albümünün yapımcısı kimdir?",
+    "answer": "Tarkan Gözübüyük"
+  },
+  {
+    "id": "flagged#759",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Mühür Gözlüm” türküsünün bestecisi kimdir?",
+    "answer": "Neşet Ertaş"
+  },
+  {
+    "id": "flagged#760",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Bir Günah Gibi” şarkısının bestecisi kimdir?",
+    "answer": "Melih Kibar"
+  },
+  {
+    "id": "flagged#761",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Ağlamak Güzeldir” albümünde Sezen Aksu'ya kim eşlik etti?",
+    "answer": "Onno Tunç"
+  },
+  {
+    "id": "flagged#766",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2006 yapımı \"Yaprak Dökümü\" dizisinde Ali Rıza Bey'i hangi oyuncu canlandırmıştır?",
+    "answer": "Halil Ergün"
+  },
+  {
+    "id": "flagged#767",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Kurtlar Vadisi\" dizisinde Süleyman Çakır'ı hangi oyuncu canlandırmıştır?",
+    "answer": "Oktay Kaynarca"
+  },
+  {
+    "id": "flagged#773",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Dönence” şarkısı hangi Barış Manço albümünde yer alır?",
+    "answer": "Yeni Bir Gün"
+  },
+  {
+    "id": "flagged#774",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Kara Sevda” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Barış Manço"
+  },
+  {
+    "id": "flagged#775",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Kuzu Kuzu” şarkısının söz yazarı kimdir?",
+    "answer": "Tarkan"
+  },
+  {
+    "id": "flagged#776",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "flagged#777",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Aldırma Gönül” şarkısının bestecisi kimdir?",
+    "answer": "Kerem Güney"
+  },
+  {
+    "id": "flagged#778",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Hekimoğlu” türküsünün kaynak kişisi kimdir?",
+    "answer": "Rüştü"
+  },
+  {
+    "id": "flagged#779",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "“Mavi Mavi” albümünün aranjörlüğünü kim yaptı?",
+    "answer": "Osman İşmen"
+  },
+  {
+    "id": "flagged#780",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Bir Günlük Aşk” albümünde hangi sanatçının şarkıları yer alır?",
+    "answer": "Esmeray"
+  },
+  {
+    "id": "flagged#781",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“Köprüaltı” hangi maNga albümünde yer alır?",
+    "answer": "maNga"
+  },
+  {
+    "id": "flagged#782",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Kirby oyunlarını yayımlayan Japon şirket hangisidir?",
+    "answer": "Nintendo"
+  },
+  {
+    "id": "flagged#783",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türk yapımı Crysis serisini geliştiren stüdyo hangisidir?",
+    "answer": "Crytek"
+  },
+  {
+    "id": "flagged#784",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye'nin en uzun kanyonu olarak bilinen Uzun Kanyon hangi ilimizdedir?",
+    "answer": "Kastamonu"
+  },
+  {
+    "id": "flagged#785",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zorluk hard ↔ easy"
+    ],
+    "question": "Türkiye'nin tektonik kökenli en büyük gölü olan Hazar Gölü hangi ildedir?",
+    "answer": "Elazığ"
+  },
+  {
+    "id": "flagged#786",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Aşk” şarkısıyla 1997 Eurovision'da Türkiye'yi kim temsil etti?",
+    "answer": "Şebnem Paker"
+  },
+  {
+    "id": "flagged#787",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Yol” albümünü yayımlayan Türk rock grubu hangisidir?",
+    "answer": "Kesmeşeker"
+  },
+  {
+    "id": "flagged#788",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "“Bir İnsan Bir Hayvan” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Bülent Ortaçgil"
+  },
+  {
+    "id": "flagged#789",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "“Zamansız Yağmurlar” albümünün sanatçısı kimdir?",
+    "answer": "Zuhal Olcay"
+  },
+  {
+    "id": "flagged#790",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“Fırtına” adlı ilk solo albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Gökhan Kırdar"
+  },
+  {
+    "id": "flagged#791",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“Meyman” albümünü yayımlayan Kürtçe müzik sanatçısı kimdir?",
+    "answer": "Mikail Aslan"
+  },
+  {
+    "id": "flagged#793",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "1975 TRT yapımı \"Aşk-ı Memnu\" dizisinde Bihter'i hangi oyuncu canlandırmıştır?",
+    "answer": "Müjde Ar"
+  },
+  {
+    "id": "flagged#798",
+    "subcategory": "video-oyunlari",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türk yapımı Crysis oyun serisini geliştiren şirket hangisidir?",
+    "answer": "Crytek"
+  },
+  {
+    "id": "flagged#799",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "Türkiye'nin en uzun kanyonu olarak bilinen Uzun Kanyon hangi ildedir?",
+    "answer": "Kastamonu"
+  },
+  {
+    "id": "flagged#801",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Yalan” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Hande Yener"
+  },
+  {
+    "id": "flagged#802",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Kuzu Kuzu” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Tarkan"
+  },
+  {
+    "id": "flagged#803",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Yolun Sonu Görünüyor” türküsüyle bilinen halk ozanı kimdir?",
+    "answer": "Neşet Ertaş"
+  },
+  {
+    "id": "flagged#804",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“İnce İnce Bir Kar Yağar” türküsünün derleyicisi kimdir?",
+    "answer": "Muzaffer Sarısözen"
+  },
+  {
+    "id": "flagged#805",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2"
+    ],
+    "question": "“Ağlama Değmez Hayat” şarkısının bestecisi kimdir?",
+    "answer": "Sezen Cumhur Önal"
+  },
+  {
+    "id": "flagged#806",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Anlatamıyorum” albümünün yayımlandığı yıl hangisidir?",
+    "answer": "1988"
+  },
+  {
+    "id": "flagged#809",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: çok benzer"
+    ],
+    "question": "1975 TRT yapımı \"Aşk-ı Memnu\" dizisinde Bihter'i hangi oyuncu canlandırmıştır?",
+    "answer": "Müjde Ar"
+  },
+  {
+    "id": "flagged#811",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zorluk hard ↔ easy"
+    ],
+    "question": "\"Behzat Ç.\" dizisinde Harun karakterini hangi oyuncu canlandırmıştır?",
+    "answer": "Fatih Artman"
+  },
+  {
+    "id": "flagged#812",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": "\"Ezel\" dizisinde Kenan Birkan'ı hangi oyuncu canlandırmıştır?",
+    "answer": "Barış Falay"
+  },
+  {
+    "id": "flagged#815",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "\"Jetgiller\" (The Jetsons) çizgi dizisindeki ailenin köpeğinin adı nedir?",
+    "answer": "Astro"
+  },
+  {
+    "id": "flagged#816",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "\"Dallas\" dizisinde Ewing ailesinin yaşadığı çiftliğin adı nedir?",
+    "answer": "Southfork"
+  },
+  {
+    "id": "flagged#817",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "zamana bağlı"
+    ],
+    "question": "Türkiye'nin en uzun mağarası olan Pınargözü Mağarası hangi ilimizdedir?",
+    "answer": "Isparta"
+  },
+  {
+    "id": "flagged#818",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Türkiye'nin en büyük doğal limanı sayılan koy hangi ilimizdedir?",
+    "answer": "Muğla"
+  },
+  {
+    "id": "flagged#822",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Salla Salla” şarkısıyla özdeşleşen sanatçı kimdir?",
+    "answer": "Ajda Pekkan"
+  },
+  {
+    "id": "flagged#823",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Pencere Önü Çiçeği” şarkısını kim seslendirmiştir?",
+    "answer": "Harun Kolçak"
+  },
+  {
+    "id": "flagged#824",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 1"
+    ],
+    "question": "“Hüsn-ü Aşk” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Murat Yılmazyıldırım"
+  },
+  {
+    "id": "flagged#825",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "“Köprüden Geçti Gelin” türküsünün derleyicisi kimdir?",
+    "answer": "Muzaffer Sarısözen"
+  },
+  {
+    "id": "flagged#826",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1"
+    ],
+    "question": "“Bir Zamanlar” albümünü yayımlayan sanatçı kimdir?",
+    "answer": "Yıldız Tilbe"
+  },
+  {
+    "id": "flagged#827",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Türkiye'de Büyü Menderes Nehri'nin oluşturduğu delta ovası hangisidir?",
+    "answer": "Büyük Menderes Deltası"
+  },
+  {
+    "id": "flagged#828",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Türkiye'deki Cilo Dağı'nın en yüksek zirvesinin adı nedir?",
+    "answer": "Reşko"
+  },
+  {
+    "id": "flagged#829",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Papatya” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Ajda Pekkan"
+  },
+  {
+    "id": "flagged#830",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "“Senden Daha Güzel” şarkısıyla tanınan grup hangisidir?",
+    "answer": "Seksendört"
+  },
+  {
+    "id": "flagged#831",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "“Bir Başkadır Benim Memleketim”in Türkçe sözlerini kim yazdı?",
+    "answer": "Fikret Şeneş"
+  },
+  {
+    "id": "flagged#832",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3"
+    ],
+    "question": "“Yollar” albümünde Erkan Oğur hangi çalgıyı çaldı?",
+    "answer": "Perdesiz gitar"
+  },
+  {
+    "id": "flagged#834",
+    "subcategory": "turk-muzigi",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "“Şahane Bir Şey Yaşamak” teklisinin söz yazarı kimdir?",
+    "answer": "Sezen Aksu"
+  },
+  {
+    "id": "flagged#838",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Kalpte sol kulakçık ile sol karıncık arasındaki kapak hangisidir?",
+    "answer": "Mitral kapak"
+  },
+  {
+    "id": "flagged#840",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Yaprak Dökümü\" dizisinde Ali Rıza Bey'i hangi oyuncu canlandırmıştır?",
+    "answer": "Halil Ergün"
+  },
+  {
+    "id": "flagged#842",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Aşk-ı Memnu\" (2008) dizisinde Adnan Ziyagil'i hangi oyuncu canlandırmıştır?",
+    "answer": "Selçuk Yöntem"
+  },
+  {
+    "id": "flagged#843",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "zamana bağlı",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Türkiye'nin en uzun mağarası olarak bilinen mağara hangi ilimizdedir?",
+    "answer": "Mersin"
+  },
+  {
+    "id": "flagged#847",
+    "subcategory": "diziler",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Kaynanalar\" dizisinin senaryosunu kim yazmıştır?",
+    "answer": "Safa Önal"
+  },
+  {
+    "id": "flagged#855",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zamana bağlı"
+    ],
+    "question": "Saklıkent Kanyonu'nun bulunduğu ilçe hangisidir?",
+    "answer": "Seydikemer"
+  },
+  {
+    "id": "flagged#857",
+    "subcategory": "teknoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Ticari olarak üretilen ilk mikroişlemci hangisidir?",
+    "answer": "Intel 4004"
+  },
+  {
+    "id": "flagged#867",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Pellagra hastalığı hangi vitaminin eksikliğinden kaynaklanır?",
+    "answer": "Niasin"
+  },
+  {
+    "id": "flagged#869",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zamana bağlı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Türkiye'nin en uzun mağarası olarak bilinen Pınargözü Mağarası hangi ilçededir?",
+    "answer": "Sütçüler"
+  },
+  {
+    "id": "flagged#870",
+    "subcategory": "turkiye",
+    "stage": "kurtarma",
+    "reasons": [
+      "zamana bağlı"
+    ],
+    "question": "Türkiye'nin tek biyosfer rezervi olan Camili hangi ilimizdedir?",
+    "answer": "Artvin"
+  },
+  {
+    "id": "flagged#871",
+    "subcategory": "teknoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "JPEG kısaltmasındaki \"J\" harfi hangi kelimeyi temsil eder?",
+    "answer": "Joint"
+  },
+  {
+    "id": "flagged#877",
+    "subcategory": "insan-vucudu",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "İşitme reseptörlerini barındıran Corti organı iç kulağın hangi bölümündedir?",
+    "answer": "Salyangoz"
+  },
+  {
+    "id": "flagged#878",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Türk edebiyatının ilk psikolojik romanı sayılan \"Eylül\" kimin eseridir?",
+    "answer": "Mehmet Rauf"
+  },
+  {
+    "id": "flagged#881",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Kozmik ışınlardaki müonları saptamak için geliştirilen parçacık dedektörü hangisidir?",
+    "answer": "Kabarcık odası"
+  },
+  {
+    "id": "flagged#889",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Hangi elementin kimyasal sembolü W, adı tungsten değildir?",
+    "answer": "Tungsten"
+  },
+  {
+    "id": "flagged#892",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: çok benzer"
+    ],
+    "question": "“Venüs'ün Doğuşu” tablosunu hangi ressam yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#893",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Carmen” operasının bestecisi kimdir?",
+    "answer": "Georges Bizet"
+  },
+  {
+    "id": "flagged#894",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan Rönesans sanatçısı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#897",
+    "subcategory": "genel-bilim",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zamana bağlı"
+    ],
+    "question": "Riemann zeta fonksiyonunun trivial olmayan sıfırları hangi doğru üzerindedir?",
+    "answer": "Re(s) = 1/2"
+  },
+  {
+    "id": "flagged#900",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan sanatçı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#901",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "“Sefiller” operasının bestecisi kimdir?",
+    "answer": "Charles Gounod"
+  },
+  {
+    "id": "flagged#902",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "İstanbul'daki Ayasofya'nın ilk yapısı hangi imparator döneminde inşa edildi?",
+    "answer": "I. Konstantin"
+  },
+  {
+    "id": "flagged#906",
+    "subcategory": "edebiyat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Thomas Mann'ın \"Büyülü Dağ\" romanının baş kahramanı kimdir?",
+    "answer": "Hans Castorp"
+  },
+  {
+    "id": "flagged#910",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini hangi sanatçı yapmıştır?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#911",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“Mısır Müzesi” hangi şehirde bulunur?",
+    "answer": "Kahire"
+  },
+  {
+    "id": "flagged#912",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Gaziantep'te yapılan yuvalama çorbasındaki minik köfteler hangi etten hazırlanır?",
+    "answer": "Kuzu eti"
+  },
+  {
+    "id": "flagged#925",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan sanatçı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#931",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan sanatçı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#932",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "Ayasofya'nın ilk yapısı hangi imparator döneminde inşa edildi?",
+    "answer": "Konstantin"
+  },
+  {
+    "id": "flagged#939",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Laksa çorbasına ekşilik veren yaygın malzeme hangisidir?",
+    "answer": "Demirhindi"
+  },
+  {
+    "id": "flagged#940",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Kars gravyerine benzeyen İsviçre peyniri hangisidir?",
+    "answer": "Tilsit"
+  },
+  {
+    "id": "flagged#941",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Bottarga genellikle hangi balığın yumurtalık kesesinden hazırlanır?",
+    "answer": "Gri kefal"
+  },
+  {
+    "id": "flagged#944",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Being John Malkovich"
+  },
+  {
+    "id": "flagged#946",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Paint It Black"
+  },
+  {
+    "id": "flagged#947",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir",
+      "zorluk hard ↔ easy"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Space Oddity"
+  },
+  {
+    "id": "flagged#949",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Doktorlar dizisinde Ela karakterini kim canlandırdı?",
+    "answer": "Yasemin Özilhan"
+  },
+  {
+    "id": "flagged#950",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinin jenerik şarkısını kim seslendirdi?",
+    "answer": "Nil Karaibrahimgil"
+  },
+  {
+    "id": "flagged#951",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Avrupa Yakası'nda Makbule karakterini kim oynadı?",
+    "answer": "Bihter Dinçel"
+  },
+  {
+    "id": "flagged#952",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "2000'lerdeki Survivor Türkiye'nin ilk sezonu hangi ülkede çekildi?",
+    "answer": "Panama"
+  },
+  {
+    "id": "flagged#953",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "“David” heykelini yapan sanatçı kimdir?",
+    "answer": "Michelangelo"
+  },
+  {
+    "id": "flagged#960",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinde Açılay'ı kim canlandırdı?",
+    "answer": "Gupse Özay"
+  },
+  {
+    "id": "flagged#961",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Sihirli Annem'de Betüş'ün kızını kim oynadı?",
+    "answer": "Zeynep Özkaya"
+  },
+  {
+    "id": "flagged#962",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Avrupa Yakası'nda Makbule'yi kim canlandırdı?",
+    "answer": "Hasibe Eren"
+  },
+  {
+    "id": "flagged#963",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor",
+      "tekrar: birebir aynı"
+    ],
+    "question": "“Venüs'ün Doğuşu” tablosunu kim yapmıştır?",
+    "answer": "Sandro Botticelli"
+  },
+  {
+    "id": "flagged#964",
+    "subcategory": "sanat",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "“Boléro” adlı orkestral eserin bestecisi kimdir?",
+    "answer": "Maurice Ravel"
+  },
+  {
+    "id": "flagged#973",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Göktürk türeyiş efsanesinde Türklerin atası sayılan dişi kurdun adı nedir?",
+    "answer": "Asena"
+  },
+  {
+    "id": "flagged#974",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": "2000'lerdeki Hayat Bilgisi dizisinde Afet Öğretmen'i kim oynadı?",
+    "answer": "Perran Kutman"
+  },
+  {
+    "id": "flagged#975",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Sihirli Annem'de Betüş'ün kızını kim canlandırdı?",
+    "answer": "Gizem Güven"
+  },
+  {
+    "id": "flagged#976",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Yalan Dünya yarışmasının sunucusu kimdi?",
+    "answer": "Cem Özer"
+  },
+  {
+    "id": "flagged#977",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Avrupa Yakası'nda Makbule'yi kim canlandırdı?",
+    "answer": "Hasibe Eren"
+  },
+  {
+    "id": "flagged#978",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2"
+    ],
+    "question": "2000'lerdeki Yeditepe İstanbul dizisinin yönetmeni kimdi?",
+    "answer": "Aydın Bulut"
+  },
+  {
+    "id": "flagged#991",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Sarı Çizmeli Mehmet Ağa"
+  },
+  {
+    "id": "flagged#992",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "The Wire"
+  },
+  {
+    "id": "flagged#994",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "zorluk easy ↔ hard"
+    ],
+    "question": "2000'lerdeki Hayat Bilgisi dizisinde Afet Öğretmen'in soyadı neydi?",
+    "answer": "Güçverir"
+  },
+  {
+    "id": "flagged#995",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinin yönetmeni kimdi?",
+    "answer": "Jale Atabey"
+  },
+  {
+    "id": "flagged#998",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Türk mutfağında zeytinyağlı enginar hangi sebzeyle doldurulur?",
+    "answer": "Bezelye"
+  },
+  {
+    "id": "flagged#1000",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Erzurum mutfağındaki cağ kebabı hangi ağaçtan şişte pişirilir?",
+    "answer": "Ardıç"
+  },
+  {
+    "id": "flagged#1001",
+    "subcategory": "yemek",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "Japon mutfağında katsuobushi hangi balığın kurutulmuş ürünüdür?",
+    "answer": "Palamut"
+  },
+  {
+    "id": "flagged#1003",
+    "subcategory": "mitoloji",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Yunan mitolojisinde Orfeus'un annesi olan Musa hangisidir?",
+    "answer": "Kalliope"
+  },
+  {
+    "id": "flagged#1004",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerde Türkiye'de yayınlanan Yalan Rüzgârı'nı hangi kanal gösterdi?",
+    "answer": "Kanal D"
+  },
+  {
+    "id": "flagged#1005",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki Türk yarışması Akademi Türkiye'yi hangi kanal yayımladı?",
+    "answer": "Star TV"
+  },
+  {
+    "id": "flagged#1006",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki İşte Benim Stilim'in ilk sezonunu kim kazandı?",
+    "answer": "Özden Cerrahoğlu"
+  },
+  {
+    "id": "flagged#1008",
+    "subcategory": "yilbasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Bir Noel Şarkısı\"nda Scrooge'un katibi ve Tiny Tim'in babası kimdir?",
+    "answer": "Bob Cratchit"
+  },
+  {
+    "id": "flagged#1010",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "zorluk easy ↔ hard",
+      "kaynak: HTTP 404"
+    ],
+    "question": "2000'lerdeki Türk dizisi Doktorlar hangi hastanede geçiyordu?",
+    "answer": "Güven Hastanesi"
+  },
+  {
+    "id": "flagged#1011",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Türkçe pop şarkısı Aşkın Olayım'ı kim seslendirdi?",
+    "answer": "Hande Yener"
+  },
+  {
+    "id": "flagged#1012",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": "2000'lerdeki Türk dizisi Selena'da Selena'yı kim canlandırdı?",
+    "answer": "Sinem Kobal"
+  },
+  {
+    "id": "flagged#1015",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Masumlar Apartmanı"
+  },
+  {
+    "id": "flagged#1016",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Nights in White Satin"
+  },
+  {
+    "id": "flagged#1017",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: HTTP 404"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Resimdeki Gözyaşları"
+  },
+  {
+    "id": "flagged#1018",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir"
+    ],
+    "question": "2000'lerdeki Yalan Dünya dizisinde Tülay'ı kim canlandırdı?",
+    "answer": "Hasibe Eren"
+  },
+  {
+    "id": "flagged#1019",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "zorluk easy ↔ hard",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerde yayımlanan Kavak Yelleri dizisinde Aslı'yı kim oynadı?",
+    "answer": "Pelin Karahan"
+  },
+  {
+    "id": "flagged#1020",
+    "subcategory": "nostalji-2000",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "2000'lerdeki yarışma programı Var mısın Yok musun'u kim sundu?",
+    "answer": "Okan Bayülgen"
+  },
+  {
+    "id": "flagged#1021",
+    "subcategory": "yilbasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: çok benzer"
+    ],
+    "question": "\"Sessiz Gece\" ilahisi ilk kez 1818'de hangi Avusturya kasabasında söylendi?",
+    "answer": "Oberndorf"
+  },
+  {
+    "id": "flagged#1025",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Bal"
+  },
+  {
+    "id": "flagged#1026",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Paranoid Android"
+  },
+  {
+    "id": "flagged#1027",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Six Feet Under"
+  },
+  {
+    "id": "flagged#1031",
+    "subcategory": "yilbasi",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": "\"Sessiz Gece\" ilahisinin sözlerini yazan Avusturyalı rahip kimdir?",
+    "answer": "Joseph Mohr"
+  },
+  {
+    "id": "flagged#1036",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "kaynak: HTTP 404",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Sürü"
+  },
+  {
+    "id": "flagged#1037",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: aynı eser (emoji)"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Tabutta Rövaşata"
+  },
+  {
+    "id": "flagged#1038",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "zorluk hard ↔ easy",
+      "tekrar: birebir aynı"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "Six Feet Under"
+  },
+  {
+    "id": "flagged#1043",
+    "subcategory": "emoji-tahmin",
+    "stage": "kurtarma",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Uzak"
+  },
+  {
+    "id": "eglence-025",
+    "subcategory": "diziler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Cevap doğru ama dizi değil, TV programı; kategori dışı."
+    ],
+    "question": "Barış Manço'nun sunduğu çocuk programının adı nedir?",
+    "answer": "7'den 77'ye"
+  },
+  {
+    "id": "diziler-122",
+    "subcategory": "diziler",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "\"M*A*S*H\" dizisi Vietnam Savaşı sırasında geçer.",
+    "answer": "Yanlış"
+  },
+  {
+    "id": "diziler-125",
+    "subcategory": "diziler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "1986 TRT yapımı \"Çalıkuşu\" dizisinin yönetmeni kimdir?",
+    "answer": "Osman F. Seden"
+  },
+  {
+    "id": "turk-muzigi-106",
+    "subcategory": "turk-muzigi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap anahtarı şüpheli",
+      "başka şık savunulabilir",
+      "Aynı adlı çok şarkı var; Kızılok atfı doğrulanamadı."
+    ],
+    "question": "“Beni Bırakma” şarkısının bestecisi kimdir?",
+    "answer": "Fikret Kızılok"
+  },
+  {
+    "id": "turk-muzigi-107",
+    "subcategory": "turk-muzigi",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: teyit edilmedi (kaynağa göre: başka cevap)"
+    ],
+    "question": "“Yaz Gazeteci Yaz” türküsünün söz ve müziği kime aittir?",
+    "answer": "Mahzuni Şerif"
+  },
+  {
+    "id": "turk-muzigi-123",
+    "subcategory": "turk-muzigi",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: teyit edilmedi (kaynağa göre: başka cevap)"
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısını seslendiren sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "yabanci-muzik-125",
+    "subcategory": "yabanci-muzik",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%2)"
+    ],
+    "question": "Krautrock grubu Can'ın Japon asıllı solisti kimdir?",
+    "answer": "Damo Suzuki"
+  },
+  {
+    "id": "yabanci-muzik-126",
+    "subcategory": "yabanci-muzik",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%1)"
+    ],
+    "question": "Krautrock grubu Neu!'yu Klaus Dinger ile birlikte kim kurmuştur?",
+    "answer": "Michael Rother"
+  },
+  {
+    "id": "yabanci-muzik-127",
+    "subcategory": "yabanci-muzik",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%2)"
+    ],
+    "question": "1987 tarihli techno klasiği \"Strings of Life\" hangi yapımcıya aittir?",
+    "answer": "Derrick May"
+  },
+  {
+    "id": "yabanci-muzik-128",
+    "subcategory": "yabanci-muzik",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Caz müzisyeni Sun Ra'nın yönettiği orkestranın adı nedir?",
+    "answer": "Arkestra"
+  },
+  {
+    "id": "video-oyunlari-104",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Cevap oyun adından doğrudan çıkarılıyor, sızıntı var."
+    ],
+    "question": "Portal oyunlarında oyuncunun kullandığı aygıtın adı nedir?",
+    "answer": "Portal Gun"
+  },
+  {
+    "id": "video-oyunlari-106",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "Türk yapımı Monochroma oyununun geliştiricisi hangi stüdyodur?",
+    "answer": "Nowhere Studios"
+  },
+  {
+    "id": "video-oyunlari-107",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Katamari Damacy serisinin yaratıcısı kimdir?",
+    "answer": "Keita Takahashi"
+  },
+  {
+    "id": "video-oyunlari-108",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Pac-Man'in Japonya'da kullanılan ilk adı neydi?",
+    "answer": "Puck Man"
+  },
+  {
+    "id": "video-oyunlari-112",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "Pac-Man'i tasarlayan oyun tasarımcısı kimdir?",
+    "answer": "Toru Iwatani"
+  },
+  {
+    "id": "video-oyunlari-117",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Cevap oyunun adında geçiyor, sızıntı var."
+    ],
+    "question": "The Sims serisinde oyuncuların yönettiği karakterlere ne denir?",
+    "answer": "Sim'lere"
+  },
+  {
+    "id": "video-oyunlari-119",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap anahtarı şüpheli",
+      "Oyun ve geliştirici bilgisi doğrulanamıyor."
+    ],
+    "question": "Türk yapımı Pusu: Uyanış oyununun geliştiricisi kimdir?",
+    "answer": "Sobee"
+  },
+  {
+    "id": "video-oyunlari-122",
+    "subcategory": "video-oyunlari",
+    "stage": "elle inceleme",
+    "reasons": [
+      "cevap sorudan çıkıyor (kısaltma)"
+    ],
+    "question": "Grand Theft Auto serisinin kısaltması hangisidir?",
+    "answer": "GTA"
+  },
+  {
+    "id": "video-oyunlari-123",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Ico oyununu yöneten Japon oyun tasarımcısı kimdir?",
+    "answer": "Fumito Ueda"
+  },
+  {
+    "id": "video-oyunlari-124",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Papers, Please oyununu geliştiren bağımsız oyun geliştiricisi kimdir?",
+    "answer": "Lucas Pope"
+  },
+  {
+    "id": "video-oyunlari-127",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Cevap soru metninde geçiyordu; yeniden yazıldı.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Kirby oyunlarında pembe, yuvarlak kahramanın adı nedir?",
+    "answer": "Kirby"
+  },
+  {
+    "id": "basketbol-113",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "EuroLeague'in 2001-02 şampiyonluğunu hangi Yunan kulübü kazandı?",
+    "answer": "Panathinaikos"
+  },
+  {
+    "id": "basketbol-114",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "NBA'de ilk üç sayı çizgisi hangi sezonda kullanılmaya başlandı?",
+    "answer": "1979-80"
+  },
+  {
+    "id": "basketbol-115",
+    "subcategory": "basketbol",
+    "stage": "elle inceleme",
+    "reasons": [
+      "cevap sorudan çıkıyor (Toronto → Kanada)"
+    ],
+    "question": "NBA'de Toronto Raptors hangi ülkenin takımıdır?",
+    "answer": "Kanada"
+  },
+  {
+    "id": "basketbol-117",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "NBA'de Portland Trail Blazers tek şampiyonluğunu hangi yıl kazandı?",
+    "answer": "1977"
+  },
+  {
+    "id": "basketbol-118",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "EuroLeague'de 2004-05 sezonunun MVP'si kimdi?",
+    "answer": "Anthony Parker"
+  },
+  {
+    "id": "basketbol-121",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "2009-10 EuroLeague Final Four MVP'si kimdi?",
+    "answer": "Juan Carlos Navarro"
+  },
+  {
+    "id": "diger-sporlar-107",
+    "subcategory": "diger-sporlar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%2)"
+    ],
+    "question": "Curling taşlarında kullanılan granitiyle ünlü İskoç adası hangisidir?",
+    "answer": "Ailsa Craig"
+  },
+  {
+    "id": "baskentler-102",
+    "subcategory": "baskentler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Başkent adı ülke adını doğrudan veriyor"
+    ],
+    "question": "Meksiko hangi ülkenin başkentidir?",
+    "answer": "Meksika"
+  },
+  {
+    "id": "baskentler-104",
+    "subcategory": "baskentler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Başkent adı ülke adını içeriyor"
+    ],
+    "question": "Andorra la Vella hangi ülkenin başkentidir?",
+    "answer": "Andorra"
+  },
+  {
+    "id": "baskentler-107",
+    "subcategory": "baskentler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Başkent ve ülke adı aynı, cevap sızıyor"
+    ],
+    "question": "Cibuti'nin başkenti neresidir?",
+    "answer": "Cibuti"
+  },
+  {
+    "id": "baskentler-108",
+    "subcategory": "baskentler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Kingstown hangi ülkenin başkentidir?",
+    "answer": "Saint Vincent ve Grenadinler"
+  },
+  {
+    "id": "bayraklar-105",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Burundi"
+  },
+  {
+    "id": "bayraklar-107",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Eritre"
+  },
+  {
+    "id": "bayraklar-110",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "El Salvador"
+  },
+  {
+    "id": "bayraklar-111",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%6)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Honduras"
+  },
+  {
+    "id": "bayraklar-116",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%7)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Gine"
+  },
+  {
+    "id": "bayraklar-117",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%7)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Nikaragua"
+  },
+  {
+    "id": "bayraklar-126",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Solomon Adaları"
+  },
+  {
+    "id": "bayraklar-127",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%7)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Kiribati"
+  },
+  {
+    "id": "bayraklar-128",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%6)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Saint Lucia"
+  },
+  {
+    "id": "turkiye-104",
+    "subcategory": "turkiye",
+    "stage": "web teyidi",
+    "reasons": [
+      "web teyidi yapılmadı"
+    ],
+    "question": "Tuz Gölü hangi üç ilin sınırları içinde yer alır?",
+    "answer": "Konya, Aksaray, Ankara"
+  },
+  {
+    "id": "turkiye-108",
+    "subcategory": "turkiye",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Türkiye'de çay tarımı en çok hangi ilimizle özdeşleşmiştir?",
+    "answer": "Rize"
+  },
+  {
+    "id": "dunya-tarihi-117",
+    "subcategory": "dunya-tarihi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "1689 Nerçinsk Antlaşması Rusya ile hangi Çin hanedanı arasında imzalanmıştır?",
+    "answer": "Çing Hanedanı"
+  },
+  {
+    "id": "uzay-105",
+    "subcategory": "uzay",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Voyager 1'in Jüpiter'in yanından geçiş yılı hangisidir?",
+    "answer": "1979"
+  },
+  {
+    "id": "uzay-123",
+    "subcategory": "uzay",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: İlk ötegezegenler 1992'de pulsar çevresinde bulundu; netleştirildi.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Güneş Sistemi'nin dışındaki ilk gezegen hangi yıldızın çevresinde bulundu?",
+    "answer": "51 Pegasi"
+  },
+  {
+    "id": "insan-vucudu-103",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Tıp tarihi sorusu; insan vücudu kategorisine uymuyor."
+    ],
+    "question": "Penisilini 1928'de keşfeden bilim insanı kimdir?",
+    "answer": "Fleming"
+  },
+  {
+    "id": "insan-vucudu-125",
+    "subcategory": "insan-vucudu",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "K vitaminini keşfeden Danimarkalı biyokimyacı kimdir?",
+    "answer": "Henrik Dam"
+  },
+  {
+    "id": "insan-vucudu-126",
+    "subcategory": "insan-vucudu",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "1906 Nobel Tıp Ödülü'nü Camillo Golgi ile paylaşan İspanyol bilim insanı kimdir?",
+    "answer": "Ramón y Cajal"
+  },
+  {
+    "id": "insan-vucudu-127",
+    "subcategory": "insan-vucudu",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "1924 Nobel Tıp Ödülü'nü elektrokardiyogram çalışmalarıyla alan hekim kimdir?",
+    "answer": "Willem Einthoven"
+  },
+  {
+    "id": "hayvanlar-114",
+    "subcategory": "hayvanlar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Tardigradların kuruma koşullarında girdiği dayanıklı hâlin adı nedir?",
+    "answer": "Tün"
+  },
+  {
+    "id": "hayvanlar-119",
+    "subcategory": "hayvanlar",
+    "stage": "elle inceleme",
+    "reasons": [
+      "savunulabilir ikinci şık (Deniz memelileri), taksonomi tartışmalı (Cetacea artık Artiodactyla içinde)"
+    ],
+    "question": "Balinalar hangi memeli takımında sınıflandırılır?",
+    "answer": "Cetacea"
+  },
+  {
+    "id": "teknoloji-131",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Ethernet ağ teknolojisi ilk olarak hangi araştırma merkezinde geliştirildi?",
+    "answer": "Xerox PARC"
+  },
+  {
+    "id": "teknoloji-132",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "İlk web tarayıcısı WorldWideWeb, daha sonra hangi adla yeniden adlandırıldı?",
+    "answer": "Nexus"
+  },
+  {
+    "id": "teknoloji-133",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Fortran programlama dilini geliştiren IBM ekibinin lideri kimdir?",
+    "answer": "John Backus"
+  },
+  {
+    "id": "genel-bilim-111",
+    "subcategory": "genel-bilim",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Hangi elementin Curie sıcaklığı oda sıcaklığına en yakındır?",
+    "answer": "Gadolinyum"
+  },
+  {
+    "id": "edebiyat-106",
+    "subcategory": "edebiyat",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "William Faulkner'ın pek çok eserinin geçtiği kurgusal ilçenin adı nedir?",
+    "answer": "Yoknapatawpha"
+  },
+  {
+    "id": "sanat-111",
+    "subcategory": "sanat",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "“Mavi Süvari” sanatçı grubunu kuran ressamlardan biri kimdir?",
+    "answer": "Franz Marc"
+  },
+  {
+    "id": "sanat-115",
+    "subcategory": "sanat",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "3. soruyla birebir aynı soru, tekrar."
+    ],
+    "question": "“Çığlık” tablosunun ressamı kimdir?",
+    "answer": "Edvard Munch"
+  },
+  {
+    "id": "mitoloji-131",
+    "subcategory": "mitoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Kalydon domuzunu ilk yaralayan avcı kadın kahraman kimdir?",
+    "answer": "Atalante"
+  },
+  {
+    "id": "yemek-108",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Japon mutfağında “dashi” çoğunlukla hangi deniz yosunuyla hazırlanır?",
+    "answer": "Kombu"
+  },
+  {
+    "id": "yemek-110",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Mole sosunun koyu renginde kullanılan Meksika biberlerinden biri hangisidir?",
+    "answer": "Ancho"
+  },
+  {
+    "id": "yemek-127",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Hırvatistan'ın ünlü sert koyun peyniri Paški sir hangi adayla özdeşleşmiştir?",
+    "answer": "Pag"
+  },
+  {
+    "id": "yemek-128",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%2)"
+    ],
+    "question": "Endonezya mutfağındaki kluwek hangi yemeğe koyu rengini verir?",
+    "answer": "Rawon"
+  },
+  {
+    "id": "emoji-tahmin-125",
+    "subcategory": "emoji-tahmin",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "answer": "The Prisoner"
+  },
+  {
+    "id": "nostalji-2000-108",
+    "subcategory": "nostalji-2000",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: teyit edilmedi (kaynağa göre: başka cevap)"
+    ],
+    "question": "Türkiye'de yayımlanan ilk Big Brother yarışmasının adı neydi?",
+    "answer": "Biri Bizi Gözetliyor"
+  },
+  {
+    "id": "nostalji-2000-116",
+    "subcategory": "nostalji-2000",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "2000'lerdeki Lost dizisinde Oceanic 815 hangi şehirden havalandı?",
+    "answer": "Sydney"
+  },
+  {
+    "id": "nostalji-2000-117",
+    "subcategory": "nostalji-2000",
+    "stage": "elle inceleme",
+    "reasons": [
+      "dizi 2000'lerde değil (2012–2015) ve cevap soru metninde geçiyor"
+    ],
+    "question": "2000'lerdeki İşler Güçler dizisinde Ahmet Kural hangi karakteri oynadı?",
+    "answer": "Ahmet Kural"
+  },
+  {
+    "id": "nostalji-2000-127",
+    "subcategory": "nostalji-2000",
+    "stage": "otomatik kontrol",
+    "reasons": [
+      "doğru cevap soru metninde geçiyor"
+    ],
+    "question": "2000'lerdeki Türkçe rock grubu maNga'nın ilk albümünün adı neydi?",
+    "answer": "maNga"
+  },
+  {
+    "id": "nostalji-2000-132",
+    "subcategory": "nostalji-2000",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "2000'lerde yayımlanan Mor ve Ötesi albümü Büyük Düşler'in yapımcısı kimdi?",
+    "answer": "Tarkan Gözübüyük"
+  },
+  {
+    "id": "yilbasi-105",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "\"Sessiz Gece\" (Stille Nacht) ilahisinin bestecisi kimdir?",
+    "answer": "Franz Xaver Gruber"
+  },
+  {
+    "id": "yilbasi-113",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Takvim adı papanın adını ele veriyor, soru yeniden yazıldı.",
+      "düzeltme ön denetimi: yasak ifade \\bbugün\\b"
+    ],
+    "question": "Gregoryen takvimi 1582'de hangi papa tarafından ilan edilmiştir?",
+    "answer": "XIII. Gregorius"
+  },
+  {
+    "id": "yilbasi-115",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "Kırmızı burunlu ren geyiği Rudolph 1939'da hangi mağaza zinciri için yaratıldı?",
+    "answer": "Montgomery Ward"
+  },
+  {
+    "id": "yilbasi-117",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "\"Jingle Bells\" şarkısını kim yazmıştır?",
+    "answer": "James Lord Pierpont"
+  },
+  {
+    "id": "yilbasi-122",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "1931'den itibaren Coca-Cola reklamlarında Noel Baba'yı kim resmetti?",
+    "answer": "Haddon Sundblom"
+  },
+  {
+    "id": "yilbasi-124",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "\"White Christmas\" şarkısının söz ve müziği kime aittir?",
+    "answer": "Irving Berlin"
+  },
+  {
+    "id": "yilbasi-126",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "\"A Visit from St. Nicholas\" şiiri 1823'te ilk kez hangi gazetede yayımlandı?",
+    "answer": "Troy Sentinel"
+  },
+  {
+    "id": "diziler-129",
+    "subcategory": "diziler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%6)"
+    ],
+    "question": "\"The Sopranos\"ta Tony'nin ekibinin buluştuğu striptiz kulübünün adı nedir?",
+    "answer": "Bada Bing"
+  },
+  {
+    "id": "diziler-128",
+    "subcategory": "diziler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "\"Simpsonlar\"da Mr. Burns'ün sadık yardımcısı Smithers'ın ilk adı nedir?",
+    "answer": "Waylon"
+  },
+  {
+    "id": "diziler-126",
+    "subcategory": "diziler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "\"Frasier\" dizisinde Frasier Crane'in programını sunduğu radyonun adı nedir?",
+    "answer": "KACL"
+  },
+  {
+    "id": "turk-muzigi-125",
+    "subcategory": "turk-muzigi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Altıncı soruyla aynı içerik, tekrar soru."
+    ],
+    "question": "“Sultan-ı Yegâh” şarkısıyla tanınan sanatçı kimdir?",
+    "answer": "Nükhet Duru"
+  },
+  {
+    "id": "dunya-cografyasi-116",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Butan'ın para birimi hangisidir?",
+    "answer": "Ngultrum"
+  },
+  {
+    "id": "insan-vucudu-120",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Cevap doğru ama aşı tarihi insan vücudu kategorisine uymuyor."
+    ],
+    "question": "1796'da çiçek hastalığına karşı ilk aşıyı geliştiren hekim kimdir?",
+    "answer": "Edward Jenner"
+  },
+  {
+    "id": "teknoloji-130",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Ağ üzerinden gönderilen e-postada @ işaretini ilk kullanan kişi kimdir?",
+    "answer": "Ray Tomlinson"
+  },
+  {
+    "id": "teknoloji-129",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "JavaScript programlama dilini yaratan kişi kimdir?",
+    "answer": "Brendan Eich"
+  },
+  {
+    "id": "yilbasi-128",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "\"34. Cadde'de Mucize\" (1947) filminde Noel Baba rolüyle Oscar kazanan kimdir?",
+    "answer": "Edmund Gwenn"
+  },
+  {
+    "id": "yilbasi-127",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%4)"
+    ],
+    "question": "İlk ticari Noel kartını 1843'te Londra'da kim yaptırmıştır?",
+    "answer": "Henry Cole"
+  },
+  {
+    "id": "yilbasi-125",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Çaykovski'nin \"Fındıkkıran\" balesi ilk kez hangi yıl sahnelendi?",
+    "answer": "1892"
+  },
+  {
+    "id": "bayraklar-130",
+    "subcategory": "bayraklar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Monako bayrağı Endonezya'nınkiyle neredeyse aynı, şıktan çıkarıldı.",
+      "düzeltme doğrulanmadı (cevap farklı, conf 2, savunulabilir)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Endonezya"
+  },
+  {
+    "id": "bayraklar-137",
+    "subcategory": "bayraklar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: 'Hollanda Krallığı' diğer şıklardan farklı biçimde; ipucu veriyor.",
+      "düzeltme doğrulanmadı (cevap aynı, conf 2, savunulabilir)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Hollanda Krallığı"
+  },
+  {
+    "id": "bayraklar-143",
+    "subcategory": "bayraklar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Çad bayrağı Romanya'yla neredeyse aynı; çeldirici değiştirildi.",
+      "düzeltme doğrulanmadı (cevap aynı, conf 2, savunulabilir)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Romanya"
+  },
+  {
+    "id": "bayraklar-146",
+    "subcategory": "bayraklar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Endonezya bayrağı yalnızca oranla farklı; çeldirici değiştirildi.",
+      "düzeltme doğrulanmadı (cevap aynı, conf 2, savunulabilir)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Monako"
+  },
+  {
+    "id": "bayraklar-157",
+    "subcategory": "bayraklar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Şık adı sadeleştirildi; açık mavi ton ayırt edici.",
+      "düzeltme doğrulanmadı (cevap farklı, conf 2, savunulabilir)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Lüksemburg"
+  },
+  {
+    "id": "bayraklar-168",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Doğu Timor"
+  },
+  {
+    "id": "bayraklar-173",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Cabo Verde"
+  },
+  {
+    "id": "bayraklar-174",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Lesotho"
+  },
+  {
+    "id": "bayraklar-175",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Belize"
+  },
+  {
+    "id": "bayraklar-177",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Gabon"
+  },
+  {
+    "id": "bayraklar-180",
+    "subcategory": "bayraklar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Bu bayrak hangi ülkenin?",
+    "answer": "Barbados"
+  },
+  {
+    "id": "turk-muzigi-127",
+    "subcategory": "turk-muzigi",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "“Kızılcıklar Oldu Mu” türküsü hangi yöreyle ilişkilendirilir?",
+    "answer": "Trakya"
+  },
+  {
+    "id": "video-oyunlari-135",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "Üçüncü sorunun tekrarı; cevap soru metninde geçiyor."
+    ],
+    "question": "Kirby oyunlarının pembe kahramanının adı nedir?",
+    "answer": "Kirby"
+  },
+  {
+    "id": "yabanci-muzik-141",
+    "subcategory": "yabanci-muzik",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "7. soruyla birebir aynı, tekrar."
+    ],
+    "question": "1983 çıkışlı elektronik dans parçası \"Blue Monday\" hangi grubundur?",
+    "answer": "New Order"
+  },
+  {
+    "id": "yabanci-muzik-142",
+    "subcategory": "yabanci-muzik",
+    "stage": "denetim",
+    "reasons": [
+      "cevap sorudan çıkıyor",
+      "1968'de Folsom Hapishanesi'nde canlı kaydedildi; başlık ipucu veriyor."
+    ],
+    "question": "Johnny Cash'in \"At Folsom Prison\" albümü bir hapishanede canlı kaydedilmiştir.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "diziler-147",
+    "subcategory": "diziler",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: teyit edilmedi (kaynağa göre: başka cevap)"
+    ],
+    "question": "TRT dizisi \"Küçük Ağa\"nın başrolünde hangi oyuncu yer almıştır?",
+    "answer": "Cüneyt Arkın"
+  },
+  {
+    "id": "diziler-149",
+    "subcategory": "diziler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Dördüncü sorunun tekrarıdır."
+    ],
+    "question": "Bir barda geçen \"Cheers\" dizisi ABD'nin hangi şehrinde geçer?",
+    "answer": "Boston"
+  },
+  {
+    "id": "basketbol-125",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "EuroLeague'in 2001-02 sezonu şampiyonu hangi kulüptü?",
+    "answer": "Panathinaikos"
+  },
+  {
+    "id": "diziler-154",
+    "subcategory": "diziler",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "\"Dallas\" dizisinde Ewing ailesinin çiftliğinin adı nedir?",
+    "answer": "Southfork"
+  },
+  {
+    "id": "basketbol-126",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Yedinci sorunun neredeyse birebir tekrarı."
+    ],
+    "question": "Bir NBA takımında sahada aynı anda kaç oyuncu bulunur?",
+    "answer": "Beş"
+  },
+  {
+    "id": "video-oyunlari-142",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Soru 3'ün tekrarı."
+    ],
+    "question": "Tetris oyununun yaratıcısı kimdir?",
+    "answer": "Alexey Pajitnov"
+  },
+  {
+    "id": "basketbol-133",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "NBA'de her takım sahada aynı anda kaç oyuncuyla yer alır?",
+    "answer": "Beş"
+  },
+  {
+    "id": "basketbol-134",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "NBA'de Kareem Abdul-Jabbar'ın üniversite takımı hangisiydi?",
+    "answer": "UCLA"
+  },
+  {
+    "id": "video-oyunlari-145",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Soru 3 ile neredeyse birebir aynı."
+    ],
+    "question": "Tetris oyununu tasarlayan Sovyet yazılımcı kimdir?",
+    "answer": "Alexey Pajitnov"
+  },
+  {
+    "id": "video-oyunlari-146",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Soru 4'ün tekrarı."
+    ],
+    "question": "Korku oyunu Resident Evil'in Japonya'daki adı nedir?",
+    "answer": "Biohazard"
+  },
+  {
+    "id": "futbol-124",
+    "subcategory": "futbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "9. soruyla aynı bilgi; setin içinde cevabı sızdırıyor."
+    ],
+    "question": "1954 Dünya Kupası finalinde Macaristan'ı yenerek şampiyon olan takım hangisidir?",
+    "answer": "Batı Almanya"
+  },
+  {
+    "id": "basketbol-135",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "Bir basketbol takımından sahada aynı anda kaç oyuncu bulunur?",
+    "answer": "Beş"
+  },
+  {
+    "id": "diziler-162",
+    "subcategory": "diziler",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "3. sorunun birebir tekrarı."
+    ],
+    "question": "\"Cheers\" dizisine adını veren bar hangi ABD şehrinde bulunur?",
+    "answer": "Boston"
+  },
+  {
+    "id": "basketbol-138",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "Basketbolda bir takım sahada aynı anda kaç oyuncuyla oynar?",
+    "answer": "5 oyuncu"
+  },
+  {
+    "id": "basketbol-139",
+    "subcategory": "basketbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "NBA'in kurulduğu 1946 yılında lig hangi adla biliniyordu?",
+    "answer": "BAA"
+  },
+  {
+    "id": "basketbol-141",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "Basketbol maçında sahada bir takımın kaç oyuncusu bulunur?",
+    "answer": "Beş"
+  },
+  {
+    "id": "futbol-127",
+    "subcategory": "futbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "1950 Dünya Kupası'nda \"Maracanazo\" ile Brezilya'yı yenen takım hangisidir?",
+    "answer": "Uruguay"
+  },
+  {
+    "id": "basketbol-146",
+    "subcategory": "basketbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "2. sorunun neredeyse birebir tekrarı."
+    ],
+    "question": "NBA maçında sahada bir takımda kaç oyuncu bulunur?",
+    "answer": "Beş"
+  },
+  {
+    "id": "diger-sporlar-110",
+    "subcategory": "diger-sporlar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "William G. Morgan'ın 1895'te icat ettiği voleybolun ilk adı neydi?",
+    "answer": "Mintonette"
+  },
+  {
+    "id": "diger-sporlar-111",
+    "subcategory": "diger-sporlar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "1882'de Japonya'da judoyu kuran kişi kimdir?",
+    "answer": "Jigoro Kano"
+  },
+  {
+    "id": "futbol-131",
+    "subcategory": "futbol",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "1950 Dünya Kupası'ndaki \"Maracanazo\" maçını hangi takım kazandı?",
+    "answer": "Uruguay"
+  },
+  {
+    "id": "diger-sporlar-112",
+    "subcategory": "diger-sporlar",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "10. sorunun tekrarı."
+    ],
+    "question": "Judo sporunu 19. yüzyılın sonlarında kim kurmuştur?",
+    "answer": "Jigoro Kano"
+  },
+  {
+    "id": "diger-sporlar-113",
+    "subcategory": "diger-sporlar",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "10. sorunun tekrarı."
+    ],
+    "question": "Japon dövüş sanatı judonun kurucusu kimdir?",
+    "answer": "Kanō Jigorō"
+  },
+  {
+    "id": "dunya-tarihi-119",
+    "subcategory": "dunya-tarihi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Sekizinci sorunun birebir tekrarı."
+    ],
+    "question": "ABD Bağımsızlık Bildirgesi hangi yıl ilan edilmiştir?",
+    "answer": "1776"
+  },
+  {
+    "id": "turkiye-125",
+    "subcategory": "turkiye",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "9. soruyla aynı içerik; mükerrer soru."
+    ],
+    "question": "İshak Paşa Sarayı hangi ilçemizde yer alır?",
+    "answer": "Doğubayazıt"
+  },
+  {
+    "id": "turkiye-126",
+    "subcategory": "turkiye",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Türkiye'nin en büyük delta ovası hangisidir?",
+    "answer": "Çukurova"
+  },
+  {
+    "id": "uzay-133",
+    "subcategory": "uzay",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: 'Tam gölge' umbrayı ele veriyor; 'Yarı gölge' ile 'Penumbra' aynı şey.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Güneş tutulmasında Ay'ın Dünya'ya düşen tam gölge bölgesine ne denir?",
+    "answer": "Umbra"
+  },
+  {
+    "id": "dunya-cografyasi-134",
+    "subcategory": "dunya-cografyasi",
+    "stage": "denetim",
+    "reasons": [
+      "cevap sorudan çıkıyor",
+      "Ülke adı dil adını ipucu olarak veriyor, kabul edilebilir."
+    ],
+    "question": "Malta'da İngilizcenin yanında resmî dil olan dil hangisidir?",
+    "answer": "Maltaca"
+  },
+  {
+    "id": "hayvanlar-126",
+    "subcategory": "hayvanlar",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "2. soruyla aynı içerik; tekrar."
+    ],
+    "question": "Deniz yıldızlarının hareket etmesini sağlayan küçük yapılar hangisidir?",
+    "answer": "Ambulakral ayaklar"
+  },
+  {
+    "id": "dunya-tarihi-132",
+    "subcategory": "dunya-tarihi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "8. sorunun neredeyse birebir tekrarı."
+    ],
+    "question": "Aztek İmparatorluğu'nu yıkan İspanyol konkistador kimdir?",
+    "answer": "Hernán Cortés"
+  },
+  {
+    "id": "insan-vucudu-137",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "5. soruyla neredeyse birebir aynı, mükerrer."
+    ],
+    "question": "Retinada renkli görmeyi sağlayan fotoreseptör hücreler hangileridir?",
+    "answer": "Koni hücreleri"
+  },
+  {
+    "id": "hayvanlar-131",
+    "subcategory": "hayvanlar",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Sekizinci soruyla aynı konu; sekizinci soru bunu kapsıyor."
+    ],
+    "question": "Narvalın uzun, spiral biçimli dişi çoğunlukla hangi çeneden çıkar?",
+    "answer": "Üst çeneden"
+  },
+  {
+    "id": "uzay-141",
+    "subcategory": "uzay",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Kozmik mikrodalga arka plan ışımasını tesadüfen keşfeden gökbilimciler kimlerdir?",
+    "answer": "Penzias ve Wilson"
+  },
+  {
+    "id": "insan-vucudu-140",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Tıp tarihi sorusu, insan vücudu kategorisine uymuyor."
+    ],
+    "question": "Stetoskobu 1816'da icat eden Fransız hekim kimdir?",
+    "answer": "René Laennec"
+  },
+  {
+    "id": "hayvanlar-134",
+    "subcategory": "hayvanlar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Çember dansı da yakındaki besini bildirir; yön vurgusu gerekli.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Arıların çiçeklerin yerini birbirlerine bildirmek için yaptığı dansın adı nedir?",
+    "answer": "Sallanma dansı"
+  },
+  {
+    "id": "hayvanlar-148",
+    "subcategory": "hayvanlar",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: İç kulak da titreşim algılar; ifade netleştirildi.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Balıkların çoğunda sudaki titreşimleri algılayan duyu sistemi hangisidir?",
+    "answer": "Yan çizgi sistemi"
+  },
+  {
+    "id": "insan-vucudu-144",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Tıp tarihi sorusu, insan vücudu kategorisine uymuyor."
+    ],
+    "question": "El-Kanun fi't-Tıb adlı ünlü tıp eserinin yazarı kimdir?",
+    "answer": "İbn-i Sina"
+  },
+  {
+    "id": "insan-vucudu-146",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Doğru ama tıp tarihi; insan vücudu kategorisine uymuyor."
+    ],
+    "question": "1796'da ilk çiçek aşısını geliştiren İngiliz hekim kimdir?",
+    "answer": "Edward Jenner"
+  },
+  {
+    "id": "hayvanlar-151",
+    "subcategory": "hayvanlar",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "Birinci soruyla neredeyse aynı; tekrar."
+    ],
+    "question": "Flamingoların pembe renginin başlıca kaynağı nedir?",
+    "answer": "Karotenoid pigmentler"
+  },
+  {
+    "id": "hayvanlar-152",
+    "subcategory": "hayvanlar",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Narvalın uzun, spiral dişi hangi dişinden gelişir?",
+    "answer": "Sol üst köpek dişi"
+  },
+  {
+    "id": "teknoloji-141",
+    "subcategory": "teknoloji",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. soruyla aynı içerik, tekrar soru."
+    ],
+    "question": "E-postada kullanıcı ve sunucu adını ayırmak için @ işaretini ilk kullanan kimdir?",
+    "answer": "Ray Tomlinson"
+  },
+  {
+    "id": "teknoloji-144",
+    "subcategory": "teknoloji",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "2. soruyla aynı içerik, tekrar soru."
+    ],
+    "question": "JavaScript programlama dilini geliştiren kişi kimdir?",
+    "answer": "Brendan Eich"
+  },
+  {
+    "id": "teknoloji-147",
+    "subcategory": "teknoloji",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "7. soruyla aynı içerik, tekrar soru."
+    ],
+    "question": "C programlama dilini 1970'lerde geliştiren kişi kimdir?",
+    "answer": "Dennis Ritchie"
+  },
+  {
+    "id": "edebiyat-114",
+    "subcategory": "edebiyat",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "2. sorunun tekrarı."
+    ],
+    "question": "Albert Camus'nün \"Yabancı\" romanının baş karakteri kimdir?",
+    "answer": "Meursault"
+  },
+  {
+    "id": "sanat-117",
+    "subcategory": "sanat",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Botticelli adı 12. sorunun cevabını sızdırıyor; kaldırıldı.",
+      "düzeltme ön denetimi: yasak ifade \\bbugün\\b"
+    ],
+    "question": "Botticelli'nin Venüs'ün Doğuşu tablosu hangi müzededir?",
+    "answer": "Uffizi Galerisi"
+  },
+  {
+    "id": "sanat-118",
+    "subcategory": "sanat",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Frida Kahlo nerede doğmuştur?",
+    "answer": "Coyoacán"
+  },
+  {
+    "id": "sanat-119",
+    "subcategory": "sanat",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Şapel adı cevabı veriyordu; soru yeniden yazıldı.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Rothko Şapeli'nin içindeki resimler hangi sanatçıya aittir?",
+    "answer": "Mark Rothko"
+  },
+  {
+    "id": "yemek-145",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Sichuan mutfağında kullanılan doubanjiang ezmesinin temel baklagili hangisidir?",
+    "answer": "Bakla"
+  },
+  {
+    "id": "yemek-146",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "7. soruyla birebir aynı içerik, tekrar."
+    ],
+    "question": "Fransız mutfağında “julienne” kesim hangi biçimi ifade eder?",
+    "answer": "İnce şeritler"
+  },
+  {
+    "id": "edebiyat-122",
+    "subcategory": "edebiyat",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "\"Godot'yu Beklerken\" oyununun yazarı kimdir?",
+    "answer": "Samuel Beckett"
+  },
+  {
+    "id": "yemek-150",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "7. soruyla aynı bilgiyi soruyor, safranı da açık ediyor."
+    ],
+    "question": "İspanyol paellasında safran en çok hangi özelliği sağlar?",
+    "answer": "Renk"
+  },
+  {
+    "id": "yemek-157",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "6. sorunun birebir tekrarı."
+    ],
+    "question": "Kars gravyerinin yapımında kullanılan temel süt hangisidir?",
+    "answer": "İnek sütü"
+  },
+  {
+    "id": "mitoloji-141",
+    "subcategory": "mitoloji",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "3. sorunun birebir tekrarı."
+    ],
+    "question": "Roma mitolojisinde kapıların ve başlangıçların iki yüzlü tanrısı kimdir?",
+    "answer": "Janus"
+  },
+  {
+    "id": "nostalji-2000-134",
+    "subcategory": "nostalji-2000",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "2004 Atina Olimpiyatları'nın maskotlarının adları neydi?",
+    "answer": "Athena ve Phevos"
+  },
+  {
+    "id": "yilbasi-130",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Kategoriye bağlamak için Noel ilişkisi eklendi; isim benzerliği ipucu veriyor.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Jülyen takvimi adını Julius Caesar'dan almıştır.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "yilbasi-131",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "5. soruyla mükerrer."
+    ],
+    "question": "Geleneğe göre Noel Baba'nın kızağını hangi hayvanlar çeker?",
+    "answer": "Ren geyikleri"
+  },
+  {
+    "id": "yilbasi-133",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Bing Crosby'nin seslendirdiği \"White Christmas\" şarkısının bestecisi kimdir?",
+    "answer": "Irving Berlin"
+  },
+  {
+    "id": "yilbasi-134",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "8. soruyla mükerrer."
+    ],
+    "question": "Dickens'ın \"Bir Noel Şarkısı\" adlı eseri ilk kez hangi yıl yayımlanmıştır?",
+    "answer": "1843"
+  },
+  {
+    "id": "nostalji-2000-137",
+    "subcategory": "nostalji-2000",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "dönem yanlış",
+      "kategori uygun değil",
+      "Dizi 1996-2001 arası yayınlandı; ağırlıkla 90'lar yapımı."
+    ],
+    "question": "2000'lerdeki Çılgın Bediş dizisinin başrol oyuncusu kimdi?",
+    "answer": "Yonca Evcimik"
+  },
+  {
+    "id": "yilbasi-136",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "9. soruyla mükerrer."
+    ],
+    "question": "\"White Christmas\" şarkısının söz ve müziğini kim yazmıştır?",
+    "answer": "Irving Berlin"
+  },
+  {
+    "id": "yilbasi-142",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Clement Clarke Moore'a atfedilen \"A Visit from St. Nicholas\" 1823'te yayımlandı.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "futbol-134",
+    "subcategory": "futbol",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "1966'da Londra'da çalınan Jules Rimet Kupası'nı bulan köpeğin adı nedir?",
+    "answer": "Pickles"
+  },
+  {
+    "id": "turk-muzigi-137",
+    "subcategory": "turk-muzigi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "6. soruyla birebir aynı soru."
+    ],
+    "question": "“Benimle Oynar mısın?” albümünü hangi sanatçı çıkardı?",
+    "answer": "Bülent Ortaçgil"
+  },
+  {
+    "id": "video-oyunlari-150",
+    "subcategory": "video-oyunlari",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. soruyla aynı içerik, tekrar soru."
+    ],
+    "question": "Atari 2600 ilk piyasaya hangi adla çıktı?",
+    "answer": "Atari VCS"
+  },
+  {
+    "id": "video-oyunlari-151",
+    "subcategory": "video-oyunlari",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Shadow of the Colossus'ta oyuncunun yönettiği karakter kimdir?",
+    "answer": "Wander"
+  },
+  {
+    "id": "yabanci-muzik-144",
+    "subcategory": "yabanci-muzik",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Punk grubu Sex Pistols'ın menajerliğini kim yapmıştır?",
+    "answer": "Malcolm McLaren"
+  },
+  {
+    "id": "dunya-tarihi-134",
+    "subcategory": "dunya-tarihi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. sorunun tekrarı."
+    ],
+    "question": "1066 Hastings Muharebesi'nde Normanlara yenilip ölen İngiliz kralı kimdir?",
+    "answer": "II. Harold"
+  },
+  {
+    "id": "dunya-cografyasi-137",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Sahra'daki Tibesti Dağları büyük ölçüde hangi ülkededir?",
+    "answer": "Çad"
+  },
+  {
+    "id": "insan-vucudu-148",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Tıp tarihi sorusu, kategori dışı."
+    ],
+    "question": "Stetoskopu 1816'da icat eden Fransız hekim kimdir?",
+    "answer": "René Laennec"
+  },
+  {
+    "id": "insan-vucudu-151",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Doğru ama tıp tarihi, kategoriye uygun değil."
+    ],
+    "question": "Lohusa hummasını önlemek için hekimlere el yıkatan Macar hekim kimdir?",
+    "answer": "Ignaz Semmelweis"
+  },
+  {
+    "id": "turkiye-128",
+    "subcategory": "turkiye",
+    "stage": "web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Yedigöller'deki göller hangi jeolojik olayla oluşmuştur?",
+    "answer": "Heyelan seti"
+  },
+  {
+    "id": "insan-vucudu-153",
+    "subcategory": "insan-vucudu",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Doğru ama tıp tarihi sorusu, kategori dışı."
+    ],
+    "question": "Küçük kan dolaşımını ilk kez doğru biçimde tanımlayan 13. yüzyıl hekimi kimdir?",
+    "answer": "İbnü'n-Nefis"
+  },
+  {
+    "id": "genel-bilim-123",
+    "subcategory": "genel-bilim",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Soruda Weierstrass adı geçince cevap açıkça ortaya çıkıyor.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Matematikte süreklilik üzerine çalışmalarıyla anılan Weierstrass hangi örneği verdi?",
+    "answer": "Weierstrass fonksiyonu"
+  },
+  {
+    "id": "dunya-cografyasi-142",
+    "subcategory": "dunya-cografyasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Moldova'nın para birimi hangisidir?",
+    "answer": "Ley"
+  },
+  {
+    "id": "teknoloji-157",
+    "subcategory": "teknoloji",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Perl programlama dilini Larry Wall geliştirmiştir.",
+    "answer": "Doğru"
+  },
+  {
+    "id": "genel-bilim-126",
+    "subcategory": "genel-bilim",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap sorudan çıkıyor",
+      "'Katal' ile 'katalitik' benzerliği cevabı veriyor; kolayca düzeltilemez."
+    ],
+    "question": "SI birim sisteminde katal hangi büyüklüğün birimidir?",
+    "answer": "Katalitik aktivite"
+  },
+  {
+    "id": "genel-bilim-127",
+    "subcategory": "genel-bilim",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Dünya'nın en eski kayaçlarından Acasta gnaysı hangi ülkededir?",
+    "answer": "Kanada"
+  },
+  {
+    "id": "yemek-182",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Doğru ifade, tereyağının kahverengileşene kadar ısıtılmasıdır",
+      "düzeltme ön denetimi: şık uzun"
+    ],
+    "question": "Fransız mutfağında “beurre noisette” hangi işlemle elde edilir?",
+    "answer": "Tereyağını kızartarak"
+  },
+  {
+    "id": "yemek-183",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "Sardinya mutfağındaki bottarga çoğunlukla hangi balığın yumurtasından yapılır?",
+    "answer": "Kefal"
+  },
+  {
+    "id": "yemek-184",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "cevap anahtarı şüpheli",
+      "başka şık savunulabilir",
+      "Hoja santa mole poblanoda değil, Oaxaca molelerinde kullanılır"
+    ],
+    "question": "Mole poblano tariflerinde kullanılan “hoja santa” hangi bitkinin yaprağıdır?",
+    "answer": "Kutsal biber"
+  },
+  {
+    "id": "yemek-187",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "Orecchiette alle cime di rapa hangi sebzeyle hazırlanır?",
+    "answer": "Şalgam yaprağı"
+  },
+  {
+    "id": "yemek-188",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%7)"
+    ],
+    "question": "Eskalivada adı Katalancada hangi pişirme eyleminden türemiştir?",
+    "answer": "Közde pişirmek"
+  },
+  {
+    "id": "genel-bilim-131",
+    "subcategory": "genel-bilim",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "kategori uygun değil",
+      "Cevap doğru ama ileri matematik, genel bilime göre aşırı niş."
+    ],
+    "question": "Birinci türden Chebyshev polinomları hangi bağıntıyla tanımlanır?",
+    "answer": "Tₙ(cos x)=cos(nx)"
+  },
+  {
+    "id": "yemek-191",
+    "subcategory": "yemek",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "Laksa Johor türünde alışılmadık biçimde hangi makarna kullanılır?",
+    "answer": "Spagetti"
+  },
+  {
+    "id": "yemek-192",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "başka şık savunulabilir",
+      "cevap sorudan çıkıyor",
+      "Çeldiricilerin hepsi yabani ot; horta adı cevabı ele veriyor."
+    ],
+    "question": "Girit mutfağında hangi otla yapılan hortopita bir börek çeşididir?",
+    "answer": "Yabani otlar"
+  },
+  {
+    "id": "yemek-194",
+    "subcategory": "yemek",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: Balık ya da et katkı değil ana malzemedir, ifade düzeltildi.",
+      "düzeltme doğrulanmadı (cevap aynı, conf 4, savunulabilir)"
+    ],
+    "question": "Fransız mutfağında quenelle hamuruna geleneksel olarak ne katılır?",
+    "answer": "Balık veya et"
+  },
+  {
+    "id": "yilbasi-145",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "\"Sessiz Gece\" ilahisi ilk kez 1818'de hangi Avusturya kasabasında seslendirildi?",
+    "answer": "Oberndorf"
+  },
+  {
+    "id": "nostalji-2000-142",
+    "subcategory": "nostalji-2000",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: \"Parola\" yanlış ifade; sayılar periyodik girilen kod dizisiydi.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "2000'lerdeki Lost dizisinde Desmond'ın sık kullandığı parola neydi?",
+    "answer": "4 8 15 16 23 42"
+  },
+  {
+    "id": "yilbasi-149",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%5)"
+    ],
+    "question": "\"Sessiz Gece\" (Stille Nacht) ilahisinin sözlerini kim yazmıştır?",
+    "answer": "Joseph Mohr"
+  },
+  {
+    "id": "mitoloji-162",
+    "subcategory": "mitoloji",
+    "stage": "denetim",
+    "reasons": [
+      "düzeltme önerisi: \"Satürn onuruna\" ifadesi Saturnalia cevabını doğrudan ele veriyor.",
+      "düzeltme ön denetimi: soru uzun"
+    ],
+    "question": "Antik Roma'da aralık ayında Satürn onuruna kutlanan bayram hangisidir?",
+    "answer": "Saturnalia"
+  },
+  {
+    "id": "yilbasi-151",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "\"34. Cadde'de Mucize\" (1947) filminde Kris Kringle'ı oynayan oyuncu kimdir?",
+    "answer": "Edmund Gwenn"
+  },
+  {
+    "id": "yilbasi-152",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "kategori uygun değil",
+      "Doğru; ancak yılbaşı geleneğiyle bağı zayıf, takvim tarihi."
+    ],
+    "question": "Gregoryen takvime geçişte 4 Ekim 1582 Perşembe'yi hangi tarih izledi?",
+    "answer": "15 Ekim 1582"
+  },
+  {
+    "id": "yilbasi-154",
+    "subcategory": "yilbasi",
+    "stage": "denetim",
+    "reasons": [
+      "denetçi: at",
+      "1. soruyla aynı; tekrar olduğu için elenmeli."
+    ],
+    "question": "\"Sessiz Gece\" ilahisinin sözlerini yazan Avusturyalı papaz kimdir?",
+    "answer": "Joseph Mohr"
+  },
+  {
+    "id": "yilbasi-155",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%8)"
+    ],
+    "question": "\"The Nightmare Before Christmas\" (1993) filminin yönetmeni kimdir?",
+    "answer": "Henry Selick"
+  },
+  {
+    "id": "yilbasi-156",
+    "subcategory": "yilbasi",
+    "stage": "kitle zorluğu",
+    "reasons": [
+      "çok obskür (%3)"
+    ],
+    "question": "The Pogues'un \"Fairytale of New York\" şarkısında düet yapan kadın şarkıcı kimdir?",
+    "answer": "Kirsty MacColl"
+  }
+]

@@ -1,201 +1,5 @@
 [
   {
-    "id": "tarih-007",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Giza piramitlerini hangi uygarlık inşa etmiştir?",
-    "options": [
-      "Persler",
-      "Antik Mısır",
-      "Sümerler",
-      "Romalılar"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-009",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "1492'de Amerika kıtasına ulaşan denizci kimdir?",
-    "options": [
-      "Amerigo Vespucci",
-      "Vasco da Gama",
-      "Macellan",
-      "Kristof Kolomb"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-010",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "I. Dünya Savaşı hangi yıl başlamıştır?",
-    "options": [
-      "1914",
-      "1939",
-      "1912",
-      "1918"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-011",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "II. Dünya Savaşı hangi yıl sona ermiştir?",
-    "options": [
-      "1950",
-      "1945",
-      "1944",
-      "1939"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-014",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Ay'a ayak basan ilk insan kimdir?",
-    "options": [
-      "Yuri Gagarin",
-      "Neil Armstrong",
-      "Buzz Aldrin",
-      "Michael Collins"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-015",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Bizans İmparatorluğu'nun başkenti neresiydi?",
-    "options": [
-      "Roma",
-      "Atina",
-      "Konstantinopolis",
-      "İznik"
-    ],
-    "answerIndex": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-017",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Fransız İhtilali hangi yıl başlamıştır?",
-    "options": [
-      "1789",
-      "1848",
-      "1815",
-      "1776"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy"
-  },
-  {
-    "id": "tarih-018",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
-    "options": [
-      "1985",
-      "1991",
-      "1961",
-      "1989"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "tarih-022",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Magna Carta hangi ülkede imzalanmıştır?",
-    "options": [
-      "Portekiz",
-      "İspanya",
-      "İngiltere",
-      "Fransa"
-    ],
-    "answerIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "id": "tarih-026",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Roma İmparatorluğu'nun ilk imparatoru kimdir?",
-    "options": [
-      "Konstantin",
-      "Augustus",
-      "Neron",
-      "Jül Sezar"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium"
-  },
-  {
-    "id": "tarih-028",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Büyük İskender hangi krallığın hükümdarıydı?",
-    "options": [
-      "Pers",
-      "Sparta",
-      "Atina",
-      "Makedonya"
-    ],
-    "answerIndex": 3,
-    "difficulty": "medium"
-  },
-  {
-    "id": "tarih-032",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Sovyetler Birliği hangi yıl dağılmıştır?",
-    "options": [
-      "1991",
-      "1985",
-      "1989",
-      "1993"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium"
-  },
-  {
-    "id": "tarih-036",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
-    "options": [
-      "Hititler ve Mısır",
-      "Persler ve Mısır",
-      "Hititler ve Asurlar",
-      "Sümerler ve Mısır"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard"
-  },
-  {
-    "id": "tarih-041",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Lidya Krallığı'nın başkenti hangi kentti?",
-    "options": [
-      "Efes",
-      "Milet",
-      "Truva",
-      "Sardes"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard"
-  },
-  {
     "id": "dunya-tarihi-101",
     "category": "dunya-tarihi",
     "type": "mcq",
@@ -210,22 +14,6 @@
     "difficulty": "easy",
     "explanation": "Titanik, ilk seferinde bir buzdağına çarparak Kuzey Atlantik'te batmıştır.",
     "source": "https://tr.wikipedia.org/wiki/RMS_Titanic"
-  },
-  {
-    "id": "dunya-tarihi-102",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "1941'deki Pearl Harbor saldırısını hangi ülke düzenlemiştir?",
-    "options": [
-      "Almanya",
-      "İtalya",
-      "Çin",
-      "Japonya"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy",
-    "explanation": "Saldırı, ABD'nin II. Dünya Savaşı'na doğrudan girmesine yol açmıştır.",
-    "source": "https://tr.wikipedia.org/wiki/Pearl_Harbor_saldırısı"
   },
   {
     "id": "dunya-tarihi-103",
@@ -255,7 +43,7 @@
       "Hitit"
     ],
     "answerIndex": 1,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Kanunlar, bugün Louvre Müzesi'nde bulunan bir dikilitaşa kazınmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Hammurabi_Kanunları"
   },
@@ -271,7 +59,7 @@
       "Lenin"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "easy",
     "explanation": "Devrim, Petrograd'da Kışlık Saray'ın ele geçirilmesiyle sonuçlanmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Ekim_Devrimi"
   },
@@ -319,7 +107,7 @@
       "Claudius Marcellus"
     ],
     "answerIndex": 2,
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "MÖ 202'deki zafer, İkinci Pön Savaşı'nı Roma lehine bitirmiştir.",
     "source": "https://tr.wikipedia.org/wiki/Zama_Muharebesi"
   },
@@ -335,57 +123,9 @@
       "Flinders Petrie"
     ],
     "answerIndex": 0,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Taş, 1799'da Napolyon'un Mısır seferi sırasında bulunmuştur.",
     "source": "https://tr.wikipedia.org/wiki/Rosetta_Taşı"
-  },
-  {
-    "id": "dunya-tarihi-110",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Napolyon Bonapart son büyük yenilgisini hangi muharebede almıştır?",
-    "options": [
-      "Austerlitz",
-      "Waterloo",
-      "Leipzig",
-      "Borodino"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "1815'teki bu yenilginin ardından Napolyon Saint Helena Adası'na sürüldü.",
-    "source": "https://tr.wikipedia.org/wiki/Waterloo_Muharebesi"
-  },
-  {
-    "id": "dunya-tarihi-111",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Avrupa'da hareketli harfli matbaayı geliştiren kişi kimdir?",
-    "options": [
-      "Kopernik",
-      "Leonardo",
-      "Machiavelli",
-      "Gutenberg"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy",
-    "explanation": "Gutenberg'in bastığı İncil, Avrupa'daki ilk büyük matbu kitaplardandır.",
-    "source": "https://tr.wikipedia.org/wiki/Johannes_Gutenberg"
-  },
-  {
-    "id": "dunya-tarihi-112",
-    "category": "dunya-tarihi",
-    "type": "mcq",
-    "question": "Amerikan İç Savaşı sırasında ABD'nin başkanı kimdi?",
-    "options": [
-      "George Washington",
-      "Abraham Lincoln",
-      "Thomas Jefferson",
-      "Theodore Roosevelt"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Lincoln, savaşın bitiminden kısa süre sonra 1865'te suikastla öldürüldü.",
-    "source": "https://tr.wikipedia.org/wiki/Abraham_Lincoln"
   },
   {
     "id": "dunya-tarihi-113",
@@ -436,19 +176,353 @@
     "source": "https://tr.wikipedia.org/wiki/Maraton_Muharebesi"
   },
   {
-    "id": "dunya-tarihi-117",
+    "id": "dunya-tarihi-118",
     "category": "dunya-tarihi",
     "type": "mcq",
-    "question": "1689 Nerçinsk Antlaşması Rusya ile hangi Çin hanedanı arasında imzalanmıştır?",
+    "question": "Amerikan Bağımsızlık Bildirgesi hangi yıl ilan edilmiştir?",
     "options": [
-      "Çing Hanedanı",
-      "Ming Hanedanı",
-      "Yuan Hanedanı",
-      "Song Hanedanı"
+      "1776",
+      "1789",
+      "1812",
+      "1754"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bildirge büyük ölçüde Thomas Jefferson tarafından kaleme alınmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/1776"
+  },
+  {
+    "id": "dunya-tarihi-120",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Yüz Yıl Savaşları hangi iki ülke arasında yapılmıştır?",
+    "options": [
+      "Fransa ve İspanya",
+      "İngiltere ve İspanya",
+      "İngiltere ve Fransa",
+      "Fransa ve Avusturya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Savaş aslında 1337-1453 arasında aralıklarla 116 yıl sürmüştür.",
+    "source": "https://tr.wikipedia.org/wiki/Yüz_Yıl_Savaşları"
+  },
+  {
+    "id": "dunya-tarihi-121",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1494 Tordesillas Antlaşması hangi iki ülke arasında imzalanmıştır?",
+    "options": [
+      "İspanya ve Portekiz",
+      "Fransa ve İspanya",
+      "Portekiz ve Hollanda",
+      "İngiltere ve Portekiz"
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Rusya ile Çin arasında imzalanan ilk antlaşmadır ve Amur bölgesinde sınır çizdi.",
-    "source": "https://tr.wikipedia.org/wiki/Nerçinsk_Antlaşması"
+    "explanation": "Antlaşma, Avrupa dışında yeni keşfedilen toprakları iki taç arasında böldü.",
+    "source": "https://tr.wikipedia.org/wiki/Tordesillas_Antlaşması"
+  },
+  {
+    "id": "dunya-tarihi-122",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "İnka İmparatorluğu'nun başkenti hangi kentti?",
+    "options": [
+      "Quito",
+      "Tenochtitlan",
+      "Cusco",
+      "Machu Picchu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "And Dağları'ndaki bu kent, 1533'te İspanyol Pizarro'nun eline geçti.",
+    "source": "https://tr.wikipedia.org/wiki/İnka_İmparatorluğu"
+  },
+  {
+    "id": "dunya-tarihi-123",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1066 Hastings Muharebesi'nde öldürülen Anglosakson kral kimdir?",
+    "options": [
+      "II. Harold",
+      "Büyük Alfred",
+      "III. Harald",
+      "Büyük Knut"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Normandiyalı William'ın zaferi İngiltere'nin Norman fethini başlattı.",
+    "source": "https://tr.wikipedia.org/wiki/Hastings_Muharebesi"
+  },
+  {
+    "id": "dunya-tarihi-124",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "İnka İmparatorluğu'nu fetheden İspanyol konkistador kimdir?",
+    "options": [
+      "Hernán Cortés",
+      "Pedro de Alvarado",
+      "Francisco Pizarro",
+      "Francisco de Orellana"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Pizarro 1532'de Cajamarca'da İnka hükümdarı Atahualpa'yı esir aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Francisco_Pizarro"
+  },
+  {
+    "id": "dunya-tarihi-126",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1494 Tordesillas Antlaşması yeni toprakları hangi iki ülke arasında paylaştırdı?",
+    "options": [
+      "İngiltere ve Fransa",
+      "İspanya ve Portekiz",
+      "Portekiz ve Hollanda",
+      "İspanya ve Fransa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Antlaşma, Atlas Okyanusu'ndan geçen bir meridyeni sınır çizgisi olarak belirledi.",
+    "source": "https://tr.wikipedia.org/wiki/Tordesillas_Antlaşması"
+  },
+  {
+    "id": "dunya-tarihi-127",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Aztek İmparatorluğu'nun başkenti hangi kentti?",
+    "options": [
+      "Cuzco",
+      "Teotihuacan",
+      "Tenochtitlan",
+      "Chichén Itzá"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Texcoco Gölü'ndeki bir adada kurulan kentin yerinde bugün Mexico City var.",
+    "source": "https://tr.wikipedia.org/wiki/Tenochtitlan"
+  },
+  {
+    "id": "dunya-tarihi-128",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1905 Tsuşima Deniz Muharebesi'nde Japonya hangi ülkenin donanmasını yenmiştir?",
+    "options": [
+      "Rusya",
+      "Çin",
+      "Kore",
+      "İngiltere"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu zafer, Rus-Japon Savaşı'nın sonucunu büyük ölçüde belirledi.",
+    "source": "https://tr.wikipedia.org/wiki/Rusya"
+  },
+  {
+    "id": "dunya-tarihi-129",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Peloponez Savaşı'nda Atina'yı yenen şehir devleti hangisidir?",
+    "options": [
+      "Korint",
+      "Teb",
+      "Sparta",
+      "Argos"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Savaş, MÖ 404'te Atina'nın teslim olmasıyla sona erdi.",
+    "source": "https://tr.wikipedia.org/wiki/Peloponez_Savaşı"
+  },
+  {
+    "id": "dunya-tarihi-130",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Aztek İmparatorluğu'nu yıkan İspanyol fatih kimdir?",
+    "options": [
+      "Hernán Cortés",
+      "Francisco Pizarro",
+      "Diego de Almagro",
+      "Pedro de Alvarado"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Cortés, 1521'de Aztek başkenti Tenochtitlan'ı ele geçirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Hernán_Cortés"
+  },
+  {
+    "id": "dunya-tarihi-131",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "19. yüzyıldaki Taiping Ayaklanması hangi ülkede yaşanmıştır?",
+    "options": [
+      "Japonya",
+      "Kore",
+      "Çin",
+      "Vietnam"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Ayaklanma Qing Hanedanı'na karşı çıktı ve milyonlarca kişinin ölümüne yol açtı.",
+    "source": "https://tr.wikipedia.org/wiki/Taiping_Ayaklanması"
+  },
+  {
+    "id": "dunya-tarihi-133",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Kalinga Savaşı'nın ardından Budizm'i benimseyen Maurya hükümdarı kimdir?",
+    "options": [
+      "Çandragupta",
+      "Bindusara",
+      "Aşoka",
+      "Kaniska"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Savaşın yol açtığı yıkım, hükümdarı şiddetten uzaklaşıp dinini değiştirmeye itti.",
+    "source": "https://tr.wikipedia.org/wiki/%C5%9Eahbaz_Garhi"
+  },
+  {
+    "id": "dunya-tarihi-135",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1526 Birinci Panipat Muharebesi'nde Babür'e yenilen Delhi sultanı kimdir?",
+    "options": [
+      "Rana Sanga",
+      "Sikender Lodi",
+      "Hemu",
+      "İbrahim Lodi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bu zaferle Delhi Sultanlığı sona erdi ve Babür İmparatorluğu kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/Panipat_Muharebesi_(1526)"
+  },
+  {
+    "id": "tarih-015",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Bizans İmparatorluğu'nun başkenti neresiydi?",
+    "options": [
+      "Roma",
+      "Atina",
+      "Konstantinopolis",
+      "İznik"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-017",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Fransız İhtilali hangi yıl başlamıştır?",
+    "options": [
+      "1789",
+      "1848",
+      "1815",
+      "1776"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-018",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Berlin Duvarı hangi yıl yıkılmıştır?",
+    "options": [
+      "1985",
+      "1991",
+      "1961",
+      "1989"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-022",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Magna Carta hangi ülkede imzalanmıştır?",
+    "options": [
+      "Portekiz",
+      "İspanya",
+      "İngiltere",
+      "Fransa"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-026",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Roma İmparatorluğu'nun ilk imparatoru kimdir?",
+    "options": [
+      "Konstantin",
+      "Augustus",
+      "Neron",
+      "Jül Sezar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "id": "tarih-028",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Büyük İskender hangi krallığın hükümdarıydı?",
+    "options": [
+      "Pers",
+      "Sparta",
+      "Atina",
+      "Makedonya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-032",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Sovyetler Birliği hangi yıl dağılmıştır?",
+    "options": [
+      "1991",
+      "1985",
+      "1989",
+      "1993"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-036",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
+    "options": [
+      "Hititler ve Mısır",
+      "Persler ve Mısır",
+      "Hititler ve Asurlar",
+      "Sümerler ve Mısır"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "tarih-041",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Lidya Krallığı'nın başkenti hangi kentti?",
+    "options": [
+      "Efes",
+      "Milet",
+      "Truva",
+      "Sardes"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium"
   }
 ]
