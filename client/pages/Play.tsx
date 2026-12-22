@@ -620,7 +620,14 @@ function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'revea
           <Fact label="Senin tahminin" value={none ? '—' : withUnit(mine!.guess!, r.kind, r.unit)} />
           <Fact label="Doğru cevap" value={withUnit(r.answer, r.kind, r.unit)} gold />
           <Fact label="Senin farkın" value={none ? '—' : formatNumber(mine!.diff!, r.kind === 'year' ? 'quantity' : r.kind)} />
-          <Fact label={won ? 'Kazanan sensin' : 'Kazananın farkı'} value={mine?.winnerDiff === null || mine?.winnerDiff === undefined ? '—' : formatNumber(mine.winnerDiff, r.kind === 'year' ? 'quantity' : r.kind)} />
+          {won ? (
+            // Kazanan kendi farkını zaten görür: sayı yok, yalnızca ünvan (eşitlikte ortak kazanan)
+            <div className="flex items-center rounded-2xl bg-[#22b07d]/18 px-3.5 py-2.5 ring-1 ring-[#3ddc97]/50" data-winner-box>
+              <span className="font-display text-[15px] leading-tight font-bold text-[#9ff0c9]">🏆 {r.guesses.filter((g) => g.winner).length > 1 ? 'Kazananlardan birisin' : 'Kazanan sensin'}</span>
+            </div>
+          ) : (
+            <Fact label="Kazananın farkı" value={mine?.winnerDiff === null || mine?.winnerDiff === undefined ? '—' : formatNumber(mine.winnerDiff, r.kind === 'year' ? 'quantity' : r.kind)} />
+          )}
         </div>
         {extra !== null && extra > 0 && (
           <p className="anim-rise mt-4 text-sm font-semibold text-ink-300" style={{ animationDelay: '260ms' }}>

@@ -21,11 +21,12 @@ export function FinalScores({ final, active, label, compact = false, me }: { fin
         return (
           <div
             key={f.id}
-            className={`relative flex items-center overflow-hidden rounded-3xl ring-1 ${compact ? 'gap-1.5 px-2.5 py-2' : 'gap-4 px-6 py-4'} ${on ? 'bg-gold-300/14 ring-gold-300/70' : 'glass ring-white/10'} ${f.connected ? '' : 'opacity-60'}`}
+            className={`relative flex items-center overflow-hidden rounded-3xl ring-1 ${compact ? 'gap-1.5 px-3 py-2' : 'gap-4 px-6 py-4'} ${on ? 'bg-gold-300/14 ring-gold-300/70' : 'glass ring-white/10'} ${f.connected ? '' : 'opacity-60'}`}
             style={{ transition: 'background-color 300ms, box-shadow 300ms' }}
           >
             {on && <span aria-hidden className="anim-pulse absolute inset-0 rounded-3xl bg-gold-300/8" />}
-            <Avatar name={f.nickname} className={`relative shrink-0 ${compact ? 'size-7 text-xs' : 'size-14 text-2xl'}`} />
+            {/* telefonda (iki kart yan yana, ~180 px) avatar yerine isme yer açılır */}
+            {!compact && <Avatar name={f.nickname} className="relative size-14 shrink-0 text-2xl" />}
             <div className="relative min-w-0 flex-1">
               <div className={`flex items-center gap-1 truncate font-display font-bold ${compact ? 'text-[14px]' : 'text-3xl'}`}>
                 {lead === f.id && <span className="emoji-font text-[0.8em]">👑</span>}

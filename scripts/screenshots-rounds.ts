@@ -1,5 +1,7 @@
 // Turlu oyun ekran görüntüleri: host (1440×900) ve telefon (390×844).
 // YALNIZCA test kategorileri (TEST_MODE bankası) kullanılır; gerçek soru metni kareye girmez.
+// Puanlara dokunulmaz: 1. oyun 4 turu kesintisiz oynar (final puanları taşınır). Beraberlik ekranı için
+// aynı odada 2. bir oyun oynanır: iki finalist sayı turunda aynı tam isabetleri yapıp finale eşit girer.
 // Kullanım: npm run build:client && PORT=3100 npx tsx scripts/screenshots-rounds.ts [çıktı-klasörü]
 import { mkdirSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
@@ -76,6 +78,7 @@ await spectator.fill('input[autocomplete=nickname]', 'Ece');
 await spectator.click('button:has-text("Katıl")');
 await spectator.waitForSelector('text=Hazırsın');
 const names = ['Ayşe', 'Bora', 'Cem', 'Deniz'];
+let tieMode = false;
 const bots: { name: string; s: Socket; id: string }[] = [];
 for (const n of names) {
   const s = connect(url, { transports: ['websocket'], forceNew: true });
@@ -84,17 +87,17 @@ for (const n of names) {
   const bot = { name: n, s, id: j.playerId as string };
   bots.push(bot);
   s.on('state', (v: any) => {
-    if (v.phase !== 'question') return;
+    if (v.phase !== 'question' || tieMode) return;
     const q = room().questions[v.question.index];
     if (q.number) {
       if (v.me.guess !== null && v.me.guess !== undefined) return;
       // Tam isabet yok: cevabın %3–25 uzağı
-      const f = 1 + (Math.random() < 0.5 ? -1 : 1) * (0.03 + Math.random() * 0.22);
+      const f = 1 + (Math.random() < 0.5 ? -1 : 1) * (n === 'Ayşe' ? 0.03 : 0.03 + Math.random() * 0.22);
       const value = q.number.kind === 'year' ? Math.round(q.number.answer + (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 30))) : Math.round(q.number.answer * f);
       setTimeout(() => s.emit('player:guess', { index: v.question.index, value }, () => {}), 1500 + Math.random() * 2500);
     } else if (v.me.answered === null) {
       const n = q.public.options.length;
-      const choice = Math.random() < 0.35 ? q.answerIndex : (q.answerIndex + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      const choice = Math.random() < (n === 'Ayşe' ? 0.9 : 0.35) ? q.answerIndex : (q.answerIndex + 1 + Math.floor(Math.random() * (n - 1))) % n;
       setTimeout(() => s.emit('player:answer', { index: v.question.index, choice }, () => {}), 1500 + Math.random() * 2500);
     }
   });
@@ -141,11 +144,11 @@ const tapKeys = async (p: Page, digits: string) => {
   }
 };
 const ecePlays = async (q: any) => {
-  // Seyirci telefonu da normal oyuncu: cevabı script verir
+  // Seyirci telefonu da normal oyuncu (her 4 sorudan birini bilir, finale kalmaz): cevabı script verir
   const id = ece().id;
   try {
     if (q.number) room().guess(id, q.public.index, Math.round(q.number.answer * 1.4) + 7);
-    else room().answer(id, q.public.index, (q.answerIndex + 1) % q.public.options.length);
+    else room().answer(id, q.public.index, q.public.index % 4 === 0 ? q.answerIndex : (q.answerIndex + 1) % q.public.options.length);
   } catch {
     /* zaten cevapladı */
   }
@@ -154,6 +157,7 @@ const ecePlays = async (q: any) => {
 // ---- normal turlar ve sayı tahmini
 const want = new Set(['image', 'lyric', 'keypad', 'number-reveal', 'exact']);
 let roundEndShot = false;
+let preFinal: Record<string, number> = {};
 for (let guard = 0; guard < 600; guard++) {
   const ph = room().phase;
   if (ph === 'round') {
@@ -164,15 +168,8 @@ for (let guard = 0; guard < 600; guard++) {
   if (ph === 'leaderboard') {
     const v = room().view();
     if (v.roundEnd && v.finalists && !roundEndShot) {
-      // Finalden önce: iki finalistin puanını eşitle (beraberlik ekranı için) ve Noel Baba'yı finale al
-      const players = [...room()['players'].values()] as any[];
-      const nb = players.find((p) => p.nickname === 'Noel Baba');
-      const ay = players.find((p) => p.nickname === 'Ayşe');
-      for (const p of players) p.score = p === nb || p === ay ? 12000 : Math.min(p.score, 9000);
-      nb.correct = 12;
-      ay.correct = 11;
-      room()['recomputeRanks'](false);
-      room()['broadcast']();
+      // Final öncesi genel sıralama: puanlar olduğu gibi (değiştirilmez); finale taşınan puanlar kayda alınır
+      preFinal = Object.fromEntries(([...room()['players'].values()] as any[]).map((p) => [p.id, p.score]));
       await shot(host, '13-host-genel-siralama-finalistler', 1400);
       roundEndShot = true;
     }
@@ -253,39 +250,50 @@ await shot(host, '14-host-final-girisi', 1800);
 await next();
 await waitPhase('final-board');
 const F = () => room().view().final;
-const ay = bots.find((b) => b.name === 'Ayşe')!;
-const nbId = () => ([...room()['players'].values()] as any[]).find((p) => p.nickname === 'Noel Baba').id;
+const players = () => [...room()['players'].values()] as any[];
+const nbId = () => players().find((p) => p.nickname === 'Noel Baba').id;
 const answerText = () => room()['final'].q.answer as string;
-const botAnswer = (text: string) => emit(ay.s, 'player:final-answer', { text });
 const phoneType = async (text: string, submit = true) => {
   await phone.waitForSelector('[data-type-answer] input');
   await phone.fill('[data-type-answer] input', text);
   if (submit) await phone.click('[data-type-answer] button[type=submit]');
 };
+// Rakip finalist (bot ya da Ece): hamleleri sunucu API'siyle (socket olayıyla aynı yol)
+const oppId = () => F().finalists.map((f: any) => f.id).find((id: string) => id !== nbId());
+const oppPick = () => room().finalPick(oppId(), F().board.find((c: any) => !c.taken && c.available).id);
+const oppAnswer = (text: string) => room().finalAnswer(oppId(), text);
+const assertCarried = (label: string) => {
+  for (const f of F().finalists) if (f.score !== preFinal[f.id]) throw new Error(`${label}: ${f.nickname} finale ${f.score} ile girdi, tur sonu ${preFinal[f.id]}`);
+  for (const p of players()) if (!F().finalists.some((f: any) => f.id === p.id) && p.score !== preFinal[p.id]) throw new Error(`${label}: seyirci ${p.nickname} puanı değişti`);
+};
+if (!F().finalists.some((f: any) => f.id === nbId())) throw new Error('Noel Baba finalde değil');
+if (F().finalists.some((f: any) => f.nickname === 'Ece')) throw new Error('seyirci Ece finale kaldı; tekrar çalıştır');
 if (F().picker !== nbId()) throw new Error('lider Noel Baba değil');
+assertCarried('final başı');
+console.log('finalistler:', F().finalists.map((f: any) => `${f.nickname} ${f.score}`).join(' · '), '· seyirci Ece', preFinal[players().find((p) => p.nickname === 'Ece').id]);
 
-// Tur 1: Noel Baba seçer (telefondan), "SÖYLE" ekranı, yazma ekranı, doğru → +1000
+// Tur 1: Noel Baba seçer (telefondan), "SÖYLE" ekranı (Kabul/Reddet soluk), yazma ekranı, doğru → +1000
 await shot(host, '15-host-final-tahtasi', 1200);
 await shot(phone, '16-telefon-final-tahtasi-secen', 0);
 await shot(spectator, '17-telefon-final-seyirci', 0);
 await phone.locator('[data-final-board] button:not([disabled])').nth(0).click();
 await waitPhase('final-say');
-await shot(host, '18-host-final-soyle', 1300);
+await shot(host, '18-host-final-soyle-butonlar-soluk', 1300);
 await phone.waitForSelector('[data-type-answer] input');
 await phoneType(answerText().slice(0, Math.max(3, answerText().length - 3)), false);
 await shot(phone, '19-telefon-final-yazma', 300);
 await phoneType(answerText());
 await waitPhase('final-judge');
-await shot(host, '20-host-final-cevap-dogru', 2600);
+await shot(host, '20-host-final-cevap-dogru-butonlar-normal', 2600);
 await next(); // → reveal
 await next(); // → tahta
 
-// Tur 2: Ayşe seçer, ilk denemede bilir → +1000
+// Tur 2: rakip seçer, ilk denemede bilir → +1000
 await waitPhase('final-board');
 await shot(host, '21-host-final-tahtasi-kategori-dustu', 1300);
-await emit(ay.s, 'player:final-pick', { category: F().board.find((c: any) => !c.taken && c.available).id });
+oppPick();
 await waitPhase('final-say');
-await botAnswer(answerText());
+oppAnswer(answerText());
 await next();
 await next();
 
@@ -298,7 +306,7 @@ await waitPhase('final-judge');
 await shot(host, '22-host-final-cevap-yanlis', 2600);
 await next();
 await waitPhase('final-say');
-await botAnswer(answerText().slice(0, -1)); // yazım hatası → otomatik yanlış
+oppAnswer(answerText().slice(0, -1)); // yazım hatası → otomatik yanlış
 await waitPhase('final-judge');
 await next();
 await waitPhase('final-say');
@@ -310,31 +318,106 @@ await next();
 await waitPhase('final-say');
 await shot(host, '25-host-final-iki-harf-acildi', 1400);
 await shot(spectator, '26-telefon-seyirci-ipucu', 0);
-await botAnswer('bilmiyorum');
+oppAnswer('bilmiyorum');
 await waitPhase('final-judge');
 await next();
 await waitPhase('final-reveal');
 await shot(host, '26b-host-final-kimse-bilemedi', 1800);
 await next();
 
-// Tur 4: Ayşe seçer; dört deneme de host tarafından reddedilir (sözlü yanlış) → 1000–1000 beraberlik
+// Tur 4: rakip seçer; telefonu "kapanmış" gibi cevap gelmez → host Reddet'e basar, iki adımlı onay ister
 await waitPhase('final-board');
-await emit(ay.s, 'player:final-pick', { category: F().board.find((c: any) => !c.taken && c.available).id });
-for (let a = 0; a < 4; a++) {
+oppPick();
+await waitPhase('final-say');
+await sleep(900);
+await host.click('button[data-override=reject]');
+await shot(host, '31-host-override-iki-adimli-onay', 500);
+await host.click('button[data-override=reject][data-armed]');
+await waitPhase('final-judge');
+await next();
+for (let a = 1; a < 4; a++) {
   await waitPhase('final-say');
-  await emit(ctl, 'host:final-override', { accept: false });
+  if (F().attempter === nbId()) await phoneType('bilmiyorum');
+  else oppAnswer('bilmiyorum');
   await waitPhase('final-judge');
   await next();
 }
-await waitPhase('final-reveal');
-await next();
+await waitPhase(['final-reveal', 'final-tie', 'podium']);
+if (room().phase === 'final-reveal') await next();
+if (room().phase === 'final-tie') await next();
+await waitPhase('podium');
+await shot(host, '29-host-podyum', 2800);
+await shot(phone, '30-telefon-podyum', 0);
+
+// ---- 2. oyun (aynı oda, "Lobiye dön"): beraberlik. Klasik turda kimse cevap vermez; sayı turunda yalnızca
+// Noel Baba ve Ayşe aynı tam isabetleri yapar → finale eşit puanla girerler, finalde birer kez bilirler.
+tieMode = true;
+await emit(ctl, 'host:again', { restart: false });
+await waitPhase('lobby');
+const set = await emit(ctl, 'host:settings', {
+  mode: 'rounds',
+  rounds: [
+    { kind: 'classic', count: 5, categories: ['test-sorulari'], preset: 'balanced', golden: false },
+    { kind: 'number', count: 3, categories: [], preset: 'balanced', golden: false },
+    { kind: 'final', count: 4, categories: [], preset: 'balanced', golden: false },
+  ],
+});
+if (!set.ok) throw new Error(`2. oyun ayarı: ${set.message}`);
+await emit(ctl, 'host:start');
+const ayId = () => players().find((p) => p.nickname === 'Ayşe').id;
+let tieShot = false;
+for (let guard = 0; guard < 300 && !['final-board', 'podium'].includes(room().phase); guard++) {
+  const ph = room().phase;
+  if (ph === 'question') {
+    const q = room().questions[room().index];
+    if (q.number) {
+      room().guess(ayId(), q.public.index, q.number.answer);
+      if (!tieShot) {
+        await phone.waitForSelector('[data-keypad-display]');
+        await tapKeys(phone, String(q.number.answer));
+        await phone.locator('button[aria-label="Onayla"]').dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
+        await sleep(500);
+        await next(); // diğerleri cevap vermez: süreyi bitir
+        await waitPhase('reveal', 15000);
+        await shot(phone, '12c-telefon-tam-isabet-ortak-kazanan', 1200);
+        tieShot = true;
+        continue;
+      }
+      room().guess(nbId(), q.public.index, q.number.answer);
+    }
+    if (room().phase === 'question') await next();
+    continue;
+  }
+  await next();
+  await sleep(60);
+}
+await waitPhase('final-board');
+const [s1, s2] = F().finalists.map((f: any) => f.score);
+console.log('2. oyun finalistleri:', F().finalists.map((f: any) => `${f.nickname} ${f.score}`).join(' · '));
+if (s1 !== s2) throw new Error('2. oyunda finalistler eşit girmedi');
+for (let t = 0; t < 4; t++) {
+  await waitPhase('final-board');
+  room().finalPick(F().picker, F().board.find((c: any) => !c.taken && c.available).id);
+  await waitPhase('final-say');
+  if (t < 2) room().finalAnswer(F().attempter, answerText());
+  else
+    for (let a = 0; a < 4; a++) {
+      await waitPhase('final-say');
+      room().finalAnswer(F().attempter, 'bilmiyorum');
+      await waitPhase('final-judge');
+      if (a < 3) await next();
+    }
+  await waitPhase('final-judge');
+  await next();
+  await waitPhase(['final-reveal', 'final-tie']);
+  if (room().phase === 'final-reveal') await next();
+}
 await waitPhase('final-tie');
 await shot(host, '27-host-berabere', 2600);
 await shot(phone, '28-telefon-berabere', 0);
 await next();
 await waitPhase('podium');
-await shot(host, '29-host-podyum', 2800);
-await shot(phone, '30-telefon-podyum', 0);
+await shot(host, '29b-host-podyum-berabere', 2800);
 
 ctl.disconnect();
 bots.forEach((b) => b.s.disconnect());

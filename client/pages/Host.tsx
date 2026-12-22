@@ -809,16 +809,7 @@ function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unk
           {view.phase === 'final-say' ? `Sıra ${finalName(f, f.attempter)}'de: söyledikten sonra telefonuna yazacak.` : judge ? 'Otomatik kontrol: büyük/küçük harf, Türkçe karakter ve noktalama yok sayılır.' : ''}
         </span>
         <div className="flex gap-3">
-          {(view.phase === 'final-say' || judge) && (
-            <>
-              <button onClick={() => void h.finalOverride(false)} className="h-12 rounded-full bg-[#f0506e]/15 px-6 font-bold text-[#ff9aa9] ring-1 ring-[#f0506e]/50 hover:bg-[#f0506e]/25">
-                ✕ Reddet
-              </button>
-              <button onClick={() => void h.finalOverride(true)} className="h-12 rounded-full bg-[#22b07d]/20 px-6 font-bold text-[#9ff0c9] ring-1 ring-[#3ddc97]/60 hover:bg-[#22b07d]/30">
-                ✓ Kabul et
-              </button>
-            </>
-          )}
+          {(view.phase === 'final-say' || judge) && <OverrideButtons key={`${f.turn}.${f.attempt}`} h={h} answered={judge && f.typed !== undefined} />}
           {(judge || reveal) && (
             <button onClick={() => void h.next()} className="btn-ghost h-12 rounded-full px-6">
               Devam →
@@ -827,5 +818,53 @@ function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unk
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Kabul / Reddet. Telefondan cevap gelmeden ikisi de soluktur; basılınca iki adımlı onay ister
+ * ("Cevap gelmedi, yine de kabul?"), böylece telefonu kapanan finalist için host elle karar verebilir.
+ * Cevap geldikten sonra (ya da host bir kez karar verdikten sonra) tek dokunuşla çalışır.
+ */
+function OverrideButtons({ h, answered }: { h: H; answered: boolean }) {
+  const [arm, setArm] = useState<null | boolean>(null);
+  useEffect(() => {
+    if (arm === null) return;
+    const t = setTimeout(() => setArm(null), 4000);
+    return () => clearTimeout(t);
+  }, [arm]);
+  useEffect(() => setArm(null), [answered]);
+  const press = (accept: boolean) => {
+    if (answered || arm === accept) {
+      setArm(null);
+      void h.finalOverride(accept);
+    } else setArm(accept);
+  };
+  const soft = !answered && arm === null;
+  const btn = (accept: boolean) => {
+    const armed = arm === accept;
+    const base = accept ? 'bg-[#22b07d]/20 text-[#9ff0c9] ring-[#3ddc97]/60 hover:bg-[#22b07d]/30' : 'bg-[#f0506e]/15 text-[#ff9aa9] ring-[#f0506e]/50 hover:bg-[#f0506e]/25';
+    const label = armed ? `Cevap gelmedi, yine de ${accept ? 'kabul' : 'reddet'}?` : accept ? '✓ Kabul et' : '✕ Reddet';
+    return (
+      <button
+        onClick={() => press(accept)}
+        data-override={accept ? 'accept' : 'reject'}
+        data-armed={armed || undefined}
+        className={`h-12 rounded-full px-6 font-bold ring-1 transition-opacity ${base} ${soft || (arm !== null && !armed) ? 'opacity-40' : ''} ${armed ? 'anim-pop ring-2' : ''}`}
+      >
+        {label}
+      </button>
+    );
+  };
+  return (
+    <>
+      {btn(false)}
+      {btn(true)}
+      {arm !== null && (
+        <button onClick={() => setArm(null)} className="h-12 rounded-full px-4 text-sm font-semibold text-ink-400 hover:text-ink-200">
+          Vazgeç
+        </button>
+      )}
+    </>
   );
 }

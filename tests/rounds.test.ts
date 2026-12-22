@@ -43,6 +43,8 @@ function setup(opts: { spec?: RoundsBankSpec; n?: number; rounds?: RoundSetting[
 type Ctx = ReturnType<typeof setup>;
 const I = (ctx: Ctx) => ctx.room as any;
 const live = (ctx: Ctx) => I(ctx).questions[I(ctx).index];
+const fv = (ctx: Ctx) => ctx.sink.lastState('host').final;
+const answerOf = (ctx: Ctx) => I(ctx).final.q.answer as string;
 
 function expectError(fn: () => void, code: string) {
   try {
@@ -142,6 +144,73 @@ describe('tur yapısı', () => {
     expect(qs.filter((q) => q.round === 2).every((q) => q.public.type === 'number')).toBe(true);
     // Sayı turunda havuz 3 soru: qOf gerçekten seçilen sayı
     expect(qs.find((q) => q.round === 2).public.round.qOf).toBe(3);
+  });
+
+  it('4 tur kesintisiz: finalistler finale sayı turu sonundaki toplamla girer, seyircilerin puanı korunur', () => {
+    const ctx = setup({ n: 5, rounds: [R('classic', 5, ['k1', 'k2'], false), R('fun', 5, ['e1'], true), R('number', 3), R('final', 4)] });
+    ctx.room.start();
+    const ids = ctx.players.map((p) => p.id);
+    const score = (id: string) => ctx.room.playerView(id).me.score;
+    let afterNumber: Record<string, number> | null = null;
+    let lastRoundEnd: any = null;
+    for (let g = 0; g < 600 && ctx.room.phase !== 'final-board'; g++) {
+      const ph = ctx.room.phase;
+      if (ph === 'question') {
+        const q = live(ctx);
+        // Oyuncular farklı oynar: kimi doğru, kimi yanlış, kimi cevapsız; sayıda farklı uzaklıklar
+        ctx.players.forEach((p, i) => {
+          if ((q.public.index + i) % 4 === 3) return;
+          if (q.number) ctx.room.guess(p.id, q.public.index, Math.round(q.number.answer * (1 + i * 0.07)));
+          else ctx.room.answer(p.id, q.public.index, (q.public.index + i) % 3 === 0 ? (q.answerIndex + 1) % q.public.options.length : q.answerIndex);
+        });
+        if (ctx.room.phase === 'question') ctx.room.skip();
+        continue;
+      }
+      if (ph === 'leaderboard' && ctx.sink.lastState('host').roundEnd) {
+        lastRoundEnd = ctx.sink.lastState('host');
+        if (lastRoundEnd.round.kind === 'number') afterNumber = Object.fromEntries(ids.map((id) => [id, score(id)]));
+      }
+      ctx.room.skip();
+    }
+    expect(ctx.room.phase).toBe('final-board');
+    expect(afterNumber).not.toBeNull();
+    // Tur sonu sıralamasındaki puanlar = oyuncuların gerçek toplamı
+    for (const r of lastRoundEnd.top) expect(r.score).toBe(afterNumber![r.id]);
+    expect(Object.values(afterNumber!).some((v) => v > 0)).toBe(true);
+    const f = fv(ctx);
+    const finalists: string[] = f.finalists.map((x: any) => x.id);
+    const ranked = [...ids].sort((a, b) => afterNumber![b]! - afterNumber![a]!);
+    expect(new Set(finalists)).toEqual(new Set(ranked.slice(0, 2)));
+    // Final başında: tahta, host ve finalist/seyirci telefonları sayı turu sonundaki toplamı gösterir
+    for (const x of f.finalists) expect(x.score).toBe(afterNumber![x.id]);
+    for (const id of ids) {
+      expect(score(id)).toBe(afterNumber![id]);
+      expect(ctx.sink.lastState(`p:${id}`).me.score).toBe(afterNumber![id]);
+      expect(ctx.sink.lastState(`p:${id}`).final.finalists.map((x: any) => x.score)).toEqual(f.finalists.map((x: any) => x.score));
+    }
+    // Final: 1. turu seçen bilir (+1000), 2. tur kimse bilemez, 3. turda rakip 2. denemede bilir (+900), 4. tur kimse
+    const gains: Record<string, number> = Object.fromEntries(ids.map((id) => [id, 0]));
+    for (let t = 0; t < 4; t++) {
+      ctx.room.finalPick(fv(ctx).picker, fv(ctx).board.find((c: any) => !c.taken).id);
+      for (let a = 0; a < 4 && ctx.room.phase === 'final-say'; a++) {
+        const by = fv(ctx).attempter;
+        const right = (t === 0 && a === 0) || (t === 2 && a === 1);
+        ctx.room.finalAnswer(by, right ? answerOf(ctx) : 'yanlış');
+        if (right) gains[by]! += finalPoints(a);
+        ctx.room.skip();
+      }
+      // seyirci telefonları finalde kendi gerçek toplamını görür
+      for (const id of ids.filter((id) => !finalists.includes(id))) expect(ctx.sink.lastState(`p:${id}`).me.score).toBe(afterNumber![id]);
+      ctx.room.skip();
+    }
+    if (ctx.room.phase === 'final-tie') ctx.room.skip();
+    expect(ctx.room.phase).toBe('podium');
+    const pod = ctx.sink.lastState('host').ranking;
+    for (const id of ids) {
+      expect(pod.find((r: any) => r.id === id).score).toBe(afterNumber![id]! + gains[id]!);
+      expect(ctx.sink.lastState(`p:${id}`).me.score).toBe(afterNumber![id]! + gains[id]!);
+    }
+    expect(Object.values(gains).reduce((a, b) => a + b, 0)).toBe(1900);
   });
 
   it('finalden önceki genel sıralama finalistleri bildirir', () => {
@@ -386,8 +455,6 @@ describe('final', () => {
     const [L, S, X] = ctx.players;
     return { ctx, L: L!, S: S!, X };
   }
-  const fv = (ctx: Ctx) => ctx.sink.lastState('host').final;
-  const answerOf = (ctx: Ctx) => I(ctx).final.q.answer as string;
 
   it('lider ilk kategoriyi seçer; sırası olmayan seçemez; seçilen kategori tahtadan düşer', () => {
     const { ctx, L, S, X } = toFinal();
@@ -475,6 +542,24 @@ describe('final', () => {
     expectError(() => ctx.room.finalOverride('evet' as any), 'bad_request');
     ctx.clock.advance(T.finalRevealMs!);
     expectError(() => ctx.room.finalOverride(true), 'wrong_phase');
+  });
+
+  it('host paneli için: cevap gelmeden typed yok (Kabul/Reddet iki adımlı), telefon cevabından sonra var; elle karar kayda typed\'sız geçer', () => {
+    const { ctx, L, S } = toFinal();
+    ctx.room.finalPick(L.id, 'f0');
+    expect(ctx.room.phase).toBe('final-say');
+    expect(fv(ctx).typed).toBeUndefined();
+    // telefonu kapanan finalist: host elle reddeder → sıra rakibe, deneme kaydında yazı yok
+    ctx.room.finalOverride(false);
+    expect(fv(ctx)).toMatchObject({ verdict: false, overridden: true });
+    expect(fv(ctx).typed).toBeUndefined();
+    ctx.clock.advance(T.finalJudgeMs!);
+    expect(fv(ctx).attempter).toBe(S.id);
+    expect(fv(ctx).tries).toEqual([{ by: L.id, typed: null, correct: false }]);
+    // rakip telefondan yazar: typed gelir, tek dokunuşla override edilebilir
+    ctx.room.finalAnswer(S.id, 'yanlis');
+    expect(ctx.room.phase).toBe('final-judge');
+    expect(fv(ctx)).toMatchObject({ typed: 'yanlis', verdict: false, overridden: false });
   });
 
   it('4 tur sonunda eşitlik: BERABERE ekranı, ardından iki finalist de 1. (podyum)', () => {
