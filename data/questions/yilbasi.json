@@ -1,0 +1,398 @@
+[
+  {
+    "id": "yilbasi-101",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel Baba figürüne ilham veren Aziz Nikolaos hangi antik kentte piskopostu?",
+    "options": [
+      "Efes",
+      "Myra",
+      "Tarsus",
+      "Side"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Myra antik kenti bugün Antalya'nın Demre ilçesi sınırları içindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Aziz_Nikolaos"
+  },
+  {
+    "id": "yilbasi-102",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Aziz Nikolaos'un kalıntıları 1087'de hangi İtalyan kentine götürülmüştür?",
+    "options": [
+      "Venedik",
+      "Napoli",
+      "Palermo",
+      "Bari"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Kalıntılar, Bari'li denizciler tarafından Myra'dan kaçırılarak götürüldü.",
+    "source": "https://tr.wikipedia.org/wiki/Aziz_Nikolaos"
+  },
+  {
+    "id": "yilbasi-103",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"Evde Tek Başına\" filminde Kevin'i hangi çocuk oyuncu canlandırmıştır?",
+    "options": [
+      "Macaulay Culkin",
+      "Elijah Wood",
+      "Haley Joel Osment",
+      "Jonathan Brandis"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "1990 yapımı film, yılbaşı döneminin en sevilen aile komedilerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Evde_Tek_Başına"
+  },
+  {
+    "id": "yilbasi-104",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"Last Christmas\" şarkısını ilk kez hangi grup seslendirmiştir?",
+    "options": [
+      "ABBA",
+      "Wham!",
+      "Queen",
+      "Duran Duran"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Şarkıyı grubun üyesi George Michael yazıp 1984'te yayımladı.",
+    "source": "https://tr.wikipedia.org/wiki/Last_Christmas"
+  },
+  {
+    "id": "yilbasi-105",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"Sessiz Gece\" (Stille Nacht) ilahisinin bestecisi kimdir?",
+    "options": [
+      "Johann Strauss",
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Franz Xaver Gruber"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İlahi ilk kez 1818'de Avusturya'nın Oberndorf kasabasında söylendi.",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night"
+  },
+  {
+    "id": "yilbasi-106",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Dickens'ın \"Bir Noel Şarkısı\" eserindeki cimri karakterin adı nedir?",
+    "options": [
+      "Uriah Heep",
+      "Ebenezer Scrooge",
+      "Oliver Twist",
+      "Fagin"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Karakter, bir Noel gecesi üç hayaletin ziyaretiyle değişime uğrar.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Noel_Şarkısı"
+  },
+  {
+    "id": "yilbasi-107",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Yılbaşı döneminin klasiği \"Fındıkkıran\" balesinin bestecisi kimdir?",
+    "options": [
+      "Stravinski",
+      "Prokofyev",
+      "Rahmaninov",
+      "Çaykovski"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bale ilk kez 1892'de Sankt-Peterburg'daki Mariinski Tiyatrosu'nda sahnelendi.",
+    "source": "https://tr.wikipedia.org/wiki/Pyotr_İlyiç_Çaykovski"
+  },
+  {
+    "id": "yilbasi-108",
+    "category": "yilbasi",
+    "type": "tf",
+    "question": "Batı kiliselerinde Noel her yıl 25 Aralık'ta kutlanır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Jülyen takvimini izleyen Ortodoks kiliseleri ise Noel'i ocak ayında kutlar.",
+    "source": "https://tr.wikipedia.org/wiki/Noel"
+  },
+  {
+    "id": "yilbasi-109",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"All I Want for Christmas Is You\" şarkısını hangi sanatçı seslendirmiştir?",
+    "options": [
+      "Whitney Houston",
+      "Céline Dion",
+      "Mariah Carey",
+      "Madonna"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Şarkı, 1994'te çıkan Merry Christmas albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You"
+  },
+  {
+    "id": "yilbasi-110",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Yılbaşı gecesi top indirme töreniyle ünlü Times Meydanı hangi kenttedir?",
+    "options": [
+      "Chicago",
+      "Boston",
+      "Los Angeles",
+      "New York"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Meydandaki yılbaşı top indirme geleneği 1907'de başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Times_Meydanı"
+  },
+  {
+    "id": "yilbasi-111",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel arifesinde geçen \"Zor Ölüm\" filminde John McClane'i kim canlandırır?",
+    "options": [
+      "Bruce Willis",
+      "Mel Gibson",
+      "Harrison Ford",
+      "Kurt Russell"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Film, Los Angeles'taki bir gökdelende Noel partisi sırasında geçer.",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard"
+  },
+  {
+    "id": "yilbasi-112",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Yılın ilk ayının İngilizce adı \"January\" hangi Roma tanrısından gelir?",
+    "options": [
+      "Mars",
+      "Juno",
+      "Janus",
+      "Jüpiter"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "İki yüzlü Janus, kapıların ve başlangıçların tanrısıdır.",
+    "source": "https://en.wikipedia.org/wiki/January"
+  },
+  {
+    "id": "yilbasi-113",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Gregoryen takvimi 1582'de hangi papa tarafından ilan edilmiştir?",
+    "options": [
+      "V. Sixtus",
+      "XIII. Gregorius",
+      "X. Leo",
+      "III. Paulus"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Takvim, Jülyen takviminde biriken kaymayı düzeltmek için getirildi.",
+    "source": "https://tr.wikipedia.org/wiki/Gregoryen_takvimi"
+  },
+  {
+    "id": "yilbasi-114",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel'den nefret eden Grinch karakterini yaratan yazar kimdir?",
+    "options": [
+      "Roald Dahl",
+      "Maurice Sendak",
+      "Shel Silverstein",
+      "Dr. Seuss"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Grinch'in hikâyesini anlatan kitap ilk kez 1957'de yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
+  },
+  {
+    "id": "yilbasi-115",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Kırmızı burunlu ren geyiği Rudolph 1939'da hangi mağaza zinciri için yaratıldı?",
+    "options": [
+      "Sears, Roebuck",
+      "Woolworth's",
+      "Montgomery Ward",
+      "Marshall Field's"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Karakteri, şirket çalışanı Robert L. May bir çocuk kitapçığı için yazdı.",
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer"
+  },
+  {
+    "id": "yilbasi-116",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel klasiği \"It's a Wonderful Life\" (1946) filminin yönetmeni kimdir?",
+    "options": [
+      "Billy Wilder",
+      "Frank Capra",
+      "John Ford",
+      "Howard Hawks"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Filmde James Stewart, George Bailey karakterini canlandırır.",
+    "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life"
+  },
+  {
+    "id": "yilbasi-117",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"Jingle Bells\" şarkısını kim yazmıştır?",
+    "options": [
+      "Lowell Mason",
+      "John Philip Sousa",
+      "Stephen Collins Foster",
+      "James Lord Pierpont"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Şarkı 1857'de \"One Horse Open Sleigh\" adıyla yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells"
+  },
+  {
+    "id": "yilbasi-118",
+    "category": "yilbasi",
+    "type": "tf",
+    "question": "Geleneğe göre Noel Baba, Güney Kutbu'nda yaşar.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Geleneksel anlatıda Noel Baba'nın evi ve atölyesi Kuzey Kutbu'ndadır.",
+    "source": "https://tr.wikipedia.org/wiki/Noel_Baba"
+  },
+  {
+    "id": "yilbasi-119",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel, Hristiyanlıkta hangi peygamberin doğumu olarak kutlanır?",
+    "options": [
+      "Musa",
+      "Yahya",
+      "İsa",
+      "İbrahim"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Noel kelimesi, Latincede doğum anlamına gelen natalis kökünden gelir.",
+    "source": "https://tr.wikipedia.org/wiki/Noel"
+  },
+  {
+    "id": "yilbasi-120",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Evde Tek Başına'da Kevin'in ailesi Noel tatili için hangi kente gider?",
+    "options": [
+      "Roma",
+      "Londra",
+      "Madrid",
+      "Paris"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Devam filminde ise Kevin yanlışlıkla New York'a gider.",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone"
+  },
+  {
+    "id": "yilbasi-121",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel ağacı olarak en yaygın hangi ağaç türü süslenir?",
+    "options": [
+      "Meşe",
+      "Çam",
+      "Kavak",
+      "Söğüt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ağaç süsleme geleneğinin Almanya'dan yayıldığı kabul edilir.",
+    "source": "https://tr.wikipedia.org/wiki/Noel_ağacı"
+  },
+  {
+    "id": "yilbasi-122",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "1931'den itibaren Coca-Cola reklamlarında Noel Baba'yı kim resmetti?",
+    "options": [
+      "Thomas Nast",
+      "J. C. Leyendecker",
+      "Andrew Loomis",
+      "Haddon Sundblom"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Bu reklamlar Noel Baba'nın neşeli ve tombul imajını yaygınlaştırdı.",
+    "source": "https://en.wikipedia.org/wiki/Haddon_Sundblom"
+  },
+  {
+    "id": "yilbasi-123",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel Baba'ya ilham veren Aziz Nikolaos hangi antik kentte doğmuştur?",
+    "options": [
+      "Patara",
+      "Efes",
+      "Side",
+      "Bergama"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Patara antik kenti bugün Antalya'nın Kaş ilçesi sınırlarındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Aziz_Nikolaos"
+  },
+  {
+    "id": "yilbasi-124",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"White Christmas\" şarkısının söz ve müziği kime aittir?",
+    "options": [
+      "Irving Berlin",
+      "Cole Porter",
+      "George Gershwin",
+      "Johnny Marks"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkıyı ilk kez Bing Crosby, 1942 yapımı Holiday Inn filminde söyledi.",
+    "source": "https://en.wikipedia.org/wiki/White_Christmas_(song)"
+  },
+  {
+    "id": "yilbasi-125",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Çaykovski'nin \"Fındıkkıran\" balesi ilk kez hangi yıl sahnelendi?",
+    "options": [
+      "1877",
+      "1892",
+      "1905",
+      "1869"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Prömiyer St. Petersburg'daki Mariinski Tiyatrosu'nda yapıldı.",
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+  }
+]

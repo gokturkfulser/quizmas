@@ -278,5 +278,165 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "id": "genel-bilim-101",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Elektrik akımının SI birimi nedir?",
+    "options": [
+      "Volt",
+      "Amper",
+      "Ohm",
+      "Watt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Birim, adını fizikçi André-Marie Ampère'den alır.",
+    "source": "https://tr.wikipedia.org/wiki/Amper"
+  },
+  {
+    "id": "genel-bilim-102",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bir dik üçgende en uzun kenara ne ad verilir?",
+    "options": [
+      "Kenarortay",
+      "Yükseklik",
+      "Hipotenüs",
+      "Açıortay"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Pisagor teoremi, dik kenarlarla hipotenüs arasındaki ilişkiyi verir.",
+    "source": "https://tr.wikipedia.org/wiki/Hipoten%C3%BCs"
+  },
+  {
+    "id": "genel-bilim-103",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bitkilerde yeşil rengi veren pigment hangisidir?",
+    "options": [
+      "Melanin",
+      "Hemoglobin",
+      "Keratin",
+      "Klorofil"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Klorofil, bitkilerin ışık enerjisini soğurmasına yardımcı olur.",
+    "source": "https://tr.wikipedia.org/wiki/Klorofil"
+  },
+  {
+    "id": "genel-bilim-104",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bir kilogram kaç gramdır?",
+    "options": [
+      "100",
+      "1.000",
+      "10.000",
+      "100.000"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kilo ön eki, SI sisteminde bin katı belirtir.",
+    "source": "https://tr.wikipedia.org/wiki/Kilogram"
+  },
+  {
+    "id": "genel-bilim-105",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya'nın en dış katı tabakasına ne denir?",
+    "options": [
+      "Manto",
+      "Çekirdek",
+      "Magma",
+      "Yer kabuğu"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Yer kabuğu, Dünya'nın katmanları arasında en ince olanıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Yer_kabu%C4%9Fu"
+  },
+  {
+    "id": "genel-bilim-106",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Atom numarası 6 olan element hangisidir?",
+    "options": [
+      "Azot",
+      "Oksijen",
+      "Karbon",
+      "Bor"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Karbon atomunun çekirdeğinde altı proton bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Karbon"
+  },
+  {
+    "id": "genel-bilim-107",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Elektrik direncinin birimi nedir?",
+    "options": [
+      "Tesla",
+      "Ohm",
+      "Joule",
+      "Pascal"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ohm yasası, gerilim, akım ve direnç arasındaki ilişkiyi açıklar.",
+    "source": "https://tr.wikipedia.org/wiki/Ohm"
+  },
+  {
+    "id": "genel-bilim-108",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Kıtaların hareket ettiğini savunan kuramı kim geliştirdi?",
+    "options": [
+      "Alfred Wegener",
+      "James Hutton",
+      "Edwin Hubble",
+      "Niels Bohr"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Wegener, kıtaların geçmişte Pangaea'yı oluşturduğunu öne sürdü.",
+    "source": "https://tr.wikipedia.org/wiki/Alfred_Wegener"
+  },
+  {
+    "id": "genel-bilim-109",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Bir saatin 60'ta biri olan zaman birimi nedir?",
+    "options": [
+      "Saniye",
+      "Saat",
+      "Dakika",
+      "Gün"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Dakika, SI sisteminde zaman birimi olan saniyeyle tanımlanır.",
+    "source": "https://tr.wikipedia.org/wiki/Dakika"
+  },
+  {
+    "id": "genel-bilim-110",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Radyoaktiviteyi kendiliğinden keşfeden fizikçi kimdir?",
+    "options": [
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "Henri Becquerel",
+      "Max Planck"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Becquerel, keşfini uranyum tuzlarıyla yaptığı deneylerde gözledi.",
+    "source": "https://tr.wikipedia.org/wiki/Henri_Becquerel"
   }
 ]

@@ -82,5 +82,387 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "id": "yabanci-muzik-101",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Like a Virgin\" albümü hangi sanatçıya aittir?",
+    "options": [
+      "Cyndi Lauper",
+      "Madonna",
+      "Whitney Houston",
+      "Janet Jackson"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "1984'te çıkan albüm, Madonna'nın ikinci stüdyo albümüdür.",
+    "source": "https://en.wikipedia.org/wiki/Like_a_Virgin_(album)"
+  },
+  {
+    "id": "yabanci-muzik-102",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Jamaikalı Bob Marley hangi müzik türünün öncüleri arasında sayılır?",
+    "options": [
+      "Reggae",
+      "Blues",
+      "Country",
+      "Flamenko"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Marley, The Wailers grubuyla reggaeyi dünyaya tanıtan isimlerdendir.",
+    "source": "https://en.wikipedia.org/wiki/Bob_Marley"
+  },
+  {
+    "id": "yabanci-muzik-103",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Smells Like Teen Spirit\" hangi grubun şarkısıdır?",
+    "options": [
+      "Pearl Jam",
+      "Soundgarden",
+      "Metallica",
+      "Nirvana"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, grubun 1991 tarihli \"Nevermind\" albümünün açılış parçasıdır.",
+    "source": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
+  },
+  {
+    "id": "yabanci-muzik-104",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Back in Black\" albümü hangi rock grubuna aittir?",
+    "options": [
+      "Def Leppard",
+      "Van Halen",
+      "AC/DC",
+      "Kiss"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Albüm, 1980'de solist Bon Scott'ın ölümünün ardından yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/Back_in_Black"
+  },
+  {
+    "id": "yabanci-muzik-105",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Elektronik müzik ikilisi Daft Punk hangi şehirde kurulmuştur?",
+    "options": [
+      "Berlin",
+      "Paris",
+      "Londra",
+      "Amsterdam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "İkili, sahnede robot kasklarıyla tanınan Fransız müzisyenlerden oluşur.",
+    "source": "https://en.wikipedia.org/wiki/Daft_Punk"
+  },
+  {
+    "id": "yabanci-muzik-106",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Hotel California\" hangi grubun şarkısıdır?",
+    "options": [
+      "The Doors",
+      "Fleetwood Mac",
+      "Lynyrd Skynyrd",
+      "Eagles"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Şarkı, 1976'da aynı adı taşıyan albümde yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/Hotel_California"
+  },
+  {
+    "id": "yabanci-muzik-107",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "1971 tarihli \"Imagine\" şarkısı hangi müzisyene aittir?",
+    "options": [
+      "Paul McCartney",
+      "Elton John",
+      "John Lennon",
+      "George Harrison"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şarkı, sanatçının aynı adlı solo albümünde yer alır.",
+    "source": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)"
+  },
+  {
+    "id": "yabanci-muzik-108",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz albümü \"Kind of Blue\" hangi trompetçiye aittir?",
+    "options": [
+      "Miles Davis",
+      "Charles Mingus",
+      "Dave Brubeck",
+      "Thelonious Monk"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1959'da kaydedilen albüm, modal cazın en ünlü örneklerindendir.",
+    "source": "https://en.wikipedia.org/wiki/Kind_of_Blue"
+  },
+  {
+    "id": "yabanci-muzik-109",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Elektronik müziğin öncü grubu Kraftwerk hangi şehirde kurulmuştur?",
+    "options": [
+      "Hamburg",
+      "Düsseldorf",
+      "Saarbrücken",
+      "Frankfurt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Grup 1970'te Ralf Hütter ve Florian Schneider tarafından kuruldu.",
+    "source": "https://en.wikipedia.org/wiki/Kraftwerk"
+  },
+  {
+    "id": "yabanci-muzik-110",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Rolling in the Deep\" hangi sanatçının şarkısıdır?",
+    "options": [
+      "Rihanna",
+      "Adele",
+      "Beyoncé",
+      "Shakira"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Şarkı, Adele'in 2011'de çıkan 21 albümünün ilk teklisidir.",
+    "source": "https://tr.wikipedia.org/wiki/Adele"
+  },
+  {
+    "id": "yabanci-muzik-111",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Shape of You\" hangi sanatçının şarkısıdır?",
+    "options": [
+      "Bruno Mars",
+      "Sam Smith",
+      "Justin Bieber",
+      "Ed Sheeran"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, Ed Sheeran'ın 2017'de çıkan ÷ (Divide) albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Ed_Sheeran"
+  },
+  {
+    "id": "yabanci-muzik-112",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Wonderwall\" hangi grubun şarkısıdır?",
+    "options": [
+      "Oasis",
+      "Blur",
+      "Pulp",
+      "Radiohead"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Şarkı, grubun 1995 tarihli ikinci stüdyo albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Oasis_(grup)"
+  },
+  {
+    "id": "yabanci-muzik-113",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Solistliğini Bono'nun yaptığı U2 grubu hangi ülkedendir?",
+    "options": [
+      "İngiltere",
+      "İskoçya",
+      "İrlanda",
+      "Galler"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "U2, 1976 yılında İrlanda'nın başkenti Dublin'de kurulmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/U2"
+  },
+  {
+    "id": "yabanci-muzik-114",
+    "category": "yabanci-muzik",
+    "type": "tf",
+    "question": "The Rolling Stones grubunun solisti Mick Jagger'dır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Jagger, grubun gitaristi Keith Richards ile birçok şarkıyı birlikte yazdı.",
+    "source": "https://tr.wikipedia.org/wiki/The_Rolling_Stones"
+  },
+  {
+    "id": "yabanci-muzik-115",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Rumours\" albümü hangi gruba aittir?",
+    "options": [
+      "The Doors",
+      "Fleetwood Mac",
+      "Lynyrd Skynyrd",
+      "Jefferson Airplane"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Albüm 1977'de yayımlandı ve \"Dreams\" gibi şarkılar içerir.",
+    "source": "https://tr.wikipedia.org/wiki/Fleetwood_Mac"
+  },
+  {
+    "id": "yabanci-muzik-116",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "2016 Nobel Edebiyat Ödülü'nü kazanan müzisyen kimdir?",
+    "options": [
+      "Leonard Cohen",
+      "Paul Simon",
+      "Bob Dylan",
+      "Bruce Springsteen"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dylan, ödülü Amerikan şarkı geleneğine kattığı şiirsel anlatım için aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Bob_Dylan"
+  },
+  {
+    "id": "yabanci-muzik-117",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Şarkıcı Björk hangi ülkedendir?",
+    "options": [
+      "Norveç",
+      "Finlandiya",
+      "Danimarka",
+      "İzlanda"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Björk, uluslararası üne 1980'lerde The Sugarcubes grubuyla ulaştı.",
+    "source": "https://tr.wikipedia.org/wiki/Björk"
+  },
+  {
+    "id": "yabanci-muzik-118",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz trompetçisi Louis Armstrong'un ünlü lakabı nedir?",
+    "options": [
+      "Satchmo",
+      "Lady Day",
+      "The Count",
+      "Bird"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "New Orleans doğumlu Armstrong'a \"Pops\" lakabıyla da seslenilirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Louis_Armstrong"
+  },
+  {
+    "id": "yabanci-muzik-119",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Despacito\" şarkısını Daddy Yankee ile birlikte hangi sanatçı seslendirdi?",
+    "options": [
+      "Enrique Iglesias",
+      "Luis Fonsi",
+      "Ricky Martin",
+      "Marc Anthony"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "2017'de çıkan şarkı İspanyolca söylenmiş, dünya çapında büyük hit olmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Despacito"
+  },
+  {
+    "id": "yabanci-muzik-120",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Gangnam Style\" şarkısı hangi sanatçıya aittir?",
+    "options": [
+      "Rain",
+      "BTS",
+      "PSY",
+      "Big Bang"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Güney Koreli rapçinin şarkısı, adını Seul'deki Gangnam semtinden alır.",
+    "source": "https://tr.wikipedia.org/wiki/Gangnam_Style"
+  },
+  {
+    "id": "yabanci-muzik-121",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "2000 yılında çıkan \"Kid A\" albümü hangi gruba aittir?",
+    "options": [
+      "Coldplay",
+      "Massive Attack",
+      "Radiohead",
+      "Portishead"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kid A, grubun elektronik müziğe yöneldiği dördüncü stüdyo albümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/Radiohead"
+  },
+  {
+    "id": "yabanci-muzik-122",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Bad Romance\" hangi sanatçının şarkısıdır?",
+    "options": [
+      "Katy Perry",
+      "Rihanna",
+      "Beyoncé",
+      "Lady Gaga"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, sanatçının 2009 tarihli The Fame Monster albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bad_Romance"
+  },
+  {
+    "id": "yabanci-muzik-123",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
+    "options": [
+      "John Coltrane",
+      "Sonny Rollins",
+      "Charlie Parker",
+      "Ornette Coleman"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1965'te yayımlanan albüm dört bölümlük bir süit olarak tasarlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/A_Love_Supreme"
+  },
+  {
+    "id": "yabanci-muzik-124",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Hip-hop topluluğu Wu-Tang Clan hangi şehirde kurulmuştur?",
+    "options": [
+      "Los Angeles",
+      "Atlanta",
+      "Detroit",
+      "New York"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Grup, 1992'de New York'un Staten Island ilçesinde bir araya gelmiştir.",
+    "source": "https://en.wikipedia.org/wiki/Wu-Tang_Clan"
   }
 ]

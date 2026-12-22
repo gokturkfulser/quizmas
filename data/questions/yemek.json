@@ -1,0 +1,370 @@
+[
+  {
+    "id": "yemek-101",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Risotto için geleneksel olarak kullanılan pirinçlerden biri hangisidir?",
+    "options": [
+      "Basmati",
+      "Arborio",
+      "Jasmine",
+      "Baldo"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Arborio, yüksek nişastasıyla kremamsı kıvam elde etmeye yardımcı olur.",
+    "source": "https://en.wikipedia.org/wiki/Risotto"
+  },
+  {
+    "id": "yemek-102",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Kayseri mantısı genellikle hangi süt ürünüyle servis edilir?",
+    "options": [
+      "Ayran",
+      "Yoğurt",
+      "Kefir",
+      "Kaymak"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Üzerine kuru nane ve biber de serpilebilir.",
+    "source": "https://en.wikipedia.org/wiki/Manti_(food)"
+  },
+  {
+    "id": "yemek-103",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Tiramisu tatlısında kullanılan kahvenin türü genellikle hangisidir?",
+    "options": [
+      "Filtre kahve",
+      "Türk kahvesi",
+      "Espresso",
+      "Sütlü kahve"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kedi dili bisküviler kahveye batırılarak tatlıya katman oluşturur.",
+    "source": "https://tr.wikipedia.org/wiki/Tiramisu"
+  },
+  {
+    "id": "yemek-104",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Humusun temel malzemelerinden biri hangisidir?",
+    "options": [
+      "Nohut",
+      "Mercimek",
+      "Bulgur",
+      "Fasulye"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Tahinin yanı sıra limon ve sarımsak da yaygın bileşenlerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Humus"
+  },
+  {
+    "id": "yemek-105",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Gaziantep mutfağıyla özdeşleşen ince hamurlu tatlı hangisidir?",
+    "options": [
+      "Kazandibi",
+      "Tavukgöğsü",
+      "Sütlaç",
+      "Baklava"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Kat kat yufka arasına kuruyemiş konularak hazırlanır.",
+    "source": "https://tr.wikipedia.org/wiki/Baklava"
+  },
+  {
+    "id": "yemek-106",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Japon miso çorbasına lezzet veren fermente soya ezmesi hangisidir?",
+    "options": [
+      "Tempeh",
+      "Miso",
+      "Tofu",
+      "Natto"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Miso, çorba dışında sos ve ezmelerde de kullanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Miso"
+  },
+  {
+    "id": "yemek-107",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İtalyan mutfağındaki pesto sosuna yeşil rengini veren ot hangisidir?",
+    "options": [
+      "Kekik",
+      "Biberiye",
+      "Fesleğen",
+      "Maydanoz"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Klasik tarifte çam fıstığı ve parmesan da bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Pesto"
+  },
+  {
+    "id": "yemek-108",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Japon mutfağında “dashi” çoğunlukla hangi deniz yosunuyla hazırlanır?",
+    "options": [
+      "Nori",
+      "Kombu",
+      "Wakame",
+      "Hijiki"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Kombu, dashiye umami tadı veren temel malzemeler arasındadır.",
+    "source": "https://en.wikipedia.org/wiki/Dashi"
+  },
+  {
+    "id": "yemek-109",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İskender kebap hangi şehirle özdeşleşmiştir?",
+    "options": [
+      "Bursa",
+      "Konya",
+      "Adana",
+      "Gaziantep"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Yemekte döner etinin yanında domates sosu ve tereyağı da bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/İskender_kebap"
+  },
+  {
+    "id": "yemek-110",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Mole sosunun koyu renginde kullanılan Meksika biberlerinden biri hangisidir?",
+    "options": [
+      "Ancho",
+      "Serrano",
+      "Jalapeño",
+      "Poblano"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Ancho, kurutulmuş poblano biberine verilen addır.",
+    "source": "https://en.wikipedia.org/wiki/Ancho_chile"
+  },
+  {
+    "id": "yemek-111",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İmam bayıldı yemeğinin temel sebzesi hangisidir?",
+    "options": [
+      "Kabak",
+      "Patlıcan",
+      "Enginar",
+      "Biber"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Yemek zeytinyağında pişirilir ve soğanla doldurulur.",
+    "source": "https://en.wikipedia.org/wiki/%C4%B0mam_bay%C4%B1ld%C4%B1"
+  },
+  {
+    "id": "yemek-112",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Adana kebabında kıyma hangi etten hazırlanır?",
+    "options": [
+      "Tavuk",
+      "Kuzu",
+      "Dana",
+      "Hindi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kebap, zırhla çekilmiş etin şişte pişirilmesiyle hazırlanır.",
+    "source": "https://tr.wikipedia.org/wiki/Adana_kebab%C4%B1"
+  },
+  {
+    "id": "yemek-113",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Menemen yemeğinin adını aldığı ilçe hangi ildedir?",
+    "options": [
+      "Manisa",
+      "İzmir",
+      "Aydın",
+      "Balıkesir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Menemen, İzmir'in kuzeyinde yer alan bir ilçedir.",
+    "source": "https://tr.wikipedia.org/wiki/Menemen,_İzmir"
+  },
+  {
+    "id": "yemek-114",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Sütlaçta temel olarak hangi tahıl kullanılır?",
+    "options": [
+      "Bulgur",
+      "Arpa",
+      "Pirinç",
+      "Yulaf"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Pirinç, sütle pişirilerek tatlının temel dokusunu oluşturur.",
+    "source": "https://tr.wikipedia.org/wiki/Sütlaç"
+  },
+  {
+    "id": "yemek-115",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Parmesan peyniri hangi İtalyan bölgesiyle ilişkilidir?",
+    "options": [
+      "Toskana",
+      "Sicilya",
+      "Lombardiya",
+      "Emilia-Romagna"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Peynir, adını Parma çevresindeki üretim geleneğinden alır.",
+    "source": "https://en.wikipedia.org/wiki/Parmigiano-Reggiano"
+  },
+  {
+    "id": "yemek-116",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Çerkes tavuğunun sosunda geleneksel olarak hangi kuruyemiş kullanılır?",
+    "options": [
+      "Fındık",
+      "Badem",
+      "Ceviz",
+      "Antep fıstığı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Ezilmiş ceviz, sarımsaklı sosuna belirgin bir kıvam verir.",
+    "source": "https://tr.wikipedia.org/wiki/Çerkes_tavuğu"
+  },
+  {
+    "id": "yemek-117",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Humus hangi baklagilden yapılır?",
+    "options": [
+      "Mercimek",
+      "Nohut",
+      "Fasulye",
+      "Bakla"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Tahinden yapılan ezme, Orta Doğu mutfaklarında yaygındır.",
+    "source": "https://tr.wikipedia.org/wiki/Humus"
+  },
+  {
+    "id": "yemek-118",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Künefenin içinde geleneksel olarak hangi ürün bulunur?",
+    "options": [
+      "Peynir",
+      "Ceviz",
+      "Kaymak",
+      "Üzüm"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Tel kadayıfla hazırlanan bu tatlı şerbetle servis edilir.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%BCnefe"
+  },
+  {
+    "id": "yemek-119",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Beşamel sosun temel sıvı malzemesi hangisidir?",
+    "options": [
+      "Et suyu",
+      "Süt",
+      "Domates suyu",
+      "Limon suyu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Klasik tarifte un ve tereyağıyla roux hazırlanır.",
+    "source": "https://tr.wikipedia.org/wiki/Be%C5%9Famel_sos"
+  },
+  {
+    "id": "yemek-120",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "İspanya'nın Valencia bölgesiyle özdeşleşen pirinç yemeği hangisidir?",
+    "options": [
+      "Gaspacho",
+      "Tortilla",
+      "Paella",
+      "Fabada"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Paella, safranla renklendirilen çeşitleriyle de bilinir.",
+    "source": "https://tr.wikipedia.org/wiki/Paella"
+  },
+  {
+    "id": "yemek-121",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Rokfor peyniri geleneksel olarak hangi hayvanın sütünden yapılır?",
+    "options": [
+      "İnek",
+      "Keçi",
+      "Koyun",
+      "Manda"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Rokfor, mavi damarlı bir Fransız peyniridir.",
+    "source": "https://tr.wikipedia.org/wiki/Rokfor_peyniri"
+  },
+  {
+    "id": "yemek-122",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Gaziantep'in beyran çorbasında kullanılan et genellikle hangisidir?",
+    "options": [
+      "Dana",
+      "Kuzu",
+      "Tavuk",
+      "Hindi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Beyran, et suyuyla pirincin buluştuğu yöresel bir çorbadır.",
+    "source": "https://tr.wikipedia.org/wiki/Beyran"
+  },
+  {
+    "id": "yemek-123",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Eti düşük sıcaklıkta vakumlu poşette pişirme tekniği hangisidir?",
+    "options": [
+      "Flambe",
+      "Sote",
+      "Poşe",
+      "Sous vide"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Fransızca adı “vakum altında” anlamına gelir.",
+    "source": "https://en.wikipedia.org/wiki/Sous_vide"
+  }
+]

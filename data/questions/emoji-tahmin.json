@@ -1,0 +1,410 @@
+[
+  {
+    "id": "emoji-tahmin-101",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Madagaskar",
+      "Orman Kitabı",
+      "Aslan Kral",
+      "Kung Fu Panda"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "emoji": "🦁👑🌅",
+    "explanation": "1994 yapımı Disney animasyonu, genç aslan Simba'nın hikâyesidir.",
+    "source": "https://tr.wikipedia.org/wiki/Aslan_Kral"
+  },
+  {
+    "id": "emoji-tahmin-102",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Hababam Sınıfı",
+      "Çöpçüler Kralı",
+      "Tosun Paşa",
+      "Kibar Feyzo"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "emoji": "🏫📚👨‍🎓😂",
+    "explanation": "Rıfat Ilgaz'ın romanından uyarlanan 1975 yapımı bir komedidir.",
+    "source": "https://tr.wikipedia.org/wiki/Hababam_Sınıfı_(film)"
+  },
+  {
+    "id": "emoji-tahmin-103",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Gülpembe",
+      "Arkadaşım Eşek",
+      "Domates Biber Patlıcan",
+      "Dönence"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "emoji": "🐴🫂👦",
+    "explanation": "Barış Manço'nun çocuklara seslenen, eşekle dostluğu anlatan şarkısıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Barış_Manço"
+  },
+  {
+    "id": "emoji-tahmin-104",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Ezel",
+      "Muhteşem Yüzyıl",
+      "Arka Sokaklar",
+      "Kurtlar Vadisi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "emoji": "🐺🏞️🔫",
+    "explanation": "Dizinin ana karakteri Polat Alemdar'ı Necati Şaşmaz canlandırmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "id": "emoji-tahmin-105",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Yeşil Yol",
+      "Esaretin Bedeli",
+      "Kuzuların Sessizliği",
+      "Forrest Gump"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "⛓️🔨🧱🌧️",
+    "explanation": "Stephen King'in kısa romanından uyarlanan 1994 yapımı bir dramdır.",
+    "source": "https://tr.wikipedia.org/wiki/Esaretin_Bedeli"
+  },
+  {
+    "id": "emoji-tahmin-106",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Hey Jude",
+      "Let It Be",
+      "Yellow Submarine",
+      "Strawberry Fields Forever"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "emoji": "🟡🚢🌊",
+    "explanation": "The Beatles'ın 1966 tarihli bu şarkısını Ringo Starr seslendirmiştir.",
+    "source": "https://en.wikipedia.org/wiki/Yellow_Submarine_(song)"
+  },
+  {
+    "id": "emoji-tahmin-107",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "The Witcher",
+      "Vikings",
+      "The Last Kingdom",
+      "Game of Thrones"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "🐉👑❄️⚔️",
+    "explanation": "George R. R. Martin'in Buz ve Ateşin Şarkısı serisinden uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Game_of_Thrones"
+  },
+  {
+    "id": "emoji-tahmin-108",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Uzak",
+      "Ahlat Ağacı",
+      "Kış Uykusu",
+      "Üç Maymun"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "emoji": "❄️😴🏨🐴",
+    "explanation": "Nuri Bilge Ceylan'ın bu filmi 2014'te Altın Palmiye kazanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Kış_Uykusu_(film)"
+  },
+  {
+    "id": "emoji-tahmin-109",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Islak Islak",
+      "Tamirci Çırağı",
+      "Namus Belası",
+      "Resimdeki Gözyaşları"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🔧👦❤️",
+    "explanation": "Cem Karaca'nın yoksul bir çırağın aşkını anlatan bilinen şarkısıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Cem_Karaca"
+  },
+  {
+    "id": "emoji-tahmin-110",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "King Kong",
+      "Jurassic Park",
+      "Müzede Bir Gece",
+      "Godzilla"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "emoji": "🦖🏝️🧬",
+    "explanation": "Film, Michael Crichton'ın romanından uyarlandı ve 1993'te gösterime girdi.",
+    "source": "https://tr.wikipedia.org/wiki/Jurassic_Park_(film)"
+  },
+  {
+    "id": "emoji-tahmin-111",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Vizontele",
+      "Eşkıya",
+      "Hokkabaz",
+      "Babam ve Oğlum"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "emoji": "📺📡🏔️👨‍🌾",
+    "explanation": "Film, bir Hakkâri kasabasına ilk televizyonun gelişini anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Vizontele"
+  },
+  {
+    "id": "emoji-tahmin-112",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Kuzu Kuzu",
+      "Ölürüm Sana",
+      "Kıl Oldum",
+      "Şımarık"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "emoji": "😘💋👄",
+    "explanation": "Şarkının öpücük sesli nakaratı onu Avrupa'da da listelere taşıdı.",
+    "source": "https://tr.wikipedia.org/wiki/Şımarık_(şarkı)"
+  },
+  {
+    "id": "emoji-tahmin-113",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Aşk-ı Memnu",
+      "Kuzey Güney",
+      "Yaprak Dökümü",
+      "Fatmagül'ün Suçu Ne?"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "emoji": "🍂🍂🏠👨‍👧",
+    "explanation": "Dizi, Reşat Nuri Güntekin'in aynı adlı romanından uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Yaprak_Dökümü_(dizi)"
+  },
+  {
+    "id": "emoji-tahmin-114",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Ozark",
+      "Narcos",
+      "Breaking Bad",
+      "Better Call Saul"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "emoji": "🧪💰🚐",
+    "explanation": "Kimya öğretmeni Walter White'ın uyuşturucu üreticisine dönüşümünü anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Breaking_Bad"
+  },
+  {
+    "id": "emoji-tahmin-115",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Kuzuların Sessizliği",
+      "Kelebeğin Rüyası",
+      "Kırmızı Ejderha",
+      "Bir Zamanlar Anadolu'da"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "emoji": "🐑🤫🦋",
+    "explanation": "Film, beş ana dalda Oscar kazanan sayılı yapımlardan biridir.",
+    "source": "https://tr.wikipedia.org/wiki/Kuzuların_Sessizliği_(film)"
+  },
+  {
+    "id": "emoji-tahmin-116",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Hotel California",
+      "Highway to Hell",
+      "Smoke on the Water",
+      "Stairway to Heaven"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "emoji": "💨🌊🔥🎸",
+    "explanation": "Şarkı, Montreux'deki bir kumarhane yangınından esinlenerek yazıldı.",
+    "source": "https://tr.wikipedia.org/wiki/Smoke_on_the_Water"
+  },
+  {
+    "id": "emoji-tahmin-117",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Kış Uykusu",
+      "Üç Maymun",
+      "Bir Zamanlar Anadolu'da",
+      "Ahlat Ağacı"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "🍐🌳📖",
+    "explanation": "Film, kitap çıkarmak isteyen genç bir yazarın köyüne dönüşünü anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Ahlat_Ağacı"
+  },
+  {
+    "id": "emoji-tahmin-118",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "True Detective",
+      "Twin Peaks",
+      "Fargo",
+      "Lost"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🌲🌲☕🥧",
+    "explanation": "Ajan Dale Cooper, Laura Palmer cinayetini araştırırken kahve ve turtayı över.",
+    "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
+  },
+  {
+    "id": "emoji-tahmin-119",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Oyuncak Hikâyesi",
+      "Kayıp Balık Nemo",
+      "Yukarı Bak",
+      "Canavarlar Şirketi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "emoji": "🐠🔍🌊",
+    "explanation": "Pixar'ın 2003 yapımı filminde palyaço balığı Marlin oğlunu arar.",
+    "source": "https://tr.wikipedia.org/wiki/Kayıp_Balık_Nemo"
+  },
+  {
+    "id": "emoji-tahmin-120",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Gangnam Style",
+      "Macarena",
+      "Despacito",
+      "The Ketchup Song"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "emoji": "🇰🇷🐴🕺",
+    "explanation": "Güney Koreli PSY'nin 2012 şarkısı, at binme dansıyla ünlendi.",
+    "source": "https://tr.wikipedia.org/wiki/Gangnam_Style"
+  },
+  {
+    "id": "emoji-tahmin-121",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Dönence",
+      "Gibi Gibi",
+      "Ahmet Bey'in Ceketi",
+      "Gülpembe"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "👵🌹💗",
+    "explanation": "Barış Manço'nun anneannesine adadığı bilinen duygusal şarkıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Gülpembe"
+  },
+  {
+    "id": "emoji-tahmin-122",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Ayla",
+      "Uçurtmayı Vurmasınlar",
+      "Babam ve Oğlum",
+      "Kelebeğin Rüyası"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "🦋💭✍️🫁",
+    "explanation": "Film, Zonguldaklı şairler Rüştü Onur ve Muzaffer Tayyip Uslu'yu anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Kelebeğin_Rüyası"
+  },
+  {
+    "id": "emoji-tahmin-123",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Uzak",
+      "Bir Zamanlar Anadolu'da",
+      "Bizim Büyük Çaresizliğimiz",
+      "Üç Maymun"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🌙🚗🌾🔦",
+    "explanation": "Film, Cannes'da Büyük Ödül'ü kazanan bir Nuri Bilge Ceylan yapımıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_Anadolu%27da"
+  },
+  {
+    "id": "emoji-tahmin-124",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Ratatuy",
+      "Amélie",
+      "Gece Yarısında Paris",
+      "Paris, Seni Seviyorum"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🇫🇷👩🍮📸",
+    "explanation": "Jean-Pierre Jeunet'nin yönettiği film, Montmartre'da geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Am%C3%A9lie"
+  }
+]

@@ -96,5 +96,341 @@
     ],
     "answerIndex": 3,
     "difficulty": "easy"
+  },
+  {
+    "id": "turk-muzigi-101",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Gülümse” albümünü yayımlayan sanatçı kimdir?",
+    "options": [
+      "Ajda Pekkan",
+      "Sezen Aksu",
+      "Nilüfer",
+      "Sertab Erener"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Albüm 1991'de yayımlandı ve sanatçının en bilinen çalışmalarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse_(alb%C3%BCm)"
+  },
+  {
+    "id": "turk-muzigi-102",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Resimdeki Gözyaşları” şarkısıyla tanınan sanatçı kimdir?",
+    "options": [
+      "Erkin Koray",
+      "Cem Karaca",
+      "Barış Manço",
+      "Selda Bağcan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Şarkı, sanatçının Anadolu rock repertuvarının öne çıkan parçalarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Cem_Karaca"
+  },
+  {
+    "id": "turk-muzigi-103",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Batsın Bu Dünya” albümünün sanatçısı kimdir?",
+    "options": [
+      "Müslüm Gürses",
+      "Ferdi Tayfur",
+      "Orhan Gencebay",
+      "İbrahim Tatlıses"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Albüm, arabesk müziğin klasik yapıtları arasında anılır.",
+    "source": "https://tr.wikipedia.org/wiki/Bats%C4%B1n_Bu_D%C3%BCnya"
+  },
+  {
+    "id": "turk-muzigi-104",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Bir Derdim Var” şarkısını seslendiren grup hangisidir?",
+    "options": [
+      "Mor ve Ötesi",
+      "Athena",
+      "maNga",
+      "Gripin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkı, grubun 2004 tarihli Dünya Yalan Söylüyor albümündedir.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya_Yalan_S%C3%B6yl%C3%BCyor"
+  },
+  {
+    "id": "turk-muzigi-105",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Rapstar” albümünü çıkaran rapçi kimdir?",
+    "options": [
+      "Ceza",
+      "Sagopa Kajmer",
+      "Fuat",
+      "Sansar Salvo"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Albümde “Holocaust” adlı parça da yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Rapstar"
+  },
+  {
+    "id": "turk-muzigi-106",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Beni Bırakma” şarkısının bestecisi kimdir?",
+    "options": [
+      "Erkin Koray",
+      "Barış Manço",
+      "Cem Karaca",
+      "Fikret Kızılok"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Şarkı, Fikret Kızılok’un 1970’lerdeki eserleri arasındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Fikret_Kızılok"
+  },
+  {
+    "id": "turk-muzigi-107",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Yaz Gazeteci Yaz” türküsünün söz ve müziği kime aittir?",
+    "options": [
+      "Neşet Ertaş",
+      "Mahzuni Şerif",
+      "Ruhi Su",
+      "Arif Sağ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Mahzuni Şerif, eserlerinde toplumsal konulara da yer verdi.",
+    "source": "https://tr.wikipedia.org/wiki/Mahzuni_%C5%9Eerif"
+  },
+  {
+    "id": "turk-muzigi-108",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Dağlar Dağlar” şarkısıyla çıkış yapan sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Erkin Koray",
+      "Erol Evgin",
+      "Alpay"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkı, Manço'nun 1970'te yayımlanan önemli eserlerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-109",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Ele Güne Karşı Yapayalnız” albümünü yayımlayan grup hangisidir?",
+    "options": [
+      "Yeni Türkü",
+      "MFÖ",
+      "Bulutsuzluk Özlemi",
+      "Mazhar-Fuat"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Grubun bu ilk LP'si 1984'te dinleyiciyle buluştu.",
+    "source": "https://tr.wikipedia.org/wiki/MF%C3%96"
+  },
+  {
+    "id": "turk-muzigi-110",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Müslüm Gürses'in doğum soyadı nedir?",
+    "options": [
+      "Akbaş",
+      "Özdemir",
+      "Gündoğdu",
+      "Gürsoy"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Sanatçı, Şanlıurfa'nın Halfeti ilçesinde dünyaya geldi.",
+    "source": "https://tr.wikipedia.org/wiki/M%C3%BCsl%C3%BCm_G%C3%BCrses"
+  },
+  {
+    "id": "turk-muzigi-111",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“2023” albümünü yayımlayan sanatçı kimdir?",
+    "options": [
+      "Erkin Koray",
+      "Barış Manço",
+      "Erol Büyükburç",
+      "Cem Karaca"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Albüm, Manço'nun 1975 tarihli çalışmalarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-112",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Fesuphanallah” şarkısıyla tanınan sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Erkin Koray",
+      "Erol Evgin",
+      "Ersen Dinleten"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Koray, Anadolu rock müziğinin öncü isimleri arasında anılır.",
+    "source": "https://tr.wikipedia.org/wiki/Erkin_Koray"
+  },
+  {
+    "id": "turk-muzigi-113",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Gülpembe” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Cem Karaca",
+      "Erkin Koray",
+      "Erol Evgin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Şarkı, Kurtalan Ekspres'in de yer aldığı 1981 tarihli albümdedir.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-114",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Arkadaşım Eşek” şarkısını seslendiren sanatçı kimdir?",
+    "options": [
+      "Barış Manço",
+      "Cem Karaca",
+      "Erkin Koray",
+      "Edip Akbayram"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Şarkı, çocuklar arasında da çok sevilmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+  },
+  {
+    "id": "turk-muzigi-115",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Aşkın Olayım” şarkısıyla tanınan sanatçı kimdir?",
+    "options": [
+      "Yalın",
+      "İrem Derici",
+      "Mabel Matiz",
+      "Simge"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Simge'nin çıkış şarkılarından biri “Aşkın Olayım”dır.",
+    "source": "https://tr.wikipedia.org/wiki/Simge_Sa%C4%9F%C4%B1n"
+  },
+  {
+    "id": "turk-muzigi-116",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Gözlerinin Hapsindeyim” ile Türkiye'yi Eurovision'da kim temsil etti?",
+    "options": [
+      "Kayahan",
+      "Erol Evgin",
+      "Neco",
+      "Alpay"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Kayahan, şarkıyla 1990 yarışmasında finale çıktı.",
+    "source": "https://en.wikipedia.org/wiki/Kayahan"
+  },
+  {
+    "id": "turk-muzigi-117",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Yemin Ettim” albümünü yayımlayan sanatçı kimdir?",
+    "options": [
+      "Kayahan",
+      "Nilüfer",
+      "Erol Evgin",
+      "Özdemir Erdoğan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Albüm 1991'de yayımlandı ve sanatçının bilinen çalışmalarındandır.",
+    "source": "https://en.wikipedia.org/wiki/Kayahan"
+  },
+  {
+    "id": "turk-muzigi-118",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Memleketim” şarkısıyla özdeşleşen sanatçı kimdir?",
+    "options": [
+      "Ajda Pekkan",
+      "Nükhet Duru",
+      "Ayten Alpman",
+      "Nilüfer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şarkı, 1970'lerde Türkiye'de popülerlik kazandı.",
+    "source": "https://tr.wikipedia.org/wiki/Ayten_Alpman"
+  },
+  {
+    "id": "turk-muzigi-119",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Kadın” adlı ilk albümünü yayımlayan rock sanatçısı kimdir?",
+    "options": [
+      "Özlem Tekin",
+      "Şebnem Ferah",
+      "Aylin Aslım",
+      "Funda Arar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Albümde “Bu Aşk Fazla Sana” da yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/%C5%9Eebnem_Ferah"
+  },
+  {
+    "id": "turk-muzigi-120",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Sözüm Meclisten Dışarı” albümü hangi grupla kaydedilmiştir?",
+    "options": [
+      "Moğollar",
+      "Kurtalan Ekspres",
+      "Kaygısızlar",
+      "Apaşlar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Grup, Barış Manço'ya uzun süre eşlik etmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres"
+  },
+  {
+    "id": "turk-muzigi-121",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Kurtalan Ekspres hangi sanatçı tarafından kuruldu?",
+    "options": [
+      "Cem Karaca",
+      "Barış Manço",
+      "Erkin Koray",
+      "Selda Bağcan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Grup 1971 yılında kuruldu ve Manço'yla uzun süre çalıştı.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtalan_Ekspres"
   }
 ]

@@ -236,5 +236,211 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "id": "dunya-cografyasi-101",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Japonya'nın para birimi nedir?",
+    "options": [
+      "Yuan",
+      "Won",
+      "Yen",
+      "Ringgit"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Yenin sembolü ¥ olup Japonya'da 1871'den beri kullanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Japon_yeni"
+  },
+  {
+    "id": "dunya-cografyasi-102",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Tac Mahal hangi ülkededir?",
+    "options": [
+      "Hindistan",
+      "Pakistan",
+      "Bangladeş",
+      "Nepal"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Babür hükümdarı Şah Cihan, eşi Mümtaz Mahal için bu anıt mezarı yaptırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Tac_Mahal"
+  },
+  {
+    "id": "dunya-cografyasi-103",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Nil Nehri hangi denize dökülür?",
+    "options": [
+      "Kızıldeniz",
+      "Arap Denizi",
+      "Hint Okyanusu",
+      "Akdeniz"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Nil, Mısır'ın kuzeyinde geniş bir delta oluşturarak denize ulaşır.",
+    "source": "https://tr.wikipedia.org/wiki/Nil"
+  },
+  {
+    "id": "dunya-cografyasi-104",
+    "category": "dunya-cografyasi",
+    "type": "tf",
+    "question": "Amazon Nehri Güney Amerika kıtasındadır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Amazon, And Dağları'ndan doğar ve Atlas Okyanusu'na dökülür.",
+    "source": "https://tr.wikipedia.org/wiki/Amazon_Nehri"
+  },
+  {
+    "id": "dunya-cografyasi-105",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Akdeniz'i Kızıldeniz'e bağlayan yapay su yolu hangisidir?",
+    "options": [
+      "Kiel Kanalı",
+      "Süveyş Kanalı",
+      "Korint Kanalı",
+      "Panama Kanalı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Mısır'daki bu kanal 1869'da açıldı ve Asya-Avrupa yolunu kısalttı.",
+    "source": "https://tr.wikipedia.org/wiki/Süveyş_Kanalı"
+  },
+  {
+    "id": "dunya-cografyasi-106",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Asya ile Kuzey Amerika'yı birbirinden ayıran boğaz hangisidir?",
+    "options": [
+      "Hürmüz Boğazı",
+      "Malakka Boğazı",
+      "Macellan Boğazı",
+      "Bering Boğazı"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Boğaz, adını onu keşfeden Danimarkalı denizci Vitus Bering'den alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bering_Boğazı"
+  },
+  {
+    "id": "dunya-cografyasi-107",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Tazmanya Adası hangi ülkeye aittir?",
+    "options": [
+      "Yeni Zelanda",
+      "Endonezya",
+      "Avustralya",
+      "Papua Yeni Gine"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Ada, ana karadan Bass Boğazı ile ayrılır ve ayrı bir eyalettir.",
+    "source": "https://tr.wikipedia.org/wiki/Tazmanya"
+  },
+  {
+    "id": "dunya-cografyasi-108",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Rusya'yı Avrupa ve Asya kısımlarına ayıran dağ sırası hangisidir?",
+    "options": [
+      "Ural Dağları",
+      "Altay Dağları",
+      "Kafkas Dağları",
+      "Karpat Dağları"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu sıradağlar kuzeyde Kara Deniz'den güneyde Kazakistan'a uzanır.",
+    "source": "https://tr.wikipedia.org/wiki/Ural_Dağları"
+  },
+  {
+    "id": "dunya-cografyasi-109",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Antik Roma'nın ünlü amfitiyatrosu Kolezyum hangi şehirdedir?",
+    "options": [
+      "Atina",
+      "Roma",
+      "İstanbul",
+      "Napoli"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Flavius Amfitiyatrosu olarak da bilinir; MS 80 yılında açılmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Kolezyum"
+  },
+  {
+    "id": "dunya-cografyasi-110",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Macellan Boğazı büyük ölçüde hangi ülkenin topraklarında yer alır?",
+    "options": [
+      "Arjantin",
+      "Uruguay",
+      "Şili",
+      "Brezilya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Boğaz, Atlas ve Büyük okyanusları Ateş Toprakları'nın kuzeyinden bağlar.",
+    "source": "https://tr.wikipedia.org/wiki/Macellan_Boğazı"
+  },
+  {
+    "id": "dunya-cografyasi-111",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Hürmüz Boğazı, Umman Körfezi'ni hangi körfeze bağlar?",
+    "options": [
+      "Aden Körfezi",
+      "Bengal Körfezi",
+      "Akabe Körfezi",
+      "Basra Körfezi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Boğazın kuzeyinde İran, güneyinde Umman'a bağlı Musandam yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Hürmüz_Boğazı"
+  },
+  {
+    "id": "dunya-cografyasi-112",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Victoria Şelalesi hangi nehir üzerinde yer alır?",
+    "options": [
+      "Kongo",
+      "Nijer",
+      "Zambezi",
+      "Limpopo"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şelale, Zambiya ile Zimbabve arasındaki sınırda bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Victoria_Şelalesi"
+  },
+  {
+    "id": "dunya-cografyasi-113",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Titikaka Gölü hangi iki ülkenin sınırında yer alır?",
+    "options": [
+      "Şili ve Arjantin",
+      "Ekvador ve Peru",
+      "Bolivya ve Şili",
+      "Peru ve Bolivya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "And Dağları'nda yaklaşık 3.800 metre yükseklikte bulunan bir göldür.",
+    "source": "https://tr.wikipedia.org/wiki/Titikaka_Gölü"
   }
 ]

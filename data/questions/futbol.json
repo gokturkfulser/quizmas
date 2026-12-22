@@ -166,5 +166,291 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard"
+  },
+  {
+    "id": "futbol-101",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Galatasaray Spor Kulübü'nü 1905'te kuran kişi kimdir?",
+    "options": [
+      "Ziya Songülen",
+      "Ali Sami Yen",
+      "Ahmet Robenson",
+      "Şeref Bey"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kulüp, Galatasaray Lisesi öğrencileri tarafından kurulmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Galatasaray_Spor_Kulübü"
+  },
+  {
+    "id": "futbol-102",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "\"Taçsız Kral\" lakaplı efsane Türk futbolcu kimdir?",
+    "options": [
+      "Turgay Şeren",
+      "Can Bartu",
+      "Metin Oktay",
+      "Ogün Altıparmak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kariyerinin büyük bölümünü Galatasaray formasıyla geçirmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+  },
+  {
+    "id": "futbol-103",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Türkiye, EURO 2008 yarı finalinde hangi takıma yenildi?",
+    "options": [
+      "Almanya",
+      "İspanya",
+      "Rusya",
+      "Hollanda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Maç Basel'de oynandı ve Almanya 3-2 kazandı.",
+    "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_futbol_takımı"
+  },
+  {
+    "id": "futbol-104",
+    "category": "futbol",
+    "type": "tf",
+    "question": "Lefter Küçükandonyadis \"Ordinaryüs\" lakabıyla tanınır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Lefter, Fenerbahçe'nin efsane forvetlerinden biridir.",
+    "source": "https://tr.wikipedia.org/wiki/Lefter_Küçükandonyadis"
+  },
+  {
+    "id": "futbol-105",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Maradona'nın \"Tanrı'nın Eli\" golü hangi takıma karşı atıldı?",
+    "options": [
+      "Almanya",
+      "Belçika",
+      "İtalya",
+      "İngiltere"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Gol, 1986 Dünya Kupası çeyrek finalinde Meksika'da atıldı.",
+    "source": "https://tr.wikipedia.org/wiki/Diego_Maradona"
+  },
+  {
+    "id": "futbol-106",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "2002 FIFA Dünya Kupası hangi iki ülkede düzenlendi?",
+    "options": [
+      "Güney Kore ve Japonya",
+      "Çin ve Japonya",
+      "Avustralya ve Endonezya",
+      "Tayland ve Endonezya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Asya'da düzenlenen ilk Dünya Kupası bu turnuvadır.",
+    "source": "https://tr.wikipedia.org/wiki/2002_FIFA_Dünya_Kupası"
+  },
+  {
+    "id": "futbol-107",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "1956'daki ilk Avrupa Şampiyon Kulüpler Kupası'nı kim kazandı?",
+    "options": [
+      "Benfica",
+      "Reims",
+      "Real Madrid",
+      "AC Milan"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Paris'teki finalde Fransız ekibi Reims 4-3 yenildi.",
+    "source": "https://tr.wikipedia.org/wiki/UEFA_Şampiyonlar_Ligi"
+  },
+  {
+    "id": "futbol-108",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Zidane, 2006 Dünya Kupası finalinde hangi oyuncuya kafa attı?",
+    "options": [
+      "Cannavaro",
+      "Materazzi",
+      "Buffon",
+      "Pirlo"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Zidane kırmızı kart gördü, İtalya finali penaltılarla aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Zinedine_Zidane"
+  },
+  {
+    "id": "futbol-109",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Johan Cruyff hangi ülkenin efsane futbolcusudur?",
+    "options": [
+      "Belçika",
+      "Almanya",
+      "Danimarka",
+      "Hollanda"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Cruyff, \"total futbol\" anlayışının simge isimlerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Johan_Cruyff"
+  },
+  {
+    "id": "futbol-110",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "FIFA Dünya Kupası kaç yılda bir düzenlenir?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Turnuva 1942 ve 1946'da II. Dünya Savaşı nedeniyle yapılamadı.",
+    "source": "https://tr.wikipedia.org/wiki/FIFA_Dünya_Kupası"
+  },
+  {
+    "id": "futbol-111",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "2022 FIFA Dünya Kupası hangi ülkede düzenlendi?",
+    "options": [
+      "Bahreyn",
+      "Katar",
+      "Rusya",
+      "Kuveyt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kasım-aralık aylarında oynanan ilk Dünya Kupası oldu.",
+    "source": "https://tr.wikipedia.org/wiki/2022_FIFA_Dünya_Kupası"
+  },
+  {
+    "id": "futbol-112",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Cristiano Ronaldo hangi ülkenin millî futbolcusudur?",
+    "options": [
+      "İspanya",
+      "Brezilya",
+      "Fransa",
+      "Portekiz"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Ronaldo, millî takımıyla 2016 Avrupa Şampiyonası'nı kazandı.",
+    "source": "https://tr.wikipedia.org/wiki/Cristiano_Ronaldo"
+  },
+  {
+    "id": "futbol-113",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Türkiye'yi 2002 Dünya Kupası'nda çalıştıran teknik direktör kimdir?",
+    "options": [
+      "Fatih Terim",
+      "Mustafa Denizli",
+      "Şenol Güneş",
+      "Ersun Yanal"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Güneş, oyunculuk kariyerinde Trabzonspor'un efsane kalecisiydi.",
+    "source": "https://tr.wikipedia.org/wiki/Şenol_Güneş"
+  },
+  {
+    "id": "futbol-114",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Galatasaray, 2000 UEFA Kupası finalini hangi şehirde kazandı?",
+    "options": [
+      "Viyana",
+      "Kopenhag",
+      "Brüksel",
+      "Amsterdam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Arsenal'le 0-0 biten final, penaltılarla 4-1 kazanıldı.",
+    "source": "https://tr.wikipedia.org/wiki/2000_UEFA_Kupası_Finali"
+  },
+  {
+    "id": "futbol-115",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Beşiktaş 1903'te hangi adla kurulmuştur?",
+    "options": [
+      "Hilal Jimnastik Kulübü",
+      "Beşiktaş Osmanlı Jimnastik",
+      "Bereket Jimnastik Kulübü",
+      "Osmanlı İdman Kulübü"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Kulüp, 1903'te Beşiktaş semtinde bir jimnastik kulübü olarak doğdu.",
+    "source": "https://tr.wikipedia.org/wiki/Beşiktaş_Jimnastik_Kulübü"
+  },
+  {
+    "id": "futbol-116",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "1956'da ilk Ballon d'Or ödülünü kazanan futbolcu kimdir?",
+    "options": [
+      "Alfredo Di Stéfano",
+      "Raymond Kopa",
+      "Ferenc Puskás",
+      "Stanley Matthews"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "İngiliz kanat oyuncusu ödülü 41 yaşında Blackpool'dayken aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Ballon_d'Or"
+  },
+  {
+    "id": "futbol-117",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Metin Oktay, 1961-62 sezonunda İtalya'da hangi kulüpte oynadı?",
+    "options": [
+      "Palermo",
+      "Napoli",
+      "Bologna",
+      "Sampdoria"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Oktay, İtalya'da bir sezon oynadıktan sonra Galatasaray'a döndü.",
+    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+  },
+  {
+    "id": "futbol-118",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Türkiye ilk kez hangi yıl FIFA Dünya Kupası'na katıldı?",
+    "options": [
+      "1958",
+      "1962",
+      "1950",
+      "1954"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İsviçre'deki bu turnuvada Güney Kore'yi 7-0 yendi.",
+    "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_futbol_takımı"
   }
 ]

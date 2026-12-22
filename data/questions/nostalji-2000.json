@@ -1,0 +1,482 @@
+[
+  {
+    "id": "nostalji-2000-101",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Avrupa Yakası'nda Burhan Altıntop'u kim canlandırdı?",
+    "options": [
+      "Ata Demirer",
+      "Engin Günaydın",
+      "Tolga Çevik",
+      "Sarp Apak"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Günaydın, dizide Burhan karakteriyle geniş kitlelerce tanındı.",
+    "source": "https://en.wikipedia.org/wiki/Avrupa_Yakas%C4%B1"
+  },
+  {
+    "id": "nostalji-2000-102",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Popstar Türkiye'nin ilk sezonunu kim kazandı?",
+    "options": [
+      "Bayhan Gürhan",
+      "Firdevs Güneş",
+      "Abidin Özşahin",
+      "Deniz Seki"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Bayhan Gürhan yarışmayı üçüncü sırada tamamladı.",
+    "source": "https://en.wikipedia.org/wiki/Popstar_T%C3%BCrkiye"
+  },
+  {
+    "id": "nostalji-2000-103",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Aşk-ı Memnu'nun 2008 uyarlaması hangi yazarın romanına dayanır?",
+    "options": [
+      "Reşat Nuri Güntekin",
+      "Halit Ziya Uşaklıgil",
+      "Peyami Safa",
+      "Yakup Kadri Karaosmanoğlu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Roman ilk kez 1899'da yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_%282008_TV_series%29"
+  },
+  {
+    "id": "nostalji-2000-104",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Crazy Frog'un 2005'te hit olan parçasının adı neydi?",
+    "options": [
+      "Dragostea Din Tei",
+      "Blue (Da Ba Dee)",
+      "Axel F",
+      "Cotton Eye Joe"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Parça, Beverly Hills Cop filminin müziğinin yorumuydu.",
+    "source": "https://en.wikipedia.org/wiki/Crazy_Frog"
+  },
+  {
+    "id": "nostalji-2000-105",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2008 Aşk-ı Memnu uyarlamasının bestecisi kimdi?",
+    "options": [
+      "Fahir Atakoğlu",
+      "Toygar Işıklı",
+      "Kıraç",
+      "Erdem Kınay"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Işıklı, birçok televizyon dizisinin müziğine de imza attı.",
+    "source": "https://en.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_%282008_TV_series%29"
+  },
+  {
+    "id": "nostalji-2000-106",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Crazy Frog'un çıkıştaki diğer adı neydi?",
+    "options": [
+      "The Annoying Thing",
+      "The Crazy Engine",
+      "The Ringtone Frog",
+      "The Swedish Croak"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Karakter, iki zamanlı motor sesini taklit eden kayıttan doğdu.",
+    "source": "https://en.wikipedia.org/wiki/Crazy_Frog"
+  },
+  {
+    "id": "nostalji-2000-107",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2008 Aşk-ı Memnu'da Bihter'i hangi oyuncu canlandırdı?",
+    "options": [
+      "Hazal Kaya",
+      "Nebahat Çehre",
+      "Beren Saat",
+      "Zerrin Tekindor"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kıvanç Tatlıtuğ, dizide Behlül rolündeydi.",
+    "source": "https://en.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_%282008_TV_series%29"
+  },
+  {
+    "id": "nostalji-2000-108",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Türkiye'de yayımlanan ilk Big Brother yarışmasının adı neydi?",
+    "options": [
+      "Biri Bizi Gözetliyor",
+      "Popstar Türkiye",
+      "Fear Factor",
+      "Ünlüler Çiftliği"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Program, ev sakinlerini kameralarla izliyordu.",
+    "source": "https://tr.wikipedia.org/wiki/Biri_Bizi_Gözetliyor"
+  },
+  {
+    "id": "nostalji-2000-109",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerde MSN Messenger'da kullanılan küçük görsel ifadelere ne denirdi?",
+    "options": [
+      "Avatar",
+      "Emoticon",
+      "Widget",
+      "Sticker"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Bu ifadeler yazışmalara yüz ifadeleri katıyordu.",
+    "source": "https://en.wikipedia.org/wiki/Emoticon"
+  },
+  {
+    "id": "nostalji-2000-110",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2004'te kurulan sosyal ağ Facebook'un kurucusu kimdir?",
+    "options": [
+      "Jack Dorsey",
+      "Tom Anderson",
+      "Mark Zuckerberg",
+      "Evan Williams"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Facebook ilk olarak Harvard öğrencilerine açıldı.",
+    "source": "https://en.wikipedia.org/wiki/Mark_Zuckerberg"
+  },
+  {
+    "id": "nostalji-2000-111",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "Tarkan'ın 2001'de yayımlanan albümünün adı neydi?",
+    "options": [
+      "Karma",
+      "Ölürüm Sana",
+      "Dudu",
+      "Adımı Kalbine Yaz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Albümde aynı adlı hit şarkı da yer aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Karma_(albüm)"
+  },
+  {
+    "id": "nostalji-2000-112",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerde Türkiye'de forum kültürüyle anılan Ekşi Sözlük'ü kim kurdu?",
+    "options": [
+      "Cem Yılmaz",
+      "Sedat Kapanoğlu",
+      "Okan Bayülgen",
+      "Murat Yıldırım"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Sözlük, kullanıcıların başlıklar altında yazdığı bir platformdu.",
+    "source": "https://tr.wikipedia.org/wiki/Ekşi_Sözlük"
+  },
+  {
+    "id": "nostalji-2000-113",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerde çıkan The Sims oyun serisinin yaratıcısı kimdi?",
+    "options": [
+      "Will Wright",
+      "Sid Meier",
+      "Peter Molyneux",
+      "Shigeru Miyamoto"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Wright daha önce SimCity oyununu da tasarlamıştı.",
+    "source": "https://en.wikipedia.org/wiki/Will_Wright_(game_designer)"
+  },
+  {
+    "id": "nostalji-2000-114",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki G.O.R.A. filminde Arif karakterini kim canlandırdı?",
+    "options": [
+      "Okan Bayülgen",
+      "Cem Yılmaz",
+      "Şahan Gökbakar",
+      "Ata Demirer"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Film, Cem Yılmaz'ın yazıp başrolünü oynadığı bir bilim kurgu komedisidir.",
+    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+  },
+  {
+    "id": "nostalji-2000-115",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Eurovision'da Türkiye'ye birincilik getiren şarkı hangisiydi?",
+    "options": [
+      "Everyway That I Can",
+      "Düm Tek Tek",
+      "Shake It Up Şekerim",
+      "For Real"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Sertab Erener, şarkıyla 2003 yarışmasını kazandı.",
+    "source": "https://tr.wikipedia.org/wiki/Everyway_That_I_Can"
+  },
+  {
+    "id": "nostalji-2000-116",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Lost dizisinde Oceanic 815 hangi şehirden havalandı?",
+    "options": [
+      "Sydney",
+      "Honolulu",
+      "Los Angeles",
+      "New York"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Uçak, Los Angeles'a giderken gizemli adaya düşer.",
+    "source": "https://en.wikipedia.org/wiki/Lost_(TV_series)"
+  },
+  {
+    "id": "nostalji-2000-117",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki İşler Güçler dizisinde Ahmet Kural hangi karakteri oynadı?",
+    "options": [
+      "Murat Cemcir",
+      "Sadi Celil Cengiz",
+      "Ahmet Kural",
+      "Hakkı Ergök"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizide oyuncular kendilerinin kurgusal hâllerini canlandırır.",
+    "source": "https://tr.wikipedia.org/wiki/İşler_Güçler"
+  },
+  {
+    "id": "nostalji-2000-118",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Çocuklar Duymasın'da Meltem'in eşinin adı neydi?",
+    "options": [
+      "Haluk",
+      "Selami",
+      "Havuç",
+      "Orçun"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Haluk'un rahat tavrı, Meltem'in modern yaklaşımıyla sık sık çatışır.",
+    "source": "https://tr.wikipedia.org/wiki/Çocuklar_Duymasın"
+  },
+  {
+    "id": "nostalji-2000-119",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Acun Firarda programının sunucusu kimdi?",
+    "options": [
+      "Beyazıt Öztürk",
+      "Okan Bayülgen",
+      "Acun Ilıcalı",
+      "Cem Özer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Programda farklı ülkelerden eğlence ve gezi haberleri sunuluyordu.",
+    "source": "https://tr.wikipedia.org/wiki/Acun_Firarda"
+  },
+  {
+    "id": "nostalji-2000-120",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki The O.C. dizisinin ana mekânı hangi Kaliforniya şehridir?",
+    "options": [
+      "Malibu",
+      "Pasadena",
+      "Newport Beach",
+      "Santa Monica"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizinin adı, Orange County kısaltmasından gelir.",
+    "source": "https://en.wikipedia.org/wiki/The_O.C."
+  },
+  {
+    "id": "nostalji-2000-121",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki The Office dizisinin ABD uyarlamasını kim geliştirdi?",
+    "options": [
+      "Greg Daniels",
+      "Ricky Gervais",
+      "David Chase",
+      "Aaron Sorkin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Greg Daniels, dizinin ilk sezonunda baş yapımcıydı.",
+    "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
+  },
+  {
+    "id": "nostalji-2000-122",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Kurtlar Vadisi dizisinde Polat Alemdar'ı kim oynadı?",
+    "options": [
+      "Oktay Kaynarca",
+      "Gürkan Uygun",
+      "Kenan Çoban",
+      "Necati Şaşmaz"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Dizi, Polat Alemdar'ın mafya dünyasına sızmasını konu alır.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "id": "nostalji-2000-123",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Beyaz Show'un sunucusu kimdi?",
+    "options": [
+      "Beyazıt Öztürk",
+      "Okan Bayülgen",
+      "Cem Özer",
+      "Mehmet Ali Erbil"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Program, konukları ve canlı yayın sohbetleriyle tanındı.",
+    "source": "https://tr.wikipedia.org/wiki/Beyaz_Show"
+  },
+  {
+    "id": "nostalji-2000-124",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Türk dizisi Ezel'in müziklerini kim besteledi?",
+    "options": [
+      "Kıraç",
+      "Toygar Işıklı",
+      "Uğur Işık",
+      "Fahir Atakoğlu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Besteci, dizinin tema müziğine de imza attı.",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "id": "nostalji-2000-125",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Asmalı Konak dizisinin başrollerinden Bahar'ı kim oynadı?",
+    "options": [
+      "Nurgül Yeşilçay",
+      "Özge Özberk",
+      "Vahide Perçin",
+      "Tuba Büyüküstün"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Dizinin hikâyesi Kapadokya'da, konak çevresinde geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Asmal%C4%B1_Konak"
+  },
+  {
+    "id": "nostalji-2000-126",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Gümüş dizisinde Mehmet karakterini kim canlandırdı?",
+    "options": [
+      "Kıvanç Tatlıtuğ",
+      "Kenan İmirzalıoğlu",
+      "Ozan Güven",
+      "Nejat İşler"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Dizi, yurt dışında da yayımlanarak Türk yapımlarına ilgi çekti.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F_(dizi)"
+  },
+  {
+    "id": "nostalji-2000-127",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Türkçe rock grubu maNga'nın ilk albümünün adı neydi?",
+    "options": [
+      "Şehr-i Hüzün",
+      "maNga",
+      "Dursun Zaman",
+      "e-akustik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Albüm, grubun 2004'te yayımlanan ilk çalışmasıydı.",
+    "source": "https://tr.wikipedia.org/wiki/MaNga_(alb%C3%BCm)"
+  },
+  {
+    "id": "nostalji-2000-128",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki The Office'in ABD uyarlamasında Michael Scott'ı kim oynadı?",
+    "options": [
+      "Rainn Wilson",
+      "Steve Carell",
+      "John Krasinski",
+      "Ed Helms"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Carell, kurgusal Dunder Mifflin şirketinin Scranton müdürünü oynadı.",
+    "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)"
+  },
+  {
+    "id": "nostalji-2000-129",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Yabancı Damat dizisinde Nazlı'nın Yunan sevgilisini kim oynadı?",
+    "options": [
+      "Özgür Çevik",
+      "Nejat İşler",
+      "Bülent İnal",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Özgür Çevik, dizide Niko karakteriyle tanındı.",
+    "source": "https://tr.wikipedia.org/wiki/Yabancı_Damat"
+  },
+  {
+    "id": "nostalji-2000-130",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Bir İstanbul Masalı'nda Esma'yı kim canlandırdı?",
+    "options": [
+      "Ahu Türkpençe",
+      "Cansu Dere",
+      "Meltem Cumbul",
+      "Özgü Namal"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ahu Türkpençe, dizide ailenin genç üyelerinden Esma'yı oynadı.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_İstanbul_Masalı"
+  }
+]

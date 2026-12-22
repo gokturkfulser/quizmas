@@ -348,5 +348,85 @@
     ],
     "answerIndex": 3,
     "difficulty": "hard"
+  },
+  {
+    "id": "edebiyat-101",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Moby Dick\" romanında beyaz balinayı kovalayan kaptanın adı nedir?",
+    "options": [
+      "Nemo",
+      "Hook",
+      "Ahab",
+      "Flint"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Melville'in 1851 romanında Ahab, bacağını Moby Dick'e kaptırmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Moby_Dick"
+  },
+  {
+    "id": "edebiyat-102",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Dokuzuncu Hariciye Koğuşu\" romanının yazarı kimdir?",
+    "options": [
+      "Peyami Safa",
+      "Refik Halit Karay",
+      "Kemal Tahir",
+      "Sait Faik Abasıyanık"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1930'da yayımlanan roman, yazarın kendi hastalık deneyiminden izler taşır.",
+    "source": "https://tr.wikipedia.org/wiki/Dokuzuncu_Hariciye_Koğuşu"
+  },
+  {
+    "id": "edebiyat-103",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Gregor Samsa adlı karakter hangi eserin kahramanıdır?",
+    "options": [
+      "Dava",
+      "Şato",
+      "Yabancı",
+      "Dönüşüm"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Kafka'nın bu novellasında Gregor bir sabah dev bir böceğe dönüşür.",
+    "source": "https://tr.wikipedia.org/wiki/Dönüşüm"
+  },
+  {
+    "id": "edebiyat-104",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "\"Otuz Beş Yaş\" şiirinin şairi kimdir?",
+    "options": [
+      "Orhan Veli Kanık",
+      "Cahit Sıtkı Tarancı",
+      "Ahmet Muhip Dıranas",
+      "Necip Fazıl Kısakürek"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Şiir, \"Yaş otuz beş! Yolun yarısı eder\" dizesiyle başlar.",
+    "source": "https://tr.wikipedia.org/wiki/Cahit_Sıtkı_Tarancı"
+  },
+  {
+    "id": "edebiyat-105",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Hangisi Garip şiir akımının kurucularından biridir?",
+    "options": [
+      "Cemal Süreya",
+      "Turgut Uyar",
+      "Oktay Rifat",
+      "Edip Cansever"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Akım, 1941'de üç şairin ortak yayımladığı Garip kitabıyla doğmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Oktay_Rifat_Horozcu"
   }
 ]

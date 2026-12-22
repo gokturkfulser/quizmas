@@ -320,5 +320,115 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "id": "diger-sporlar-101",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Olimpiyat ateşi geleneksel olarak hangi ülkede yakılır?",
+    "options": [
+      "İtalya",
+      "Yunanistan",
+      "Bulgaristan",
+      "Fransa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ateş, antik Olimpia'da güneş ışınları bir aynayla odaklanarak yakılır.",
+    "source": "https://tr.wikipedia.org/wiki/Olimpiyat_ateşi"
+  },
+  {
+    "id": "diger-sporlar-102",
+    "category": "diger-sporlar",
+    "type": "tf",
+    "question": "Yaz Olimpiyat Oyunları dört yılda bir düzenlenir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Antik Yunan'da da oyunlar arasındaki dört yıllık süreye olimpiyat denirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Olimpiyat_Oyunları"
+  },
+  {
+    "id": "diger-sporlar-103",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Atletizmde dekatlon kaç ayrı yarışmadan oluşur?",
+    "options": [
+      "7",
+      "10",
+      "12",
+      "8"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dekatlon iki günde tamamlanır; kadınlardaki karşılığı yedi branşlı heptatlondur.",
+    "source": "https://tr.wikipedia.org/wiki/Dekatlon"
+  },
+  {
+    "id": "diger-sporlar-104",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Voleybolda farklı renk forma giyen savunma uzmanı oyuncuya ne denir?",
+    "options": [
+      "Pasör",
+      "Smaçör",
+      "Libero",
+      "Orta oyuncu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Libero, kurallara göre file üstünden hücum vuruşu yapamaz ve servis karşılar.",
+    "source": "https://tr.wikipedia.org/wiki/Voleybol"
+  },
+  {
+    "id": "diger-sporlar-105",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Hamza Yerlikaya hangi spor dalında olimpiyat şampiyonu oldu?",
+    "options": [
+      "Güreş",
+      "Halter",
+      "Boks",
+      "Judo"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Yerlikaya, 1996 Atlanta Olimpiyatları'nda grekoromen stilde altın madalya aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Hamza_Yerlikaya"
+  },
+  {
+    "id": "diger-sporlar-106",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "İlk Kış Olimpiyat Oyunları 1924'te hangi şehirde yapıldı?",
+    "options": [
+      "Oslo",
+      "St. Moritz",
+      "Innsbruck",
+      "Chamonix"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Fransa'daki bu oyunlar, Mont Blanc eteklerindeki kayak merkezinde düzenlendi.",
+    "source": "https://tr.wikipedia.org/wiki/1924_Kış_Olimpiyatları"
+  },
+  {
+    "id": "diger-sporlar-107",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Curling taşlarında kullanılan granitiyle ünlü İskoç adası hangisidir?",
+    "options": [
+      "Ailsa Craig",
+      "Orkney Adaları",
+      "Shetland Adaları",
+      "Skye Adası"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Bu küçük ada, İskoçya'da Clyde Körfezi'nin açıklarında yer alır.",
+    "source": "https://en.wikipedia.org/wiki/Curling"
   }
 ]

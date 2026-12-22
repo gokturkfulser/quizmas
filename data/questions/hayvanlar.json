@@ -110,5 +110,357 @@
     ],
     "answerIndex": 3,
     "difficulty": "hard"
+  },
+  {
+    "id": "hayvanlar-101",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kuşların vücudunu kaplayan ve uçuşa yardımcı olan yapı hangisidir?",
+    "options": [
+      "Tüy",
+      "Pul",
+      "Kıl",
+      "Kabuk"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Tüyler ısı yalıtımına da yardımcı olur.",
+    "source": "https://tr.wikipedia.org/wiki/Tüy"
+  },
+  {
+    "id": "hayvanlar-102",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kurbağaların larva evresindeki yavrularına ne ad verilir?",
+    "options": [
+      "Nimf",
+      "İribaş",
+      "Kurtçuk",
+      "Yavru balık"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "İribaşlar gelişirken solungaçları kaybolur, akciğerleri gelişir.",
+    "source": "https://tr.wikipedia.org/wiki/İribaş"
+  },
+  {
+    "id": "hayvanlar-103",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Memeliler içinde yumurtlayarak çoğalan takım hangisidir?",
+    "options": [
+      "Keseliler",
+      "Primatlar",
+      "Tek delikliler",
+      "Kemiriciler"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Ornitorenk ve ekidneler bu memeli grubunda yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Tek_delikliler"
+  },
+  {
+    "id": "hayvanlar-104",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Ahtapotların dolaşım sisteminde kaç kalp bulunur?",
+    "options": [
+      "Bir",
+      "İki",
+      "Üç",
+      "Dört"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "İki kalp solungaçlara, biri vücudun geri kalanına kan pompalar.",
+    "source": "https://tr.wikipedia.org/wiki/Ahtapot"
+  },
+  {
+    "id": "hayvanlar-105",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kelebek ve güvelerin sınıflandırıldığı böcek takımı hangisidir?",
+    "options": [
+      "Diptera",
+      "Lepidoptera",
+      "Coleoptera",
+      "Hymenoptera"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Lepidoptera adı, kanatlarındaki pul örtüsüne gönderme yapar.",
+    "source": "https://tr.wikipedia.org/wiki/Lepidoptera"
+  },
+  {
+    "id": "hayvanlar-106",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Tavuk yavrusuna ne ad verilir?",
+    "options": [
+      "Kuzu",
+      "Buzağı",
+      "Civciv",
+      "Oğlak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Civcivler yumurtadan çıktıktan sonra tüylenerek büyür.",
+    "source": "https://tr.wikipedia.org/wiki/Tavuk"
+  },
+  {
+    "id": "hayvanlar-107",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yılanların diliyle havadaki kimyasal izleri algılamasına hangi organ yardım eder?",
+    "options": [
+      "Timpanum",
+      "Jacobson organı",
+      "Yanal çizgi",
+      "Hava kesesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dilde toplanan parçacıklar bu duyu organına aktarılır.",
+    "source": "https://tr.wikipedia.org/wiki/Jacobson_organ%C4%B1"
+  },
+  {
+    "id": "hayvanlar-108",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Kutup ayılarının derisinin rengi genellikle nasıldır?",
+    "options": [
+      "Beyaz",
+      "Siyah",
+      "Pembe",
+      "Gri"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Saydam görünen kılları ışığı saçarak beyaz görünmelerini sağlar.",
+    "source": "https://tr.wikipedia.org/wiki/Kutup_ay%C4%B1s%C4%B1"
+  },
+  {
+    "id": "hayvanlar-109",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "İpek böceğinin bilimsel tür adı hangisidir?",
+    "options": [
+      "Apis mellifera",
+      "Bombyx mori",
+      "Drosophila melanogaster",
+      "Danaus plexippus"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Bu tür, ipek üretiminde kullanılan evcil güvedir.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0pek_b%C3%B6ce%C4%9Fi"
+  },
+  {
+    "id": "hayvanlar-110",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Develerin hörgücünde başlıca hangi madde depolanır?",
+    "options": [
+      "Su",
+      "Yağ",
+      "Kas dokusu",
+      "Kemik iliği"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Depolanan yağ, besin kıtlığında enerji kaynağı olarak kullanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Deve"
+  },
+  {
+    "id": "hayvanlar-111",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Koalaların doğal yaşam alanı hangi ülkededir?",
+    "options": [
+      "Yeni Zelanda",
+      "Endonezya",
+      "Avustralya",
+      "Güney Afrika"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Koalalar çoğunlukla okaliptüs ormanlarında yaşar.",
+    "source": "https://tr.wikipedia.org/wiki/Koala"
+  },
+  {
+    "id": "hayvanlar-112",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Penguenlerin vücutlarında ısı yalıtımına katkı sağlayan yağ tabakasına ne denir?",
+    "options": [
+      "Kutikula",
+      "Blubber",
+      "Keratin",
+      "Melanin"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu yağ tabakası soğuk sularda vücut ısısının korunmasına yardım eder.",
+    "source": "https://en.wikipedia.org/wiki/Blubber"
+  },
+  {
+    "id": "hayvanlar-113",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Karıncaların koloni içindeki kimyasal iletişiminde başlıca kullandığı maddeler nedir?",
+    "options": [
+      "Feromonlar",
+      "Enzimler",
+      "Pigmentler",
+      "Antikorlar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Feromon izleri, besin kaynaklarına giden yolları işaretleyebilir.",
+    "source": "https://tr.wikipedia.org/wiki/Feromon"
+  },
+  {
+    "id": "hayvanlar-114",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Tardigradların kuruma koşullarında girdiği dayanıklı hâlin adı nedir?",
+    "options": [
+      "Pupa",
+      "Kist",
+      "Tün",
+      "Nimf"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Tün hâlinde metabolik faaliyetleri büyük ölçüde yavaşlar.",
+    "source": "https://en.wikipedia.org/wiki/Tardigrade"
+  },
+  {
+    "id": "hayvanlar-115",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Değişken vücut sıcaklıklı omurgalılardan hangisi sürüngendir?",
+    "options": [
+      "Serçe",
+      "Kertenkele",
+      "Yunus",
+      "Kurbağa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kertenkeleler, vücut sıcaklıklarını çevreye göre düzenleyen sürüngenlerdir.",
+    "source": "https://tr.wikipedia.org/wiki/Kertenkele"
+  },
+  {
+    "id": "hayvanlar-116",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Değişim sırasında kabuğunu dış iskelet olarak yenileyen hayvan hangisidir?",
+    "options": [
+      "Salyangoz",
+      "Yengeç",
+      "Denizanası",
+      "Denizatı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Yengeç büyümek için eski dış iskeletini değiştirir.",
+    "source": "https://tr.wikipedia.org/wiki/Yenge%C3%A7"
+  },
+  {
+    "id": "hayvanlar-117",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Arıların çiçekler arasında polen taşımasına ne ad verilir?",
+    "options": [
+      "Tozlaşma",
+      "Döllenme",
+      "Çimlenme",
+      "Fotosentez"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Tozlaşma, çiçekli bitkilerin üremesinde rol oynar.",
+    "source": "https://tr.wikipedia.org/wiki/Tozlaşma"
+  },
+  {
+    "id": "hayvanlar-118",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Denizyıldızlarının su damar sistemindeki hareketi sağlayan yapılar hangileridir?",
+    "options": [
+      "Solungaçlar",
+      "Tüp ayaklar",
+      "Yüzgeçler",
+      "Kıskaçlar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Tüp ayaklar ayrıca hareket ve tutunmada görev yapar.",
+    "source": "https://tr.wikipedia.org/wiki/Denizyıldızı"
+  },
+  {
+    "id": "hayvanlar-119",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Balinalar hangi memeli takımında sınıflandırılır?",
+    "options": [
+      "Etçiller",
+      "Primatlar",
+      "Deniz memelileri",
+      "Cetacea"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bu takım yunusları da kapsar.",
+    "source": "https://tr.wikipedia.org/wiki/Balina"
+  },
+  {
+    "id": "hayvanlar-120",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Karides ve yengeçleri kapsayan eklem bacaklı alt şubesi hangisidir?",
+    "options": [
+      "Myriapoda",
+      "Hexapoda",
+      "Chelicerata",
+      "Crustacea"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Kabukluların çoğu sucul ortamlarda yaşar.",
+    "source": "https://tr.wikipedia.org/wiki/Kabuklular"
+  },
+  {
+    "id": "hayvanlar-121",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Hangi hayvan yavrusunu kesesinde taşır?",
+    "options": [
+      "Kirpi",
+      "Kanguru",
+      "Tilki",
+      "Porsuk"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kangurular yavrularını gelişimlerinin bir bölümünde kesede büyütür.",
+    "source": "https://tr.wikipedia.org/wiki/Kanguru"
+  },
+  {
+    "id": "hayvanlar-122",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Yunuslarda sesleri odaklamaya yardımcı olan yağlı yapı nedir?",
+    "options": [
+      "Melon",
+      "Solungaç",
+      "Yüzgeç",
+      "Balina kemiği"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Melon, yunusların ekolokasyon seslerini yönlendirmesine katkı sağlar.",
+    "source": "https://en.wikipedia.org/wiki/Melon_(cetacean)"
   }
 ]

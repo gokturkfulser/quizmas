@@ -194,5 +194,245 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "type": "mcq",
+    "question": "Kolombiya'nın başkenti neresidir?",
+    "options": [
+      "Santiago",
+      "Bogotá",
+      "Karakas",
+      "Lima"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kolombiya",
+    "id": "baskentler-101",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Meksiko hangi ülkenin başkentidir?",
+    "options": [
+      "Meksika",
+      "Barbados",
+      "Küba",
+      "Panama"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Meksika",
+    "id": "baskentler-102",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Namibya'nın başkenti neresidir?",
+    "options": [
+      "Trablus",
+      "Asmara",
+      "Nairobi",
+      "Windhoek"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Namibya",
+    "id": "baskentler-103",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Andorra la Vella hangi ülkenin başkentidir?",
+    "options": [
+      "Romanya",
+      "Birleşik Krallık",
+      "Andorra",
+      "Kuzey Makedonya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Andorra",
+    "id": "baskentler-104",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Bangladeş'in başkenti neresidir?",
+    "options": [
+      "Dakka",
+      "Pekin",
+      "Kuveyt",
+      "Thimphu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Bangladeş",
+    "id": "baskentler-105",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Kingston hangi ülkenin başkentidir?",
+    "options": [
+      "Grenada",
+      "Guatemala",
+      "Jamaika",
+      "Honduras"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Jamaika",
+    "id": "baskentler-106",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Cibuti'nin başkenti neresidir?",
+    "options": [
+      "Ouagadougou",
+      "Cezayir",
+      "Bangui",
+      "Cibuti"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Cibuti",
+    "id": "baskentler-107",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Kingstown hangi ülkenin başkentidir?",
+    "options": [
+      "Küba",
+      "Saint Vincent ve Grenadinler",
+      "Jamaika",
+      "Kosta Rika"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Saint_Vincent_ve_Grenadinler",
+    "id": "baskentler-108",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Suudi Arabistan'ın başkenti neresidir?",
+    "options": [
+      "Bağdat",
+      "Doha",
+      "Ulan Batur",
+      "Riyad"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Suudi_Arabistan",
+    "id": "baskentler-109",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Victoria hangi ülkenin başkentidir?",
+    "options": [
+      "Somali",
+      "Fas",
+      "Lesotho",
+      "Seyşeller"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Seyşeller",
+    "id": "baskentler-110",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Suriye'nin başkenti neresidir?",
+    "options": [
+      "Kabil",
+      "Taşkent",
+      "Duşanbe",
+      "Şam"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Suriye",
+    "id": "baskentler-111",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Tahran hangi ülkenin başkentidir?",
+    "options": [
+      "Lübnan",
+      "İran",
+      "Suriye",
+      "Maldivler"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/İran",
+    "id": "baskentler-112",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Stockholm hangi ülkenin başkentidir?",
+    "options": [
+      "İsveç",
+      "Gürcistan",
+      "Slovakya",
+      "Kuzey Makedonya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/İsveç",
+    "id": "baskentler-113",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Belçika'nın başkenti neresidir?",
+    "options": [
+      "Bern",
+      "Reykjavík",
+      "Prag",
+      "Brüksel"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Belçika",
+    "id": "baskentler-114",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Washington hangi ülkenin başkentidir?",
+    "options": [
+      "Belize",
+      "Amerika Birleşik Devletleri",
+      "Guatemala",
+      "El Salvador"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Amerika_Birleşik_Devletleri",
+    "id": "baskentler-115",
+    "category": "baskentler"
+  },
+  {
+    "type": "mcq",
+    "question": "Bakü hangi ülkenin başkentidir?",
+    "options": [
+      "Bangladeş",
+      "Azerbaycan",
+      "Laos",
+      "Vietnam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Azerbaycan",
+    "id": "baskentler-116",
+    "category": "baskentler"
   }
 ]

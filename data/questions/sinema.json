@@ -348,5 +348,85 @@
     ],
     "answerIndex": 3,
     "difficulty": "hard"
+  },
+  {
+    "id": "sinema-101",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Jaws” filminin müziğini besteleyen besteci kimdir?",
+    "options": [
+      "John Williams",
+      "Ennio Morricone",
+      "Hans Zimmer",
+      "Danny Elfman"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Williams, filmdeki iki notalı tema ile gerilimi artırır.",
+    "source": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+    "id": "sinema-102",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Thelma ve Louise” filminde Thelma'yı kim canlandırır?",
+    "options": [
+      "Meryl Streep",
+      "Susan Sarandon",
+      "Geena Davis",
+      "Sigourney Weaver"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Davis, filmde Louise rolündeki Susan Sarandon'la başrolü paylaşır.",
+    "source": "https://en.wikipedia.org/wiki/Thelma_%26_Louise"
+  },
+  {
+    "id": "sinema-103",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Uçurtmayı Vurmasınlar” filminde Barış'ı kim canlandırır?",
+    "options": [
+      "Ozan Bilen",
+      "Tarık Akan",
+      "Fikret Kuşkan",
+      "Cem Özer"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ozan Bilen, filmde cezaevinde büyüyen Barış'ı oynar.",
+    "source": "https://tr.wikipedia.org/wiki/U%C3%A7urtmay%C4%B1_Vurmas%C4%B1nlar"
+  },
+  {
+    "id": "sinema-104",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Geleceğe Dönüş” filminde Marty McFly'ı kim canlandırır?",
+    "options": [
+      "Tom Hanks",
+      "Michael J. Fox",
+      "Tom Cruise",
+      "Harrison Ford"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Marty, DeLorean adlı zaman makinesiyle geçmişe gider.",
+    "source": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+  },
+  {
+    "id": "sinema-105",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "“Forrest Gump” filminde Forrest Gump'ı kim canlandırır?",
+    "options": [
+      "Tom Hanks",
+      "Robin Williams",
+      "Kevin Costner",
+      "Bill Murray"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Tom Hanks bu rolle En İyi Erkek Oyuncu Oscar'ını kazandı.",
+    "source": "https://en.wikipedia.org/wiki/Forrest_Gump"
   }
 ]

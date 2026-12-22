@@ -82,5 +82,387 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium"
+  },
+  {
+    "id": "diziler-101",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Kurtlar Vadisi\" dizisinde Polat Alemdar'ı hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Kenan İmirzalıoğlu",
+      "Necati Şaşmaz",
+      "Okan Yalabık",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Dizi 2003'te Show TV'de yayımlanmaya başlamıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "id": "diziler-102",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Avrupa Yakası\" dizisinde Burhan Altıntop'u hangi oyuncu oynamıştır?",
+    "options": [
+      "Ahmet Mümtaz Taylan",
+      "Ata Demirer",
+      "Engin Günaydın",
+      "Mustafa Üstündağ"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Gülse Birsel'in yazdığı dizi 2004–2009 yılları arasında yayımlandı.",
+    "source": "https://tr.wikipedia.org/wiki/Avrupa_Yakası_(dizi)"
+  },
+  {
+    "id": "diziler-103",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Ezel\" dizisi hangi klasik romandan esinlenerek yazılmıştır?",
+    "options": [
+      "Suç ve Ceza",
+      "Kırmızı ve Siyah",
+      "Notre Dame'ın Kamburu",
+      "Monte Kristo Kontu"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Başrolünde Kenan İmirzalıoğlu'nun oynadığı dizi 2009'da başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "id": "diziler-104",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Perihan Abla\" dizisinde Perihan karakterini hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Perran Kutman",
+      "Ayşen Gruda",
+      "Adile Naşit",
+      "Gülşen Bubikoğlu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Dizinin sevilen karakteri Şükrü'yü Şevket Altuğ oynamıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Perihan_Abla"
+  },
+  {
+    "id": "diziler-105",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Şirinler\" çizgi dizisinde Şirinlerin baş düşmanı olan büyücü kimdir?",
+    "options": [
+      "Gargamel",
+      "Rasputin",
+      "Saruman",
+      "Merlin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Gargamel'in kedisi Azman da Şirinlerin peşinden koşar.",
+    "source": "https://tr.wikipedia.org/wiki/Şirinler"
+  },
+  {
+    "id": "diziler-106",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "BBC yapımı \"Sherlock\" dizisinde Sherlock Holmes'u kim oynamıştır?",
+    "options": [
+      "Martin Freeman",
+      "Christopher Eccleston",
+      "Benedict Cumberbatch",
+      "Tom Hiddleston"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Dizide Dr. Watson'ı ise Martin Freeman canlandırmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Sherlock_(dizi)"
+  },
+  {
+    "id": "diziler-107",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"The X-Files\" dizisinde Fox Mulder'ın FBI'daki ortağı kimdir?",
+    "options": [
+      "Olivia Dunham",
+      "Dana Scully",
+      "Kate Beckett",
+      "Clarice Starling"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Scully'yi Gillian Anderson, Mulder'ı David Duchovny canlandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/The_X-Files"
+  },
+  {
+    "id": "diziler-108",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Muhteşem Yüzyıl\" dizisi hangi Osmanlı padişahının dönemini anlatır?",
+    "options": [
+      "Fatih Sultan Mehmed",
+      "Kanuni Sultan Süleyman",
+      "Yavuz Sultan Selim",
+      "Sultan İkinci Abdülhamid"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Dizide padişahı Halit Ergenç, Hürrem Sultan'ı Meryem Uzerli canlandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Muhteşem_Yüzyıl"
+  },
+  {
+    "id": "diziler-109",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Behzat Ç. Bir Ankara Polisiyesi\"nde Behzat'ı hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Haluk Bilginer",
+      "Mehmet Aslantuğ",
+      "Erdal Beşikçioğlu",
+      "Kenan İmirzalıoğlu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Dizi, Emrah Serbes'in Behzat Ç. romanlarından uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_Ç._Bir_Ankara_Polisiyesi"
+  },
+  {
+    "id": "diziler-110",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"The Big Bang Theory\" dizisinde Sheldon Cooper'ın mesleği nedir?",
+    "options": [
+      "Teorik fizikçi",
+      "Astronom",
+      "Biyolog",
+      "Kimya mühendisi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Sheldon, Caltech'te çalışır ve Leonard Hofstadter ile aynı evi paylaşır.",
+    "source": "https://tr.wikipedia.org/wiki/The_Big_Bang_Theory"
+  },
+  {
+    "id": "diziler-111",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"The Sopranos\" dizisi ABD'nin hangi eyaletinde geçer?",
+    "options": [
+      "Pennsylvania",
+      "Massachusetts",
+      "New Jersey",
+      "Connecticut"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizi, mafya babası Tony Soprano'nun aile ve suç hayatını anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/The_Sopranos"
+  },
+  {
+    "id": "diziler-112",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Twin Peaks\" dizisinin olay örgüsü hangi genç kızın cinayetiyle başlar?",
+    "options": [
+      "Donna Hayward",
+      "Audrey Horne",
+      "Shelly Johnson",
+      "Laura Palmer"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Cinayeti FBI ajanı Dale Cooper soruşturur; dizi David Lynch imzası taşır.",
+    "source": "https://tr.wikipedia.org/wiki/Twin_Peaks"
+  },
+  {
+    "id": "diziler-113",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Muhteşem Yüzyıl\" dizisinde Hürrem Sultan'ı hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Nur Fettahoğlu",
+      "Vahide Perçin",
+      "Meryem Uzerli",
+      "Nebahat Çehre"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Meryem Uzerli, Almanya doğumlu ve Türk asıllı bir oyuncudur.",
+    "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+  },
+  {
+    "id": "diziler-114",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Leyla ile Mecnun\" dizisinde Mecnun'u hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Serkan Keskin",
+      "Cengiz Bozkurt",
+      "Osman Sonant",
+      "Ali Atay"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Dizi ilk olarak TRT 1 ekranlarında yayımlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "id": "diziler-115",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Game of Thrones\" dizisinde Jon Snow'u hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Richard Madden",
+      "Kit Harington",
+      "Alfie Allen",
+      "Sean Bean"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kit Harington, bu rolüyle Emmy ödüllerine aday gösterilmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Game_of_Thrones"
+  },
+  {
+    "id": "diziler-116",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Peaky Blinders\" dizisi İngiltere'nin hangi şehrinde geçer?",
+    "options": [
+      "Manchester",
+      "Liverpool",
+      "Birmingham",
+      "Leeds"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizi, Birinci Dünya Savaşı sonrasında Shelby ailesinin çetesini anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Peaky_Blinders_(dizi)"
+  },
+  {
+    "id": "diziler-117",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Columbo\" dizisinde pardösülü dedektif Columbo'yu kim canlandırmıştır?",
+    "options": [
+      "Telly Savalas",
+      "Raymond Burr",
+      "William Conrad",
+      "Peter Falk"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Peter Falk, bu rolüyle birden fazla Emmy ödülü kazanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Columbo"
+  },
+  {
+    "id": "diziler-118",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "1986 TRT yapımı \"Çalıkuşu\" dizisinde Feride'yi hangi oyuncu canlandırmıştır?",
+    "options": [
+      "Hülya Avşar",
+      "Aydan Şener",
+      "Zerrin Tekindor",
+      "Perihan Savaş"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dizi, Reşat Nuri Güntekin'in aynı adlı romanından uyarlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Aydan_%C5%9Eener"
+  },
+  {
+    "id": "diziler-119",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "Uluslararası Emmy Ödülü'nü kazanan ilk Türk dizisi hangisidir?",
+    "options": [
+      "Ezel",
+      "Muhteşem Yüzyıl",
+      "Fatmagül'ün Suçu Ne?",
+      "Kara Sevda"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Dizi, ödülü 2017'de En İyi Telenovela dalında kazanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Kara_Sevda_(dizi)"
+  },
+  {
+    "id": "diziler-120",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Behzat Ç.\" dizisi hangi yazarın romanlarına dayanır?",
+    "options": [
+      "Ahmet Ümit",
+      "Celil Oker",
+      "Emrah Serbes",
+      "Algan Sezgintüredi"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Karakter ilk kez yazarın \"Behzat Ç.\" polisiye romanlarında yer aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_Ç._Bir_Ankara_Polisiyesi"
+  },
+  {
+    "id": "diziler-121",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Doctor Who\" dizisinde Doktor hangi gezegenden gelmektedir?",
+    "options": [
+      "Gallifrey",
+      "Skaro",
+      "Trenzalore",
+      "Mondas"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Doktor, bu gezegenin yerlisi olan Zaman Lordları ırkındandır.",
+    "source": "https://en.wikipedia.org/wiki/The_Doctor_(Doctor_Who)"
+  },
+  {
+    "id": "diziler-122",
+    "category": "diziler",
+    "type": "tf",
+    "question": "\"M*A*S*H\" dizisi Vietnam Savaşı sırasında geçer.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dizi, Kore Savaşı'nda bir seyyar cerrahi hastanesinde geçer.",
+    "source": "https://en.wikipedia.org/wiki/M*A*S*H_(TV_series)"
+  },
+  {
+    "id": "diziler-123",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Seinfeld\" dizisindeki Kramer karakterinin ilk adı nedir?",
+    "options": [
+      "Morty",
+      "Frank",
+      "Kenny",
+      "Cosmo"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Kramer'ı canlandıran Michael Richards bu rolle üç Emmy kazanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/Cosmo_Kramer"
+  },
+  {
+    "id": "diziler-124",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Futurama\"da Philip J. Fry hangi yılın son gecesi dondurulur?",
+    "options": [
+      "1999",
+      "2000",
+      "1989",
+      "2009"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Fry, bin yıl sonra uyandığında kendini 3000 yılında bulur.",
+    "source": "https://en.wikipedia.org/wiki/Futurama"
   }
 ]

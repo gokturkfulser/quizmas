@@ -1,0 +1,482 @@
+[
+  {
+    "id": "video-oyunlari-101",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "PlayStation markasını geliştiren şirket hangisidir?",
+    "options": [
+      "Nintendo",
+      "Sega",
+      "Sony",
+      "Atari"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "İlk PlayStation, 1994'te Japonya'da piyasaya çıktı.",
+    "source": "https://tr.wikipedia.org/wiki/PlayStation"
+  },
+  {
+    "id": "video-oyunlari-102",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "The Legend of Zelda serisinin başkahramanı kimdir?",
+    "options": [
+      "Ganondorf",
+      "Link",
+      "Cloud",
+      "Kirby"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Link, seride Hyrule'u kurtarmak için sık sık göreve çıkar.",
+    "source": "https://tr.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)"
+  },
+  {
+    "id": "video-oyunlari-103",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "The Witcher oyun serisini geliştiren Polonya stüdyosu hangisidir?",
+    "options": [
+      "Techland",
+      "CD Projekt Red",
+      "Bloober Team",
+      "11 bit studios"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Stüdyo, Varşova merkezli CD Projekt'in oyun geliştirme birimidir.",
+    "source": "https://tr.wikipedia.org/wiki/CD_Projekt_Red"
+  },
+  {
+    "id": "video-oyunlari-104",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Portal oyunlarında oyuncunun kullandığı aygıtın adı nedir?",
+    "options": [
+      "Gravity Gun",
+      "Portal Gun",
+      "Sonic Screwdriver",
+      "BFG 9000"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Aygıt, birbirine bağlı iki geçit açar.",
+    "source": "https://en.wikipedia.org/wiki/Portal_(video_game)"
+  },
+  {
+    "id": "video-oyunlari-105",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Türk yapımı Mount & Blade serisinin geliştiricisi hangi stüdyodur?",
+    "options": [
+      "PintiPanda",
+      "TaleWorlds",
+      "Crytek",
+      "Sobee"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "TaleWorlds, Ankara merkezli bir oyun şirketidir.",
+    "source": "https://tr.wikipedia.org/wiki/TaleWorlds_Entertainment"
+  },
+  {
+    "id": "video-oyunlari-106",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Türk yapımı Monochroma oyununun geliştiricisi hangi stüdyodur?",
+    "options": [
+      "MildMania",
+      "Cultic Games",
+      "Nowhere Studios",
+      "Masomo"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Oyun, kardeşlik temalı bulmaca platform türündedir.",
+    "source": "https://en.wikipedia.org/wiki/Monochroma"
+  },
+  {
+    "id": "video-oyunlari-107",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Katamari Damacy serisinin yaratıcısı kimdir?",
+    "options": [
+      "Hideo Kojima",
+      "Keita Takahashi",
+      "Shinji Mikami",
+      "Yoko Taro"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Takahashi, oyunun özgün yuvarlanma mekaniğini tasarladı.",
+    "source": "https://en.wikipedia.org/wiki/Katamari_Damacy"
+  },
+  {
+    "id": "video-oyunlari-108",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Pac-Man'in Japonya'da kullanılan ilk adı neydi?",
+    "options": [
+      "Pac Boy",
+      "Puck Man",
+      "Munch Man",
+      "Dot Eater"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Adı, Japoncada iştahla yeme sesini çağrıştıran bir ifadeden türemiştir.",
+    "source": "https://en.wikipedia.org/wiki/Pac-Man"
+  },
+  {
+    "id": "video-oyunlari-109",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Minecraft'ı geliştiren İsveçli stüdyo hangisidir?",
+    "options": [
+      "DICE",
+      "Mojang",
+      "King",
+      "Avalanche Studios"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Stüdyo, Minecraft'ın yaratıcısı Markus Persson tarafından kuruldu.",
+    "source": "https://en.wikipedia.org/wiki/Mojang_Studios"
+  },
+  {
+    "id": "video-oyunlari-110",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Half-Life serisinin sessiz başkahramanı kimdir?",
+    "options": [
+      "Gordon Freeman",
+      "Barney Calhoun",
+      "Isaac Clarke",
+      "Duke Nukem"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Freeman, Black Mesa'da çalışan bir teorik fizikçidir.",
+    "source": "https://en.wikipedia.org/wiki/Gordon_Freeman"
+  },
+  {
+    "id": "video-oyunlari-111",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Metroid serisinin ödül avcısı kahramanı kimdir?",
+    "options": [
+      "Alyx Vance",
+      "Jill Valentine",
+      "Samus Aran",
+      "Lara Croft"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Samus, ilk Metroid oyununda Nintendo Entertainment System'de tanıtıldı.",
+    "source": "https://en.wikipedia.org/wiki/Samus_Aran"
+  },
+  {
+    "id": "video-oyunlari-112",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Pac-Man'i tasarlayan oyun tasarımcısı kimdir?",
+    "options": [
+      "Shigeru Miyamoto",
+      "Toru Iwatani",
+      "Hideo Kojima",
+      "Yu Suzuki"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Iwatani, oyunu farklı oyuncu kitlelerine de hitap etsin diye tasarladı.",
+    "source": "https://en.wikipedia.org/wiki/Pac-Man"
+  },
+  {
+    "id": "video-oyunlari-113",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Nintendo'nun ilk ev konsolu hangi adla bilinir?",
+    "options": [
+      "Atari 2600",
+      "Sega Master System",
+      "Famicom",
+      "Nintendo 64"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Famicom, Kuzey Amerika'da NES adıyla piyasaya sunuldu.",
+    "source": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System"
+  },
+  {
+    "id": "video-oyunlari-114",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Super Mario serisinin yaratıcısı kimdir?",
+    "options": [
+      "Shigeru Miyamoto",
+      "Satoshi Tajiri",
+      "Masahiro Sakurai",
+      "Hironobu Sakaguchi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Miyamoto, Nintendo'nun en tanınmış oyun tasarımcılarından biridir.",
+    "source": "https://en.wikipedia.org/wiki/Super_Mario"
+  },
+  {
+    "id": "video-oyunlari-115",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Half-Life oyunlarının geliştiricisi olan şirket hangisidir?",
+    "options": [
+      "id Software",
+      "Bungie",
+      "Valve",
+      "BioWare"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Valve'ın ilk ürünü Half-Life oldu.",
+    "source": "https://en.wikipedia.org/wiki/Half-Life_(video_game)"
+  },
+  {
+    "id": "video-oyunlari-116",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Sonic the Hedgehog karakteri hangi hayvandır?",
+    "options": [
+      "Kirpi",
+      "Tilki",
+      "Tavşan",
+      "Kedi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Sonic, Sega'nın mavi kirpi karakteridir.",
+    "source": "https://tr.wikipedia.org/wiki/Sonic_the_Hedgehog"
+  },
+  {
+    "id": "video-oyunlari-117",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "The Sims serisinde oyuncuların yönettiği karakterlere ne denir?",
+    "options": [
+      "Avatarlara",
+      "Sim'lere",
+      "Miilere",
+      "Piyonlara"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Serinin adı da bu karakterlerin adından gelir.",
+    "source": "https://tr.wikipedia.org/wiki/The_Sims"
+  },
+  {
+    "id": "video-oyunlari-118",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Nintendo'nun el konsolu Game Boy ilk hangi yıl çıktı?",
+    "options": [
+      "1985",
+      "1989",
+      "1992",
+      "1996"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Game Boy, taşınabilir oyun konsollarını geniş kitlelere tanıttı.",
+    "source": "https://tr.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+    "id": "video-oyunlari-119",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Türk yapımı Pusu: Uyanış oyununun geliştiricisi kimdir?",
+    "options": [
+      "TaleWorlds",
+      "Crytek",
+      "Sobee",
+      "Peak Games"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Sobee, İstanbul merkezli bir video oyunu geliştiricisidir.",
+    "source": "https://en.wikipedia.org/wiki/Sobee_Studios"
+  },
+  {
+    "id": "video-oyunlari-120",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Super Mario oyunlarında Mario'nun kardeşinin adı nedir?",
+    "options": [
+      "Toad",
+      "Luigi",
+      "Bowser",
+      "Yoshi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Luigi, Mario'nun yeşil kıyafetli kardeşi olarak tanınır.",
+    "source": "https://tr.wikipedia.org/wiki/Luigi"
+  },
+  {
+    "id": "video-oyunlari-121",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "God of War serisinin başkahramanı kimdir?",
+    "options": [
+      "Dante",
+      "Kratos",
+      "Leon",
+      "Nathan Drake"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kratos, Yunan mitolojisinden tanrı ve savaşçılarla karşılaşır.",
+    "source": "https://tr.wikipedia.org/wiki/Kratos_(God_of_War)"
+  },
+  {
+    "id": "video-oyunlari-122",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Grand Theft Auto serisinin kısaltması hangisidir?",
+    "options": [
+      "GTA",
+      "FPS",
+      "RPG",
+      "MMO"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Seri, açık dünya aksiyon oyunlarıyla bilinir.",
+    "source": "https://tr.wikipedia.org/wiki/Grand_Theft_Auto"
+  },
+  {
+    "id": "video-oyunlari-123",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Ico oyununu yöneten Japon oyun tasarımcısı kimdir?",
+    "options": [
+      "Fumito Ueda",
+      "Hidetaka Miyazaki",
+      "Tetsuya Nomura",
+      "Yoko Taro"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Ueda, daha sonra The Last Guardian üzerinde de çalıştı.",
+    "source": "https://en.wikipedia.org/wiki/Ico"
+  },
+  {
+    "id": "video-oyunlari-124",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Papers, Please oyununu geliştiren bağımsız stüdyo hangisidir?",
+    "options": [
+      "Lucas Pope",
+      "Team Cherry",
+      "ConcernedApe",
+      "Playdead"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Lucas Pope daha önce Naughty Dog'da oyun tasarımcısıydı.",
+    "source": "https://en.wikipedia.org/wiki/Papers,_Please"
+  },
+  {
+    "id": "video-oyunlari-125",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Xbox konsol markasını geliştiren şirket hangisidir?",
+    "options": [
+      "Microsoft",
+      "Nintendo",
+      "Sega",
+      "Atari"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "İlk Xbox konsolu 2001'de Kuzey Amerika'da piyasaya çıktı.",
+    "source": "https://en.wikipedia.org/wiki/Xbox"
+  },
+  {
+    "id": "video-oyunlari-126",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Sokak dövüşçüsü Ryu hangi oyun serisindendir?",
+    "options": [
+      "Mortal Kombat",
+      "Tekken",
+      "Street Fighter",
+      "Virtua Fighter"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Ryu, serinin ilk oyunundan beri yer alır.",
+    "source": "https://en.wikipedia.org/wiki/Ryu_(Street_Fighter)"
+  },
+  {
+    "id": "video-oyunlari-127",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Kirby oyunlarında pembe, yuvarlak kahramanın adı nedir?",
+    "options": [
+      "Yoshi",
+      "Kirby",
+      "Pikachu",
+      "Donkey Kong"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Kirby düşmanlarını yutarak onların yeteneklerini kopyalayabilir.",
+    "source": "https://tr.wikipedia.org/wiki/Kirby_(karakter)"
+  },
+  {
+    "id": "video-oyunlari-128",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Angry Birds oyunlarında kuşların hedef aldığı hayvanlar hangisidir?",
+    "options": [
+      "Koyunlar",
+      "Domuzlar",
+      "Tavuklar",
+      "Keçiler"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Oyunun temelinde kuşları sapanla fırlatmak yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Angry_Birds"
+  },
+  {
+    "id": "video-oyunlari-129",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Sarı elektrikli Pokémon Pikachu hangi oyun serisindendir?",
+    "options": [
+      "Digimon",
+      "Pokémon",
+      "Yu-Gi-Oh!",
+      "Final Fantasy"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Pikachu, serinin maskotu olarak da tanınır.",
+    "source": "https://tr.wikipedia.org/wiki/Pikachu"
+  },
+  {
+    "id": "video-oyunlari-130",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Angry Birds oyunlarını geliştiren Finlandiyalı şirket hangisidir?",
+    "options": [
+      "Remedy",
+      "Rovio",
+      "Supercell",
+      "Housemarque"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Rovio'nun kuş karakterleri, mobil oyunların simgeleri arasına girdi.",
+    "source": "https://en.wikipedia.org/wiki/Rovio_Entertainment"
+  }
+]
