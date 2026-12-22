@@ -110,6 +110,8 @@ export interface Verdict {
   multipleDefensible: boolean;
   timeSensitive: boolean;
   estimatedDifficulty: Difficulty;
+  /** Kitle bilme oranı (%): verilmişse zorluk buradan belirlenir. */
+  knowPct?: number;
   /** Emoji: şıklar görülmeden yapılan tahmin. */
   freeGuess?: string;
 }
@@ -210,11 +212,19 @@ export function decide(d: Draft, v: Verdict | undefined, source: { ok: boolean; 
     if (!(Number(v.confidence) > 3)) reasons.push(`confidence ${v.confidence}`);
     if (v.multipleDefensible === true) reasons.push('birden fazla savunulabilir');
     if (v.timeSensitive === true) reasons.push('zamana bağlı');
-    const est = DIFFICULTIES.includes(v.estimatedDifficulty) ? v.estimatedDifficulty : null;
-    if (est) {
-      const gap = Math.abs(RANK[est] - RANK[d.difficulty]);
-      if (gap === 2) reasons.push(`zorluk ${d.difficulty} ↔ ${est}`);
-      else if (gap === 1) difficulty = 'medium';
+    const pct = Number(v.knowPct);
+    if (Number.isFinite(pct) && v.knowPct !== undefined) {
+      // Kitle zorluğu: LLM'in kolay/orta/zor tahmini yerine bilme oranı
+      const d2 = difficultyFromPct(pct);
+      if (d2 === 'obscure') reasons.push(`çok obskür (%${pct})`);
+      else difficulty = d2;
+    } else {
+      const est = DIFFICULTIES.includes(v.estimatedDifficulty) ? v.estimatedDifficulty : null;
+      if (est) {
+        const gap = Math.abs(RANK[est] - RANK[d.difficulty]);
+        if (gap === 2) reasons.push(`zorluk ${d.difficulty} ↔ ${est}`);
+        else if (gap === 1) difficulty = 'medium';
+      }
     }
   }
   if (!source.ok) reasons.push(`kaynak: ${source.reason}`);
@@ -225,7 +235,7 @@ export function decide(d: Draft, v: Verdict | undefined, source: { ok: boolean; 
 
 const pageCache = new Map<string, Promise<{ status: number; text: string }>>();
 
-async function fetchPage(url: string): Promise<{ status: number; text: string }> {
+export async function fetchPage(url: string): Promise<{ status: number; text: string }> {
   if (!pageCache.has(url)) {
     pageCache.set(
       url,
@@ -259,8 +269,24 @@ export async function checkSource(url: string | undefined, needle: string): Prom
   if (p.status !== 200) return { ok: false, reason: `HTTP ${p.status}`, status: p.status };
   const n = normalize(needle);
   if (!n) return { ok: false, reason: 'boş cevap' };
-  if (!p.text.includes(` ${n} `)) return { ok: false, reason: 'cevap sayfada geçmiyor', status: 200 };
+  if (!p.text.includes(` ${n} `) && !rootMatch(p.text, needle)) return { ok: false, reason: 'cevap sayfada geçmiyor', status: 200 };
   return { ok: true, status: 200 };
+}
+
+const SOFT: Record<string, string> = { p: 'b', ç: 'c', t: 'd', k: 'ğ' };
+/** Cevabın her kelimesinin kökü sayfada bir kelimenin başında geçiyorsa true (Türkçe ekler tolere edilir). `pageText` normalize edilmiş olmalı. */
+export function rootMatch(pageText: string, answer: string): boolean {
+  const toks = normalize(answer).split(' ').filter(Boolean);
+  if (!toks.length) return false;
+  const words = pageText.split(' ');
+  return toks.every((t) => {
+    if (/^\d+$/.test(t) || t.length <= 3) return words.includes(t);
+    const stems = [t];
+    const last = t.at(-1)!;
+    if (SOFT[last]) stems.push(normalize(t.slice(0, -1) + SOFT[last]));
+    if (t.length >= 6) stems.push(t.slice(0, -1)); // ünlü düşmesi vb. için 1 harf tolerans
+    return words.some((w) => stems.some((s) => w.startsWith(s)));
+  });
 }
 
 // ------------------------------------------------------------------ LLM
@@ -312,7 +338,7 @@ function run(bin: string, args: string[], input: string, cwd: string, timeoutMs:
 const SYS = 'Sen titiz bir Türkçe bilgi yarışması editörü ve denetçisisin. Yalnızca istenen JSON çıktısını verirsin; açıklama, markdown ya da kod bloğu yazmazsın.';
 let callSeq = 0;
 
-export async function llm(model: Model, prompt: string, opts: { images?: string[]; timeoutMs?: number; effort?: 'low' | 'medium' | 'high' } = {}): Promise<string> {
+export async function llm(model: Model, prompt: string, opts: { images?: string[]; timeoutMs?: number; effort?: 'low' | 'medium' | 'high'; web?: boolean } = {}): Promise<string> {
   const timeoutMs = opts.timeoutMs ?? 8 * 60_000;
   return sem[model].run(async () => {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -328,7 +354,9 @@ export async function llm(model: Model, prompt: string, opts: { images?: string[
         if (r.code === 0 && existsSync(out)) return readFileSync(out, 'utf8');
         writeFileSync(join(dir, 'err.txt'), r.stderr.slice(-4000));
       } else {
-        const args = ['-p', '--model', 'opus', '--output-format', 'json', '--system-prompt', SYS, '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'];
+        // web: yalnızca WebSearch + WebFetch açık (web teyidi için); aksi halde hiçbir araç yok
+        const tools = opts.web ? ['--tools', 'WebSearch,WebFetch', '--allowedTools', 'WebSearch', 'WebFetch'] : ['--tools', ''];
+        const args = ['-p', '--model', 'opus', '--output-format', 'json', '--system-prompt', SYS, ...tools, '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'];
         const r = await run(CLAUDE_BIN, args, prompt, dir, timeoutMs);
         usage.opusCalls++;
         try {
@@ -370,7 +398,15 @@ export function shuffled<T>(a: T[]): T[] {
 }
 
 const DIFF_GUIDE =
-  'estimatedDifficulty, Türkiye\'deki ortalama yetişkin bir yarışmacıya göre: "easy" = çoğu kişi bilir, "medium" = genel kültürü iyi olan bilir, "hard" = konuya meraklı olan bilir.';
+  'estimatedDifficulty, Türkiye\'deki ortalama yetişkin bir yarışmacıya göre: "easy" = çoğu kişi bilir, "medium" = genel kültürü iyi olan bilir, "hard" = konuya meraklı olan bilir.\n- knowPct: "20-30 yaş arası, üniversite mezunu ortalama bir Türk genci bu soruyu bilme oranı yüzde kaç?" (0–100, tahmin şansını katma)';
+
+/** Kitle bilme oranından zorluk: ≥60 kolay, 30–60 orta, 10–30 zor, <10 çok obskür. */
+export function difficultyFromPct(p: number): Difficulty | 'obscure' {
+  if (p >= 60) return 'easy';
+  if (p >= 30) return 'medium';
+  if (p >= 10) return 'hard';
+  return 'obscure';
+}
 
 /**
  * Kör doğrulama: soru + karıştırılmış şıklar, cevap anahtarı YOK. Emoji sorularında önce şıksız tahmin (ayrı çağrı).
@@ -408,7 +444,7 @@ Her soru için:
 
 ${lines.join('\n')}
 
-Çıktı: [{"n":1,"answer":"…","confidence":5,"multipleDefensible":false,"timeSensitive":false,"estimatedDifficulty":"easy"}] biçiminde, her soru için bir nesne içeren JSON dizisi.`;
+Çıktı: [{"n":1,"answer":"…","confidence":5,"multipleDefensible":false,"timeSensitive":false,"estimatedDifficulty":"easy","knowPct":70}] biçiminde, her soru için bir nesne içeren JSON dizisi.`;
   const raw = await llm(model, p2, { images: imageList, effort: 'medium' });
   const arr = extractJson<(Verdict & { n: number })[]>(raw);
   return items.map((x) => {
@@ -431,7 +467,7 @@ export interface FlagRecord {
 }
 
 export function appendFlagged(records: FlagRecord[]): void {
-  const f = join(REVIEW, 'flagged.json');
+  const f = join(REVIEW, process.env.FLAGGED_FILE ?? 'flagged.json');
   const prev: FlagRecord[] = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : [];
   writeFileSync(f, JSON.stringify([...prev, ...records], null, 2) + '\n', 'utf8');
 }
