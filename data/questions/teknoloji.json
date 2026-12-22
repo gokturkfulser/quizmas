@@ -1,0 +1,476 @@
+[
+  {
+    "id": "teknoloji-101",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Apple şirketini Steve Jobs ile birlikte kuran kişi kimdir?",
+    "options": [
+      "Bill Gates",
+      "Steve Wozniak",
+      "Michael Dell",
+      "Larry Ellison"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Apple, 1976'da kuruldu ve ilk ürünü Apple I bilgisayarıydı.",
+    "source": "https://tr.wikipedia.org/wiki/Apple"
+  },
+  {
+    "id": "teknoloji-102",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "World Wide Web'i (WWW) icat eden kişi kimdir?",
+    "options": [
+      "Vint Cerf",
+      "Marc Andreessen",
+      "Tim Berners-Lee",
+      "Linus Torvalds"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Berners-Lee, web'i 1989'da CERN'de çalışırken önerdi.",
+    "source": "https://tr.wikipedia.org/wiki/World_Wide_Web"
+  },
+  {
+    "id": "teknoloji-103",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "USB kısaltmasındaki \"U\" harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Universal",
+      "Underlying",
+      "Unified",
+      "Ultimate"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "USB, cihazları bilgisayara bağlamak için geliştirilmiş bir standarttır.",
+    "source": "https://tr.wikipedia.org/wiki/USB"
+  },
+  {
+    "id": "teknoloji-104",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "PlayStation oyun konsolunu hangi şirket üretmiştir?",
+    "options": [
+      "Nintendo",
+      "Sega",
+      "Microsoft",
+      "Sony"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "İlk PlayStation 1994'te Japonya'da satışa sunuldu.",
+    "source": "https://tr.wikipedia.org/wiki/PlayStation"
+  },
+  {
+    "id": "teknoloji-105",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "HTML kısaltmasındaki \"M\" harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Machine",
+      "Markup",
+      "Media",
+      "Module"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "HTML, web sayfalarının yapısını tanımlayan bir işaretleme dilidir.",
+    "source": "https://tr.wikipedia.org/wiki/HTML"
+  },
+  {
+    "id": "teknoloji-106",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Python programlama dilini geliştiren kişi kimdir?",
+    "options": [
+      "James Gosling",
+      "Bjarne Stroustrup",
+      "Guido van Rossum",
+      "Dennis Ritchie"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dilin adı, Monty Python komedi grubundan esinlenerek konmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Python"
+  },
+  {
+    "id": "teknoloji-107",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Google'ı Larry Page ile birlikte kuran kişi kimdir?",
+    "options": [
+      "Sergey Brin",
+      "Elon Musk",
+      "Jeff Bezos",
+      "Jack Dorsey"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "İkili, arama motorunu Stanford'da doktora öğrencisiyken geliştirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Google"
+  },
+  {
+    "id": "teknoloji-108",
+    "category": "teknoloji",
+    "type": "tf",
+    "question": "Java programlama dili Sun Microsystems tarafından geliştirilmiştir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Java'nın geliştirilmesine James Gosling öncülük etmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Java_(programlama_dili)"
+  },
+  {
+    "id": "teknoloji-109",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Linux çekirdeğinin yaratıcısı Linus Torvalds hangi şehirde doğmuştur?",
+    "options": [
+      "Stockholm",
+      "Helsinki",
+      "Oslo",
+      "Kopenhag"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Torvalds, Linux çekirdeğini 1991'de üniversite öğrencisiyken yazdı.",
+    "source": "https://tr.wikipedia.org/wiki/Linus_Torvalds"
+  },
+  {
+    "id": "teknoloji-110",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Microsoft'u Bill Gates ile birlikte kuran kişi kimdir?",
+    "options": [
+      "Paul Allen",
+      "Steve Ballmer",
+      "Gary Kildall",
+      "Paul Graham"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "İki çocukluk arkadaşı Microsoft'u 1975'te Albuquerque'de kurdu.",
+    "source": "https://tr.wikipedia.org/wiki/Microsoft"
+  },
+  {
+    "id": "teknoloji-111",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Xbox oyun konsolunu hangi şirket üretmiştir?",
+    "options": [
+      "Sony",
+      "Microsoft",
+      "Nintendo",
+      "Bandai Namco"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "İlk Xbox 2001'de piyasaya çıktı ve Microsoft'un ilk oyun konsoluydu.",
+    "source": "https://tr.wikipedia.org/wiki/Xbox"
+  },
+  {
+    "id": "teknoloji-112",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Nintendo hangi ülkenin şirketidir?",
+    "options": [
+      "Güney Kore",
+      "Çin",
+      "Tayvan",
+      "Japonya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Nintendo 1889'da kurulmuş, başlangıçta oyun kartları üretmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Nintendo"
+  },
+  {
+    "id": "teknoloji-113",
+    "category": "teknoloji",
+    "type": "tf",
+    "question": "Game Boy el konsolunu Sega şirketi üretmiştir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Game Boy'u Nintendo üretti; cihaz 1989'da piyasaya sürüldü.",
+    "source": "https://tr.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+    "id": "teknoloji-114",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "İlk iPhone, Steve Jobs tarafından hangi yıl tanıtılmıştır?",
+    "options": [
+      "2005",
+      "2006",
+      "2007",
+      "2008"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Jobs ilk iPhone'u San Francisco'daki Macworld etkinliğinde tanıttı.",
+    "source": "https://tr.wikipedia.org/wiki/iPhone"
+  },
+  {
+    "id": "teknoloji-115",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "HTTP kısaltmasındaki \"P\" harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Program",
+      "Process",
+      "Processor",
+      "Protocol"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "HTTP, web sayfalarının tarayıcı ile sunucu arasında aktarımını sağlar.",
+    "source": "https://tr.wikipedia.org/wiki/Hypertext_Transfer_Protocol"
+  },
+  {
+    "id": "teknoloji-116",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Amazon şirketini kuran kişi kimdir?",
+    "options": [
+      "Elon Musk",
+      "Jack Ma",
+      "Jeff Bezos",
+      "Larry Ellison"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Amazon 1994'te kuruldu ve işe çevrim içi kitapçı olarak başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Amazon.com"
+  },
+  {
+    "id": "teknoloji-117",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Bilgisayar faresini icat eden kişi kimdir?",
+    "options": [
+      "Alan Kay",
+      "Douglas Engelbart",
+      "Ivan Sutherland",
+      "J. C. R. Licklider"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Engelbart'ın 1960'lardaki ilk faresi ahşap gövdeli bir prototipti.",
+    "source": "https://tr.wikipedia.org/wiki/Fare_(bilgisayar)"
+  },
+  {
+    "id": "teknoloji-118",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Türkiye internete ilk kez hangi yıl bağlanmıştır?",
+    "options": [
+      "1989",
+      "1991",
+      "1993",
+      "1996"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Türkiye'nin ilk internet bağlantısı ODTÜ üzerinden kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/Türkiye'de_internet"
+  },
+  {
+    "id": "teknoloji-119",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Facebook'u kuran kişi kimdir?",
+    "options": [
+      "Travis Kalanick",
+      "Mark Zuckerberg",
+      "Jack Dorsey",
+      "Kevin Systrom"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Facebook, 2004'te Harvard Üniversitesi öğrencileri tarafından kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/Facebook"
+  },
+  {
+    "id": "teknoloji-120",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Bir bayt kaç bitten oluşur?",
+    "options": [
+      "4",
+      "16",
+      "8",
+      "32"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Bayt, bilgisayarda genellikle bir karakteri temsil eden veri birimidir.",
+    "source": "https://tr.wikipedia.org/wiki/Bayt"
+  },
+  {
+    "id": "teknoloji-121",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Sonic the Hedgehog hangi oyun şirketinin maskotudur?",
+    "options": [
+      "Sega",
+      "Nintendo",
+      "Atari",
+      "Capcom"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Sonic ilk kez 1991'de Sega Mega Drive için çıkan oyunda göründü.",
+    "source": "https://tr.wikipedia.org/wiki/Sonic_the_Hedgehog"
+  },
+  {
+    "id": "teknoloji-122",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "PC kısaltmasındaki \"P\" harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Portable",
+      "Public",
+      "Programmable",
+      "Personal"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Terimi yaygınlaştıran IBM PC, 1981'de piyasaya sürüldü.",
+    "source": "https://tr.wikipedia.org/wiki/Kişisel_bilgisayar"
+  },
+  {
+    "id": "teknoloji-123",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "CPU kısaltmasındaki \"P\" harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Performance",
+      "Processing",
+      "Primary",
+      "Power"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "CPU, bilgisayardaki komutları yorumlayıp yürüten ana birimdir.",
+    "source": "https://tr.wikipedia.org/wiki/Merkezî_işlem_birimi"
+  },
+  {
+    "id": "teknoloji-124",
+    "category": "teknoloji",
+    "type": "tf",
+    "question": "Tetris oyunu Sovyetler Birliği'nde geliştirilmiştir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Tetris'i 1984'te Moskova'da yazılım mühendisi Aleksey Pajitnov geliştirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Tetris"
+  },
+  {
+    "id": "teknoloji-125",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Bluetooth teknolojisi adını hangi tarihî hükümdardan alır?",
+    "options": [
+      "Olaf Tryggvason",
+      "Harald Blåtand",
+      "Sven Çatalsakal",
+      "Erik Kızıl"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Harald Blåtand, 10. yüzyılda yaşamış bir Danimarka kralıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Bluetooth"
+  },
+  {
+    "id": "teknoloji-126",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Windows işletim sistemini geliştiren şirket hangisidir?",
+    "options": [
+      "Apple",
+      "Microsoft",
+      "IBM",
+      "Hewlett-Packard"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Windows'un ilk sürümü Windows 1.0, 1985 yılında piyasaya çıktı.",
+    "source": "https://tr.wikipedia.org/wiki/Microsoft_Windows"
+  },
+  {
+    "id": "teknoloji-127",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Linux'un maskotu olan penguenin adı nedir?",
+    "options": [
+      "Duke",
+      "Beastie",
+      "Tux",
+      "Gopher"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Penguen maskotu 1996'da Larry Ewing tarafından tasarlandı.",
+    "source": "https://en.wikipedia.org/wiki/Tux_(mascot)"
+  },
+  {
+    "id": "teknoloji-131",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Ethernet ağ teknolojisi ilk olarak hangi araştırma merkezinde geliştirildi?",
+    "options": [
+      "Bell Labs",
+      "IBM Research",
+      "Xerox PARC",
+      "MIT Media Lab"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Ethernet, 1970'lerde Robert Metcalfe ve ekibince tasarlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/Ethernet"
+  },
+  {
+    "id": "teknoloji-132",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "İlk web tarayıcısı WorldWideWeb, daha sonra hangi adla yeniden adlandırıldı?",
+    "options": [
+      "Mosaic",
+      "Nexus",
+      "Lynx",
+      "Arena"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Ad, web'in kendisiyle karışmaması için Nexus olarak değiştirildi.",
+    "source": "https://en.wikipedia.org/wiki/WorldWideWeb"
+  },
+  {
+    "id": "teknoloji-133",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Fortran programlama dilini geliştiren IBM ekibinin lideri kimdir?",
+    "options": [
+      "Grace Hopper",
+      "Ken Thompson",
+      "Alan Kay",
+      "John Backus"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Fortran, 1950'lerde geliştirilen ilk yüksek düzeyli dillerdendir.",
+    "source": "https://tr.wikipedia.org/wiki/Fortran"
+  }
+]

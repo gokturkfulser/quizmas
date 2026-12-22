@@ -24,7 +24,7 @@ export const LIMITS = {
 export const TF_OPTIONS = ['Doğru', 'Yanlış'];
 
 /** Zamana bağlı ya da yasak kalıplar (soru ve şıklarda). */
-const BANNED = [/\bhepsi\b/iu, /\bhiçbiri\b/iu, /şu anki/iu, /\ben son\b/iu, /\bgüncel\b/iu, /\bhâlâ\b/iu, /\bhala\b/iu, /\bbugün\b/iu, /\bnüfus/iu, /\brekor/iu];
+export const BANNED = [/\bhepsi\b/iu, /\bhiçbiri\b/iu, /şu anki/iu, /\ben son\b/iu, /\bgüncel\b/iu, /\bhâlâ\b/iu, /\bhala\b/iu, /\bbugün\b/iu, /\bnüfus/iu, /\brekor/iu];
 
 export function normalize(s: string): string {
   return s

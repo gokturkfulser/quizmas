@@ -1,0 +1,772 @@
+[
+  {
+    "id": "diziler-130",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Leyla ile Mecnun\" dizisinde Mecnun'un soyadı nedir?",
+    "options": [
+      "Mecnun Yılmaz",
+      "Mecnun Kaya",
+      "Mecnun Çınar",
+      "Mecnun Demir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Dizi, Ayvalık ile İstanbul arasında geçen absürt bir komedi olarak yayımlandı.",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "id": "diziler-129",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"The Sopranos\"ta Tony'nin ekibinin buluştuğu striptiz kulübünün adı nedir?",
+    "options": [
+      "Bada Bing",
+      "Satriale's",
+      "Vesuvio",
+      "Crazy Horse"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Kulüp, Tony Soprano'nun suç işlerini yürüttüğü başlıca mekânlardandır.",
+    "source": "https://en.wikipedia.org/wiki/The_Sopranos"
+  },
+  {
+    "id": "diziler-128",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Simpsonlar\"da Mr. Burns'ün sadık yardımcısı Smithers'ın ilk adı nedir?",
+    "options": [
+      "Seymour",
+      "Waylon",
+      "Wendell",
+      "Lenford"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Smithers, Springfield nükleer santralinde Mr. Burns'ün asistanıdır.",
+    "source": "https://en.wikipedia.org/wiki/Waylon_Smithers"
+  },
+  {
+    "id": "diziler-127",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Seinfeld\" dizisinde George Costanza hangi beyzbol kulübünde çalışmıştır?",
+    "options": [
+      "Mets",
+      "Red Sox",
+      "Yankees",
+      "Phillies"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "George, dizide kulüp sahibi George Steinbrenner'ın emrinde çalışmıştı.",
+    "source": "https://en.wikipedia.org/wiki/George_Costanza"
+  },
+  {
+    "id": "diziler-126",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Frasier\" dizisinde Frasier Crane'in programını sunduğu radyonun adı nedir?",
+    "options": [
+      "KBHR",
+      "KSEA",
+      "WKRP",
+      "KACL"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Frasier, Seattle'daki bu istasyonda radyo psikiyatristi olarak çalışır.",
+    "source": "https://en.wikipedia.org/wiki/Frasier"
+  },
+  {
+    "id": "diziler-124",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Futurama\"da Philip J. Fry hangi yılın son gecesi dondurulur?",
+    "options": [
+      "1999",
+      "2000",
+      "1989",
+      "2009"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Fry, bin yıl sonra uyandığında kendini 3000 yılında bulur.",
+    "source": "https://en.wikipedia.org/wiki/Futurama"
+  },
+  {
+    "id": "turk-muzigi-126",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Kardeş Türküler” projesi hangi üniversitede doğdu?",
+    "options": [
+      "Boğaziçi Üniversitesi",
+      "Ankara Üniversitesi",
+      "İstanbul Üniversitesi",
+      "Ege Üniversitesi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Proje, üniversitenin folklor kulübü bünyesinde başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Karde%C5%9F_T%C3%BCrk%C3%BCler"
+  },
+  {
+    "id": "turk-muzigi-125",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Sultan-ı Yegâh” şarkısıyla tanınan sanatçı kimdir?",
+    "options": [
+      "Nükhet Duru",
+      "Füsun Önal",
+      "Nilüfer",
+      "Sezen Aksu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Şarkı, sanatçının 1981 tarihli albümüne adını verdi.",
+    "source": "https://tr.wikipedia.org/wiki/N%C3%BCkhet_Duru"
+  },
+  {
+    "id": "turk-muzigi-124",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "“Bir Pesimistin Gözyaşları” albümünü yayımlayan rapçi kimdir?",
+    "options": [
+      "Sagopa Kajmer",
+      "Ceza",
+      "Fuat Ergin",
+      "Yener Çevik"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Albüm, Sagopa Kajmer’in 2004’te çıkan solo çalışmalarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Sagopa_Kajmer"
+  },
+  {
+    "id": "yabanci-muzik-124",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Hip-hop topluluğu Wu-Tang Clan hangi şehirde kurulmuştur?",
+    "options": [
+      "Los Angeles",
+      "Atlanta",
+      "Detroit",
+      "New York"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Grup, 1992'de New York'un Staten Island ilçesinde bir araya gelmiştir.",
+    "source": "https://en.wikipedia.org/wiki/Wu-Tang_Clan"
+  },
+  {
+    "id": "yabanci-muzik-123",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "Caz albümü \"A Love Supreme\" hangi saksofoncuya aittir?",
+    "options": [
+      "John Coltrane",
+      "Sonny Rollins",
+      "Charlie Parker",
+      "Ornette Coleman"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1965'te yayımlanan albüm dört bölümlük bir süit olarak tasarlanmıştır.",
+    "source": "https://en.wikipedia.org/wiki/A_Love_Supreme"
+  },
+  {
+    "id": "yabanci-muzik-122",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Bad Romance\" hangi sanatçının şarkısıdır?",
+    "options": [
+      "Katy Perry",
+      "Rihanna",
+      "Beyoncé",
+      "Lady Gaga"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı, sanatçının 2009 tarihli The Fame Monster albümünde yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Bad_Romance"
+  },
+  {
+    "id": "yabanci-muzik-121",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "2000 yılında çıkan \"Kid A\" albümü hangi gruba aittir?",
+    "options": [
+      "Coldplay",
+      "Massive Attack",
+      "Radiohead",
+      "Portishead"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kid A, grubun elektronik müziğe yöneldiği dördüncü stüdyo albümüdür.",
+    "source": "https://tr.wikipedia.org/wiki/Radiohead"
+  },
+  {
+    "id": "video-oyunlari-130",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Angry Birds oyunlarını geliştiren Finlandiyalı şirket hangisidir?",
+    "options": [
+      "Remedy",
+      "Rovio",
+      "Supercell",
+      "Housemarque"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Rovio'nun kuş karakterleri, mobil oyunların simgeleri arasına girdi.",
+    "source": "https://en.wikipedia.org/wiki/Rovio_Entertainment"
+  },
+  {
+    "id": "futbol-118",
+    "category": "futbol",
+    "type": "mcq",
+    "question": "Türkiye ilk kez hangi yıl FIFA Dünya Kupası'na katıldı?",
+    "options": [
+      "1958",
+      "1962",
+      "1950",
+      "1954"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İsviçre'deki bu turnuvada Güney Kore'yi 7-0 yendi.",
+    "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_futbol_takımı"
+  },
+  {
+    "id": "turkiye-121",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en güney noktası olan Yayladağı ilçesi hangi ilimizdedir?",
+    "options": [
+      "Mersin",
+      "Hatay",
+      "Şanlıurfa",
+      "Kilis"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "İlçe, Akdeniz kıyısında Suriye sınırına yakındır.",
+    "source": "https://tr.wikipedia.org/wiki/Yaylada%C4%9F%C4%B1"
+  },
+  {
+    "id": "dunya-cografyasi-117",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Paraguay'da İspanyolcanın yanında resmî dil olan yerli dil hangisidir?",
+    "options": [
+      "Guarani",
+      "Keçuva",
+      "Aymara",
+      "Mapuçe"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu dil, Paraguay halkının büyük bölümü tarafından günlük hayatta konuşulur.",
+    "source": "https://tr.wikipedia.org/wiki/Paraguay"
+  },
+  {
+    "id": "dunya-cografyasi-116",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Butan'ın para birimi hangisidir?",
+    "options": [
+      "Kyat",
+      "Taka",
+      "Ngultrum",
+      "Rufiyaa"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Butan'ın para birimi Hindistan rupisine sabit kurla bağlıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Butan"
+  },
+  {
+    "id": "dunya-cografyasi-113",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Titikaka Gölü hangi iki ülkenin sınırında yer alır?",
+    "options": [
+      "Şili ve Arjantin",
+      "Ekvador ve Peru",
+      "Bolivya ve Şili",
+      "Peru ve Bolivya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "And Dağları'nda yaklaşık 3.800 metre yükseklikte bulunan bir göldür.",
+    "source": "https://tr.wikipedia.org/wiki/Titikaka_Gölü"
+  },
+  {
+    "id": "dunya-cografyasi-112",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Victoria Şelalesi hangi nehir üzerinde yer alır?",
+    "options": [
+      "Kongo",
+      "Nijer",
+      "Zambezi",
+      "Limpopo"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şelale, Zambiya ile Zimbabve arasındaki sınırda bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Victoria_Şelalesi"
+  },
+  {
+    "id": "dunya-tarihi-116",
+    "category": "dunya-tarihi",
+    "type": "tf",
+    "question": "Nelson Mandela, Güney Afrika'nın ilk siyahi devlet başkanıdır.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Mandela, 27 yıl hapis yattıktan sonra 1994'te devlet başkanı seçildi.",
+    "source": "https://tr.wikipedia.org/wiki/Nelson_Mandela"
+  },
+  {
+    "id": "insan-vucudu-128",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İç kulakta işitme reseptörlerini taşıyan yapı hangisidir?",
+    "options": [
+      "Corti organı",
+      "Yarım daire kanalları",
+      "Utrikulus",
+      "Sakkulus"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Salyangozun içinde yer alır ve tüylü hücreleri ses titreşimini sinyale çevirir.",
+    "source": "https://tr.wikipedia.org/wiki/Corti_organı"
+  },
+  {
+    "id": "insan-vucudu-123",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "\"Hücre\" terimini ilk kez 1665'te kullanan bilim insanı kimdir?",
+    "options": [
+      "Rudolf Virchow",
+      "Robert Hooke",
+      "Matthias Schleiden",
+      "Isaac Newton"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Hooke, mantar dokusunu mikroskopla inceleyip Micrographia'da tanımladı.",
+    "source": "https://tr.wikipedia.org/wiki/Robert_Hooke"
+  },
+  {
+    "id": "insan-vucudu-122",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsülini 1921'de Charles Best ile birlikte keşfeden hekim kimdir?",
+    "options": [
+      "Christiaan Barnard",
+      "Joseph Lister",
+      "Frederick Banting",
+      "Paul Ehrlich"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Banting bu keşifle 1923'te Nobel Fizyoloji veya Tıp Ödülü'nü aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Frederick_Banting"
+  },
+  {
+    "id": "insan-vucudu-121",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Beyin ve omuriliği saran koruyucu zarların ortak adı nedir?",
+    "options": [
+      "Periost",
+      "Plevra",
+      "Perikard",
+      "Meninks"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bu zarların iltihaplanmasına menenjit adı verilir.",
+    "source": "https://tr.wikipedia.org/wiki/Meninks"
+  },
+  {
+    "id": "insan-vucudu-120",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "1796'da çiçek hastalığına karşı ilk aşıyı geliştiren hekim kimdir?",
+    "options": [
+      "Louis Pasteur",
+      "Robert Koch",
+      "Joseph Lister",
+      "Edward Jenner"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Jenner, sığır çiçeği virüsünü kullanarak bağışıklık sağlamıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Edward_Jenner"
+  },
+  {
+    "id": "teknoloji-134",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Tim Berners-Lee'nin 1990'da yazdığı ilk web tarayıcısının adı nedir?",
+    "options": [
+      "Mosaic",
+      "Netscape Navigator",
+      "WorldWideWeb",
+      "Lynx"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Berners-Lee 1990'da NeXT'te yazdı; karışmasın diye adı sonra Nexus oldu.",
+    "source": "https://en.wikipedia.org/wiki/WorldWideWeb"
+  },
+  {
+    "id": "teknoloji-130",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "Ağ üzerinden gönderilen e-postada @ işaretini ilk kullanan kişi kimdir?",
+    "options": [
+      "Vinton Cerf",
+      "Leonard Kleinrock",
+      "Ray Tomlinson",
+      "Bob Kahn"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Tomlinson ağ üzerinden ilk e-postayı 1971'de ARPANET'te gönderdi.",
+    "source": "https://tr.wikipedia.org/wiki/Ray_Tomlinson"
+  },
+  {
+    "id": "teknoloji-129",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "JavaScript programlama dilini yaratan kişi kimdir?",
+    "options": [
+      "Brendan Eich",
+      "James Gosling",
+      "Rasmus Lerdorf",
+      "Larry Wall"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Eich, JavaScript'i 1995'te Netscape şirketinde çalışırken geliştirdi.",
+    "source": "https://tr.wikipedia.org/wiki/JavaScript"
+  },
+  {
+    "id": "teknoloji-128",
+    "category": "teknoloji",
+    "type": "mcq",
+    "question": "JavaScript dili ilk olarak hangi şirkette geliştirilmiştir?",
+    "options": [
+      "Netscape",
+      "Sun Microsystems",
+      "Microsoft",
+      "Oracle"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "JavaScript'i 1995'te Brendan Eich yaklaşık on günde geliştirdi.",
+    "source": "https://tr.wikipedia.org/wiki/JavaScript"
+  },
+  {
+    "id": "genel-bilim-110",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Radyoaktiviteyi kendiliğinden keşfeden fizikçi kimdir?",
+    "options": [
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "Henri Becquerel",
+      "Max Planck"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Becquerel, keşfini uranyum tuzlarıyla yaptığı deneylerde gözledi.",
+    "source": "https://tr.wikipedia.org/wiki/Henri_Becquerel"
+  },
+  {
+    "id": "edebiyat-107",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Gogol'ün \"Ölü Canlar\" romanının baş kahramanı kimdir?",
+    "options": [
+      "Çiçikov",
+      "Oblomov",
+      "Peçorin",
+      "Bazarov"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "1842 tarihli romanda kahraman, ölü serfleri satın alarak zengin olmak ister.",
+    "source": "https://tr.wikipedia.org/wiki/Ölü_Canlar"
+  },
+  {
+    "id": "edebiyat-105",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Hangisi Garip şiir akımının kurucularından biridir?",
+    "options": [
+      "Cemal Süreya",
+      "Turgut Uyar",
+      "Oktay Rifat",
+      "Edip Cansever"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Akım, 1941'de üç şairin ortak yayımladığı Garip kitabıyla doğmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Oktay_Rifat_Horozcu"
+  },
+  {
+    "id": "sanat-116",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Aida” operasının bestecisi kimdir?",
+    "options": [
+      "Puccini",
+      "Verdi",
+      "Rossini",
+      "Bizet"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Opera, 1871'de Kahire'de prömiyer yapmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Aida"
+  },
+  {
+    "id": "mitoloji-134",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Efsaneye göre Romulus ile Remus'u bulup büyüten çoban kimdir?",
+    "options": [
+      "Numitor",
+      "Faustulus",
+      "Amulius",
+      "Tarquinius"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "İkizleri karısı Acca Larentia ile birlikte kendi çocukları gibi büyüttü.",
+    "source": "https://tr.wikipedia.org/wiki/Romulus_ve_Remus"
+  },
+  {
+    "id": "mitoloji-133",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde Pandora'yı eş olarak kabul eden titan kimdir?",
+    "options": [
+      "Prometheus",
+      "Hyperion",
+      "Epimetheus",
+      "Atlas"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kardeşi Prometheus'un Zeus'tan hediye almama uyarısını dinlememiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Pandora"
+  },
+  {
+    "id": "mitoloji-129",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Theseus'a labirentten çıkabilmesi için ip yumağı veren prenses kimdir?",
+    "options": [
+      "Ariadne",
+      "Medeia",
+      "Fedra",
+      "Andromeda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ariadne, Girit kralı Minos'un kızıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Ariadne"
+  },
+  {
+    "id": "mitoloji-128",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Dede Korkut hikâyelerinde Tepegöz'ü öldüren kahraman kimdir?",
+    "options": [
+      "Bamsı Beyrek",
+      "Deli Dumrul",
+      "Basat",
+      "Kan Turalı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Basat, Tepegöz'ün tek gözünü kör ederek onu yenmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Tepegöz"
+  },
+  {
+    "id": "nostalji-2000-133",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Yüzüklerin Efendisi filmlerinin müziğini kim besteledi?",
+    "options": [
+      "Howard Shore",
+      "James Horner",
+      "John Williams",
+      "Danny Elfman"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Shore, üçleme için bestesiyle iki Oscar kazandı.",
+    "source": "https://en.wikipedia.org/wiki/Music_of_The_Lord_of_the_Rings_film_series"
+  },
+  {
+    "id": "nostalji-2000-130",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Bir İstanbul Masalı'nda Esma'yı kim canlandırdı?",
+    "options": [
+      "Ahu Türkpençe",
+      "Cansu Dere",
+      "Meltem Cumbul",
+      "Özgü Namal"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Ahu Türkpençe, dizide ailenin genç üyelerinden Esma'yı oynadı.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_İstanbul_Masalı"
+  },
+  {
+    "id": "nostalji-2000-129",
+    "category": "nostalji-2000",
+    "type": "mcq",
+    "question": "2000'lerdeki Yabancı Damat dizisinde Nazlı'nın Yunan sevgilisini kim oynadı?",
+    "options": [
+      "Özgür Çevik",
+      "Nejat İşler",
+      "Bülent İnal",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Özgür Çevik, dizide Niko karakteriyle tanındı.",
+    "source": "https://tr.wikipedia.org/wiki/Yabancı_Damat"
+  },
+  {
+    "id": "emoji-tahmin-129",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Masumlar Apartmanı",
+      "Bir Başkadır",
+      "Etkileşim",
+      "Yeşilçam"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "🧕🛋️🧠🏙️",
+    "explanation": "Berkun Oya'nın dizisinde temizlikçi Meryem bir psikiyatriste gider.",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Başkadır"
+  },
+  {
+    "id": "emoji-tahmin-128",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "options": [
+      "Masumiyet",
+      "Tabutta Rövaşata",
+      "Her Şey Çok Güzel Olacak",
+      "Ağır Roman"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "emoji": "⚰️⚽🚗🌊",
+    "explanation": "Derviş Zaim'in ilk uzun metrajı; araba hırsızı Mahsun'u anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Tabutta_Rövaşata"
+  },
+  {
+    "id": "emoji-tahmin-127",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "options": [
+      "Sarı Çizmeli Mehmet Ağa",
+      "Halil İbrahim Sofrası",
+      "Ahmet Bey'in Ceketi",
+      "Can Bedenden Çıkmayınca"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "emoji": "🟡👢👨",
+    "explanation": "Barış Manço'nun Anadolu insanını anlatan hikâyeli şarkılarından biridir.",
+    "source": "https://tr.wikipedia.org/wiki/Barış_Manço"
+  },
+  {
+    "id": "emoji-tahmin-126",
+    "category": "emoji-tahmin",
+    "type": "emoji",
+    "question": "Bu emojiler hangi diziyi anlatıyor?",
+    "options": [
+      "Kulüp",
+      "Masumlar Apartmanı",
+      "Bir Başkadır",
+      "Şahsiyet"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "emoji": "👴🧠🔪📝",
+    "explanation": "Alzheimer teşhisi konan emekli adliye memurunu Haluk Bilginer oynadı.",
+    "source": "https://tr.wikipedia.org/wiki/Şahsiyet_(dizi)"
+  },
+  {
+    "id": "yilbasi-128",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "\"34. Cadde'de Mucize\" (1947) filminde Noel Baba rolüyle Oscar kazanan kimdir?",
+    "options": [
+      "Edmund Gwenn",
+      "Charles Coburn",
+      "Monty Woolley",
+      "Barry Fitzgerald"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Gwenn, Kris Kringle rolüyle En İyi Yardımcı Erkek Oyuncu Oscar'ını aldı.",
+    "source": "https://en.wikipedia.org/wiki/Miracle_on_34th_Street"
+  },
+  {
+    "id": "yilbasi-127",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "İlk ticari Noel kartını 1843'te Londra'da kim yaptırmıştır?",
+    "options": [
+      "Louis Prang",
+      "Rowland Hill",
+      "Henry Cole",
+      "William Morris"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kartın çizimini ressam John Callcott Horsley yaptı ve 1843'te basıldı.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_card"
+  },
+  {
+    "id": "yilbasi-125",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Çaykovski'nin \"Fındıkkıran\" balesi ilk kez hangi yıl sahnelendi?",
+    "options": [
+      "1877",
+      "1892",
+      "1905",
+      "1869"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Prömiyer St. Petersburg'daki Mariinski Tiyatrosu'nda yapıldı.",
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+  }
+]

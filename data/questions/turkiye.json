@@ -138,5 +138,325 @@
     ],
     "answerIndex": 3,
     "difficulty": "hard"
+  },
+  {
+    "id": "turkiye-101",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en uzun nehri hangisidir?",
+    "options": [
+      "Sakarya",
+      "Fırat",
+      "Kızılırmak",
+      "Yeşilırmak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kızılırmak'ın kaynağı Sivas sınırlarındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Kızılırmak"
+  },
+  {
+    "id": "turkiye-102",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin plaka kodu 35 olan ili hangisidir?",
+    "options": [
+      "İzmir",
+      "Aydın",
+      "Manisa",
+      "Muğla"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "İzmir, Ege Bölgesi'nin önemli liman kentlerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/İzmir"
+  },
+  {
+    "id": "turkiye-103",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Sümela Manastırı hangi ilimizin sınırları içindedir?",
+    "options": [
+      "Rize",
+      "Giresun",
+      "Trabzon",
+      "Artvin"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Manastır, Maçka ilçesindeki Altındere Vadisi'ndedir.",
+    "source": "https://tr.wikipedia.org/wiki/Sümela_Manastırı"
+  },
+  {
+    "id": "turkiye-104",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Tuz Gölü hangi iki il arasında yer alır?",
+    "options": [
+      "Konya ve Aksaray",
+      "Ankara ve Eskişehir",
+      "Sivas ve Kayseri",
+      "Burdur ve Isparta"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Gölün bir bölümü Ankara il sınırlarına da uzanır.",
+    "source": "https://tr.wikipedia.org/wiki/Tuz_Gölü"
+  },
+  {
+    "id": "turkiye-105",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en büyük adası hangisidir?",
+    "options": [
+      "Bozcaada",
+      "Gökçeada",
+      "Marmara Adası",
+      "Avşa Adası"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Gökçeada, Çanakkale iline bağlıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Gökçeada"
+  },
+  {
+    "id": "turkiye-106",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Düden Şelalesi hangi ilimizdedir?",
+    "options": [
+      "Mersin",
+      "Antalya",
+      "Muğla",
+      "Adana"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Şelale, Antalya kent merkezinin yakınındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Düden_Şelalesi"
+  },
+  {
+    "id": "turkiye-107",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Safranbolu, hangi ilimizin ilçesidir?",
+    "options": [
+      "Bolu",
+      "Karabük",
+      "Kastamonu",
+      "Çankırı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Safranbolu'nun tarihi evleri UNESCO Dünya Mirası listesindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Safranbolu"
+  },
+  {
+    "id": "turkiye-108",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'de çay tarımı en çok hangi ilimizle özdeşleşmiştir?",
+    "options": [
+      "Ordu",
+      "Giresun",
+      "Rize",
+      "Artvin"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Doğu Karadeniz'in bol yağışlı iklimi çay tarımını destekler.",
+    "source": "https://tr.wikipedia.org/wiki/Rize"
+  },
+  {
+    "id": "turkiye-109",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin yüz ölçümü en büyük ili hangisidir?",
+    "options": [
+      "Sivas",
+      "Erzurum",
+      "Konya",
+      "Ankara"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Konya, İç Anadolu Bölgesi'nde geniş bir alana yayılır.",
+    "source": "https://tr.wikipedia.org/wiki/Konya_(il)"
+  },
+  {
+    "id": "turkiye-110",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en büyük lagünü olan Akyatan Gölü hangi ilimizdedir?",
+    "options": [
+      "Mersin",
+      "Hatay",
+      "Adana",
+      "Antalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Akyatan, göçmen kuşlar için önemli bir sulak alandır.",
+    "source": "https://tr.wikipedia.org/wiki/Akyatan_Gölü"
+  },
+  {
+    "id": "turkiye-111",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en kalabalık şehri hangisidir?",
+    "options": [
+      "İstanbul",
+      "Ankara",
+      "İzmir",
+      "Bursa"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "İstanbul, ülkenin iki kıtaya yayılan şehridir.",
+    "source": "https://tr.wikipedia.org/wiki/İstanbul"
+  },
+  {
+    "id": "turkiye-112",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Efes Antik Kenti hangi ilimizin sınırları içindedir?",
+    "options": [
+      "Aydın",
+      "İzmir",
+      "Muğla",
+      "Manisa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Efes, Selçuk ilçesi yakınlarında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/ Efes"
+  },
+  {
+    "id": "turkiye-113",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin plaka kodu 06 olan ili hangisidir?",
+    "options": [
+      "Eskişehir",
+      "Ankara",
+      "Kayseri",
+      "Kırıkkale"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ankara'nın telefon alan kodu da 312'dir.",
+    "source": "https://tr.wikipedia.org/wiki/Ankara"
+  },
+  {
+    "id": "turkiye-114",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Sakarya Nehri hangi denize dökülür?",
+    "options": [
+      "Ege Denizi",
+      "Karadeniz",
+      "Marmara Denizi",
+      "Akdeniz"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Nehir, Karasu ilçesi yakınlarında denize ulaşır.",
+    "source": "https://tr.wikipedia.org/wiki/Sakarya_Nehri"
+  },
+  {
+    "id": "turkiye-115",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin başkenti Ankara hangi bölgede yer alır?",
+    "options": [
+      "Ege Bölgesi",
+      "İç Anadolu Bölgesi",
+      "Karadeniz Bölgesi",
+      "Doğu Anadolu Bölgesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ankara, İç Anadolu'nun kuzeybatı kesimindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Ankara"
+  },
+  {
+    "id": "turkiye-116",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Ayasofya, İstanbul'un hangi ilçesinde yer alır?",
+    "options": [
+      "Beyoğlu",
+      "Üsküdar",
+      "Fatih",
+      "Beşiktaş"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Yapı, tarihî yarımadadaki Sultanahmet semtindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Ayasofya"
+  },
+  {
+    "id": "turkiye-117",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en büyük baraj gölü olan Atatürk Barajı hangi nehir üzerindedir?",
+    "options": [
+      "Fırat",
+      "Dicle",
+      "Aras",
+      "Meriç"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Baraj, Güneydoğu Anadolu Projesi'nin önemli yapılarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/Atatürk_Barajı"
+  },
+  {
+    "id": "turkiye-118",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Bafa Gölü'nün büyük bölümü hangi il sınırları içindedir?",
+    "options": [
+      "İzmir",
+      "Muğla",
+      "Aydın",
+      "Denizli"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Gölün çevresi, antik Herakleia kalıntılarıyla da tanınır.",
+    "source": "https://tr.wikipedia.org/wiki/Bafa_Gölü"
+  },
+  {
+    "id": "turkiye-119",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "İnsuyu Mağarası, hangi ilimizin sınırları içindedir?",
+    "options": [
+      "Isparta",
+      "Burdur",
+      "Muğla",
+      "Antalya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Mağara, Burdur kent merkezinin güneydoğusundadır.",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0nsuyu_Ma%C4%9Faras%C4%B1"
+  },
+  {
+    "id": "turkiye-120",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Uludağ, hangi ilin sınırları içinde yer alır?",
+    "options": [
+      "Balıkesir",
+      "Bursa",
+      "Kütahya",
+      "Bilecik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Uludağ, Marmara Bölgesi'nin önemli kış turizmi merkezlerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Uludağ"
   }
 ]

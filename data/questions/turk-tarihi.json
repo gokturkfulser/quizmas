@@ -390,5 +390,37 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard"
+  },
+  {
+    "id": "turk-tarihi-101",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı kimdir?",
+    "options": [
+      "İsmet İnönü",
+      "Mustafa Kemal Atatürk",
+      "Celâl Bayar",
+      "Kazım Karabekir"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Atatürk, 1923'te cumhuriyetin ilanından sonra bu göreve seçildi.",
+    "source": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+  },
+  {
+    "id": "turk-tarihi-102",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Sakarya Meydan Muharebesi'nde Türk ordusunun başkomutanı kimdi?",
+    "options": [
+      "İsmet İnönü",
+      "Fevzi Çakmak",
+      "Mustafa Kemal Paşa",
+      "Kazım Karabekir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Zaferin ardından Mustafa Kemal'e mareşallik rütbesi ve gazilik unvanı verildi.",
+    "source": "https://tr.wikipedia.org/wiki/Sakarya_Meydan_Muharebesi"
   }
 ]

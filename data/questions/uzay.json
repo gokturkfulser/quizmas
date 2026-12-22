@@ -96,5 +96,373 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard"
+  },
+  {
+    "id": "uzay-101",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Dünya'nın doğal uydusunun adı nedir?",
+    "options": [
+      "Europa",
+      "Ay",
+      "Titan",
+      "Phobos"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ay, Dünya çevresindeki yörüngesini yaklaşık 27 günde tamamlar.",
+    "source": "https://tr.wikipedia.org/wiki/Ay"
+  },
+  {
+    "id": "uzay-102",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Apollo 11 göreviyle Ay'a ayak basan ilk insan kimdir?",
+    "options": [
+      "Buzz Aldrin",
+      "Neil Armstrong",
+      "John Glenn",
+      "Alan Shepard"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Armstrong, Ay yüzeyine 1969 yılında çıktı.",
+    "source": "https://tr.wikipedia.org/wiki/Neil_Armstrong"
+  },
+  {
+    "id": "uzay-103",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Europa, hangi gezegenin doğal uydusudur?",
+    "options": [
+      "Jüpiter",
+      "Neptün",
+      "Uranüs",
+      "Satürn"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Europa'nın buzlu yüzeyinin altında okyanus olabileceği düşünülür.",
+    "source": "https://tr.wikipedia.org/wiki/Europa_(uydu)"
+  },
+  {
+    "id": "uzay-104",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir yıldızın yaşamının sonunda oluşabilen yoğun kalıntı hangisidir?",
+    "options": [
+      "Kuyruklu yıldız",
+      "Beyaz cüce",
+      "Asteroit",
+      "Bulutsu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Güneş'in de yaşamının sonunda beyaz cüceye dönüşmesi beklenir.",
+    "source": "https://tr.wikipedia.org/wiki/Beyaz_c%C3%BCce"
+  },
+  {
+    "id": "uzay-105",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Voyager 1'in Jüpiter'in yanından geçiş yılı hangisidir?",
+    "options": [
+      "1977",
+      "1979",
+      "1981",
+      "1986"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Yakın geçiş, Jüpiter'in uydularının görüntülenmesini sağladı.",
+    "source": "https://tr.wikipedia.org/wiki/Voyager_1"
+  },
+  {
+    "id": "uzay-106",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Dünya'nın yıldızımız Güneş çevresindeki dolanım süresi yaklaşık ne kadardır?",
+    "options": [
+      "Bir yıl",
+      "Bir ay",
+      "Bir gün",
+      "Bir hafta"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Bu süre, takvim yılının temelini oluşturur.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya"
+  },
+  {
+    "id": "uzay-107",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'nin en sıcak gezegeni hangisidir?",
+    "options": [
+      "Merkür",
+      "Venüs",
+      "Mars",
+      "Jüpiter"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Yoğun atmosferi güçlü bir sera etkisi yaratır.",
+    "source": "https://tr.wikipedia.org/wiki/Ven%C3%BCs"
+  },
+  {
+    "id": "uzay-108",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi hangi galakside yer alır?",
+    "options": [
+      "Andromeda",
+      "Üçgen",
+      "Samanyolu",
+      "Sombrero"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Galaksimizin adı gökyüzündeki soluk kuşak görünümünden gelir.",
+    "source": "https://tr.wikipedia.org/wiki/Samanyolu"
+  },
+  {
+    "id": "uzay-109",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Mars'ın iki küçük doğal uydusundan biri hangisidir?",
+    "options": [
+      "Titan",
+      "Triton",
+      "Ganymede",
+      "Phobos"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Diğer küçük Mars uydusunun adı Deimos'tur.",
+    "source": "https://tr.wikipedia.org/wiki/Phobos_(uydu)"
+  },
+  {
+    "id": "uzay-110",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Hubble Uzay Teleskobu hangi yörüngede gözlem yapar?",
+    "options": [
+      "Ay yörüngesi",
+      "Dünya yörüngesi",
+      "Güneş yörüngesi",
+      "Mars yörüngesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Atmosferin üzerinde bulunması gözlemlerini kolaylaştırır.",
+    "source": "https://tr.wikipedia.org/wiki/Hubble_Uzay_Teleskobu"
+  },
+  {
+    "id": "uzay-111",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir yıldızın ışığını ve enerjisini sağlayan temel süreç hangisidir?",
+    "options": [
+      "Nükleer füzyon",
+      "Kimyasal yanma",
+      "Radyoaktif bozunma",
+      "Elektrik boşalması"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu süreçte hafif atom çekirdekleri birleşerek enerji açığa çıkarır.",
+    "source": "https://tr.wikipedia.org/wiki/N%C3%BCkleer_f%C3%BCzyon"
+  },
+  {
+    "id": "uzay-112",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Satürn'ün en büyük uydusu hangisidir?",
+    "options": [
+      "Enceladus",
+      "Rhea",
+      "Titan",
+      "Iapetus"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Titan'ın yoğun bir atmosferi de vardır.",
+    "source": "https://tr.wikipedia.org/wiki/Titan_(uydu)"
+  },
+  {
+    "id": "uzay-113",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir nötron yıldızının çevresinde düzenli radyo atımları yayan türüne ne denir?",
+    "options": [
+      "Kuazar",
+      "Süpernova",
+      "Pulsar",
+      "Bulutsu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Atımlar, yıldızın dönüşüyle belirli aralıklarla gözlenir.",
+    "source": "https://tr.wikipedia.org/wiki/Pulsar"
+  },
+  {
+    "id": "uzay-114",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'ndeki en büyük volkan hangi gök cismindedir?",
+    "options": [
+      "Mars",
+      "Venüs",
+      "Merkür",
+      "Ay"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Olympus Mons adlı volkan, kalkan volkan türündedir.",
+    "source": "https://tr.wikipedia.org/wiki/Olympus_Mons"
+  },
+  {
+    "id": "uzay-115",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Dünya'nın atmosferinde en çok bulunan gaz hangisidir?",
+    "options": [
+      "Oksijen",
+      "Azot",
+      "Argon",
+      "Karbondioksit"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Azot, kuru havanın yaklaşık yüzde 78'ini oluşturur.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya%27n%C4%B1n_atmosferi"
+  },
+  {
+    "id": "uzay-116",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Kuyruklu yıldızların kuyrukları genellikle hangi yöne uzanır?",
+    "options": [
+      "Güneş'e doğru",
+      "Yörüngeye paralel",
+      "Hareket yönüne",
+      "Güneş'ten uzağa"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Güneş rüzgârı iyon kuyruğunu Güneş'ten uzağa iter.",
+    "source": "https://tr.wikipedia.org/wiki/Kuyruklu_y%C4%B1ld%C4%B1z"
+  },
+  {
+    "id": "uzay-117",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'ndeki en büyük uydu hangisidir?",
+    "options": [
+      "Titan",
+      "Ganymede",
+      "Triton",
+      "Callisto"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ganymede, Jüpiter'in yörüngesinde dolanır ve kendi manyetik alanı vardır.",
+    "source": "https://tr.wikipedia.org/wiki/Ganymede"
+  },
+  {
+    "id": "uzay-118",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'nin en küçük gezegeni hangisidir?",
+    "options": [
+      "Mars",
+      "Venüs",
+      "Merkür",
+      "Dünya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Merkür'ün yüzeyinde kraterler bulunur ve belirgin bir atmosferi yoktur.",
+    "source": "https://tr.wikipedia.org/wiki/Merk%C3%BCr"
+  },
+  {
+    "id": "uzay-119",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş, hangi gök cismi sınıfına girer?",
+    "options": [
+      "Yıldız",
+      "Gezegen",
+      "Bulutsu",
+      "Galaksi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Güneş, Samanyolu'ndaki yıldızlardan biridir.",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCne%C5%9F"
+  },
+  {
+    "id": "uzay-120",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Mars'a ilk başarılı yumuşak inişi yapan görev hangisidir?",
+    "options": [
+      "Viking 1",
+      "Mariner 4",
+      "Pathfinder",
+      "Viking 2"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Viking 1, Mars yüzeyinden görüntüler iletip deneyler yaptı.",
+    "source": "https://tr.wikipedia.org/wiki/Viking_1"
+  },
+  {
+    "id": "uzay-121",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'ndeki en büyük uydusu olmayan Plüton'un büyük uydusu hangisidir?",
+    "options": [
+      "Enceladus",
+      "Charon",
+      "Dione",
+      "Triton"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Plüton ile Charon'un kütle merkezi Plüton'un dışında kalır.",
+    "source": "https://tr.wikipedia.org/wiki/Charon_(uydu)"
+  },
+  {
+    "id": "uzay-122",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'ndeki en büyük gezegen hangisidir?",
+    "options": [
+      "Venüs",
+      "Jüpiter",
+      "Neptün",
+      "Satürn"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Jüpiter'in Büyük Kırmızı Lekesi dev bir fırtınadır.",
+    "source": "https://tr.wikipedia.org/wiki/J%C3%BCpiter"
+  },
+  {
+    "id": "uzay-123",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Güneş Sistemi'nin dışındaki ilk gezegen hangi yıldızın çevresinde bulundu?",
+    "options": [
+      "Vega",
+      "Barnard yıldızı",
+      "51 Pegasi",
+      "Sirius"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "51 Pegasi b, Güneş benzeri bir yıldızın çevresinde bulundu.",
+    "source": "https://tr.wikipedia.org/wiki/51_Pegasi_b"
   }
 ]

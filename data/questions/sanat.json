@@ -208,5 +208,245 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard"
+  },
+  {
+    "id": "sanat-101",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Özgürlük Heykeli hangi ülkede bulunur?",
+    "options": [
+      "Fransa",
+      "ABD",
+      "Kanada",
+      "İtalya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Heykel, Fransa'nın ABD'ye armağanıdır.",
+    "source": "https://tr.wikipedia.org/wiki/%C3%96zg%C3%BCrl%C3%BCk_Heykeli"
+  },
+  {
+    "id": "sanat-102",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Eyfel Kulesi hangi şehirde yer alır?",
+    "options": [
+      "Londra",
+      "Roma",
+      "Paris",
+      "Brüksel"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kule, 1889 Dünya Fuarı için inşa edildi.",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "id": "sanat-103",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "İlk fotoğrafı çektiği kabul edilen mucit kimdir?",
+    "options": [
+      "Louis Daguerre",
+      "Nicéphore Niépce",
+      "George Eastman",
+      "Alfred Stieglitz"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Niépce, görüntüyü heliografi yöntemiyle sabitledi.",
+    "source": "https://tr.wikipedia.org/wiki/Nic%C3%A9phore_Ni%C3%A9pce"
+  },
+  {
+    "id": "sanat-104",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Keman konçertolarıyla da tanınan Dört Mevsim'i kim bestelemiştir?",
+    "options": [
+      "Handel",
+      "Vivaldi",
+      "Bach",
+      "Haydn"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Eser, dört konçertodan oluşan bir dizidir.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%B6rt_Mevsim_(Vivaldi)"
+  },
+  {
+    "id": "sanat-105",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Notre Dame Katedrali hangi mimari üslubun önemli örneklerindendir?",
+    "options": [
+      "Barok",
+      "Gotik",
+      "Rokoko",
+      "Neoklasik"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Katedralin inşası 12. yüzyılda başladı.",
+    "source": "https://tr.wikipedia.org/wiki/Notre_Dame_Katedrali"
+  },
+  {
+    "id": "sanat-106",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“İnci Küpeli Kız” tablosunu kim yapmıştır?",
+    "options": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Peter Paul Rubens",
+      "Frans Hals"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Vermeer, Hollanda Altın Çağı ressamlarındandır.",
+    "source": "https://tr.wikipedia.org/wiki/İnci_Küpeli_Kız"
+  },
+  {
+    "id": "sanat-107",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Düşünen Adam” heykelini yapan sanatçı kimdir?",
+    "options": [
+      "Auguste Rodin",
+      "Henry Moore",
+      "Constantin Brâncuși",
+      "Donatello"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Rodin'in eseri, bir şiir destanından esinlenmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Düşünen_Adam"
+  },
+  {
+    "id": "sanat-108",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Für Elise” adlı piyano eserini kim bestelemiştir?",
+    "options": [
+      "Frédéric Chopin",
+      "Ludwig van Beethoven",
+      "Franz Schubert",
+      "Robert Schumann"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Eser, Beethoven'ın yaşamı sırasında yayımlanmamıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Für_Elise"
+  },
+  {
+    "id": "sanat-109",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Louvre Müzesi hangi şehirde bulunur?",
+    "options": [
+      "Roma",
+      "Paris",
+      "Madrid",
+      "Viyana"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Müze, eski bir kraliyet sarayında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Louvre_Müzesi"
+  },
+  {
+    "id": "sanat-110",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Siyah Kare” adlı eser hangi sanatçıya aittir?",
+    "options": [
+      "Wassily Kandinsky",
+      "Kazimir Maleviç",
+      "Piet Mondrian",
+      "Paul Klee"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Eser, süprematizm akımının simgelerindendir.",
+    "source": "https://tr.wikipedia.org/wiki/Siyah_Kare"
+  },
+  {
+    "id": "sanat-111",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Mavi Süvari” sanatçı grubunu kuran ressamlardan biri kimdir?",
+    "options": [
+      "Franz Marc",
+      "Paul Gauguin",
+      "Henri Matisse",
+      "Édouard Manet"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Grup, dışavurumculuğun gelişiminde etkili olmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Mavi_Süvari"
+  },
+  {
+    "id": "sanat-112",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Çığlık” adlı tablonun ressamı kimdir?",
+    "options": [
+      "Edvard Munch",
+      "Henri Matisse",
+      "Paul Cézanne",
+      "Édouard Manet"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Munch, Norveçli dışavurumcu bir sanatçıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Edvard_Munch"
+  },
+  {
+    "id": "sanat-113",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Barok dönemin ünlü bestecisi Johann Sebastian Bach hangi ülkedendi?",
+    "options": [
+      "Almanya",
+      "İtalya",
+      "Fransa",
+      "Avusturya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Bach, org ve klavsen için de çok sayıda eser besteledi.",
+    "source": "https://tr.wikipedia.org/wiki/Johann_Sebastian_Bach"
+  },
+  {
+    "id": "sanat-114",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Dört Mevsim” keman konçertolarını kim bestelemiştir?",
+    "options": [
+      "Georg Friedrich Händel",
+      "Antonio Vivaldi",
+      "Joseph Haydn",
+      "Franz Schubert"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Eser, her biri üç bölümden oluşan dört konçertoluk bir dizidir.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%B6rt_Mevsim_(Vivaldi)"
+  },
+  {
+    "id": "sanat-115",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Çığlık” tablosunun ressamı kimdir?",
+    "options": [
+      "Edvard Munch",
+      "Edgar Degas",
+      "Paul Cézanne",
+      "Gustav Klimt"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Munch, eserin birden fazla versiyonunu üretmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Çığlık_(tablo)"
   }
 ]

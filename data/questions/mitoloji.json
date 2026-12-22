@@ -1,0 +1,480 @@
+[
+  {
+    "id": "mitoloji-101",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Zeus'un Roma mitolojisindeki karşılığı olan tanrı hangisidir?",
+    "options": [
+      "Mars",
+      "Jüpiter",
+      "Merkür",
+      "Neptün"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Güneş sistemindeki en büyük gezegen de adını bu tanrıdan alır.",
+    "source": "https://tr.wikipedia.org/wiki/Jüpiter_(mitoloji)"
+  },
+  {
+    "id": "mitoloji-102",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde gök gürültüsü tanrısı kimdir?",
+    "options": [
+      "Loki",
+      "Odin",
+      "Thor",
+      "Freyr"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Mjölnir adlı çekici taşır ve Odin'in oğludur.",
+    "source": "https://tr.wikipedia.org/wiki/Thor"
+  },
+  {
+    "id": "mitoloji-103",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde Medusa'nın başını kesen kahraman kimdir?",
+    "options": [
+      "Herakles",
+      "Akhilleus",
+      "Theseus",
+      "Perseus"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Medusa'ya doğrudan bakmamak için cilalı bir kalkanı ayna gibi kullanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Perseus"
+  },
+  {
+    "id": "mitoloji-104",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Mısır mitolojisinde mumyalamayla ilişkilendirilen çakal başlı tanrı?",
+    "options": [
+      "Horus",
+      "Anubis",
+      "Thoth",
+      "Osiris"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ölülerin kalbini tartarak öbür dünyaya geçişte rehberlik ettiğine inanılırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Anubis"
+  },
+  {
+    "id": "mitoloji-105",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Türk mitolojisinde yeraltı dünyasının hükümdarı kimdir?",
+    "options": [
+      "Ülgen",
+      "Umay",
+      "Erlik",
+      "Kayra"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kötülüğü temsil eder ve ölülerin ruhlarını yönettiğine inanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Erlik"
+  },
+  {
+    "id": "mitoloji-106",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde Odin'in sekiz bacaklı atının adı nedir?",
+    "options": [
+      "Sleipnir",
+      "Fenrir",
+      "Hugin",
+      "Garm"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu atın Loki'nin bir aygırla birleşmesinden doğduğu anlatılır.",
+    "source": "https://tr.wikipedia.org/wiki/Sleipnir"
+  },
+  {
+    "id": "mitoloji-107",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Herakles'in on iki görevinden ilki hangi canavarı öldürmekti?",
+    "options": [
+      "Lerna Hydrası",
+      "Girit boğası",
+      "Nemea aslanı",
+      "Erymanthos domuzu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Postu silahlarla delinemediği için Herakles hayvanı boğarak öldürmüştür.",
+    "source": "https://tr.wikipedia.org/wiki/Nemea_aslanı"
+  },
+  {
+    "id": "mitoloji-108",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde denizlerin tanrısı kimdir?",
+    "options": [
+      "Hades",
+      "Apollon",
+      "Poseidon",
+      "Hermes"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Zeus'un kardeşi olan bu tanrının simgesi üç dişli mızraktır.",
+    "source": "https://tr.wikipedia.org/wiki/Poseidon"
+  },
+  {
+    "id": "mitoloji-109",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Truva Savaşı'nda topuğundan okla vurularak ölen kahraman kimdir?",
+    "options": [
+      "Hektor",
+      "Akhilleus",
+      "Odysseus",
+      "Agamemnon"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Annesi Thetis onu Styks Irmağı'na batırırken topuğundan tutmuştu.",
+    "source": "https://tr.wikipedia.org/wiki/Akhilleus"
+  },
+  {
+    "id": "mitoloji-110",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Mısır mitolojisinde güneş tanrısı olarak bilinen tanrı kimdir?",
+    "options": [
+      "Ra",
+      "Set",
+      "Ptah",
+      "Thot"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Genellikle şahin başlı ve başında güneş kursuyla tasvir edilir.",
+    "source": "https://tr.wikipedia.org/wiki/Ra"
+  },
+  {
+    "id": "mitoloji-111",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde dokuz dünyayı birbirine bağlayan ağaç hangisidir?",
+    "options": [
+      "Bifröst",
+      "Ginnungagap",
+      "Valhalla",
+      "Yggdrasil"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Bu dev ağacın genellikle bir dişbudak ağacı olduğu anlatılır.",
+    "source": "https://tr.wikipedia.org/wiki/Yggdrasil"
+  },
+  {
+    "id": "mitoloji-112",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Mısır mitolojisinde Osiris'i öldüren kardeşi kimdir?",
+    "options": [
+      "Horus",
+      "Thot",
+      "Amon",
+      "Set"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Osiris'in oğlu Horus, babasının intikamını almak için Set ile savaşmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Osiris"
+  },
+  {
+    "id": "mitoloji-113",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Homeros'un Odysseia'sında Odysseus'un sadık köpeğinin adı nedir?",
+    "options": [
+      "Laelaps",
+      "Orthos",
+      "Argos",
+      "Kerberos"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Yirmi yıl sonra dönen sahibini tanıyan köpek kısa süre sonra ölür.",
+    "source": "https://en.wikipedia.org/wiki/Argos_(dog)"
+  },
+  {
+    "id": "mitoloji-114",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde Ragnarök'te Odin'i öldüren canavar hangisidir?",
+    "options": [
+      "Jörmungandr",
+      "Fenrir",
+      "Garm",
+      "Nidhogg"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Loki'nin oğlu olan bu dev kurt, Odin'in oğlu Vidar tarafından öldürülür.",
+    "source": "https://tr.wikipedia.org/wiki/Fenrir"
+  },
+  {
+    "id": "mitoloji-115",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Altay Türk mitolojisinde gökte yaşayan iyilik tanrısı kimdir?",
+    "options": [
+      "Umay",
+      "Yer Su",
+      "Ülgen",
+      "Ay Ata"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Yeraltının hükümdarı Erlik'in karşıtı olarak iyiliği temsil eder.",
+    "source": "https://tr.wikipedia.org/wiki/Ülgen"
+  },
+  {
+    "id": "mitoloji-116",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde aşk ve güzellik tanrıçası kimdir?",
+    "options": [
+      "Athena",
+      "Hera",
+      "Afrodit",
+      "Artemis"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Afrodit'in Roma mitolojisindeki karşılığı Venüs'tür.",
+    "source": "https://tr.wikipedia.org/wiki/Afrodit"
+  },
+  {
+    "id": "mitoloji-117",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisindeki Pegasus nasıl bir yaratıktır?",
+    "options": [
+      "Üç başlı köpek",
+      "Kanatlı at",
+      "Boğa başlı insan",
+      "Yılan saçlı kadın"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Pegasus, Perseus'un kestiği Medusa'nın kanından doğmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Pegasus"
+  },
+  {
+    "id": "mitoloji-118",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Ergenekon Destanı'nda Türklere dağlardan çıkış yolunu gösteren hayvan hangisidir?",
+    "options": [
+      "Ala geyik",
+      "Kartal",
+      "Boz ayı",
+      "Bozkurt"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Türkler, demirden dağı eriterek Ergenekon'dan çıkmışlardır.",
+    "source": "https://tr.wikipedia.org/wiki/Ergenekon_Destanı"
+  },
+  {
+    "id": "mitoloji-119",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Efsaneye göre Roma'yı kuran ikiz kardeşlerden Romulus'un ikizi kimdir?",
+    "options": [
+      "Remus",
+      "Aeneas",
+      "Numa",
+      "Ascanius"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Efsaneye göre ikizleri bir dişi kurt emzirerek büyütmüştür.",
+    "source": "https://tr.wikipedia.org/wiki/Romulus_ve_Remus"
+  },
+  {
+    "id": "mitoloji-120",
+    "category": "mitoloji",
+    "type": "tf",
+    "question": "Mısır mitolojisinde Horus genellikle şahin başlı olarak tasvir edilir.",
+    "options": [
+      "Doğru",
+      "Yanlış"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Horus, Osiris ile İsis'in oğlu olarak kabul edilir.",
+    "source": "https://tr.wikipedia.org/wiki/Horus"
+  },
+  {
+    "id": "mitoloji-121",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde Prometheus, insanlara neyi verdiği için cezalandırılmıştır?",
+    "options": [
+      "Yazıyı",
+      "Şarabı",
+      "Ateşi",
+      "Buğdayı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Zeus onu bir kayaya zincirletmiş, ciğerini her gün bir kartala yedirmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Prometheus"
+  },
+  {
+    "id": "mitoloji-122",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde Thor'un çekicinin adı nedir?",
+    "options": [
+      "Gungnir",
+      "Draupnir",
+      "Gram",
+      "Mjölnir"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Mjölnir, fırlatıldığında Thor'un eline geri döner.",
+    "source": "https://tr.wikipedia.org/wiki/Mjölnir"
+  },
+  {
+    "id": "mitoloji-123",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde baş tanrıların yaşadığına inanılan dağ hangisidir?",
+    "options": [
+      "Parnassos",
+      "Olimpos",
+      "İda",
+      "Athos"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Olimpos, Yunanistan'ın en yüksek dağıdır; bu tanrılara Olimposlular denir.",
+    "source": "https://tr.wikipedia.org/wiki/Olimpos_Dağı"
+  },
+  {
+    "id": "mitoloji-124",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Roma mitolojisinde savaş tanrısı kimdir?",
+    "options": [
+      "Merkür",
+      "Vulkan",
+      "Neptün",
+      "Mars"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Mars'ın Yunan karşılığı Ares'tir; mart ayının adı ondan gelir.",
+    "source": "https://tr.wikipedia.org/wiki/Mars_(mitoloji)"
+  },
+  {
+    "id": "mitoloji-125",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde tanrıların habercisi olan kanatlı sandaletli tanrı kimdir?",
+    "options": [
+      "Apollon",
+      "Ares",
+      "Hermes",
+      "Hefaistos"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Hermes'in Roma mitolojisindeki karşılığı Merkür'dür.",
+    "source": "https://tr.wikipedia.org/wiki/Hermes"
+  },
+  {
+    "id": "mitoloji-126",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "İskandinav mitolojisinde Odin'in iki kuzgunundan biri hangisidir?",
+    "options": [
+      "Hugin",
+      "Geri",
+      "Freki",
+      "Ratatosk"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Hugin düşünce, Munin bellek anlamına gelir; her gün dünyayı dolaşırlar.",
+    "source": "https://tr.wikipedia.org/wiki/Hugin_ve_Munin"
+  },
+  {
+    "id": "mitoloji-127",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Mısır'da ölünün kalbi, hangi tanrıçanın tüyüyle tartılırdı?",
+    "options": [
+      "İsis",
+      "Maat",
+      "Hathor",
+      "Bastet"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Maat, Mısır inancında hakikati, adaleti ve evrensel düzeni simgeler.",
+    "source": "https://tr.wikipedia.org/wiki/Maat"
+  },
+  {
+    "id": "mitoloji-130",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Yunan mitolojisinde Medusa'nın saçları nelerden oluşur?",
+    "options": [
+      "Yılanlar",
+      "Akrepler",
+      "Alevler",
+      "Sarmaşıklar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Medusa'nın yüzüne bakan herkesin taşa dönüştüğüne inanılırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Medusa"
+  },
+  {
+    "id": "mitoloji-131",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Kalydon domuzunu ilk yaralayan avcı kadın kahraman kimdir?",
+    "options": [
+      "Hippolyte",
+      "Atalante",
+      "Penthesileia",
+      "Antiope"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Meleagros, domuzun postunu ödül olarak bu avcı kadına vermiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Atalante"
+  },
+  {
+    "id": "mitoloji-132",
+    "category": "mitoloji",
+    "type": "mcq",
+    "question": "Odin'in bir gözünü verip suyundan içtiği bilgelik kuyusu kime aittir?",
+    "options": [
+      "Heimdall",
+      "Bragi",
+      "Hönir",
+      "Mímir"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Odin, Mímir'in kuyusundan içmek için bir gözünü bedel olarak vermiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Mímir"
+  }
+]
