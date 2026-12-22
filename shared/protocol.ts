@@ -25,6 +25,14 @@ export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { easy: 1, medi
 export const GOLDEN_MULTIPLIER = 3;
 /** Zor sorulara eklenen süre. */
 export const HARD_EXTRA_MS = 5000;
+/** Doğru/Yanlış soruları: zorluk (ya da altın) çarpanından sonra ×0,75 (yazı-tura şansı %50). */
+export const TF_MULTIPLIER = 0.75;
+/** Okuma kilidi: soru önce şıksız görünür; şıklar ve süre readMs sonra açılır. */
+export const READ_MIN_MS = 1500;
+export const READ_MAX_MS = 4000;
+export const READ_PER_CHAR_MS = 35;
+/** Bayrak ve emoji sorularında sabit okuma süresi. */
+export const READ_VISUAL_MS = 2000;
 
 export type Preset = 'relaxed' | 'balanced' | 'hard';
 export const PRESETS: readonly Preset[] = ['relaxed', 'balanced', 'hard'];
@@ -35,7 +43,7 @@ export const PRESET_SHARES: Record<Preset, Record<Difficulty, number>> = {
   hard: { easy: 0.2, medium: 0.4, hard: 0.4 },
 };
 
-export type Phase = 'lobby' | 'golden' | 'countdown' | 'question' | 'reveal' | 'leaderboard' | 'podium';
+export type Phase = 'lobby' | 'golden' | 'countdown' | 'reading' | 'question' | 'reveal' | 'leaderboard' | 'podium';
 
 export interface Settings {
   categories: string[];
@@ -91,6 +99,9 @@ export interface RankRow {
   id: string;
   nickname: string;
   score: number;
+  /** Beraberlik bozma: doğru cevap sayısı, sonra toplam cevap süresi (ms, az olan önde). */
+  correct: number;
+  timeMs: number;
   rank: number;
   prevRank: number | null;
   gained: number;
@@ -100,10 +111,15 @@ export interface RankRow {
 export interface LastResult {
   choice: number | null;
   correct: boolean;
-  points: number; // hız puanı × zorluk çarpanı × (altın ? 2 : 1)
+  /** Çarpansız hız puanı (650–1000; yanlış/cevapsız 0). */
+  speed: number;
+  points: number; // round(speed × multiplier)
   bonus: number; // seri bonusu (çarpandan bağımsız)
   gained: number; // points + bonus
-  multiplier: number; // uygulanan toplam çarpan (ör. 1,5 · altın zorda 4)
+  multiplier: number; // uygulanan toplam çarpan: (altın ? 3 : zorluk) × (D/Y ? 0,75 : 1)
+  difficulty: Difficulty;
+  /** Doğru/Yanlış sorusu (×0,75 uygulandı). */
+  tf: boolean;
   golden: boolean;
 }
 
@@ -135,6 +151,14 @@ export type RoomView =
       remainingMs: number;
       /** Sıradaki sorunun önden yüklenecek görseli (bayrak). Cevapla ilgisi yoktur. */
       preload?: { flag?: string };
+    })
+  | (Base & {
+      phase: 'reading';
+      /** Okuma kilidi: soru metni (ve bayrak/emoji) görünür; şıklar BOŞ dizgeler (yalnızca sayısı belli). */
+      question: QuestionPublic;
+      /** Şıkların açılmasına kalan süre. */
+      remainingMs: number;
+      readMs: number;
     })
   | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number })
   | (Base & {
@@ -174,7 +198,8 @@ export type ErrorCode =
   | 'no_players'
   | 'no_categories'
   | 'room_full'
-  | 'test_exclusive';
+  | 'test_exclusive'
+  | 'question_locked';
 
 export interface JoinOk {
   playerId: string;
@@ -219,4 +244,5 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   no_categories: 'En az bir kategori seç.',
   room_full: 'Oda dolu.',
   test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
+  question_locked: 'Şıklar henüz açılmadı.',
 };

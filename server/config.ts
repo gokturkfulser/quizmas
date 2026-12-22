@@ -14,6 +14,11 @@ export interface GameTimings {
   leaderboardMs: number;
   /** Altın soru giriş ekranı. */
   goldenIntroMs: number;
+  /**
+   * Okuma kilidi ölçeği: 1 = gerçek formül (varsayılan), 0 = kilit yok.
+   * Yalnızca testler/simülasyon için küçültülür; prod'da her zaman 1.
+   */
+  readScale?: number;
 }
 
 export const GAME_TIMINGS: GameTimings = {
