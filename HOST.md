@@ -40,8 +40,10 @@ exit
 
 1. `/host`'a git, şifreyle giriş yap.
 2. Oda **otomatik açılmaz**: "Oda aç" butonuna bas. 4 haneli kod ve QR kod oluşur.
-3. Kategorileri seç (varsayılan: hepsi), soru sayısını (10 · 15 · 20) ve soru başına süreyi (15 · 20 · 30 sn) ayarla.
-4. Oyuncular katıldıkça listede görünür. "Başlat" en az 1 oyuncu ve en az 1 kategori ister.
+3. **Kategoriler** üst kategori grupları hâlinde durur. Üst kategoriye (ör. "Spor") tıklamak altındaki tüm alt kategorileri seçer ya da kaldırır; yalnız bir kısmı seçiliyse kutuda "–" görünür. Alt kategoriyi tek tek de seçebilirsin, yanında soru sayısı yazar. 15'ten az sorusu olan alt kategoriler **"yakında"** satırında görünür, seçilemez. Varsayılan: seçilebilen tüm alt kategoriler.
+4. **Zorluk:** Rahat (%60 kolay / %30 orta / %10 zor), **Dengeli** (%40/40/20, varsayılan) ya da Zorlu (%20/40/40). Sorular oyun içinde kolaydan zora doğru ilerler.
+5. **Soru sayısı** (10 · 15 · 20), **soru başına süre** (15 · 20 · 30 sn; zor sorulara otomatik +5 sn) ve **Altın soru** anahtarı (varsayılan açık: son soru ×2 puan).
+6. Oyuncular katıldıkça listede görünür. "Başlat" en az 1 oyuncu ve en az 1 kategori ister.
 
 **Oda kodu ne zaman değişir?**
 
@@ -68,6 +70,7 @@ exit
 | Soru | Seçilen süre | Herkes cevaplayınca **beklemeden**, yoksa süre bitince → Doğru cevap |
 | Doğru cevap (reveal) | 4,5 sn | Sıralama (son soruda doğrudan podyum) |
 | Sıralama (ilk 5) | 9 sn | Sonraki sorunun geri sayımı |
+| Altın soru girişi (yalnızca son sorudan önce, açıksa) | 3,2 sn | Son sorunun geri sayımı |
 
 Bağlantısı kopmuş oyuncular beklenmez.
 
@@ -75,11 +78,13 @@ Bağlantısı kopmuş oyuncular beklenmez.
 
 - **Süreyi bitir** (soru ekranında): soruyu hemen kapatır. O ana kadar verilen cevaplar sayılır, cevap vermeyenler 0 alır.
 - **Devam →** (doğru cevap ekranında): sıralamaya geçer (son soruysa podyuma).
-- **Sonraki soru →** (sıralama ekranında): 9 sn'yi beklemeden sonraki soruya geçer.
+- **Sonraki soru →** (sıralama ekranında): 9 sn'yi beklemeden sonraki soruya geçer. Altın soru girişi de kendiliğinden geçer.
 - **Oyunu bitir** (üst bar): "Oyun bitsin mi? Evet / Vazgeç" diye sorar. Evet dersen kalan sorular atlanır, doğrudan podyuma gidilir. Soru ortasındaysan o ana kadarki cevaplar sayılır.
 - **Ses** (üst bar): geri sayım ve doğru cevap seslerini açar/kapatır.
 
-**Puan:** doğru cevap anında 1.000, süre bitiminde 500 (arası doğrusal). Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu: 3'lüde +100, 4'lüde +200 … en fazla +500.
+**Puan:** doğru cevap anında 1.000, süre bitiminde 500 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda bunun üstüne ×2 (ör. altın zor soruda anında doğru = 4.000). Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500.
+
+**Soru tipleri:** klasik 4 şıklı, Doğru/Yanlış (2 büyük buton), bayrak (bayrak büyük gösterilir) ve emoji (emojilerle anlatılan şeyi bul). Host reveal ekranında bazı soruların altında tek satırlık açıklama çıkar.
 
 ## 6. Oyun bitince
 
@@ -99,14 +104,38 @@ Bağlantısı kopmuş oyuncular beklenmez.
 
 - Bir oyun içinde aynı soru iki kez gelmez.
 - Aynı odada oynanan turlar arasında sunucu sorulmuş soruları hatırlar ve önce **hiç sorulmamış** sorulardan seçer. Bir kategorideki sorular bitince eskilere döner.
-- Banka 6 kategori × 42 = 252 soru. Hepsi seçiliyken 20'şer soruluk yaklaşık 12 tur tekrarsız oynanır. Az kategori seçersen tekrar daha erken başlar (ör. tek kategori: 42 soru ≈ 2 tur).
+- Bankada 252 soru var, ama şu an yalnızca 15+ sorulu 7 alt kategori seçilebiliyor: **153 soru**. Hepsi seçiliyken 20'şer soruluk yaklaşık 7 tur tekrarsız oynanır. Az kategori seçersen tekrar daha erken başlar. Yeni sorular eklendikçe "yakında" kategoriler açılır.
 - Şıkların sırası her oyunda yeniden karıştırılır.
 - Bu hafıza odaya bağlıdır: yeni oda açılırsa ya da sunucu yeniden başlatılırsa sıfırlanır.
+
+## 9. Test modu (deneme için)
+
+"🧪 Test" kategorisi her tipten (4 şıklı, Doğru/Yanlış, bayrak, emoji) ve her zorluktan 25 anlamsız soru içerir. Soru metni doğru cevabı söyler (ör. *Test sorusu 7 (zor): doğru şık "B"*), böylece puanı, seriyi, yanlış cevap akışını ve altın soruyu bilerek deneyebilirsin. Test oyunları istatistiğe yazılmaz ve "daha önce soruldu" hafızasını etkilemez. Lobide gerçek kategorilerle birlikte seçilemez: Test'i seçince diğerleri kalkar, gerçek bir kategori seçince Test kalkar.
+
+Varsayılan olarak **kapalıdır**. VPS'te açıp kapatmak için:
+
+```powershell
+ssh deploy@77.216.226.196
+```
+
+```bash
+cd /opt/quizmas
+# Aç
+TEST_MODE=true docker compose -f compose.yaml -f compose.vps.yaml up -d
+# Kapat (varsayılan)
+docker compose -f compose.yaml -f compose.vps.yaml up -d
+# Kontrol: "true" ya da "false"
+docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv TEST_MODE
+```
+
+- İkisi de konteyneri yeniden oluşturur: **açık odalar kapanır**, oyun yokken yap. Host sayfasını yenileyip yeni oda aç.
+- Sonraki her güncellemede (`git pull && … up -d --build`) `TEST_MODE` yazmazsan test modu kendiliğinden kapanır.
 
 ## Gece öncesi kontrol listesi
 
 - [ ] Şifreyi gör ya da değiştir (2. bölüm), parola yöneticine kaydet.
 - [ ] https://quizmas.gokturkfulser.com/host açılıyor, giriş yapılıyor.
-- [ ] Bir telefonla deneme odasına katıl, bir soru oyna.
+- [ ] Bir telefonla deneme odasına katıl, bir soru oyna (istersen test modunda, 9. bölüm).
+- [ ] Test modu **kapalı** (lobide "🧪 Test" görünmüyor).
 - [ ] Oyundan önce sunucuda güncelleme ya da restart yapma (açık odalar kapanır).
 - [ ] TV/laptop'ta ses açık, ekran uyku moduna girmeyecek şekilde ayarlı.
