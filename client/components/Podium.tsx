@@ -34,7 +34,7 @@ export function Podium({ ranking, compact = false }: { ranking: RankRow[]; compa
                 className={`anim-slide-up flex w-full flex-col items-center justify-start bg-gradient-to-b pt-4 ${MEDAL[pos]} ${compact ? HEIGHTS_COMPACT[pos] : HEIGHTS[pos]}`}
                 style={{ animationDelay: `${DELAY[pos]}ms`, animationDuration: `${RISE_MS}ms` }}
               >
-                <span className={`font-display font-black ${compact ? 'text-3xl' : 'text-6xl'}`}>{pos + 1}</span>
+                <span className={`font-display font-black ${compact ? 'text-3xl' : 'text-6xl'}`}>{r.rank}</span>
               </div>
             </div>
           </div>

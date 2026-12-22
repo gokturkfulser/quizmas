@@ -423,6 +423,217 @@
   animation: golden-halo 2.2s ease-in-out infinite;
 }
 
+/* Turlar, sayı tahmini ve final: yalnızca transform + opacity */
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -110%, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 4%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes win-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+@keyframes tile-fall {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 160%, 0) rotate(16deg);
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 45%, 0) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: perspective(400px) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0);
+  }
+}
+@keyframes say-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translate3d(0, 20px, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mic {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+@keyframes wave {
+  from {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes crown-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -140px, 0) rotate(-25deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) rotate(8deg);
+  }
+  80% {
+    transform: translate3d(0, -4px, 0) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.8) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+@keyframes intro-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+    filter: none;
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes slide-x {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-drop {
+  animation: drop 700ms var(--ease-out-expo) both;
+}
+.anim-dot-in {
+  animation: dot-in 520ms var(--ease-spring) both;
+}
+.anim-win-pulse {
+  animation: win-pulse 1.3s ease-in-out infinite;
+}
+.anim-tile-fall {
+  animation: tile-fall 900ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.anim-letter-in {
+  animation: letter-in 300ms var(--ease-spring) both;
+}
+.anim-flip {
+  animation: flip 520ms var(--ease-out-expo) both;
+}
+.anim-say-in {
+  animation: say-in 800ms var(--ease-out-expo) both;
+}
+.anim-mic {
+  animation: mic 0.9s ease-in-out infinite;
+}
+.anim-wave {
+  animation: wave 1.6s ease-out infinite;
+}
+.anim-crown-drop {
+  animation: crown-drop 1s var(--ease-out-expo) both;
+}
+.anim-stamp {
+  animation: stamp 650ms var(--ease-spring) both;
+}
+.anim-wobble {
+  animation: wobble 1.2s ease-in-out infinite;
+}
+.anim-intro-in {
+  animation: intro-in 900ms var(--ease-out-expo) both;
+}
+.anim-slide-x {
+  animation: slide-x 520ms var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *:not(.timer-fill),
   *::before,

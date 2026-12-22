@@ -1,0 +1,216 @@
+// Host lobisi: tur akışı kurucu. Turlar eklenir, sıralanır, soru sayısı seçilir; seçili turun
+// kategorileri (Klasik / Eğlenceli havuzu), zorluk preseti ve altın soru ayarı ayrı tutulur.
+import { useEffect } from 'react';
+import {
+  FINAL_TURNS,
+  MAX_ROUNDS,
+  ROUND_COUNTS,
+  ROUND_META,
+  type CategoryInfo,
+  type CategoryPool,
+  type RoundKind,
+  type RoundSetting,
+  type Settings,
+} from '../../shared/protocol';
+import { CategoryTree } from './CategoryTree';
+import { ROUND_STYLE } from './RoundBits';
+
+const poolOf = (c: CategoryInfo): CategoryPool => c.round ?? 'classic';
+const normal = (k: RoundKind) => k === 'classic' || k === 'fun';
+
+export function poolSubs(cats: CategoryInfo[], pool: CategoryPool, test: boolean) {
+  return cats.filter((c) => c.parent && poolOf(c) === pool && !!c.test === test);
+}
+export function numberPoolSize(cats: CategoryInfo[], test: boolean) {
+  return cats.filter((c) => c.parent && poolOf(c) !== 'final' && !!c.test === test).reduce((s, c) => s + (c.numberCount ?? 0), 0);
+}
+export function finalReady(cats: CategoryInfo[], test: boolean) {
+  return poolSubs(cats, 'final', test).slice(0, 10).filter((c) => c.count > 0).length;
+}
+export function kindAvailable(cats: CategoryInfo[], kind: RoundKind, test: boolean): boolean {
+  if (kind === 'number') return numberPoolSize(cats, test) > 0;
+  if (kind === 'final') return finalReady(cats, test) >= FINAL_TURNS;
+  return poolSubs(cats, kind, test).some((c) => c.playable);
+}
+export const roundsTest = (cats: CategoryInfo[], rounds: RoundSetting[]) => rounds.some((r) => r.categories.some((id) => cats.find((c) => c.id === id)?.test));
+export const lastNormal = (rounds: RoundSetting[]) => rounds.map((r) => normal(r.kind)).lastIndexOf(true);
+const defaultCats = (cats: CategoryInfo[], kind: RoundKind, test: boolean) => (normal(kind) ? poolSubs(cats, kind as CategoryPool, test).filter((c) => c.playable).map((c) => c.id) : []);
+
+/** Bir turda test kategorisi seçilince diğer normal turlar da test havuzuna geçer (ve tersi). */
+function withTestness(cats: CategoryInfo[], rounds: RoundSetting[], changed: number): RoundSetting[] {
+  const test = rounds[changed]!.categories.some((id) => cats.find((c) => c.id === id)?.test);
+  return rounds.map((r, i) => {
+    if (i === changed || !normal(r.kind)) return r;
+    const isTest = r.categories.some((id) => cats.find((c) => c.id === id)?.test);
+    return isTest === test && r.categories.length ? r : { ...r, categories: defaultCats(cats, r.kind, test) };
+  });
+}
+
+export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { categories: CategoryInfo[]; settings: Settings; onChange: (p: Partial<Settings>) => void; sel: number; setSel: (i: number) => void }) {
+  const rounds = settings.rounds;
+  useEffect(() => {
+    if (sel >= rounds.length) setSel(Math.max(0, rounds.length - 1));
+  }, [rounds.length, sel, setSel]);
+  const test = roundsTest(categories, rounds);
+  const set = (next: RoundSetting[]) => onChange({ rounds: next });
+  const hasFinal = rounds.some((r) => r.kind === 'final');
+  const cur = rounds[Math.min(sel, rounds.length - 1)];
+
+  const add = (kind: RoundKind) => {
+    const r: RoundSetting = { kind, count: kind === 'final' ? FINAL_TURNS : kind === 'number' ? 5 : 10, categories: defaultCats(categories, kind, test), preset: 'balanced', golden: false };
+    const at = kind === 'final' || !hasFinal ? rounds.length : rounds.length - 1;
+    set([...rounds.slice(0, at), r, ...rounds.slice(at)]);
+    setSel(at);
+  };
+  const remove = (i: number) => {
+    if (rounds.length <= 1) return;
+    set(rounds.filter((_, k) => k !== i));
+  };
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= rounds.length || rounds[i]!.kind === 'final' || rounds[j]!.kind === 'final') return;
+    const next = rounds.slice();
+    [next[i], next[j]] = [next[j]!, next[i]!];
+    set(next);
+    setSel(j);
+  };
+  const patchRound = (i: number, p: Partial<RoundSetting>) => {
+    const next = rounds.map((r, k) => (k === i ? { ...r, ...p } : r));
+    set(p.categories ? withTestness(categories, next, i) : next);
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-xl font-bold">Tur akışı</h2>
+        <span className="text-xs font-semibold text-ink-400">Puanlar turlar boyunca birikir</span>
+      </div>
+      <ol className="flex flex-col gap-2" aria-label="Turlar">
+        {rounds.map((r, i) => {
+          const on = i === sel;
+          const st = ROUND_STYLE[r.kind];
+          const missing = normal(r.kind) && !r.categories.length;
+          return (
+            <li key={`${i}-${r.kind}`}>
+              <div
+                role="button"
+                tabIndex={0}
+                aria-pressed={on}
+                onClick={() => setSel(i)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSel(i)}
+                className={`flex h-13 cursor-pointer items-center gap-2.5 rounded-2xl px-2.5 ring-1 ${on ? 'bg-gold-300/10 ring-gold-300/60' : 'bg-white/3 ring-white/8 hover:ring-white/20'}`}
+              >
+                <span className={`grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-black ${on ? 'bg-gold-300 text-night-950' : 'bg-white/8 text-ink-300'}`}>{i + 1}</span>
+                <span className="emoji-font text-lg">{st.emoji}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-display font-bold">{ROUND_META[r.kind].name}</span>
+                  {missing && <span className="block text-[11px] font-semibold text-[#ff9aa9]">Kategori seç</span>}
+                  {r.golden && i === lastNormal(rounds) && <span className="block text-[11px] font-semibold text-gold-300">Altın soru</span>}
+                </span>
+                {r.kind === 'final' ? (
+                  <span className="shrink-0 rounded-lg bg-white/6 px-2 py-1 text-xs font-bold text-ink-300">{FINAL_TURNS} tur · 2 finalist</span>
+                ) : (
+                  <span className="flex shrink-0 rounded-xl bg-night-950/60 p-0.5 ring-1 ring-white/8" role="radiogroup" aria-label={`${i + 1}. tur soru sayısı`}>
+                    {ROUND_COUNTS[r.kind].map((n) => (
+                      <button
+                        key={n}
+                        role="radio"
+                        aria-checked={r.count === n}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          patchRound(i, { count: n });
+                        }}
+                        className={`h-8 w-8 rounded-lg font-display text-sm font-bold tabular-nums ${r.count === n ? 'bg-gold-300 text-night-950' : 'text-ink-300 hover:text-silver-200'}`}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </span>
+                )}
+                <span className="flex shrink-0 items-center">
+                  <IconBtn label="Yukarı taşı" disabled={i === 0 || r.kind === 'final'} onClick={() => move(i, -1)}>
+                    ↑
+                  </IconBtn>
+                  <IconBtn label="Aşağı taşı" disabled={i === rounds.length - 1 || r.kind === 'final' || rounds[i + 1]?.kind === 'final'} onClick={() => move(i, 1)}>
+                    ↓
+                  </IconBtn>
+                  <IconBtn label="Turu kaldır" disabled={rounds.length <= 1} onClick={() => remove(i)}>
+                    ×
+                  </IconBtn>
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="flex flex-wrap gap-1.5">
+        {(['classic', 'fun', 'number', 'final'] as const).map((k) => {
+          const avail = kindAvailable(categories, k, test);
+          const disabled = !avail || rounds.length >= MAX_ROUNDS || (k === 'final' && hasFinal);
+          return (
+            <button
+              key={k}
+              disabled={disabled}
+              onClick={() => add(k)}
+              title={!avail ? 'Yakında: bu tur için yeterli soru yok' : undefined}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/5 px-3 text-[13px] font-semibold text-silver-200 ring-1 ring-white/12 hover:ring-gold-300/50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span className="text-gold-300">+</span> {ROUND_META[k].name}
+              {!avail && <span className="rounded-full bg-white/8 px-1.5 text-[9.5px] font-bold tracking-wider text-ink-400 uppercase">yakında</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      {cur && (
+        <div className="border-t border-white/8 pt-4">
+          {normal(cur.kind) ? (
+            <CategoryTree
+              title={`${Math.min(sel, rounds.length - 1) + 1}. tur · ${ROUND_META[cur.kind].name} kategorileri`}
+              categories={categories.filter((c) => poolOf(c) === cur.kind)}
+              selected={cur.categories}
+              onChange={(cats) => patchRound(Math.min(sel, rounds.length - 1), { categories: cats })}
+            />
+          ) : cur.kind === 'number' ? (
+            <InfoCard emoji="🔢" title="Sayı tahmini">
+              Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.
+            </InfoCard>
+          ) : (
+            <InfoCard emoji="👑" title="Final">
+              İlk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan sırayla 4 kategori seçilir ({finalReady(categories, test)} kategori hazır). Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
+            </InfoCard>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function IconBtn({ label, disabled, onClick, children }: { label: string; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className="grid size-7 place-items-center rounded-lg text-ink-400 hover:bg-white/8 hover:text-silver-200 disabled:opacity-25"
+    >
+      {children}
+    </button>
+  );
+}
+
+function InfoCard({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3 rounded-2xl bg-white/4 p-4 ring-1 ring-white/8">
+      <span className="emoji-font text-3xl">{emoji}</span>
+      <div>
+        <p className="font-display text-lg font-bold">{title}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-300">{children}</p>
+      </div>
+    </div>
+  );
+}

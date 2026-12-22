@@ -48,7 +48,7 @@ function Check({ state }: { state: Tri }) {
   );
 }
 
-export function CategoryTree({ categories, selected, onChange }: { categories: CategoryInfo[]; selected: string[]; onChange: (next: string[]) => void }) {
+export function CategoryTree({ categories, selected, onChange, title = 'Kategoriler' }: { categories: CategoryInfo[]; selected: string[]; onChange: (next: string[]) => void; title?: string }) {
   const sel = new Set(selected);
   const groups = groupCategories(categories);
   const real = groups.filter((g) => !g.parent.test);
@@ -128,7 +128,7 @@ export function CategoryTree({ categories, selected, onChange }: { categories: C
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-xl font-bold">Kategoriler</h2>
+        <h2 className="min-w-0 truncate font-display text-xl font-bold">{title}</h2>
         <span className="ml-auto text-xs font-semibold text-ink-400 tabular-nums">{pickedCount} soru havuzda</span>
         <button className="text-sm font-semibold text-gold-300" onClick={() => onChange(allReal ? [] : applySelection(categories, selected, realPlayable, []))}>
           {allReal ? 'Hiçbiri' : 'Tümü'}

@@ -164,6 +164,8 @@ export function useHost() {
     end: () => act('host:end'),
     again: (restart: boolean) => act('host:again', { restart }),
     kick: (playerId: string) => act('host:kick', { playerId }),
+    finalPick: (category: string) => act('host:final-pick', { category }),
+    finalOverride: (accept: boolean) => act('host:final-override', { accept }),
     clearError: () => patch({ error: null }),
   };
 }
