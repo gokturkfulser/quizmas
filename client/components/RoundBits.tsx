@@ -130,6 +130,7 @@ export const formatNumber = (n: number, kind: NumberKind = 'quantity') => (kind 
 export const withUnit = (n: number, kind: NumberKind, unit?: string) => (unit ? `${formatNumber(n, kind)} ${unit}` : formatNumber(n, kind));
 
 export const KEYPAD_MAX_DIGITS = 12;
+const LINE_LEVELS = 6;
 
 /** Büyük sayı tuş takımı: 0–9, sil, onay. Değer metin olarak tutulur (baştaki sıfırlar atılır). */
 export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false }: { value: string; onChange: (v: string) => void; onSubmit: () => void; kind: NumberKind; unit?: string; disabled?: boolean }) {
@@ -197,44 +198,47 @@ export function NumberLine({ reveal, highlight }: { reveal: NumberReveal; highli
       lo -= Math.max(1, Math.abs(lo) * 0.1);
       hi += Math.max(1, Math.abs(hi) * 0.1);
     }
-    const pad = (hi - lo) * 0.07;
+    const pad = (hi - lo) * 0.08;
     lo -= pad;
     hi += pad;
     const x = (v: number) => ((v - lo) / (hi - lo)) * 100;
-    // İsim etiketleri üst üste binmesin: yakın tahminler farklı satırlara
-    const last: number[] = [];
+    // İsim etiketleri üst üste binmesin: etiket genişliği tahmin edilir (≈ % olarak), çakışan bir üst satıra çıkar
+    const right: number[] = [];
     const levels = guesses.map((g) => {
+      const half = (([...g.nickname].length + formatNumber(g.value, kind).length) * 9 + 56) / 13 / 2; // px → % (≈1300 px genişlik)
       const px = x(g.value);
       let lv = 0;
-      while (last[lv] !== undefined && px - last[lv]! < 11) lv++;
-      last[lv] = px;
-      return lv % 4;
+      while (lv < LINE_LEVELS - 1 && right[lv] !== undefined && px - half < right[lv]! + 0.6) lv++;
+      right[lv] = Math.max(right[lv] ?? -Infinity, px + half);
+      return lv;
     });
     return { x, levels };
-  }, [guesses, answer]);
+  }, [guesses, answer, kind]);
 
   return (
     <div className="relative w-full select-none" data-number-line>
       <Confetti fire={fire} />
-      <div className="relative mx-6 h-[19rem]">
+      <div className="relative mx-10 h-[22rem]">
+        {/* doğru cevap çizgisi: etiketlerin arkasında, yukarıdan eksene düşer */}
+        <div className="absolute top-0 bottom-20 w-1 -translate-x-1/2" style={{ left: `${x(answer)}%` }}>
+          <div className="anim-drop h-full w-full origin-top rounded-full bg-gradient-to-b from-gold-300/0 via-gold-300/70 to-gold-300 shadow-[0_0_24px_rgba(242,210,122,.6)]" style={{ animationDelay: `${lineAt}ms` }} />
+        </div>
         {/* eksen */}
-        <div className="absolute inset-x-0 bottom-16 h-1.5 rounded-full bg-gradient-to-r from-white/10 via-white/25 to-white/10" />
+        <div className="absolute inset-x-0 bottom-20 h-1.5 translate-y-1/2 rounded-full bg-gradient-to-r from-white/10 via-white/25 to-white/10" />
         {/* tahminler */}
         {guesses.map((g, i) => {
           const lv = levels[i]!;
           const me = g.id === highlight;
           return (
-            <div key={g.id} className="absolute bottom-16 -translate-x-1/2" style={{ left: `${x(g.value)}%` }}>
+            <div key={g.id} className="absolute z-10 -translate-x-1/2" style={{ left: `${x(g.value)}%`, bottom: 'calc(5rem - 8px)' }}>
               <div className="anim-dot-in flex flex-col items-center" style={{ animationDelay: `${300 + i * 160}ms` }}>
-                <div className="flex flex-col items-center" style={{ transform: `translate3d(0, ${-lv * 46}px, 0)` }}>
-                  <span className={`flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1 text-sm font-bold whitespace-nowrap ring-1 ${me ? 'bg-gold-300/20 ring-gold-300/60' : 'bg-night-800/90 ring-white/12'}`}>
-                    <Avatar name={g.nickname} className="size-6 text-[11px]" />
-                    <span className="max-w-28 truncate">{g.nickname}</span>
-                    <span className="font-display text-gold-200 tabular-nums">{formatNumber(g.value, kind)}</span>
-                  </span>
-                  <span className="h-3 w-px bg-white/25" style={{ height: `${10 + lv * 46}px` }} />
-                </div>
-                <span className="relative -mb-[7px] grid size-4 place-items-center">
+                <span className={`flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1 text-sm font-bold whitespace-nowrap ring-1 ${g.winner ? 'bg-[#123b2e] ring-[#3ddc97]/70' : me ? 'bg-[#3a3216] ring-gold-300/60' : 'bg-night-800 ring-white/14'}`}>
+                  <Avatar name={g.nickname} className="size-6 text-[11px]" />
+                  <span className="max-w-28 truncate">{g.nickname}</span>
+                  <span className="font-display text-gold-200 tabular-nums">{formatNumber(g.value, kind)}</span>
+                </span>
+                <span className="w-px bg-white/25" style={{ height: `${12 + lv * 40}px` }} />
+                <span className="relative grid size-4 place-items-center">
                   {g.winner && <span aria-hidden className="anim-win-pulse absolute -inset-3 rounded-full bg-[#3ddc97]/45 blur-[2px]" style={{ animationDelay: `${winAt}ms`, opacity: 0 }} />}
                   <span className={`relative size-4 rounded-full ring-2 ring-night-950 ${g.winner ? 'bg-[#3ddc97]' : 'bg-silver-200'}`} />
                 </span>
@@ -242,20 +246,17 @@ export function NumberLine({ reveal, highlight }: { reveal: NumberReveal; highli
             </div>
           );
         })}
-        {/* doğru cevap çizgisi */}
-        <div className="absolute top-0 bottom-6 -translate-x-1/2" style={{ left: `${x(answer)}%` }}>
-          <div className="anim-drop flex h-full flex-col items-center" style={{ animationDelay: `${lineAt}ms` }}>
-            <span className="rounded-2xl bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 font-display text-2xl font-black whitespace-nowrap text-night-950 shadow-[0_16px_40px_-14px_rgba(242,210,122,.9)] tabular-nums">
-              {formatNumber(answer, kind)}
-              {unit ? <span className="ml-1.5 text-base font-bold">{unit}</span> : null}
-            </span>
-            <span className="w-1 flex-1 rounded-full bg-gradient-to-b from-gold-300 to-gold-300/0" />
-          </div>
+        {/* doğru cevap etiketi: eksenin altında */}
+        <div className="absolute bottom-0 -translate-x-1/2" style={{ left: `${x(answer)}%` }}>
+          <span className="anim-pop block rounded-2xl bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 font-display text-2xl font-black whitespace-nowrap text-night-950 shadow-[0_16px_40px_-14px_rgba(242,210,122,.9)] tabular-nums" style={{ animationDelay: `${lineAt + 350}ms` }}>
+            ✓ {formatNumber(answer, kind)}
+            {unit ? <span className="ml-1.5 text-base font-bold">{unit}</span> : null}
+          </span>
         </div>
       </div>
       {exact && (
-        <div className="pointer-events-none absolute inset-x-0 top-14 flex justify-center">
-          <span className="anim-stamp rounded-3xl border-4 border-[#3ddc97] bg-night-950/80 px-8 py-3 font-display text-6xl font-black tracking-tight text-[#3ddc97] shadow-[0_0_60px_-10px_rgba(61,220,151,.8)]" style={{ animationDelay: `${winAt}ms` }}>
+        <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center">
+          <span className="anim-stamp rounded-3xl border-4 border-[#3ddc97] bg-night-950/85 px-8 py-3 font-display text-6xl font-black tracking-tight text-[#3ddc97] shadow-[0_0_60px_-10px_rgba(61,220,151,.8)]" style={{ animationDelay: `${winAt}ms` }}>
             TAM İSABET! ×2
           </span>
         </div>

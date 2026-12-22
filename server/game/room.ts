@@ -302,7 +302,8 @@ export class Room {
     if (patch.categories !== undefined) {
       if (!Array.isArray(patch.categories)) throw new RoomError('bad_request');
       // Yalnızca seçilebilir alt kategoriler ("yakında" olanlar ve üst kategori id'leri yok sayılır)
-      const known = new Set(playableSubs(this.bank).map((c) => c.id));
+      // Final kategorileri tek turda sorulamaz (şıksız final soruları)
+      const known = new Set(playableSubs(this.bank).filter((c) => c.round !== 'final').map((c) => c.id));
       const cats = [...new Set(patch.categories.filter((c) => typeof c === 'string' && known.has(c)))];
       const tests = cats.filter((c) => isTestCategory(this.bank, c));
       if (tests.length && tests.length !== cats.length) throw new RoomError('test_exclusive');

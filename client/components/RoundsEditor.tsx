@@ -57,8 +57,11 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
   const cur = rounds[Math.min(sel, rounds.length - 1)];
 
   const add = (kind: RoundKind) => {
-    const r: RoundSetting = { kind, count: kind === 'final' ? FINAL_TURNS : kind === 'number' ? 5 : 10, categories: defaultCats(categories, kind, test), preset: 'balanced', golden: false };
     const at = kind === 'final' || !hasFinal ? rounds.length : rounds.length - 1;
+    // Yeni tur son normal tur olacaksa altın soru ayarı ondan önceki son normal turdan devralınır
+    const prevLast = rounds[lastNormal(rounds)];
+    const becomesLast = normal(kind) && at > lastNormal(rounds);
+    const r: RoundSetting = { kind, count: kind === 'final' ? FINAL_TURNS : kind === 'number' ? 5 : 10, categories: defaultCats(categories, kind, test), preset: 'balanced', golden: becomesLast ? !!prevLast?.golden : false };
     set([...rounds.slice(0, at), r, ...rounds.slice(at)]);
     setSel(at);
   };
@@ -80,7 +83,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-display text-xl font-bold">Tur akışı</h2>
         <span className="text-xs font-semibold text-ink-400">Puanlar turlar boyunca birikir</span>
@@ -98,7 +101,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
                 aria-pressed={on}
                 onClick={() => setSel(i)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSel(i)}
-                className={`flex h-13 cursor-pointer items-center gap-2.5 rounded-2xl px-2.5 ring-1 ${on ? 'bg-gold-300/10 ring-gold-300/60' : 'bg-white/3 ring-white/8 hover:ring-white/20'}`}
+                className={`flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl px-2.5 ring-1 ${on ? 'bg-gold-300/10 ring-gold-300/60' : 'bg-white/3 ring-white/8 hover:ring-white/20'}`}
               >
                 <span className={`grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-black ${on ? 'bg-gold-300 text-night-950' : 'bg-white/8 text-ink-300'}`}>{i + 1}</span>
                 <span className="emoji-font text-lg">{st.emoji}</span>
@@ -163,7 +166,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
       </div>
 
       {cur && (
-        <div className="border-t border-white/8 pt-4">
+        <div className="-mr-2 min-h-0 flex-1 overflow-y-auto border-t border-white/8 pt-4 pr-2">
           {normal(cur.kind) ? (
             <CategoryTree
               title={`${Math.min(sel, rounds.length - 1) + 1}. tur · ${ROUND_META[cur.kind].name} kategorileri`}

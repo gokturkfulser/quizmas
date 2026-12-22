@@ -17,11 +17,11 @@ const PASSWORD = 'shot';
 const TEST_CAT = 'test-sorulari';
 
 const server = createServer({
-  config: { port: 0, hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root, testMode: true, statsFile: null },
+  config: { port: Number(process.env.PORT ?? 0), hostPassword: PASSWORD, publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, '') || null, transports: ['websocket'], production: true, root, testMode: true, statsFile: null },
   stats: nullStats,
   timings: { ...GAME_TIMINGS, revealMs: 120_000, leaderboardMs: 120_000 }, // reveal/sıralama çekim için bekler; geçişleri script yapar
 });
-await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
+await new Promise<void>((r) => server.http.listen(Number(process.env.PORT ?? 0), '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -83,7 +83,8 @@ await shot(host, '01-host-lobby-1440', 1400);
 await host.setViewportSize({ width: 1920, height: 1080 });
 await shot(host, '02-host-lobby-1920', 900);
 await host.setViewportSize({ width: 1440, height: 900 });
-// Test grubunu seç (gerçekler otomatik kalkar), Zorlu preset
+// Tek turluk (eski) mod; test grubunu seç (gerçekler otomatik kalkar), Zorlu preset
+await host.click('button[role=radio]:has-text("Tek tur")');
 await host.click('button:has-text("🧪 Test")');
 await host.click('button[role=radio]:has-text("Zorlu")');
 await shot(host, '03-host-lobby-test-zorlu', 900);

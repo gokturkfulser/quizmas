@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import sharp from 'sharp';
+import { IMAGE_MAX_BYTES, IMAGE_MAX_WIDTH, scanImages } from './server/game/images';
 
 const backend = `http://localhost:${process.env.PORT ?? 3000}`;
 const dataDir = resolve(import.meta.dirname, 'data', 'questions');
@@ -46,10 +48,57 @@ function flagsPlugin(): Plugin {
   };
 }
 
+/** Kaynak görseli ~800 px webp'ye çevirir; 120 KB'ı aşarsa kaliteyi adım adım düşürür. */
+async function toWebp(file: string): Promise<{ buf: Buffer; quality: number }> {
+  let out = { buf: Buffer.alloc(0), quality: 0 };
+  for (const quality of [82, 74, 66, 58, 50, 42]) {
+    const buf = await sharp(file).rotate().resize({ width: IMAGE_MAX_WIDTH, withoutEnlargement: true }).webp({ quality, effort: 5 }).toBuffer();
+    out = { buf, quality };
+    if (buf.length <= IMAGE_MAX_BYTES) break;
+  }
+  return out;
+}
+
+/**
+ * Soru görselleri (type=image) self-host: data/images/ altındaki kaynaklar build'de ~800 px webp'ye
+ * küçültülüp dist/client/images/<içerik-hash>.webp olarak yazılır (adres dosya adını, yani cevabı sızdırmaz).
+ * Dev sunucusunda aynı adres istek anında dönüştürülür.
+ */
+function imagesPlugin(): Plugin {
+  const root = resolve(import.meta.dirname, 'data');
+  return {
+    name: 'quizmas-images',
+    configureServer(server) {
+      const cache = new Map<string, Buffer>();
+      server.middlewares.use('/images', (req, res, next) => {
+        const m = /^\/([0-9a-f]{16})\.webp$/.exec(req.url ?? '');
+        const file = m ? scanImages(root).get(m[1]!) : undefined;
+        if (!m || !file) return next();
+        const send = (buf: Buffer) => {
+          res.setHeader('Content-Type', 'image/webp');
+          res.end(buf);
+        };
+        const hit = cache.get(m[1]!);
+        if (hit) return send(hit);
+        toWebp(file)
+          .then(({ buf }) => (cache.set(m[1]!, buf), send(buf)))
+          .catch(next);
+      });
+    },
+    async generateBundle() {
+      for (const [hash, file] of scanImages(root)) {
+        const { buf, quality } = await toWebp(file);
+        if (buf.length > IMAGE_MAX_BYTES) this.warn(`görsel ${file}: ${Math.round(buf.length / 1024)} KB (> ${IMAGE_MAX_BYTES / 1024} KB, q=${quality})`);
+        this.emitFile({ type: 'asset', fileName: `images/${hash}.webp`, source: buf });
+      }
+    },
+  };
+}
+
 export default defineConfig({
   root: resolve(import.meta.dirname, 'client'),
   publicDir: resolve(import.meta.dirname, 'client', 'public'),
-  plugins: [react(), tailwindcss(), flagsPlugin()],
+  plugins: [react(), tailwindcss(), flagsPlugin(), imagesPlugin()],
   build: {
     outDir: resolve(import.meta.dirname, 'dist', 'client'),
     emptyOutDir: true,

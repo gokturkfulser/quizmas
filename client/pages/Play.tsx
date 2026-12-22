@@ -312,7 +312,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
         {q.type === 'emoji' && q.emoji && <EmojiLine key={`e${q.index}`} text={q.emoji} className="anim-pop text-[min(13vw,3.6rem)]" />}
         {q.type === 'image' && q.image && <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(25dvh,13rem)] w-full shrink-0" />}
         {q.type === 'lyric' && q.lyric && (
-          <div key={`l${q.index}`} className="w-full py-3">
+          <div key={`l${q.index}`} className="w-full pt-5 pb-9">
             <LyricQuote text={q.lyric} compact />
           </div>
         )}

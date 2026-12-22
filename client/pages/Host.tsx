@@ -261,7 +261,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
       </section>
 
       {/* tur akışı (turlu) ya da kategori ağacı (tek tur) */}
-      <section className="anim-rise glass rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '80ms' }}>
+      <section className="anim-rise glass flex min-h-0 flex-col rounded-[2rem] p-5 xl:max-h-[calc(100dvh-7rem)] 2xl:p-6" style={{ animationDelay: '80ms' }}>
         <div className="mb-4">
           <Segmented
             label="Oyun biçimi"
@@ -276,7 +276,9 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
         {rounds ? (
           <RoundsEditor categories={cats} settings={settings} onChange={h.updateSettings} sel={sel} setSel={setSel} />
         ) : (
-          <CategoryTree categories={cats.filter((c) => (c.round ?? 'classic') !== 'final')} selected={settings.categories} onChange={(categories) => h.updateSettings({ mode: 'single', categories })} />
+          <div className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2">
+            <CategoryTree categories={cats.filter((c) => (c.round ?? 'classic') !== 'final')} selected={settings.categories} onChange={(categories) => h.updateSettings({ mode: 'single', categories })} />
+          </div>
         )}
       </section>
 
@@ -350,12 +352,15 @@ function PresetPicker({ value, onChange }: { value: Settings['preset']; onChange
 
 function GoldenSwitch({ on, onChange, disabledNote }: { on: boolean; onChange: (v: boolean) => void; disabledNote?: string }) {
   return (
-    <label className={`flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ${disabledNote ? 'bg-white/3 ring-white/8' : 'bg-gold-300/6 ring-gold-300/20'}`}>
+    <label className={`flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ${disabledNote ? 'bg-white/3 ring-white/8' : 'bg-gold-300/6 ring-gold-300/20'}`} aria-disabled={!!disabledNote}>
       <span className="min-w-0 flex-1">
         <span className={`block font-display font-bold ${disabledNote ? 'text-ink-300' : 'text-gold-200'}`}>Altın soru</span>
         <span className="block text-[11px] text-ink-400">{disabledNote ?? 'Son soru ×3 puan, orta ya da zor sorudan'}</span>
       </span>
-      <Switch on={on} onChange={onChange} label="Altın soru" />
+      {/* Son normal tur değilse ayar saklanır ama etkisizdir: anahtar kapalı görünür ve değiştirilemez */}
+      <span className={disabledNote ? 'pointer-events-none opacity-35' : ''}>
+        <Switch on={disabledNote ? false : on} onChange={onChange} label="Altın soru" />
+      </span>
     </label>
   );
 }

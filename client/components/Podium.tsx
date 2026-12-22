@@ -22,6 +22,8 @@ export function Podium({ ranking, compact = false }: { ranking: RankRow[]; compa
       {ORDER.map((pos) => {
         const r = top[pos];
         if (!r) return <div key={pos} className={compact ? 'w-24' : 'w-44'} />;
+        // Beraberlik: aynı sıradakiler aynı renk ve yükseklikte (final berabere → iki altın sütun)
+        const tier = Math.min(2, Math.max(0, r.rank - 1));
         return (
           <div key={r.id} className={`flex flex-col items-center ${compact ? 'w-24' : 'w-44'}`}>
             {/* isim ve puan, sütun yükseldikten sonra belirir */}
@@ -31,7 +33,7 @@ export function Podium({ ranking, compact = false }: { ranking: RankRow[]; compa
             </div>
             <div className="w-full overflow-hidden rounded-t-2xl">
               <div
-                className={`anim-slide-up flex w-full flex-col items-center justify-start bg-gradient-to-b pt-4 ${MEDAL[pos]} ${compact ? HEIGHTS_COMPACT[pos] : HEIGHTS[pos]}`}
+                className={`anim-slide-up flex w-full flex-col items-center justify-start bg-gradient-to-b pt-4 ${MEDAL[tier]} ${compact ? HEIGHTS_COMPACT[tier] : HEIGHTS[tier]}`}
                 style={{ animationDelay: `${DELAY[pos]}ms`, animationDuration: `${RISE_MS}ms` }}
               >
                 <span className={`font-display font-black ${compact ? 'text-3xl' : 'text-6xl'}`}>{r.rank}</span>
