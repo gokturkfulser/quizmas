@@ -55,7 +55,7 @@ interface Tally {
   answered: number;
 }
 const tally = new Map(PROFILES.map((p) => [p.name, { wins: 0, points: [], correct: 0, answered: 0 } as Tally]));
-const mix = { tf: 0, mcq: 0, flag: 0, emoji: 0, easy: 0, medium: 0, hard: 0, golden: 0 };
+const mix: Record<string, number> = { tf: 0, mcq: 0, flag: 0, emoji: 0, image: 0, lyric: 0, easy: 0, medium: 0, hard: 0, golden: 0 };
 let ties = 0;
 
 for (let g = 0; g < GAMES; g++) {
