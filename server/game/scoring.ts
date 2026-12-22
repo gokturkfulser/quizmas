@@ -1,4 +1,5 @@
 // Puanlama: saf fonksiyonlar, süreyi yalnızca sunucu ölçer.
+import { DIFFICULTY_MULTIPLIER, GOLDEN_MULTIPLIER, type Difficulty } from '../../shared/protocol.js';
 
 export const MAX_POINTS = 1000;
 export const STREAK_STEP = 100;
@@ -13,6 +14,19 @@ export function speedPoints(correct: boolean, elapsedMs: number, durationMs: num
   if (!correct) return 0;
   const ratio = Math.min(Math.max(elapsedMs / durationMs, 0), 1);
   return Math.round(MAX_POINTS * (1 - ratio / 2));
+}
+
+/** Toplam çarpan: zorluk (×1 / ×1,5 / ×2) × altın soru (×2). */
+export function multiplierFor(difficulty: Difficulty, golden: boolean): number {
+  return DIFFICULTY_MULTIPLIER[difficulty] * (golden ? GOLDEN_MULTIPLIER : 1);
+}
+
+/**
+ * Soru puanı: hız formülü aynı kalır, çarpan sonra uygulanır.
+ * Örn. orta soruda anında doğru = 1500, altın zor soruda süre sonunda doğru = 500 × 2 × 2 = 2000.
+ */
+export function questionPoints(correct: boolean, elapsedMs: number, durationMs: number, difficulty: Difficulty, golden: boolean): number {
+  return Math.round(speedPoints(correct, elapsedMs, durationMs) * multiplierFor(difficulty, golden));
 }
 
 /** Seri bonusu: 3'lü seride +100, 4'lüde +200 … en fazla +500. */
