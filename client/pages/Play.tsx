@@ -3,6 +3,7 @@ import type { PlayerView } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CountUp } from '../components/CountUp';
 import { formatScore } from '../lib/format';
+import { breakdown } from '../lib/breakdown';
 import { Ring } from '../components/Ring';
 import { Leaderboard } from '../components/Leaderboard';
 import { Logo, Snowflake } from '../components/Logo';
@@ -56,8 +57,10 @@ export default function Play() {
 /** Faz anahtarı: değiştiğinde ekran geçiş animasyonu oynar (cevap verince aynı soruda yeniden oynamaz). */
 function phaseKey(s: PlayerState): string {
   const v = s.view!;
-  const idx = 'index' in v ? v.index : v.phase === 'question' ? v.question.index : '';
-  return `${v.phase}:${idx}:${v.phase === 'question' && s.myChoice !== null ? 'a' : ''}`;
+  // Okuma kilidi ve soru aynı ekran: kilit açılınca ekran yeniden animasyonla gelmesin
+  const phase = v.phase === 'reading' ? 'question' : v.phase;
+  const idx = 'index' in v ? v.index : v.phase === 'question' || v.phase === 'reading' ? v.question.index : '';
+  return `${phase}:${idx}:${v.phase === 'question' && s.myChoice !== null ? 'a' : ''}`;
 }
 
 // ------------------------------------------------------------------ katılım
@@ -154,6 +157,8 @@ function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerVi
       );
     case 'countdown':
       return <Countdown view={view} deadline={s.deadline} />;
+    case 'reading':
+      return <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'question':
       return s.myChoice !== null ? <Answered s={s} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'reveal':
@@ -249,13 +254,27 @@ function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'cou
 }
 
 function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number) => void }) {
-  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
+  const view = s.view as Extract<PlayerView, { phase: 'question' | 'reading' }>;
   const q = view.question;
+  // Okuma kilidi: soru görünür, butonlar soluk ve basılamaz; süre çubuğu dolu bekler
+  const locked = view.phase === 'reading';
   const tf = q.type === 'tf';
   const visual = q.type === 'flag' || q.type === 'emoji';
   return (
     <div className="flex flex-1 flex-col">
-      <Header view={view} right={<Clock deadline={s.deadline} durationMs={q.durationMs} />} />
+      <Header
+        view={view}
+        right={
+          locked ? (
+            <span className="flex items-center gap-2 rounded-full bg-white/6 px-3 py-1 text-xs font-bold tracking-[0.18em] text-silver-200 uppercase">
+              <span className="anim-pulse size-1.5 rounded-full bg-silver-200" />
+              Oku
+            </span>
+          ) : (
+            <Clock deadline={s.deadline} durationMs={q.durationMs} />
+          )
+        }
+      />
       <div className="anim-fade mt-2">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span className="shrink-0">
@@ -264,7 +283,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
           <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
           <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
         </div>
-        <TimerBar deadline={s.deadline} durationMs={q.durationMs} />
+        <TimerBar deadline={locked ? null : s.deadline} durationMs={q.durationMs} paused={locked} full={locked} />
       </div>
       {/* Soru (ve varsa bayrak/emoji), süre çubuğu ile şıklar arasındaki alanın tam ortasında */}
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 py-3">
@@ -279,7 +298,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
       </div>
       <div className={`grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
         {q.options.map((opt, i) => (
-          <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} onPress={() => onAnswer(i)} />
+          <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} state={locked ? 'locked' : 'idle'} onPress={locked ? undefined : () => onAnswer(i)} />
         ))}
       </div>
       {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
@@ -288,24 +307,27 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
 }
 
 /** `i` renk/şekil indeksidir (D/Y'de visualIndex ile eşlenir); basılınca onPress gerçek şık indeksini yollar. */
-function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim'; big?: boolean }) {
+function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim' | 'locked'; big?: boolean }) {
   const a = ANSWERS[i]!;
+  const locked = state === 'locked';
   return (
     <button
       type="button"
+      disabled={locked}
+      aria-disabled={locked}
       onPointerDown={(e) => {
         // pointerdown: dokunur dokunmaz kayıt (click gecikmesi yok)
         if (e.pointerType !== 'mouse' || e.button === 0) onPress?.();
       }}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
-      aria-label={`${a.name}: ${label}`}
-      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
+      aria-label={locked ? `${a.name}: şıklar birazdan açılacak` : `${a.name}: ${label}`}
+      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 ${locked ? 'cursor-not-allowed' : 'active:scale-[0.96]'} ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
       style={{
         background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
         color: a.ink,
-        boxShadow: `inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18), 0 14px 30px -14px ${a.color}`,
-        transition: 'transform 120ms var(--ease-out-expo), opacity 200ms',
-        opacity: state === 'dim' ? 0.35 : 1,
+        boxShadow: locked ? 'none' : `inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18), 0 14px 30px -14px ${a.color}`,
+        transition: 'transform 120ms var(--ease-out-expo), opacity 260ms ease',
+        opacity: state === 'dim' ? 0.35 : locked ? 0.28 : 1,
       }}
     >
       <Shape i={i} className={`drop-shadow-sm ${big ? 'size-11' : 'size-8'}`} />
@@ -365,11 +387,15 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
-            {(last.multiplier !== 1 || last.golden) && (
-              <span className="anim-pop mt-2 text-sm font-bold text-ink-300" style={{ animationDelay: '350ms' }}>
-                {last.golden ? 'Altın soru · ' : ''}×{String(last.multiplier).replace('.', ',')} puan
+            {last.golden && (
+              <span className="anim-pop mt-2 text-sm font-bold text-gold-300" style={{ animationDelay: '300ms' }}>
+                Altın soru · ×3 puan
               </span>
             )}
+            {/* Puan dökümü: tek küçük satır */}
+            <span data-breakdown className="anim-pop mt-1.5 text-xs font-semibold text-ink-400 tabular-nums" style={{ animationDelay: '380ms' }}>
+              {breakdown(last)}
+            </span>
             {last.bonus > 0 && (
               <span className="anim-pop mt-3 rounded-full bg-[#f0506e]/15 px-3 py-1.5 text-sm font-bold text-[#ff9aa9]" style={{ animationDelay: '500ms' }}>
                 🔥 {view.me.streak}'li seri · {formatScore(last.bonus, { sign: true })} bonus

@@ -49,9 +49,9 @@ export function useHost() {
         next.roster = v.roster;
         next.question = null;
       }
-      if (v.phase === 'question') {
+      if (v.phase === 'reading' || v.phase === 'question') {
         next.question = v.question;
-        next.answered = { count: v.answered, total: v.players };
+        next.answered = { count: v.phase === 'question' ? v.answered : 0, total: v.players };
       }
       if (v.phase === 'reveal' && v.question) next.question = v.question;
       next.deadline = 'remainingMs' in v ? deadlineFrom(v.remainingMs) : null;

@@ -3,7 +3,7 @@ import type { GameTimings } from '../server/config.js';
 import { Room, RoomError } from '../server/game/room.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded } from './helpers.js';
 
-const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 300 };
+const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 300, readScale: 0 }; // okuma kilidi gameplayV2/scoring testlerinde
 const DUR = 20_000;
 
 function setup(n = 3) {
@@ -106,12 +106,12 @@ describe('puanlama (süreyi yalnızca sunucu ölçer)', () => {
     const [a, b, d] = ctx.players;
     ctx.room.answer(a!.id, 0, c); // t=0 → 1000
     ctx.clock.advance(10_000);
-    ctx.room.answer(b!.id, 0, c); // t=10 sn → 750
+    ctx.room.answer(b!.id, 0, c); // t=10 sn → 1000 × (1 − 0,35 × 0,5) = 825
     ctx.room.answer(d!.id, 0, (c + 1) % 4); // yanlış → 0
     const view = ctx.room.playerView(b!.id);
     expect(ctx.room.phase).toBe('reveal');
     expect(ctx.room.playerView(a!.id).me.last).toMatchObject({ correct: true, points: 1000, gained: 1000 });
-    expect(view.me.last).toMatchObject({ correct: true, points: 750 });
+    expect(view.me.last).toMatchObject({ correct: true, points: 825 });
     expect(ctx.room.playerView(d!.id).me.last).toMatchObject({ correct: false, points: 0, gained: 0 });
     expect(ctx.room.playerView(a!.id).me.rank).toBe(1);
   });
@@ -156,7 +156,7 @@ describe('edge case: çift cevap', () => {
 });
 
 describe('edge case: geç gelen cevap ve tolerans penceresi', () => {
-  it('süre bittikten sonra tolerans içinde gelen cevap kabul edilir, puan 500 ile sınırlıdır', () => {
+  it('süre bittikten sonra tolerans içinde gelen cevap kabul edilir, puan 650 ile sınırlıdır', () => {
     const ctx = setup(2);
     toFirstQuestion(ctx);
     ctx.clock.advance(DUR + 300); // süre bitti, 300 ms tolerans içinde
@@ -164,7 +164,7 @@ describe('edge case: geç gelen cevap ve tolerans penceresi', () => {
     ctx.room.answer(ctx.players[0]!.id, 0, correctChoice(ctx));
     ctx.clock.advance(100);
     expect(ctx.room.phase).toBe('reveal');
-    expect(ctx.room.playerView(ctx.players[0]!.id).me.last).toMatchObject({ correct: true, points: 500 });
+    expect(ctx.room.playerView(ctx.players[0]!.id).me.last).toMatchObject({ correct: true, points: 650 });
   });
 
   it('tolerans dışındaki cevap reddedilir', () => {

@@ -46,13 +46,20 @@ export function usePlayer() {
   const applyView = useCallback((v: PlayerView) => {
     setS((prev) => {
       const next: PlayerState = { ...prev, view: v, status: 'in' };
-      if (v.phase === 'question') {
-        const isNew = prev.question?.index !== v.question.index || prev.view?.phase !== 'question';
+      if (v.phase === 'reading' || v.phase === 'question') {
+        const isNew = prev.question?.index !== v.question.index || (prev.view?.phase !== 'question' && prev.view?.phase !== 'reading');
         next.question = v.question;
         next.deadline = deadlineFrom(v.remainingMs);
-        next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
-        next.answered = { count: v.answered, total: v.players };
-        next.notice = isNew ? null : prev.notice;
+        if (v.phase === 'reading') {
+          // Kilit: cevap verilemez; sıradaki "question" görünümü şıkları ve süreyi getirir
+          next.myChoice = null;
+          next.notice = null;
+          next.answered = { count: 0, total: v.players };
+        } else {
+          next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
+          next.answered = { count: v.answered, total: v.players };
+          next.notice = isNew ? null : prev.notice;
+        }
       } else if (v.phase === 'reveal') {
         if (v.question) next.question = v.question;
         next.deadline = null;
@@ -149,6 +156,12 @@ export function usePlayer() {
     patch({ myChoice: choice }); // optimistic
     void call(sock.current!, 'player:answer', { index, choice }).then((r) => {
       if (r.ok || r.error === 'already_answered') return;
+      if (r.error === 'question_locked') {
+        // Kilit sırasında basılamaz (UI zaten engeller); yarış durumunda kilidi aç, tekrar basabilsin
+        lockedIndex.current = null;
+        patch((p) => (p.question?.index === index ? { myChoice: null } : {}));
+        return;
+      }
       if (r.error === 'too_late' || r.error === 'wrong_phase') {
         patch((p) => (p.question?.index === index ? { notice: 'Süre doldu, cevabın sayılmadı.' } : {}));
         return;

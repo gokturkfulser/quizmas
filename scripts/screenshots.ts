@@ -93,7 +93,7 @@ const settings = room().settings;
 if (settings.categories.join() !== TEST_CAT) throw new Error(`test kategorisi seçilmedi: ${settings.categories}`);
 
 // ---- oyun: gereken her tipten bir kare
-const want = new Set(['tf', 'flag', 'emoji', 'mcq-hard', 'explanation', 'golden', 'golden-reveal', 'wrong']);
+const want = new Set(['reading', 'tf', 'flag', 'emoji', 'mcq-hard', 'explanation', 'golden', 'golden-reveal', 'wrong']);
 const tapChoice = async (choice: number) => {
   await phone.locator('button[aria-label*=": "]').nth(choice).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
 };
@@ -119,8 +119,16 @@ for (let game = 0; game < 3 && want.size; game++) {
         want.delete('golden');
       }
     }
+    // Okuma kilidi: soru şıksız (host ince okuma çubuğu, telefonda soluk butonlar)
+    if (want.has('reading') && q.public.type !== 'tf') {
+      await waitPhase('reading');
+      await sleep(500);
+      await shot(host, '12-host-reading-lock', 0);
+      await shot(phone, '32-phone-reading-lock', 0);
+      want.delete('reading');
+    }
     await waitPhase('question');
-    await phone.waitForSelector('button[aria-label*=": "]', { timeout: 8000 });
+    await phone.waitForSelector('button:not([disabled])[aria-label*=": "]', { timeout: 8000 });
     const key = q.public.type === 'mcq' ? (q.difficulty === 'hard' ? 'mcq-hard' : '') : q.public.type;
     const names: Record<string, [string, string]> = {
       tf: ['04-host-tf', '24-phone-tf'],

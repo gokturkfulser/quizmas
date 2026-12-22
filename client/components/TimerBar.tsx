@@ -4,7 +4,20 @@ import { useLayoutEffect, useRef } from 'react';
  * Süre çubuğu: tek bir CSS transform geçişi (scaleX) — frame başına JS yok.
  * Son %25'te kırmızı katman opacity ile belirir.
  */
-export function TimerBar({ deadline, durationMs, paused = false, className = '' }: { deadline: number | null; durationMs: number; paused?: boolean; className?: string }) {
+export function TimerBar({
+  deadline,
+  durationMs,
+  paused = false,
+  full = false,
+  className = '',
+}: {
+  deadline: number | null;
+  durationMs: number;
+  paused?: boolean;
+  /** Süre henüz başlamadı (okuma kilidi): çubuk dolu ve duruk. */
+  full?: boolean;
+  className?: string;
+}) {
   const fill = useRef<HTMLDivElement>(null);
   const warn = useRef<HTMLDivElement>(null);
 
@@ -12,7 +25,7 @@ export function TimerBar({ deadline, durationMs, paused = false, className = '' 
     const el = fill.current;
     const wr = warn.current;
     if (!el || !wr) return;
-    const remainingMs = deadline === null ? 0 : Math.max(0, deadline - performance.now());
+    const remainingMs = full ? durationMs : deadline === null ? 0 : Math.max(0, deadline - performance.now());
     const ratio = Math.max(0, Math.min(1, remainingMs / durationMs));
     el.style.transition = 'none';
     el.style.transform = `scaleX(${ratio})`;
@@ -31,7 +44,7 @@ export function TimerBar({ deadline, durationMs, paused = false, className = '' 
       }),
     );
     return () => cancelAnimationFrame(id);
-  }, [deadline, durationMs, paused]);
+  }, [deadline, durationMs, paused, full]);
 
   return (
     <div className={`relative h-2.5 w-full overflow-hidden rounded-full bg-white/8 ${className}`} role="presentation">

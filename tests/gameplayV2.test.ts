@@ -33,9 +33,9 @@ type Ctx = ReturnType<typeof setup>;
 const live = (ctx: Ctx) => (ctx.room as any).questions[(ctx.room as any).index];
 const allLive = (ctx: Ctx): any[] => (ctx.room as any).questions;
 
-/** Sıradaki soru fazına kadar ilerler (golden + countdown). */
+/** Sıradaki soru fazına kadar ilerler (golden + countdown + okuma kilidi). */
 function toQuestion(ctx: Ctx) {
-  for (let i = 0; i < 4 && ctx.room.phase !== 'question'; i++) ctx.room.skip();
+  for (let i = 0; i < 5 && ctx.room.phase !== 'question'; i++) ctx.room.skip();
   expect(ctx.room.phase).toBe('question');
 }
 /** Mevcut soruyu herkes `delay` ms sonra doğru cevaplar, reveal'e geçer. */
@@ -52,7 +52,7 @@ describe('puan çarpanı', () => {
     expect(DIFFICULTY_MULTIPLIER).toEqual({ easy: 1, medium: 1.5, hard: 2 });
     for (const [d, m] of [['easy', 1], ['medium', 1.5], ['hard', 2]] as [Difficulty, number][]) {
       expect(questionPoints(true, 0, 20_000, d, false)).toBe(1000 * m);
-      expect(questionPoints(true, 20_000, 20_000, d, false)).toBe(500 * m);
+      expect(questionPoints(true, 20_000, 20_000, d, false)).toBe(650 * m);
       expect(questionPoints(true, 7_000, 20_000, d, false)).toBe(Math.round(speedPoints(true, 7_000, 20_000) * m));
       expect(questionPoints(false, 0, 20_000, d, false)).toBe(0);
     }
@@ -64,7 +64,7 @@ describe('puan çarpanı', () => {
     expect(multiplierFor('medium', true)).toBe(3);
     expect(questionPoints(true, 0, 25_000, 'hard', true)).toBe(3000);
     expect(questionPoints(true, 0, 20_000, 'medium', true)).toBe(3000);
-    expect(questionPoints(true, 20_000, 20_000, 'medium', true)).toBe(1500);
+    expect(questionPoints(true, 20_000, 20_000, 'medium', true)).toBe(1950);
   });
 
   it('oyunda: seri bonusu çarpandan bağımsız eklenir, LastResult çarpanı taşır', () => {
@@ -209,6 +209,8 @@ describe('altın soru', () => {
     expect(ctx.room.phase).toBe('countdown');
     expect(ctx.sink.lastState('host').golden).toBe(true);
     ctx.clock.advance(T.countdownMs);
+    expect(ctx.room.phase).toBe('reading');
+    ctx.clock.advance(live(ctx).readMs);
     answerAll(ctx, 0);
     const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
     expect(last.golden).toBe(true);
