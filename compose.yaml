@@ -11,8 +11,14 @@ services:
       PUBLIC_URL: ${PUBLIC_URL:-}
       SOCKET_TRANSPORTS: ${SOCKET_TRANSPORTS:-websocket}
       HOST_PASSWORD_FILE: /run/secrets/host_password
+      # Test kategorisi (yalnızca deneme): TEST_MODE=true docker compose up -d
+      TEST_MODE: ${TEST_MODE:-false}
+      STATS_FILE: /data/stats.jsonl
     secrets:
       - host_password
+    volumes:
+      # Soru istatistikleri; read_only kök dosya sistemiyle uyumlu tek yazılabilir yer
+      - quizmas-data:/data
     deploy:
       replicas: 1
     read_only: true
@@ -20,6 +26,9 @@ services:
       - /tmp
     security_opt:
       - no-new-privileges:true
+
+volumes:
+  quizmas-data:
 
 secrets:
   host_password:

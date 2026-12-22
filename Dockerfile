@@ -13,6 +13,8 @@ COPY tsconfig*.json vite.config.ts ./
 COPY shared ./shared
 COPY server ./server
 COPY client ./client
+# Vite bayrak eklentisi soru bankasından kullanılan bayrakları okur
+COPY data ./data
 RUN npm run build
 
 # ---- 2) yalnızca production bağımlılıkları
@@ -30,6 +32,10 @@ COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node package.json ./
 COPY --chown=node:node data ./data
+# /data: soru istatistikleri (stats.jsonl). Compose'da named volume bağlanır; boş volume ilk bağlanışta
+# bu klasörün sahipliğini (node) devralır, böylece read-only kök dosya sisteminde de yazılabilir.
+RUN mkdir -p /data && chown node:node /data
+VOLUME ["/data"]
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
