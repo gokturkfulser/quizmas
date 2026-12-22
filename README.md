@@ -6,7 +6,7 @@ Yılbaşı gecesi arkadaşlarla oynamak için gerçek zamanlı, Kahoot tarzı bi
 
 - **Host** (`/host`): tek şifreyle giriş, 4 haneli oda kodu + QR, kategori / soru sayısı (10·15·20) / süre (15·20·30 sn) seçimi, canlı soru ekranı, sıralama, podyum, "Tekrar oyna" ve "Lobiye dön".
 - **Oyuncu** (`/`): kod + takma ad, 4 renkli/şekilli büyük buton, anında "Cevabın alındı", reveal'de doğru/yanlış + puan + sıra + seri. Sayfa yenilense ya da bağlantı kopsa aynı oyuncu olarak döner (token `localStorage`'da).
-- **Puan**: doğruysa `1000 × (1 − (geçen/toplam)/2)` (anında 1000, süre sonunda 500); 3'lü seride +100, 4'lüde +200 … en fazla +500. Süreyi yalnızca sunucu ölçer; doğru cevap reveal'e kadar istemciye gönderilmez.
+- **Puan**: soru önce şıksız görünür (okuma kilidi), şıklar açılınca süre başlar; doğruysa `1000 × (1 − 0,35 × geçen/toplam)` (anında 1000, süre sonunda 650); 3'lü seride +100, 4'lüde +200 … en fazla +500. Süreyi yalnızca sunucu ölçer; doğru cevap reveal'e kadar istemciye gönderilmez.
 
 ## Stack
 
@@ -137,6 +137,11 @@ Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up 
 
 - **Kategoriler** iki seviyeli: üst kategori (Eğlence, Spor, Coğrafya, Tarih, Bilim, Kültür, Özel) ve alt kategoriler. Host lobide üst kategoriye tıklayınca tüm alt kategorileri seçer/kaldırır (kısmi seçimde "–" ara durumu). **15'ten az sorusu olan alt kategori "yakında" görünür ve seçilemez.** Sorular seçilen alt kategoriler arasında eşit dağıtılır.
 - **Zorluk çarpanı:** kolay ×1, orta ×1,5, zor ×2. Hız formülü aynı kalır, çarpan sonra uygulanır; seri bonusu çarpandan bağımsızdır. Zor sorulara otomatik **+5 sn**. Soruda ⭐ / ⭐⭐ / ⭐⭐⭐ rozeti görünür.
+- **Doğru/Yanlış soruları:** şans %50 olduğu için zorluk (ya da altın) çarpanından sonra **×0,75**.
+- **Okuma kilidi:** soru önce şıksız görünür; şıklar ve süre `clamp(1500 + 35 × soru karakteri, 1500, 4000)` ms sonra açılır (bayrak ve emoji sorularında sabit 2000 ms). Kilitte host'ta ince bir "Okuma" çubuğu akar, telefonda butonlar soluk ve basılamaz; bu sırada gelen cevabı sunucu reddeder (`question_locked`). Host "Şıkları aç" ile kilidi erken açabilir.
+- **Beraberlik:** eşit puanda önce doğru cevap sayısı (çok olan), sonra toplam cevap süresi (az olan; cevapsız soru tam süre sayılır) öne geçer. Sıralamada ve podyumda geçerli.
+- **Puan dökümü:** telefonda reveal'de kazanılan puanın altında tek satır, örn. `Hız 912 × ⭐⭐ 1,5 + Seri 200`; altın soruda `× Altın 3`, D/Y'de `× D/Y 0,75`.
+- **Adalet simülasyonu:** `npm run score:sim` dört bot profiliyle (bilgili-yavaş, orta-hızlı, tahminci, ortalama) 1000 oyun oynatıp kazanma oranlarını raporlar.
 - **Zorluk presetleri** (lobide): Rahat %60/30/10, **Dengeli %40/40/20** (varsayılan), Zorlu %20/40/40 (kolay/orta/zor). Havuz yetmezse komşu zorluktan tamamlanır; soru yetmediği için oyun başlamamazlık etmez.
 - **Zorluk eğrisi:** seçilen sorular kolaydan zora sıralanır, komşu zorluklar sınırda hafifçe karışır (ilk üçte bir kolay, son üçte bir zor ağırlıklı). Odada daha önce sorulan sorular, taze sorular bitmeden tekrar gelmez.
 - **Altın soru** (lobide aç/kapat, varsayılan açık): son soru orta ya da zor bir sorudan seçilir ve zorluk çarpanı yerine sabit **×3** puan verir (orta da zor da ×3). Öncesinde kısa bir "ALTIN SORU · ×3 puan" giriş ekranı gelir.

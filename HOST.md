@@ -76,13 +76,18 @@ Bağlantısı kopmuş oyuncular beklenmez.
 
 **Butonlar** (hepsi bekleme süresini kısaltır; basmazsan akış kendiliğinden devam eder):
 
+- **Şıkları aç** (okuma kilidinde): şıkları ve süreyi hemen başlatır.
 - **Süreyi bitir** (soru ekranında): soruyu hemen kapatır. O ana kadar verilen cevaplar sayılır, cevap vermeyenler 0 alır.
 - **Devam →** (doğru cevap ekranında): sıralamaya geçer (son soruysa podyuma).
 - **Sonraki soru →** (sıralama ekranında): 9 sn'yi beklemeden sonraki soruya geçer. Altın soru girişi de kendiliğinden geçer.
 - **Oyunu bitir** (üst bar): "Oyun bitsin mi? Evet / Vazgeç" diye sorar. Evet dersen kalan sorular atlanır, doğrudan podyuma gidilir. Soru ortasındaysan o ana kadarki cevaplar sayılır.
 - **Ses** (üst bar): geri sayım ve doğru cevap seslerini açar/kapatır.
 
-**Puan:** doğru cevap anında 1.000, süre bitiminde 500 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda zorluk çarpanı yerine sabit ×3 (orta da zor da; anında doğru = 3.000). Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500.
+**Okuma kilidi:** her soru önce şıksız gelir; şıklar ve süre, soru uzunluğuna göre 1,5–4 sn sonra açılır (bayrak ve emoji sorularında 2 sn). Bu sırada telefonlarda butonlar soluktur ve basılamaz. Beklemek istemezsen **Şıkları aç** kilidi hemen açar.
+
+**Puan:** süre şıklar açıldığı anda başlar. Doğru cevap anında 1.000, süre bitiminde 650 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda zorluk çarpanı yerine sabit ×3 (orta da zor da; anında doğru = 3.000). Doğru/Yanlış sorularında bunun üstüne ×0,75. Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500. Telefonda reveal ekranında puanın altında küçük bir döküm satırı görünür (ör. "Hız 912 × ⭐⭐ 1,5 + Seri 200").
+
+**Beraberlik:** puanı eşit olanlardan önce daha çok doğru yapan, o da eşitse toplam cevap süresi daha kısa olan önde (cevaplanmayan soru tam süre sayılır).
 
 **Soru tipleri:** klasik 4 şıklı, Doğru/Yanlış (2 büyük buton), bayrak (bayrak büyük gösterilir) ve emoji (emojilerle anlatılan şeyi bul). Host reveal ekranında bazı soruların altında tek satırlık açıklama çıkar.
 
