@@ -194,5 +194,261 @@
     ],
     "answerIndex": 3,
     "difficulty": "hard"
+  },
+  {
+    "id": "dunya-tarihi-101",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Titanik transatlantik yolcu gemisi hangi yıl batmıştır?",
+    "options": [
+      "1905",
+      "1912",
+      "1918",
+      "1923"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Titanik, ilk seferinde bir buzdağına çarparak Kuzey Atlantik'te batmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/RMS_Titanic"
+  },
+  {
+    "id": "dunya-tarihi-102",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1941'deki Pearl Harbor saldırısını hangi ülke düzenlemiştir?",
+    "options": [
+      "Almanya",
+      "İtalya",
+      "Çin",
+      "Japonya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Saldırı, ABD'nin II. Dünya Savaşı'na doğrudan girmesine yol açmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Pearl_Harbor_saldırısı"
+  },
+  {
+    "id": "dunya-tarihi-103",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Avrupa'dan Hindistan'a deniz yoluyla ilk ulaşan kâşif kimdir?",
+    "options": [
+      "Bartolomeu Dias",
+      "Macellan",
+      "Vasco da Gama",
+      "Amerigo Vespucci"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Portekizli denizci, 1498'de Hindistan'ın Kalikut kentine ulaşmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Vasco_da_Gama"
+  },
+  {
+    "id": "dunya-tarihi-104",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Hammurabi Kanunları hangi uygarlığa aittir?",
+    "options": [
+      "Asur",
+      "Babil",
+      "Sümer",
+      "Hitit"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Kanunlar, bugün Louvre Müzesi'nde bulunan bir dikilitaşa kazınmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Hammurabi_Kanunları"
+  },
+  {
+    "id": "dunya-tarihi-105",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1917 Ekim Devrimi'nde iktidarı alan Bolşeviklerin lideri kimdi?",
+    "options": [
+      "Troçki",
+      "Stalin",
+      "Kerenski",
+      "Lenin"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Devrim, Petrograd'da Kışlık Saray'ın ele geçirilmesiyle sonuçlanmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Ekim_Devrimi"
+  },
+  {
+    "id": "dunya-tarihi-106",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Küba Füze Krizi hangi yıl yaşanmıştır?",
+    "options": [
+      "1956",
+      "1959",
+      "1962",
+      "1968"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kriz, SSCB'nin Küba'ya nükleer füze yerleştirmesiyle başlamıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Küba_Füze_Krizi"
+  },
+  {
+    "id": "dunya-tarihi-107",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1648 Vestfalya Barışı hangi savaşı sona erdirmiştir?",
+    "options": [
+      "Yüz Yıl Savaşları",
+      "Otuz Yıl Savaşları",
+      "Yedi Yıl Savaşları",
+      "Güller Savaşı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu barış, modern egemen devlet anlayışının temeli sayılır.",
+    "source": "https://tr.wikipedia.org/wiki/Vestfalya_Barışı"
+  },
+  {
+    "id": "dunya-tarihi-108",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Zama Muharebesi'nde Hannibal'i yenen Romalı komutan kimdir?",
+    "options": [
+      "Fabius Maximus",
+      "Pompeius",
+      "Scipio Africanus",
+      "Claudius Marcellus"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "MÖ 202'deki zafer, İkinci Pön Savaşı'nı Roma lehine bitirmiştir.",
+    "source": "https://tr.wikipedia.org/wiki/Zama_Muharebesi"
+  },
+  {
+    "id": "dunya-tarihi-109",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Rosetta Taşı'ndaki hiyeroglifleri çözümleyen bilim insanı kimdir?",
+    "options": [
+      "Champollion",
+      "Thomas Young",
+      "Howard Carter",
+      "Flinders Petrie"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Taş, 1799'da Napolyon'un Mısır seferi sırasında bulunmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Rosetta_Taşı"
+  },
+  {
+    "id": "dunya-tarihi-110",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Napolyon Bonapart son büyük yenilgisini hangi muharebede almıştır?",
+    "options": [
+      "Austerlitz",
+      "Waterloo",
+      "Leipzig",
+      "Borodino"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "1815'teki bu yenilginin ardından Napolyon Saint Helena Adası'na sürüldü.",
+    "source": "https://tr.wikipedia.org/wiki/Waterloo_Muharebesi"
+  },
+  {
+    "id": "dunya-tarihi-111",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Avrupa'da hareketli harfli matbaayı geliştiren kişi kimdir?",
+    "options": [
+      "Kopernik",
+      "Leonardo",
+      "Machiavelli",
+      "Gutenberg"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Gutenberg'in bastığı İncil, Avrupa'daki ilk büyük matbu kitaplardandır.",
+    "source": "https://tr.wikipedia.org/wiki/Johannes_Gutenberg"
+  },
+  {
+    "id": "dunya-tarihi-112",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Amerikan İç Savaşı sırasında ABD'nin başkanı kimdi?",
+    "options": [
+      "George Washington",
+      "Abraham Lincoln",
+      "Thomas Jefferson",
+      "Theodore Roosevelt"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Lincoln, savaşın bitiminden kısa süre sonra 1865'te suikastla öldürüldü.",
+    "source": "https://tr.wikipedia.org/wiki/Abraham_Lincoln"
+  },
+  {
+    "id": "dunya-tarihi-113",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Moğol hükümdarı Cengiz Han'ın asıl adı nedir?",
+    "options": [
+      "Temuçin",
+      "Ögeday",
+      "Kubilay",
+      "Hülagü"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Temuçin, 1206 kurultayında \"Cengiz Han\" unvanıyla hükümdar ilan edildi.",
+    "source": "https://tr.wikipedia.org/wiki/Cengiz_Han"
+  },
+  {
+    "id": "dunya-tarihi-114",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Ninova'daki ünlü çivi yazılı tablet kütüphanesi hangi Asur kralının adını taşır?",
+    "options": [
+      "Sanherib",
+      "II. Sargon",
+      "III. Tiglat-Pileser",
+      "Asurbanipal"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Gılgamış Destanı'nın bilinen en önemli tabletleri bu kütüphanede bulundu.",
+    "source": "https://tr.wikipedia.org/wiki/Asurbanipal"
+  },
+  {
+    "id": "dunya-tarihi-115",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "MÖ 490'daki Maraton Muharebesi'nde Persleri yenen Atinalı komutan kimdir?",
+    "options": [
+      "Miltiades",
+      "Themistokles",
+      "Leonidas",
+      "Perikles"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Efsaneye göre zafer haberi Atina'ya bir habercinin koşusuyla ulaştı.",
+    "source": "https://tr.wikipedia.org/wiki/Maraton_Muharebesi"
+  },
+  {
+    "id": "dunya-tarihi-117",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1689 Nerçinsk Antlaşması Rusya ile hangi Çin hanedanı arasında imzalanmıştır?",
+    "options": [
+      "Çing Hanedanı",
+      "Ming Hanedanı",
+      "Yuan Hanedanı",
+      "Song Hanedanı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Rusya ile Çin arasında imzalanan ilk antlaşmadır ve Amur bölgesinde sınır çizdi.",
+    "source": "https://tr.wikipedia.org/wiki/Nerçinsk_Antlaşması"
   }
 ]

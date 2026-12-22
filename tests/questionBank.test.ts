@@ -74,7 +74,10 @@ describe('soru doğrulama', () => {
     expect(bank.byCategory.has('test-sorulari')).toBe(false);
     const subs = bank.categories.filter((c) => c.parent);
     for (const c of subs) expect(c.playable).toBe(c.count >= 15);
-    expect(subs.reduce((s, c) => s + c.count, 0)).toBe(252);
+    // Faz B sonrası: 26 alt kategorinin hepsi seçilebilir ve hedefe yakın (~30; Emoji/Yılbaşı 25)
+    expect(subs).toHaveLength(26);
+    for (const c of subs) expect(c.count, c.id).toBeGreaterThanOrEqual(25);
+    expect(subs.reduce((s, c) => s + c.count, 0)).toBeGreaterThanOrEqual(750);
     const withTest = loadQuestionBank(join(findRoot(), 'data'), { testMode: true });
     expect(withTest.categories.filter((c) => c.test).map((c) => c.id)).toEqual(['test', 'test-sorulari']);
     expect(withTest.byCategory.get('test-sorulari')).toHaveLength(25);

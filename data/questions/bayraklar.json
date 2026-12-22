@@ -12,5 +12,453 @@
     ],
     "answerIndex": 3,
     "difficulty": "easy"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Guatemala",
+      "El Salvador",
+      "Honduras",
+      "Nikaragua"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "flag": "gt",
+    "source": "https://tr.wikipedia.org/wiki/Guatemala_bayrağı",
+    "id": "bayraklar-101",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Kamerun",
+      "Gine",
+      "Mali",
+      "Senegal"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "flag": "sn",
+    "source": "https://tr.wikipedia.org/wiki/Senegal_bayrağı",
+    "id": "bayraklar-102",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Tuvalu",
+      "Fiji",
+      "Yeni Zelanda",
+      "Avustralya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "nz",
+    "source": "https://tr.wikipedia.org/wiki/Yeni_Zelanda_bayrağı",
+    "id": "bayraklar-103",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Fiji",
+      "Samoa",
+      "Yeni Zelanda",
+      "Avustralya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "flag": "au",
+    "source": "https://tr.wikipedia.org/wiki/Avustralya_bayrağı",
+    "id": "bayraklar-104",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Ruanda",
+      "Burundi",
+      "Tunus",
+      "Kongo"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "flag": "bi",
+    "source": "https://tr.wikipedia.org/wiki/Burundi_bayrağı",
+    "id": "bayraklar-105",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Ekvator Ginesi",
+      "Komorlar",
+      "Somali",
+      "Mali"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "so",
+    "source": "https://tr.wikipedia.org/wiki/Somali_bayrağı",
+    "id": "bayraklar-106",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Mozambik",
+      "Zimbabve",
+      "Eritre",
+      "Namibya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "er",
+    "source": "https://tr.wikipedia.org/wiki/Eritre_bayrağı",
+    "id": "bayraklar-107",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "İran",
+      "Ermenistan",
+      "Pakistan",
+      "Japonya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "flag": "am",
+    "source": "https://tr.wikipedia.org/wiki/Ermenistan_bayrağı",
+    "id": "bayraklar-108",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "İtalya",
+      "Madagaskar",
+      "Fildişi Sahili",
+      "İrlanda"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "ci",
+    "source": "https://tr.wikipedia.org/wiki/Fildişi_Sahili_bayrağı",
+    "id": "bayraklar-109",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Guatemala",
+      "El Salvador",
+      "Honduras",
+      "Nikaragua"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "flag": "sv",
+    "source": "https://tr.wikipedia.org/wiki/El_Salvador_bayrağı",
+    "id": "bayraklar-110",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Guatemala",
+      "Nikaragua",
+      "Honduras",
+      "El Salvador"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "hn",
+    "source": "https://tr.wikipedia.org/wiki/Honduras_bayrağı",
+    "id": "bayraklar-111",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Malta",
+      "Belçika",
+      "Lihtenştayn",
+      "Karadağ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "flag": "be",
+    "source": "https://tr.wikipedia.org/wiki/Belçika_bayrağı",
+    "id": "bayraklar-112",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Ürdün",
+      "Pakistan",
+      "Hindistan",
+      "İran"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "flag": "pk",
+    "source": "https://tr.wikipedia.org/wiki/Pakistan_bayrağı",
+    "id": "bayraklar-113",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Tayland",
+      "Doğu Timor",
+      "Rusya",
+      "İran"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "flag": "th",
+    "source": "https://tr.wikipedia.org/wiki/Tayland_bayrağı",
+    "id": "bayraklar-114",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Uganda",
+      "Somali",
+      "Zimbabve",
+      "Togo"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "flag": "zw",
+    "source": "https://tr.wikipedia.org/wiki/Zimbabve_bayrağı",
+    "id": "bayraklar-115",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Senegal",
+      "Kamerun",
+      "Mali",
+      "Gine"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "flag": "gn",
+    "source": "https://tr.wikipedia.org/wiki/Gine_bayrağı",
+    "id": "bayraklar-116",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Nikaragua",
+      "Honduras",
+      "El Salvador",
+      "Guatemala"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "flag": "ni",
+    "source": "https://tr.wikipedia.org/wiki/Nikaragua_bayrağı",
+    "id": "bayraklar-117",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "İsviçre",
+      "İrlanda",
+      "Gürcistan",
+      "İsveç"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "flag": "ge",
+    "source": "https://tr.wikipedia.org/wiki/Gürcistan_bayrağı",
+    "id": "bayraklar-118",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Kırgızistan",
+      "Kuveyt",
+      "Katar",
+      "Çin Halk Cumhuriyeti"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "flag": "cn",
+    "source": "https://tr.wikipedia.org/wiki/Çin_bayrağı",
+    "id": "bayraklar-119",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Butan",
+      "Lübnan",
+      "Güney Kore",
+      "Türkmenistan"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "flag": "kr",
+    "source": "https://tr.wikipedia.org/wiki/Güney_Kore_bayrağı",
+    "id": "bayraklar-120",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Myanmar",
+      "İsrail",
+      "Hindistan",
+      "Kuzey Kore"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "flag": "il",
+    "source": "https://tr.wikipedia.org/wiki/İsrail_bayrağı",
+    "id": "bayraklar-121",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Suudi Arabistan",
+      "Bahreyn",
+      "Laos",
+      "Hindistan"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "flag": "in",
+    "source": "https://tr.wikipedia.org/wiki/Hindistan_bayrağı",
+    "id": "bayraklar-122",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Arnavutluk",
+      "Slovenya",
+      "İrlanda",
+      "Gürcistan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "flag": "al",
+    "source": "https://tr.wikipedia.org/wiki/Arnavutluk_bayrağı",
+    "id": "bayraklar-123",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Maldivler",
+      "İran",
+      "Hindistan",
+      "Bangladeş"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "flag": "ir",
+    "source": "https://tr.wikipedia.org/wiki/İran_bayrağı",
+    "id": "bayraklar-124",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Guatemala",
+      "Küba",
+      "Honduras",
+      "Amerika Birleşik Devletleri"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "flag": "us",
+    "source": "https://tr.wikipedia.org/wiki/Amerika_Birleşik_Devletleri_bayrağı",
+    "id": "bayraklar-125",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Mikronezya",
+      "Papua Yeni Gine",
+      "Tonga",
+      "Solomon Adaları"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "flag": "sb",
+    "source": "https://tr.wikipedia.org/wiki/Solomon_Adaları_bayrağı",
+    "id": "bayraklar-126",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Tonga",
+      "Yeni Zelanda",
+      "Marshall Adaları",
+      "Kiribati"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "flag": "ki",
+    "source": "https://tr.wikipedia.org/wiki/Kiribati_bayrağı",
+    "id": "bayraklar-127",
+    "category": "bayraklar"
+  },
+  {
+    "type": "flag",
+    "question": "Bu bayrak hangi ülkenin?",
+    "options": [
+      "Honduras",
+      "Saint Lucia",
+      "El Salvador",
+      "Trinidad ve Tobago"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "flag": "lc",
+    "source": "https://tr.wikipedia.org/wiki/Saint_Lucia_bayrağı",
+    "id": "bayraklar-128",
+    "category": "bayraklar"
   }
 ]

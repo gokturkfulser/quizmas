@@ -96,5 +96,373 @@
     ],
     "answerIndex": 1,
     "difficulty": "hard"
+  },
+  {
+    "id": "insan-vucudu-101",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsan vücudundaki en uzun kemik hangisidir?",
+    "options": [
+      "Kaval kemiği",
+      "Uyluk kemiği",
+      "Üst kol kemiği",
+      "Köprücük kemiği"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Femur olarak da bilinen bu kemik, kalça ile diz arasında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Uyluk_kemiği"
+  },
+  {
+    "id": "insan-vucudu-102",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Güneş ışığı sayesinde deride üretilen vitamin hangisidir?",
+    "options": [
+      "A vitamini",
+      "C vitamini",
+      "D vitamini",
+      "K vitamini"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Bu vitamin, bağırsaktan kalsiyum emilimini destekler.",
+    "source": "https://tr.wikipedia.org/wiki/D_vitamini"
+  },
+  {
+    "id": "insan-vucudu-103",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Penisilini 1928'de keşfeden bilim insanı kimdir?",
+    "options": [
+      "Fleming",
+      "Pasteur",
+      "Koch",
+      "Jenner"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Keşif, bir küf mantarının bakteri üremesini durdurduğunun görülmesiyle oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Penisilin"
+  },
+  {
+    "id": "insan-vucudu-104",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Sindirime yardımcı olan safrayı hangi organ üretir?",
+    "options": [
+      "Dalak",
+      "Böbrek",
+      "Mide",
+      "Karaciğer"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Üretilen safra, kullanılana dek safra kesesinde depolanır.",
+    "source": "https://tr.wikipedia.org/wiki/Karaciğer"
+  },
+  {
+    "id": "insan-vucudu-105",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "C vitamini eksikliği hangi hastalığa yol açar?",
+    "options": [
+      "Raşitizm",
+      "Skorbüt",
+      "Beriberi",
+      "Pellagra"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Uzun deniz yolculuklarında denizciler arasında sık görülen bir hastalıktı.",
+    "source": "https://tr.wikipedia.org/wiki/Skorbüt"
+  },
+  {
+    "id": "insan-vucudu-106",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Hücrenin enerji santrali olarak bilinen organel hangisidir?",
+    "options": [
+      "Ribozom",
+      "Golgi aygıtı",
+      "Mitokondri",
+      "Lizozom"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Bu organelin kendine ait DNA'sı vardır ve ATP üretiminde görev alır.",
+    "source": "https://tr.wikipedia.org/wiki/Mitokondri"
+  },
+  {
+    "id": "insan-vucudu-107",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "ABO kan grubu sistemini keşfeden bilim insanı kimdir?",
+    "options": [
+      "William Harvey",
+      "Rudolf Virchow",
+      "Karl Landsteiner",
+      "Andreas Vesalius"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Bu keşif ona 1930 Nobel Fizyoloji veya Tıp Ödülü'nü kazandırdı.",
+    "source": "https://tr.wikipedia.org/wiki/Karl_Landsteiner"
+  },
+  {
+    "id": "insan-vucudu-108",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kalbin doğal pili olarak bilinen yapı hangisidir?",
+    "options": [
+      "Sinoatriyal düğüm",
+      "His demeti",
+      "Purkinje lifleri",
+      "Atriyoventriküler düğüm"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Sağ kulakçık duvarında yer alır ve kalp atışını başlatan uyarıları üretir.",
+    "source": "https://tr.wikipedia.org/wiki/Sinoatriyal_düğüm"
+  },
+  {
+    "id": "insan-vucudu-109",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Vücudu mikroplara karşı savunan kan hücreleri hangileridir?",
+    "options": [
+      "Alyuvarlar",
+      "Kan pulcukları",
+      "Akyuvarlar",
+      "Sinir hücreleri"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Lökosit olarak da bilinen bu hücreler bağışıklık sisteminin parçasıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Akyuvar"
+  },
+  {
+    "id": "insan-vucudu-110",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kalpten vücuda kan taşıyan damarlara ne ad verilir?",
+    "options": [
+      "Toplardamar",
+      "Atardamar",
+      "Kılcal damar",
+      "Lenf damarı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Bu damarların çeperi, kanın yüksek basıncına dayanacak kadar kalındır.",
+    "source": "https://tr.wikipedia.org/wiki/Atardamar"
+  },
+  {
+    "id": "insan-vucudu-111",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Yemek borusundan gelen besinlerin ulaştığı kese biçimli organ hangisidir?",
+    "options": [
+      "Dalak",
+      "Safra kesesi",
+      "Kalın bağırsak",
+      "Mide"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Bu organın salgıladığı asit, besinlerin sindirilmesine yardımcı olur.",
+    "source": "https://tr.wikipedia.org/wiki/Mide"
+  },
+  {
+    "id": "insan-vucudu-112",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kanı süzerek idrar oluşturan organ hangisidir?",
+    "options": [
+      "Karaciğer",
+      "Dalak",
+      "Böbrek",
+      "Pankreas"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "İnsanda bu organdan iki tane bulunur ve karın boşluğunun arkasında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Böbrek"
+  },
+  {
+    "id": "insan-vucudu-113",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Gece körlüğü en çok hangi vitaminin eksikliğinde görülür?",
+    "options": [
+      "A vitamini",
+      "D vitamini",
+      "K vitamini",
+      "E vitamini"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Havuç gibi turuncu sebzelerdeki beta karoten bu vitamine dönüşür.",
+    "source": "https://tr.wikipedia.org/wiki/A_vitamini"
+  },
+  {
+    "id": "insan-vucudu-114",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Denge ve hareket koordinasyonundan sorumlu beyin bölümü hangisidir?",
+    "options": [
+      "Hipofiz",
+      "Beyincik",
+      "Omurilik",
+      "Talamus"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu bölüm, beynin arka alt kısmında, büyük beynin altında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Beyincik"
+  },
+  {
+    "id": "insan-vucudu-115",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kan dolaşımını 1628'de yayımladığı eserle tanımlayan hekim kimdir?",
+    "options": [
+      "Andreas Vesalius",
+      "Edward Jenner",
+      "William Harvey",
+      "Joseph Lister"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "İngiliz hekim, kanın kalp tarafından pompalanıp döndüğünü gösterdi.",
+    "source": "https://tr.wikipedia.org/wiki/William_Harvey"
+  },
+  {
+    "id": "insan-vucudu-116",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Yetişkin bir insanın iskeletinde kaç kemik bulunur?",
+    "options": [
+      "186",
+      "206",
+      "226",
+      "246"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Yeni doğan bebekte daha fazla kemik vardır, bazıları büyüdükçe kaynaşır.",
+    "source": "https://tr.wikipedia.org/wiki/İnsan_iskeleti"
+  },
+  {
+    "id": "insan-vucudu-117",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kanın pıhtılaşmasında görev alan kan hücreleri hangileridir?",
+    "options": [
+      "Alyuvarlar",
+      "Lenfositler",
+      "Trombositler",
+      "Monositler"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kan pulcukları da denen bu hücreler kemik iliğinde üretilir.",
+    "source": "https://tr.wikipedia.org/wiki/Trombosit"
+  },
+  {
+    "id": "insan-vucudu-118",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "İnsan vücudundaki en büyük atardamar hangisidir?",
+    "options": [
+      "Aort",
+      "Şah damarı",
+      "Böbrek atardamarı",
+      "Köprücük altı atardamarı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Kalbin sol karıncığından çıkan aort, kanı tüm vücuda dağıtır.",
+    "source": "https://tr.wikipedia.org/wiki/Aort"
+  },
+  {
+    "id": "insan-vucudu-119",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "B12 vitamininin kimyasal adı nedir?",
+    "options": [
+      "Kobalamin",
+      "Tiamin",
+      "Riboflavin",
+      "Niasin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Yapısında kobalt atomu bulunduğu için bu adı almıştır.",
+    "source": "https://tr.wikipedia.org/wiki/B12_vitamini"
+  },
+  {
+    "id": "insan-vucudu-124",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "Kılcal damarları ilk kez mikroskopla gözlemleyen İtalyan hekim kimdir?",
+    "options": [
+      "Lazzaro Spallanzani",
+      "Marcello Malpighi",
+      "Santorio Santorio",
+      "Girolamo Fracastoro"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Malpighi 1661'de kurbağa akciğerinde kılcal damarları gözlemledi.",
+    "source": "https://tr.wikipedia.org/wiki/Marcello_Malpighi"
+  },
+  {
+    "id": "insan-vucudu-125",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "K vitaminini keşfeden Danimarkalı biyokimyacı kimdir?",
+    "options": [
+      "Casimir Funk",
+      "Edward Doisy",
+      "Christiaan Eijkman",
+      "Henrik Dam"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Dam bu buluşla 1943 Nobel Tıp Ödülü'nü Edward Doisy ile paylaştı.",
+    "source": "https://tr.wikipedia.org/wiki/Henrik_Dam"
+  },
+  {
+    "id": "insan-vucudu-126",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "1906 Nobel Tıp Ödülü'nü Camillo Golgi ile paylaşan İspanyol bilim insanı kimdir?",
+    "options": [
+      "Severo Ochoa",
+      "Miguel Servet",
+      "Ramón y Cajal",
+      "Gregorio Marañón"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Sinir sisteminin ayrı hücrelerden oluştuğunu gösterdi; nörobilimin kurucusu sayılır.",
+    "source": "https://tr.wikipedia.org/wiki/Santiago_Ramón_y_Cajal"
+  },
+  {
+    "id": "insan-vucudu-127",
+    "category": "insan-vucudu",
+    "type": "mcq",
+    "question": "1924 Nobel Tıp Ödülü'nü elektrokardiyogram çalışmalarıyla alan hekim kimdir?",
+    "options": [
+      "Augustus Desiré Waller",
+      "Hans Berger",
+      "Willem Einthoven",
+      "Thomas Lewis"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Hollandalı hekim, telli galvanometreyle kalbin elektriğini kaydetti.",
+    "source": "https://tr.wikipedia.org/wiki/Willem_Einthoven"
   }
 ]

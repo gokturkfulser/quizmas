@@ -1,0 +1,17 @@
+SELECT ?c ?iso ?cTr ?capTr ?cap ?sl ?capSl ?trwiki ?flagTrwiki
+  (GROUP_CONCAT(DISTINCT ?cont; separator="|") AS ?conts)
+  (COUNT(DISTINCT ?capAny) AS ?nCap)
+WHERE {
+  ?c wdt:P463 wd:Q1065 ; wdt:P31 wd:Q3624078 ; wdt:P297 ?iso ; wikibase:sitelinks ?sl .
+  ?c rdfs:label ?cTr . FILTER(LANG(?cTr) = "tr")
+  OPTIONAL { ?c wdt:P30 ?cont . }
+  ?c wdt:P36 ?capAny .
+  OPTIONAL {
+    ?c p:P36 ?st . ?st ps:P36 ?cap . FILTER NOT EXISTS { ?st pq:P582 ?end }
+    ?cap rdfs:label ?capTr . FILTER(LANG(?capTr) = "tr")
+    ?cap wikibase:sitelinks ?capSl .
+  }
+  OPTIONAL { ?trwiki schema:about ?c ; schema:isPartOf <https://tr.wikipedia.org/> . }
+  OPTIONAL { ?c wdt:P163 ?flag . ?flagTrwiki schema:about ?flag ; schema:isPartOf <https://tr.wikipedia.org/> . }
+}
+GROUP BY ?c ?iso ?cTr ?capTr ?cap ?sl ?capSl ?trwiki ?flagTrwiki

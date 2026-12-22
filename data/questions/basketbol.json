@@ -96,5 +96,373 @@
     ],
     "answerIndex": 1,
     "difficulty": "hard"
+  },
+  {
+    "id": "basketbol-101",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda üç sayı çizgisinin gerisinden atılan isabet kaç sayı kazandırır?",
+    "options": [
+      "Bir sayı",
+      "İki sayı",
+      "Üç sayı",
+      "Dört sayı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Çizgiye basan atışlar iki sayı değerindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Basketbol"
+  },
+  {
+    "id": "basketbol-102",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'in açılımındaki 'A' harfi hangi kelimeyi temsil eder?",
+    "options": [
+      "Association",
+      "Athletics",
+      "America",
+      "Arena"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "NBA, ABD ve Kanada'da profesyonel bir ligdir.",
+    "source": "https://tr.wikipedia.org/wiki/National_Basketball_Association"
+  },
+  {
+    "id": "basketbol-103",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de 'Sky Hook' atışıyla özdeşleşen efsane pivot kimdir?",
+    "options": [
+      "Bill Russell",
+      "Kareem Abdul-Jabbar",
+      "Wilt Chamberlain",
+      "Shaquille O'Neal"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Bu atış, onun kariyerinin simgelerinden biri oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Kareem_Abdul-Jabbar"
+  },
+  {
+    "id": "basketbol-104",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türkiye'nin 12 Dev Adam lakaplı milli takımı hangi sporda yarışır?",
+    "options": [
+      "Voleybol",
+      "Hentbol",
+      "Basketbol",
+      "Futbol"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Lakap, milli takımın tanınan marşında da geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_basketbol_takımı"
+  },
+  {
+    "id": "basketbol-105",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2001 Avrupa Basketbol Şampiyonası finalinde Türkiye'yi kim yendi?",
+    "options": [
+      "İspanya",
+      "Yunanistan",
+      "Litvanya",
+      "Yugoslavya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Türkiye turnuvayı gümüş madalyayla tamamladı.",
+    "source": "https://tr.wikipedia.org/wiki/2001_Avrupa_Basketbol_Şampiyonası"
+  },
+  {
+    "id": "basketbol-106",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'in 24 saniyelik hücum süresi kuralı hangi yılda uygulanmaya başladı?",
+    "options": [
+      "1946",
+      "1954",
+      "1962",
+      "1976"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Kural, maçların temposunu artırmak için getirildi.",
+    "source": "https://tr.wikipedia.org/wiki/National_Basketball_Association"
+  },
+  {
+    "id": "basketbol-107",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'in Boston Celtics takımı hangi şehrin adını taşır?",
+    "options": [
+      "Chicago",
+      "Boston",
+      "Miami",
+      "Dallas"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Celtics, Massachusetts eyaletinin başkentinde kurulmuştur.",
+    "source": "https://en.wikipedia.org/wiki/Boston_Celtics"
+  },
+  {
+    "id": "basketbol-108",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Anadolu Efes, EuroLeague şampiyonluğunu ilk kez hangi yıl kazandı?",
+    "options": [
+      "2017",
+      "2019",
+      "2021",
+      "2022"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Efes, finalde Barcelona'yı tek sayıyla mağlup etti.",
+    "source": "https://tr.wikipedia.org/wiki/2021_EuroLeague_D%C3%B6rtl%C3%BC_Final"
+  },
+  {
+    "id": "basketbol-109",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA tarihinin ilk Türk oyuncusu kimdir?",
+    "options": [
+      "Hidayet Türkoğlu",
+      "Mehmet Okur",
+      "Ersan İlyasova",
+      "Mirsad Türkcan"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Türkcan, NBA'de kısa süre forma giydikten sonra Avrupa'ya döndü.",
+    "source": "https://tr.wikipedia.org/wiki/Mirsad_T%C3%BCrkcan"
+  },
+  {
+    "id": "basketbol-110",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de Wilt Chamberlain bir maçta kaç sayı attı?",
+    "options": [
+      "81",
+      "90",
+      "100",
+      "105"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Chamberlain bu sayıya 1962'de New York'ta ulaştı.",
+    "source": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game"
+  },
+  {
+    "id": "basketbol-111",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de Chicago Bulls hangi şehrin takımıdır?",
+    "options": [
+      "Detroit",
+      "Chicago",
+      "Miami",
+      "Phoenix"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Bulls, iç saha maçlarını United Center'da oynar.",
+    "source": "https://tr.wikipedia.org/wiki/Chicago_Bulls"
+  },
+  {
+    "id": "basketbol-112",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türk basketbolunun ünlü kulübü Fenerbahçe hangi şehrin takımıdır?",
+    "options": [
+      "İzmir",
+      "Ankara",
+      "Bursa",
+      "İstanbul"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Kulübün basketbol şubesi 1913'te kuruldu.",
+    "source": "https://tr.wikipedia.org/wiki/Fenerbah%C3%A7e_Basketbol"
+  },
+  {
+    "id": "basketbol-113",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "EuroLeague'in 2001-02 şampiyonluğunu hangi Yunan kulübü kazandı?",
+    "options": [
+      "Olympiacos",
+      "Aris",
+      "Panathinaikos",
+      "AEK"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Panathinaikos, Bologna'daki finalde Kinder Bologna'yı yendi.",
+    "source": "https://en.wikipedia.org/wiki/2001%E2%80%9302_EuroLeague"
+  },
+  {
+    "id": "basketbol-114",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de ilk üç sayı çizgisi hangi sezonda kullanılmaya başlandı?",
+    "options": [
+      "1967-68",
+      "1979-80",
+      "1986-87",
+      "1992-93"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "NBA, üç sayılık atışı 1979'da kural kitabına ekledi.",
+    "source": "https://en.wikipedia.org/wiki/Three-point_field_goal"
+  },
+  {
+    "id": "basketbol-115",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de Toronto Raptors hangi ülkenin takımıdır?",
+    "options": [
+      "ABD",
+      "Kanada",
+      "Meksika",
+      "Bahamalar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Takım, Toronto kentinde kurulmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Toronto_Raptors"
+  },
+  {
+    "id": "basketbol-116",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbol Süper Ligi'nin köklü kulüplerinden Karşıyaka hangi şehirdedir?",
+    "options": [
+      "İzmir",
+      "Bursa",
+      "Ankara",
+      "Adana"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Karşıyaka, İzmir'in aynı adlı ilçesini temsil eder.",
+    "source": "https://tr.wikipedia.org/wiki/Karşıyaka_SK"
+  },
+  {
+    "id": "basketbol-117",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de Portland Trail Blazers'ın ilk şampiyonluğu hangi yıldaydı?",
+    "options": [
+      "1974",
+      "1977",
+      "1980",
+      "1983"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Portland final serisinde Philadelphia 76ers'ı geçti.",
+    "source": "https://en.wikipedia.org/wiki/1977_NBA_Finals"
+  },
+  {
+    "id": "basketbol-118",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "EuroLeague'de 2004-05 sezonunun MVP'si kimdi?",
+    "options": [
+      "Dejan Bodiroga",
+      "Anthony Parker",
+      "Dimitris Diamantidis",
+      "Arvydas Sabonis"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Parker, Maccabi Tel Aviv formasıyla ödülü aldı.",
+    "source": "https://en.wikipedia.org/wiki/2004%E2%80%9305_EuroLeague"
+  },
+  {
+    "id": "basketbol-119",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de 'King James' lakabıyla tanınan oyuncu kimdir?",
+    "options": [
+      "Kobe Bryant",
+      "LeBron James",
+      "Stephen Curry",
+      "Kevin Durant"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Lakabı, oyuncunun adı ve soyadındaki James ile ilişkilidir.",
+    "source": "https://en.wikipedia.org/wiki/LeBron_James"
+  },
+  {
+    "id": "basketbol-120",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türkiye erkek millî basketbol takımının lakabı nedir?",
+    "options": [
+      "12 Dev Adam",
+      "Filenin Efeleri",
+      "Potanın Aslanları",
+      "Ay Yıldızlılar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Bu lakap, millî takımın oyuncu sayısına gönderme yapar.",
+    "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_mill%C3%AE_basketbol_tak%C4%B1m%C4%B1"
+  },
+  {
+    "id": "basketbol-121",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "2009-10 EuroLeague Final Four MVP'si kimdi?",
+    "options": [
+      "Miloš Teodosić",
+      "Juan Carlos Navarro",
+      "Vassilis Spanoulis",
+      "Linas Kleiza"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Navarro, Barcelona'nın şampiyon olduğu turnuvada ödülü aldı.",
+    "source": "https://en.wikipedia.org/wiki/2009%E2%80%9310_Euroleague"
+  },
+  {
+    "id": "basketbol-122",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'in kurucularından olan New York Knicks hangi şehirle özdeşleşir?",
+    "options": [
+      "Boston",
+      "Chicago",
+      "New York",
+      "Miami"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Knicks, ligin ilk sezonunda mücadele eden takımlardandır.",
+    "source": "https://tr.wikipedia.org/wiki/New_York_Knicks"
+  },
+  {
+    "id": "basketbol-123",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Türk basketbolunda Beşiktaş hangi şehrin kulübüdür?",
+    "options": [
+      "Ankara",
+      "İstanbul",
+      "İzmir",
+      "Bursa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Beşiktaş'ın basketbol takımı kulübün çok branşlı yapısının parçasıdır.",
+    "source": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_(basketbol_tak%C4%B1m%C4%B1)"
   }
 ]
