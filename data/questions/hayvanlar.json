@@ -464,22 +464,6 @@
     "source": "https://tr.wikipedia.org/wiki/Bal"
   },
   {
-    "id": "hayvanlar-130",
-    "category": "hayvanlar",
-    "type": "mcq",
-    "question": "Karıncaların kolonideki görevleri çoğunlukla neye göre belirlenir?",
-    "options": [
-      "Yaşlarına",
-      "Renklerine",
-      "Cinsiyetlerine",
-      "Kanat uzunluğuna"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Bazı karınca türlerinde iş bölümü yaşla birlikte değişebilir.",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0lk_kazand%C4%B1klar%C4%B1_ya%C5%9Flar%C4%B1na_g%C3%B6re_Grand_Slam_%C5%9Fampiyonlar%C4%B1_listesi"
-  },
-  {
     "id": "hayvanlar-133",
     "category": "hayvanlar",
     "type": "mcq",
@@ -540,8 +524,7 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Larva evresi, yusufçuğun yaşam döngüsünün sucul bölümüdür.",
-    "source": "https://tr.wikipedia.org/wiki/Tatl%C4%B1_su_bal%C4%B1%C4%9F%C4%B1"
+    "explanation": "Larva evresi, yusufçuğun yaşam döngüsünün sucul bölümüdür."
   },
   {
     "id": "hayvanlar-144",
@@ -620,7 +603,6 @@
     ],
     "answerIndex": 1,
     "difficulty": "medium",
-    "explanation": "Dişsiz ağızlarını uzun ve yapışkan dilleri tamamlar.",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0nsan_di%C5%9Fi"
+    "explanation": "Dişsiz ağızlarını uzun ve yapışkan dilleri tamamlar."
   }
 ]

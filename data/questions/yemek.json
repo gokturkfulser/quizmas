@@ -236,7 +236,6 @@
     ],
     "answerIndex": 1,
     "difficulty": "easy",
-    "explanation": "Tahinden yapılan ezme, Orta Doğu mutfaklarında yaygındır.",
     "source": "https://tr.wikipedia.org/wiki/Humus"
   },
   {
@@ -524,8 +523,7 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Un ve tereyağı önce kavrularak sosun temel karışımı hazırlanır.",
-    "source": "https://tr.wikipedia.org/wiki/Gaziler_helvas%C4%B1"
+    "explanation": "Un ve tereyağı önce kavrularak sosun temel karışımı hazırlanır."
   },
   {
     "id": "yemek-141",

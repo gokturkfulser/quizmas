@@ -1,0 +1,2111 @@
+[
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı ile Safeviler arasındaki ilk resmî antlaşma hangisidir?",
+      "options": [
+        "Amasya Antlaşması",
+        "Zitvatorok Antlaşması",
+        "Ferhat Paşa Antlaşması",
+        "Nasuh Paşa Antlaşması"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Antlaşma, Kanuni Sultan Süleyman döneminde 1555'te imzalandı.",
+      "source": "https://tr.wikipedia.org/wiki/Amasya_Antla%C5%9Fmas%C4%B1_(1555)",
+      "evidence": "Amasya Antlaşması",
+      "topic": "Amasya Antlaşması"
+    },
+    "correctAnswer": "Amasya Antlaşması",
+    "verdict": {
+      "n": 2,
+      "answer": "Amasya Antlaşması",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Sakarya Zaferi'nin ardından Mustafa Kemal'e hangi unvan verildi?",
+      "options": [
+        "Mareşal",
+        "Gazi",
+        "Başkomutan",
+        "Başvekil"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "TBMM, kendisine ayrıca gazilik unvanı da verdi.",
+      "source": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk",
+      "evidence": "Mareşal rütbesi",
+      "topic": "Sakarya Zaferi"
+    },
+    "correctAnswer": "Mareşal",
+    "verdict": {
+      "n": 8,
+      "answer": "Gazi",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da ilk kâğıt para hangi padişah döneminde çıkarıldı?",
+      "options": [
+        "Abdülmecid",
+        "Abdülaziz",
+        "II. Mahmut",
+        "V. Murat"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Kaime adı verilen bu para 1840'ta tedavüle çıktı.",
+      "source": "https://tr.wikipedia.org/wiki/Kaime",
+      "evidence": "Abdülmecid döneminde",
+      "topic": "Kaime"
+    },
+    "correctAnswer": "Abdülmecid",
+    "verdict": {
+      "n": 9,
+      "answer": "Abdülmecid",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Anadolu Selçuklu Devleti'nin başkentini Konya yapan hükümdar kimdir?",
+      "options": [
+        "I. Kılıç Arslan",
+        "I. Mesut",
+        "II. Kılıç Arslan",
+        "I. İzzeddin Keykâvus"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Konya, daha sonra Selçuklu mimarisinin önemli merkezlerinden oldu.",
+      "source": "https://tr.wikipedia.org/wiki/I._K%C4%B1l%C4%B1%C3%A7_Arslan",
+      "evidence": "başkentini İznik'ten Konya'ya",
+      "topic": "I. Kılıç Arslan"
+    },
+    "correctAnswer": "I. Kılıç Arslan",
+    "verdict": {
+      "n": 10,
+      "answer": "I. Kılıç Arslan",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 30
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir mol madde yaklaşık kaç tanecik içerir?",
+      "options": [
+        "6,02 × 10²³",
+        "3,00 × 10⁸",
+        "9,81 × 10²",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sayı Avogadro sabiti olarak adlandırılır.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "6,02214076×10²³",
+      "topic": "Avogadro sabiti"
+    },
+    "correctAnswer": "6,02 × 10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,02 × 10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en büyük ovası kabul edilen Çukurova hangi bölgemizdedir?",
+      "options": [
+        "Ege",
+        "Akdeniz",
+        "Marmara",
+        "Güneydoğu Anadolu"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Çukurova, Seyhan ve Ceyhan nehirlerinin taşıdığı alüvyonlarla oluşmuştur.",
+      "source": "https://tr.wikipedia.org/wiki/%C3%87ukurova",
+      "evidence": "Akdeniz Bölgesi'nde yer alır",
+      "topic": "Çukurova"
+    },
+    "correctAnswer": "Akdeniz",
+    "verdict": {
+      "n": 3,
+      "answer": "Akdeniz",
+      "confidence": 5,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 85
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın ilk anayasası Kanun-ı Esasi hangi yıl ilan edildi?",
+      "options": [
+        "1808",
+        "1839",
+        "1876",
+        "1908"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Kanun-ı Esasi ile Meşrutiyet dönemi başladı.",
+      "source": "https://tr.wikipedia.org/wiki/Kan%C3%BBn-i_Es%C3%A2s%C3%AE",
+      "evidence": "23 Aralık 1876",
+      "topic": "Kanun-ı Esasi"
+    },
+    "correctAnswer": "1876",
+    "verdict": {
+      "n": 4,
+      "answer": "1876",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın Mısır'daki hâkimiyetini sona erdiren antlaşma hangisidir?",
+      "options": [
+        "Karlofça",
+        "Küçük Kaynarca",
+        "Bükreş",
+        "Kütahya"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Antlaşma, Mısır Valisi Mehmet Ali Paşa'nın nüfuzunu tanıdı.",
+      "source": "https://tr.wikipedia.org/wiki/K%C3%BCtahya_Antla%C5%9Fmas%C4%B1",
+      "evidence": "Kütahya Antlaşması",
+      "topic": "Kütahya Antlaşması"
+    },
+    "correctAnswer": "Kütahya",
+    "verdict": {
+      "n": 5,
+      "answer": "Kütahya",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 25
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın Balkanlardaki ilk büyük yenilgisi sayılan savaş hangisidir?",
+      "options": [
+        "Niğbolu",
+        "Varna",
+        "Sırpsındığı",
+        "Kosova"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Sırpsındığı zaferi, Osmanlıların Balkanlardaki ilerleyişini hızlandırdı.",
+      "source": "https://tr.wikipedia.org/wiki/S%C4%B1rps%C4%B1nd%C4%B1%C4%9F%C4%B1_Muharebesi",
+      "evidence": "Sırpsındığı Muharebesi",
+      "topic": "Sırpsındığı Savaşı"
+    },
+    "correctAnswer": "Sırpsındığı",
+    "verdict": {
+      "n": 6,
+      "answer": "Sırpsındığı",
+      "confidence": 1,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir mol maddede kaç temel tanecik bulunur?",
+      "options": [
+        "6,022×10²³",
+        "3,00×10⁸",
+        "9,81×10²",
+        "1,60×10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sayı Avogadro sabiti olarak adlandırılır.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "Avogadro sayısı",
+      "topic": "Avogadro sabiti"
+    },
+    "correctAnswer": "6,022×10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,022×10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir cisme etki eden net kuvvet, hangi niceliğin değişimini belirler?",
+      "options": [
+        "Hızın yönü",
+        "Kütle",
+        "İvme",
+        "Enerji türü"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Newton'un ikinci yasası kuvveti kütle ve ivmeyle ilişkilendirir.",
+      "source": "https://tr.wikipedia.org/wiki/Newton%27un_hareket_yasalar%C4%B1",
+      "evidence": "kuvvet ve ivme",
+      "topic": "Newton'un ikinci yasası"
+    },
+    "correctAnswer": "İvme",
+    "verdict": {
+      "n": 3,
+      "answer": "İvme",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir fonksiyonun türevi geometrik olarak neyi verir?",
+      "options": [
+        "Eğri altındaki alanı",
+        "Teğetin eğimini",
+        "Eğrinin çevresini",
+        "Köklerin çarpımını"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Türev, değişimin o noktadaki anlık hızını da ifade eder.",
+      "source": "https://tr.wikipedia.org/wiki/T%C3%BCrev",
+      "evidence": "teğetin eğimi",
+      "topic": "Türev"
+    },
+    "correctAnswer": "Teğetin eğimini",
+    "verdict": {
+      "n": 4,
+      "answer": "Teğetin eğimini",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 60
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Okyanus tabanında yeni kabuk oluşumu en çok hangi sınırda görülür?",
+      "options": [
+        "Dönüşüm",
+        "Yakınsayan",
+        "Uzaklaşan",
+        "Çarpışma"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Bu sınırlar boyunca magma yükselerek okyanus sırtlarını oluşturur.",
+      "source": "https://tr.wikipedia.org/wiki/Iraksak_levha_s%C4%B1n%C4%B1r%C4%B1",
+      "evidence": "yeni okyanus kabuğu",
+      "topic": "Iraksak levha sınırı"
+    },
+    "correctAnswer": "Uzaklaşan",
+    "verdict": {
+      "n": 5,
+      "answer": "Uzaklaşan",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 35
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Işık tayfındaki çizgilerle atomların hangi özelliği belirlenebilir?",
+      "options": [
+        "Element türü",
+        "Atom kütlesi",
+        "Çekirdek şekli",
+        "Yoğunluk"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Her elementin enerji düzeyleri kendine özgü tayf çizgileri üretir.",
+      "source": "https://tr.wikipedia.org/wiki/Emisyon_spektrumu",
+      "evidence": "her elementin kendine özgü",
+      "topic": "Emisyon spektrumu"
+    },
+    "correctAnswer": "Element türü",
+    "verdict": {
+      "n": 6,
+      "answer": "Element türü",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir kara deliğin olay ufkunu geçen ışığa ne olur?",
+      "options": [
+        "Kırmızıya kayar",
+        "Dışarı çıkamaz",
+        "Yörüngeye girer",
+        "Hıza ulaşır"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Olay ufku, kara deliğin çevresindeki geri dönüş sınırıdır.",
+      "source": "https://tr.wikipedia.org/wiki/Olay_ufku",
+      "evidence": "ışığın kaçamayacağı sınır",
+      "topic": "Olay ufku"
+    },
+    "correctAnswer": "Dışarı çıkamaz",
+    "verdict": {
+      "n": 7,
+      "answer": "Dışarı çıkamaz",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türk adının geçtiği bilinen ilk Türkçe belge hangisidir?",
+      "options": [
+        "Kutadgu Bilig",
+        "Orhun Yazıtları",
+        "Divânu Lügati't-Türk",
+        "Yenisey Yazıtları"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Yenisey yazıtları, Orhun anıtlarından daha eski kabul edilir.",
+      "source": "https://tr.wikipedia.org/wiki/Yenisey_Yaz%C4%B1tlar%C4%B1",
+      "evidence": "Türk adının geçtiği",
+      "topic": "Yenisey Yazıtları"
+    },
+    "correctAnswer": "Yenisey Yazıtları",
+    "verdict": {
+      "n": 6,
+      "answer": "Orhun Yazıtları",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 78
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Basıncın SI birimi nedir?",
+      "options": [
+        "Joule",
+        "Pascal",
+        "Watt",
+        "Newton"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Birim, adını Fransız bilim insanı Blaise Pascal'dan alır.",
+      "source": "https://tr.wikipedia.org/wiki/Paskal_(birim)",
+      "evidence": "basınç birimi",
+      "topic": "Pascal birimi"
+    },
+    "correctAnswer": "Pascal",
+    "verdict": {
+      "n": 1,
+      "answer": "Pascal",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Avogadro sabiti yaklaşık kaç mol⁻¹ değerindedir?",
+      "options": [
+        "6,02 × 10²³",
+        "3,00 × 10⁸",
+        "9,81 × 10²",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sabit, bir moldeki temel tanecik sayısını belirtir.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "6,022 140 76 × 10²³",
+      "topic": "Avogadro sabiti"
+    },
+    "correctAnswer": "6,02 × 10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,02 × 10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 65
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Dünya'daki kayaçların çoğunun oluştuğu katman hangisidir?",
+      "options": [
+        "Manto",
+        "Dış çekirdek",
+        "İç çekirdek",
+        "Atmosfer"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Manto, Dünya hacminin en büyük bölümünü oluşturur.",
+      "source": "https://tr.wikipedia.org/wiki/Manto_(jeoloji)",
+      "evidence": "Dünya'nın en büyük katmanı",
+      "topic": "Dünya mantosu"
+    },
+    "correctAnswer": "Manto",
+    "verdict": {
+      "n": 6,
+      "answer": "Manto",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 35
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Doppler etkisi, gözlemciye göre hangi özelliğin değişmesini açıklar?",
+      "options": [
+        "Dalga boyu",
+        "Frekans",
+        "Genlik",
+        "Yayılma hızı"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Kaynak yaklaşıp uzaklaştıkça algılanan ses perdesi değişebilir.",
+      "source": "https://tr.wikipedia.org/wiki/Doppler_etkisi",
+      "evidence": "frekansının değişmesidir",
+      "topic": "Doppler etkisi"
+    },
+    "correctAnswer": "Frekans",
+    "verdict": {
+      "n": 7,
+      "answer": "Frekans",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun nehri hangi il sınırları içinde doğar?",
+      "options": [
+        "Erzurum",
+        "Sivas",
+        "Erzincan",
+        "Tokat"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Kızılırmak, İç Anadolu'dan geçerek Karadeniz'e ulaşır.",
+      "source": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak",
+      "evidence": "Sivas'ın İmranlı ilçesi",
+      "topic": "Kızılırmak'ın kaynağı"
+    },
+    "correctAnswer": "Sivas",
+    "verdict": {
+      "n": 1,
+      "answer": "Sivas",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı Devleti'nin ilk deniz savaşı hangi muharebedir?",
+      "options": [
+        "Cerbe",
+        "Preveze",
+        "Sırpsındığı",
+        "Koyun Adaları"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Muharebe, 1416'da Venedik donanmasıyla yapılmıştır.",
+      "source": "https://tr.wikipedia.org/wiki/Koyun_Adalar%C4%B1_Muharebesi",
+      "evidence": "Koyun Adaları Muharebesi",
+      "topic": "Koyun Adaları Muharebesi"
+    },
+    "correctAnswer": "Koyun Adaları",
+    "verdict": {
+      "n": 2,
+      "answer": "Koyun Adaları",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 20
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Erzurum Kongresi'nde alınan kararları kaleme alan kişi kimdi?",
+      "options": [
+        "Rauf Orbay",
+        "Bekir Sami Bey",
+        "Hoca Raif Efendi",
+        "Mazhar Müfit Kansu"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Kansu, kongre sürecindeki notlarıyla da tanınır.",
+      "source": "https://tr.wikipedia.org/wiki/Mazhar_M%C3%BCfit_Kansu",
+      "evidence": "Mazhar Müfit Kansu",
+      "topic": "Mazhar Müfit Kansu"
+    },
+    "correctAnswer": "Mazhar Müfit Kansu",
+    "verdict": {
+      "n": 5,
+      "answer": "Mazhar Müfit Kansu",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "1921 Anayasası'nda devletin resmî dili olarak ne belirlenmişti?",
+      "options": [
+        "Osmanlıca",
+        "Türkçe",
+        "Arapça",
+        "Fransızca"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Anayasanın 2. maddesi başkent olarak Ankara'yı da belirledi.",
+      "source": "https://tr.wikipedia.org/wiki/Te%C5%9Fkil%C3%A2t-%C4%B1_Esasiye_Kanunu",
+      "evidence": "resmî dili Türkçedir",
+      "topic": "1921 Anayasası"
+    },
+    "correctAnswer": "Türkçe",
+    "verdict": {
+      "n": 6,
+      "answer": "Türkçe",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Göktürk Kağanlığı'nı yeniden kuran hükümdar kimdir?",
+      "options": [
+        "Bumin Kağan",
+        "İstemi Yabgu",
+        "Kutluk Kağan",
+        "Bilge Kağan"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Kutluk Kağan, İlteriş unvanıyla da anılır.",
+      "source": "https://tr.wikipedia.org/wiki/%C4%B0lteris_Ka%C4%9Fan",
+      "evidence": "Kutluk Kağan",
+      "topic": "Kutluk Kağan"
+    },
+    "correctAnswer": "Kutluk Kağan",
+    "verdict": {
+      "n": 7,
+      "answer": "Kutluk Kağan",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Avogadro sabiti yaklaşık kaçtır?",
+      "options": [
+        "6,02 × 10²³",
+        "9,81 × 10²",
+        "3,00 × 10⁸",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bir mol madde bu sayıda temel tanecik içerir.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "6,022 140 76",
+      "topic": "Avogadro sabiti"
+    },
+    "correctAnswer": "6,02 × 10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,02 × 10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir fonksiyonun türevi geometrik olarak neyi verir?",
+      "options": [
+        "Teğetin eğimini",
+        "Eğrinin alanını",
+        "Köklerin toplamını",
+        "Ortalama değeri"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Türev, değişim hızını da ifade eder.",
+      "source": "https://tr.wikipedia.org/wiki/T%C3%BCrev",
+      "evidence": "teğetin eğimi",
+      "topic": "Türev"
+    },
+    "correctAnswer": "Teğetin eğimini",
+    "verdict": {
+      "n": 5,
+      "answer": "Teğetin eğimini",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 65
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir",
+      "zamana bağlı"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun tüneli olan Ovit Tüneli hangi iki ili bağlar?",
+      "options": [
+        "Erzurum ve Artvin",
+        "Rize ve Erzurum",
+        "Trabzon ve Bayburt",
+        "Rize ve Artvin"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Tünel, İkizdere ile İspir arasında uzanır.",
+      "source": "https://tr.wikipedia.org/wiki/Ovit_T%C3%BCneli",
+      "evidence": "Rize ve Erzurum",
+      "topic": "Ovit Tüneli"
+    },
+    "correctAnswer": "Rize ve Erzurum",
+    "verdict": {
+      "n": 2,
+      "answer": "Rize ve Erzurum",
+      "confidence": 5,
+      "multipleDefensible": true,
+      "timeSensitive": true,
+      "estimatedDifficulty": "medium",
+      "knowPct": 40
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Ankara Antlaşması'yla Fransa ile çatışmayı sona erdiren temsilci kimdi?",
+      "options": [
+        "Yusuf Kemal Tengirşenk",
+        "Bekir Sami Kunduh",
+        "Refet Bele",
+        "Ali Fethi Okyar"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "1921 antlaşması, Güney Cephesi'ndeki çatışmaları sona erdirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Ankara_Antla%C5%9Fmas%C4%B1_(1921)",
+      "evidence": "Yusuf Kemal Bey",
+      "topic": "Ankara Antlaşması"
+    },
+    "correctAnswer": "Yusuf Kemal Tengirşenk",
+    "verdict": {
+      "n": 5,
+      "answer": "Yusuf Kemal Tengirşenk",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Cumhuriyet döneminde ilk Türkçe hutbe hangi camide okundu?",
+      "options": [
+        "Süleymaniye Camii",
+        "Fatih Camii",
+        "Ayasofya Camii",
+        "Selimiye Camii"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Türkçe hutbe, 1932'de İstanbul'daki Ayasofya'da okundu.",
+      "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk%C3%A7e_ezan",
+      "evidence": "Ayasofya Camii'nde",
+      "topic": "Türkçe hutbe"
+    },
+    "correctAnswer": "Ayasofya Camii",
+    "verdict": {
+      "n": 6,
+      "answer": "Süleymaniye Camii",
+      "confidence": 3,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 20
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Uygur Devleti'nin başkenti hangi şehirdi?",
+      "options": [
+        "Balasagun",
+        "Karabalgasun",
+        "Ötüken",
+        "Kaşgar"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Karabalgasun, Orhun Irmağı yakınlarında kurulmuştu.",
+      "source": "https://tr.wikipedia.org/wiki/Uygur_Ka%C4%9Fanl%C4%B1%C4%9F%C4%B1",
+      "evidence": "başkent Karabalgasun",
+      "topic": "Uygur Kağanlığı"
+    },
+    "correctAnswer": "Karabalgasun",
+    "verdict": {
+      "n": 7,
+      "answer": "Karabalgasun",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir mol maddede yaklaşık kaç tanecik bulunur?",
+      "options": [
+        "6,02 × 10²³",
+        "3,00 × 10⁸",
+        "9,81 × 10²",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sabit, Avogadro sayısı olarak bilinir.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "6,02214076×10²³",
+      "topic": "Avogadro sayısı"
+    },
+    "correctAnswer": "6,02 × 10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,02 × 10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin yüzölçümü bakımından en büyük yarımadası hangisidir?",
+      "options": [
+        "Biga Yarımadası",
+        "Teke Yarımadası",
+        "Kapıdağ Yarımadası",
+        "Gelibolu Yarımadası"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Teke Yarımadası, Akdeniz kıyılarında yer alır.",
+      "source": "https://tr.wikipedia.org/wiki/Teke_Yar%C4%B1madas%C4%B1",
+      "evidence": "en büyük yarımadası",
+      "topic": "Teke Yarımadası"
+    },
+    "correctAnswer": "Teke Yarımadası",
+    "verdict": {
+      "n": 2,
+      "answer": "Biga Yarımadası",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 25
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın ilk deniz savaşı hangi savaş olarak bilinir?",
+      "options": [
+        "Preveze",
+        "İnebahtı",
+        "Cerbe",
+        "Çeşme"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Cerbe zaferi, Osmanlı'nın Akdeniz'deki hâkimiyetini güçlendirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Cerbe_Deniz_Muharebesi",
+      "evidence": "Cerbe Deniz Muharebesi",
+      "topic": "Cerbe Deniz Muharebesi"
+    },
+    "correctAnswer": "Cerbe",
+    "verdict": {
+      "n": 5,
+      "answer": "Preveze",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turkiye",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "zamana bağlı",
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Türkiye'nin en uzun demir yolu tüneli hangi dağları aşar?",
+      "options": [
+        "Kaçkar Dağları",
+        "Amanos Dağları",
+        "Toros Dağları",
+        "Nurhak Dağları"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Tünel, Bahçe ile Nurdağı arasındaki demir yolu hattındadır.",
+      "source": "https://tr.wikipedia.org/wiki/Bah%C3%A7e-Nurda%C4%9F%C4%B1_t%C3%BCneli",
+      "evidence": "Amanos Dağları'nı aşar",
+      "topic": "Bahçe-Nurdağı Tüneli"
+    },
+    "correctAnswer": "Amanos Dağları",
+    "verdict": {
+      "n": 2,
+      "answer": "Amanos Dağları",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": true,
+      "estimatedDifficulty": "hard",
+      "knowPct": 15
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Kösedağ Savaşı'nda Anadolu Selçuklularını hangi devlet yendi?",
+      "options": [
+        "İlhanlılar",
+        "Bizans",
+        "Eyyubiler",
+        "Harzemşahlar"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Bu yenilginin ardından Anadolu Selçuklu Devleti Moğol etkisine girdi.",
+      "source": "https://tr.wikipedia.org/wiki/K%C3%B6seda%C4%9F_Muharebesi",
+      "evidence": "İlhanlılar tarafından yenilgiye uğratıldı",
+      "topic": "Kösedağ Savaşı"
+    },
+    "correctAnswer": "İlhanlılar",
+    "verdict": {
+      "n": 1,
+      "answer": "İlhanlılar",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir mol maddede yaklaşık kaç tanecik bulunur?",
+      "options": [
+        "6,02 × 10²³",
+        "3,00 × 10⁸",
+        "9,81 × 10²",
+        "1,60 × 10⁻¹⁹"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Bu sayı, Avogadro sabiti olarak adlandırılır.",
+      "source": "https://tr.wikipedia.org/wiki/Avogadro_say%C4%B1s%C4%B1",
+      "evidence": "6,02214076×10²³",
+      "topic": "Avogadro sabiti"
+    },
+    "correctAnswer": "6,02 × 10²³",
+    "verdict": {
+      "n": 2,
+      "answer": "6,02 × 10²³",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 70
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Kıtaların hareketini açıklayan levha tektoniği kuramında levhalar nerede hareket eder?",
+      "options": [
+        "Mantonun üst kısmında",
+        "Dış çekirdekte",
+        "İç çekirdekte",
+        "Yer kabuğunun içinde"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "explanation": "Levhalar, daha akışkan özellikli astenosfer üzerinde yer değiştirir.",
+      "source": "https://tr.wikipedia.org/wiki/Levha_tektoni%C4%9Fi",
+      "evidence": "astenosfer üzerinde hareket",
+      "topic": "Levha tektoniği"
+    },
+    "correctAnswer": "Mantonun üst kısmında",
+    "verdict": {
+      "n": 5,
+      "answer": "Mantonun üst kısmında",
+      "confidence": 4,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir cismin kütlesi ile ışık hızı arasındaki enerji ilişkisini veren denklem hangisidir?",
+      "options": [
+        "F = ma",
+        "E = mc²",
+        "V = IR",
+        "p = mv"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Denklem, kütlenin enerjiye karşılık geldiğini gösterir.",
+      "source": "https://tr.wikipedia.org/wiki/Kütle-enerji_eşdeğerliği",
+      "evidence": "E = mc²",
+      "topic": "Kütle-enerji eşdeğerliği"
+    },
+    "correctAnswer": "E = mc²",
+    "verdict": {
+      "n": 1,
+      "answer": "E = mc²",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 92
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Dünya'nın dönme ekseninin yörünge düzlemine eğikliği yaklaşık kaç derecedir?",
+      "options": [
+        "12 derece",
+        "23 derece",
+        "35 derece",
+        "47 derece"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Eksen eğikliği mevsimlerin oluşmasında etkilidir.",
+      "source": "https://tr.wikipedia.org/wiki/Dünya%27nın_eksen_eğikliği",
+      "evidence": "yaklaşık 23,4°",
+      "topic": "Dünya'nın eksen eğikliği"
+    },
+    "correctAnswer": "23 derece",
+    "verdict": {
+      "n": 4,
+      "answer": "23 derece",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 62
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "genel-bilim",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Bir sayının türevini geometrik olarak hangi değer temsil eder?",
+      "options": [
+        "Eğrinin alanı",
+        "Eğimin değişim hızı",
+        "Eğri altındaki alan",
+        "Fonksiyonun kökü"
+      ],
+      "answerIndex": 1,
+      "difficulty": "medium",
+      "explanation": "Türev, bir noktadaki teğetin eğimini verir.",
+      "source": "https://tr.wikipedia.org/wiki/T%C3%BCrev",
+      "evidence": "teğetin eğimi",
+      "topic": "Türev"
+    },
+    "correctAnswer": "Eğimin değişim hızı",
+    "verdict": {
+      "n": 5,
+      "answer": "Eğimin değişim hızı",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 40
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Büyük Selçuklu Devleti'nin başkentini Rey'den İsfahan'a taşıyan sultan kimdi?",
+      "options": [
+        "Alp Arslan",
+        "Melikşah",
+        "Sencer",
+        "Tuğrul Bey"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "İsfahan, Melikşah döneminde devletin yönetim merkezi oldu.",
+      "source": "https://tr.wikipedia.org/wiki/Melikşah",
+      "evidence": "başkentini İsfahan'a taşıdı",
+      "topic": "Melikşah"
+    },
+    "correctAnswer": "Melikşah",
+    "verdict": {
+      "n": 2,
+      "answer": "Melikşah",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 25
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 1",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "1533 İstanbul Antlaşması'yla Osmanlı'ya hangi unvan tanındı?",
+      "options": [
+        "Roma imparatoru",
+        "Alman kralı",
+        "Doğu hükümdarı",
+        "Avusturya kralı"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Antlaşma, Osmanlı-Habsburg ilişkilerinde önemli bir statü değişikliğiydi.",
+      "source": "https://tr.wikipedia.org/wiki/İstanbul_Antlaşması_(1533)",
+      "evidence": "Avusturya kralı",
+      "topic": "1533 İstanbul Antlaşması"
+    },
+    "correctAnswer": "Avusturya kralı",
+    "verdict": {
+      "n": 2,
+      "answer": "Roma imparatoru",
+      "confidence": 1,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 10
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Büyük Selçuklu Devleti'nin ilk başkenti hangi şehirdi?",
+      "options": [
+        "Merv",
+        "Rey",
+        "Nişabur",
+        "İsfahan"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Tuğrul Bey döneminde başkent daha sonra Rey'e taşındı.",
+      "source": "https://tr.wikipedia.org/wiki/Büyük_Selçuklu_Devleti",
+      "evidence": "ilk başkenti Nişabur",
+      "topic": "Büyük Selçuklu başkenti"
+    },
+    "correctAnswer": "Nişabur",
+    "verdict": {
+      "n": 5,
+      "answer": "Nişabur",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 40
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da ilk kâğıt para hangi padişah döneminde çıkarıldı?",
+      "options": [
+        "II. Mahmut",
+        "Abdülmecid",
+        "Abdülaziz",
+        "II. Abdülhamid"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Kaime adı verilen bu para 1840'ta tedavüle çıktı.",
+      "source": "https://tr.wikipedia.org/wiki/Kaime",
+      "evidence": "Sultan Abdülmecid döneminde",
+      "topic": "Kaime"
+    },
+    "correctAnswer": "Abdülmecid",
+    "verdict": {
+      "n": 6,
+      "answer": "Abdülmecid",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da ilk dış borç hangi savaş sırasında alındı?",
+      "options": [
+        "Kırım Savaşı",
+        "93 Harbi",
+        "Balkan Savaşı",
+        "Girit İsyanı"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Borç, 1854'te İngiltere ve Fransa'dan alındı.",
+      "source": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_Bankas%C4%B1",
+      "evidence": "Kırım Savaşı",
+      "topic": "Osmanlı dış borcu"
+    },
+    "correctAnswer": "Kırım Savaşı",
+    "verdict": {
+      "n": 3,
+      "answer": "Kırım Savaşı",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "confidence 2",
+      "birden fazla savunulabilir",
+      "çok obskür (%8)"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Erzurum Kongresi'nde alınan kararları kim kaleme aldı?",
+      "options": [
+        "Rauf Orbay",
+        "Kazım Karabekir",
+        "Bekir Sami Bey",
+        "Hoca Raif Efendi"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Kongre, 23 Temmuz 1919'da çalışmalarına başladı.",
+      "source": "https://tr.wikipedia.org/wiki/Erzurum_Kongresi",
+      "evidence": "Hoca Raif Efendi",
+      "topic": "Erzurum Kongresi"
+    },
+    "correctAnswer": "Hoca Raif Efendi",
+    "verdict": {
+      "n": 4,
+      "answer": "Hoca Raif Efendi",
+      "confidence": 2,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 8
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'nın ilk deniz savaşı sayılan Koyun Adaları Muharebesi'nde rakibi kimdi?",
+      "options": [
+        "Venedik",
+        "Ceneviz",
+        "Bizans",
+        "Rodos şövalyeleri"
+      ],
+      "answerIndex": 1,
+      "difficulty": "hard",
+      "explanation": "Muharebe 1416'da, Çalı Bey komutasındaki donanmayla yapıldı.",
+      "source": "https://tr.wikipedia.org/wiki/Koyun_Adalar%C4%B1_Muharebesi",
+      "evidence": "Ceneviz Cumhuriyeti",
+      "topic": "Koyun Adaları Muharebesi"
+    },
+    "correctAnswer": "Ceneviz",
+    "verdict": {
+      "n": 5,
+      "answer": "Venedik",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "hard",
+      "knowPct": 20
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: HTTP 404"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "1243 Kösedağ Savaşı'nda Anadolu Selçuklularını yenen güç hangisiydi?",
+      "options": [
+        "Moğollar",
+        "Bizanslılar",
+        "Memlükler",
+        "Harzemşahlar"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Bu yenilgi, Anadolu Selçuklu sultanlığını Moğol nüfuzuna soktu.",
+      "source": "https://tr.wikipedia.org/wiki/K%C3%B6sed%C4%9F_Sava%C5%9F%C4%B1",
+      "evidence": "Moğol İmparatorluğu",
+      "topic": "Kösedağ Savaşı"
+    },
+    "correctAnswer": "Moğollar",
+    "verdict": {
+      "n": 1,
+      "answer": "Moğollar",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "easy",
+      "knowPct": 75
+    },
+    "source": {
+      "ok": false,
+      "reason": "HTTP 404",
+      "status": 404
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Mudanya Mütarekesi'nde TBMM heyetine kim başkanlık etti?",
+      "options": [
+        "Rauf Orbay",
+        "İsmet Paşa",
+        "Fevzi Çakmak",
+        "Refet Bele"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Rauf Orbay, mütareke görüşmelerinde TBMM hükûmetini temsil etti.",
+      "source": "https://tr.wikipedia.org/wiki/Mudanya_M%C3%BCtarekesi",
+      "evidence": "Rauf Bey başkanlığındaki",
+      "topic": "Mudanya Mütarekesi"
+    },
+    "correctAnswer": "Rauf Orbay",
+    "verdict": {
+      "n": 2,
+      "answer": "İsmet Paşa",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 55
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "doğrulayıcının cevabı farklı",
+      "confidence 3",
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Amasya Genelgesi'ni imzalayan komutanlardan biri kimdi?",
+      "options": [
+        "Ali Fuat Paşa",
+        "Kâzım Karabekir",
+        "Refet Bele",
+        "Rauf Orbay"
+      ],
+      "answerIndex": 2,
+      "difficulty": "hard",
+      "explanation": "Genelge, millî mücadelenin gerekçe ve yöntemini duyurdu.",
+      "source": "https://tr.wikipedia.org/wiki/Amasya_Genelgesi",
+      "evidence": "Refet Bey",
+      "topic": "Amasya Genelgesi"
+    },
+    "correctAnswer": "Refet Bele",
+    "verdict": {
+      "n": 6,
+      "answer": "Ali Fuat Paşa",
+      "confidence": 3,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "birden fazla savunulabilir"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Büyük Selçuklu Devleti'nin ilk başkenti hangi şehirdi?",
+      "options": [
+        "Rey",
+        "İsfahan",
+        "Merv",
+        "Nişabur"
+      ],
+      "answerIndex": 3,
+      "difficulty": "hard",
+      "explanation": "Tuğrul Bey, Nişabur'da adına hutbe okutmuştu.",
+      "source": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Sel%C3%A7uklu_%C4%B0mparatorlu%C4%9Fu",
+      "evidence": "başkent Nişabur'dur",
+      "topic": "Büyük Selçuklu başkenti"
+    },
+    "correctAnswer": "Nişabur",
+    "verdict": {
+      "n": 2,
+      "answer": "Nişabur",
+      "confidence": 4,
+      "multipleDefensible": true,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Osmanlı'da ilk kâğıt para olan kaime hangi padişah döneminde çıkarıldı?",
+      "options": [
+        "Abdülmecid",
+        "Abdülaziz",
+        "II. Mahmut",
+        "II. Abdülhamit"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Kaime, 1840'ta mali ihtiyaçları karşılamak için çıkarıldı.",
+      "source": "https://tr.wikipedia.org/wiki/Kaime",
+      "evidence": "Abdülmecid döneminde",
+      "topic": "Kaime"
+    },
+    "correctAnswer": "Abdülmecid",
+    "verdict": {
+      "n": 3,
+      "answer": "Abdülmecid",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 50
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  },
+  {
+    "subcategory": "turk-tarihi",
+    "generator": "codex",
+    "verifier": "opus",
+    "reasons": [
+      "kaynak: cevap sayfada geçmiyor"
+    ],
+    "question": {
+      "type": "mcq",
+      "question": "Ankara Antlaşması'nı 1921'de TBMM adına kim imzaladı?",
+      "options": [
+        "Yusuf Kemal Tengirşenk",
+        "Rauf Orbay",
+        "Bekir Sami Kunduh",
+        "Fevzi Çakmak"
+      ],
+      "answerIndex": 0,
+      "difficulty": "hard",
+      "explanation": "Antlaşma, Fransa ile TBMM arasındaki savaşı sona erdirdi.",
+      "source": "https://tr.wikipedia.org/wiki/Ankara_Antla%C5%9Fmas%C4%B1_(1921)",
+      "evidence": "Yusuf Kemal Bey",
+      "topic": "Ankara Antlaşması"
+    },
+    "correctAnswer": "Yusuf Kemal Tengirşenk",
+    "verdict": {
+      "n": 4,
+      "answer": "Yusuf Kemal Tengirşenk",
+      "confidence": 5,
+      "multipleDefensible": false,
+      "timeSensitive": false,
+      "estimatedDifficulty": "medium",
+      "knowPct": 45
+    },
+    "source": {
+      "ok": false,
+      "reason": "cevap sayfada geçmiyor",
+      "status": 200
+    }
+  }
+]

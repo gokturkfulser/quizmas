@@ -1,0 +1,156 @@
+[
+  {
+    "id": "turkiye-135",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin ilk millî parkı hangi ilimizdedir?",
+    "options": [
+      "Bolu",
+      "Bursa",
+      "Yozgat",
+      "Antalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Yozgat Çamlığı Millî Parkı, karaçam ormanlarıyla bilinir.",
+    "source": "https://tr.wikipedia.org/wiki/Yozgat_%C3%87aml%C4%B1%C4%9F%C4%B1_Mill%C3%AE_Park%C4%B1"
+  },
+  {
+    "id": "turk-tarihi-114",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'nın 1533 İstanbul Antlaşması'nı imzaladığı Avusturya hükümdarı kimdi?",
+    "options": [
+      "I. Ferdinand",
+      "V. Karl",
+      "II. Rudolf",
+      "I. Maximilian"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Antlaşmayla Ferdinand, Osmanlı üstünlüğünü kabul etti.",
+    "source": "https://tr.wikipedia.org/wiki/İstanbul_Antlaşması_(1533)"
+  },
+  {
+    "id": "baskentler-128",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Palau'nun başkenti neresidir?",
+    "options": [
+      "Ngerulmud",
+      "Melekeok",
+      "Koror",
+      "Airai"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Palau"
+  },
+  {
+    "id": "turkiye-131",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Meke Gölü hangi ilimizde bulunur?",
+    "options": [
+      "Aksaray",
+      "Niğde",
+      "Karaman",
+      "Konya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Göl, Karapınar ilçesi sınırları içindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Meke_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "baskentler-123",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Kamerun'un başkenti neresidir?",
+    "options": [
+      "Yaoundé",
+      "Garoua",
+      "Douala",
+      "Bamenda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kamerun"
+  },
+  {
+    "id": "baskentler-121",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Ekvador'un başkenti neresidir?",
+    "options": [
+      "Quito",
+      "Guayaquil",
+      "Manta",
+      "Cuenca"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ekvador"
+  },
+  {
+    "id": "baskentler-124",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Tanzanya'nın başkenti neresidir?",
+    "options": [
+      "Arusha",
+      "Darüsselam",
+      "Mwanza",
+      "Dodoma"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tanzanya"
+  },
+  {
+    "id": "baskentler-125",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Fildişi Sahili'nin başkenti neresidir?",
+    "options": [
+      "Yamoussoukro",
+      "Bouaké",
+      "Abidjan",
+      "San Pedro"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Fildi%C5%9Fi_Sahili"
+  },
+  {
+    "id": "baskentler-127",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Burundi'nin başkenti neresidir?",
+    "options": [
+      "Gitega",
+      "Bujumbura",
+      "Ngozi",
+      "Muyinga"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Burundi"
+  },
+  {
+    "id": "turk-tarihi-113",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'da 1656'da sadrazam olan Köprülü Mehmed Paşa hangi şehirde öldü?",
+    "options": [
+      "Edirne",
+      "İstanbul",
+      "Bursa",
+      "Belgrad"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Ölümünden sonra yerine sadrazamlığa oğlu Fazıl Ahmed Paşa geçti.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%B6pr%C3%BCl%C3%BC_Mehmed_Pa%C5%9Fa"
+  }
+]

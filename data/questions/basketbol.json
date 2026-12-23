@@ -60,7 +60,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "easy",
-    "explanation": "Lakap, milli takımın tanınan marşında da geçer.",
     "source": "https://tr.wikipedia.org/wiki/Türkiye_millî_basketbol_takımı"
   },
   {
@@ -124,7 +123,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium",
-    "explanation": "Efes, finalde Barcelona'yı tek sayıyla mağlup etti.",
     "source": "https://tr.wikipedia.org/wiki/2021_EuroLeague_D%C3%B6rtl%C3%BC_Final"
   },
   {
@@ -156,7 +154,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium",
-    "explanation": "Chamberlain bu sayıya 1962'de New York'ta ulaştı.",
     "source": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game"
   },
   {
@@ -219,9 +216,7 @@
       "Kevin Durant"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Lakabı, oyuncunun adı ve soyadındaki James ile ilişkilidir.",
-    "source": "https://en.wikipedia.org/wiki/LeBron_James"
+    "difficulty": "easy"
   },
   {
     "id": "basketbol-120",
@@ -251,9 +246,7 @@
       "Miami"
     ],
     "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Knicks, ligin ilk sezonunda mücadele eden takımlardandır.",
-    "source": "https://tr.wikipedia.org/wiki/New_York_Knicks"
+    "difficulty": "easy"
   },
   {
     "id": "basketbol-123",
@@ -300,8 +293,7 @@
     ],
     "answerIndex": 2,
     "difficulty": "easy",
-    "explanation": "Bu ihlalden sonra top rakip takıma geçer.",
-    "source": "https://tr.wikipedia.org/wiki/Kolbast%C4%B1"
+    "explanation": "Bu ihlalden sonra top rakip takıma geçer."
   },
   {
     "id": "basketbol-128",
@@ -411,8 +403,7 @@
     ],
     "answerIndex": 2,
     "difficulty": "easy",
-    "explanation": "Kulüp 1903 yılında İstanbul'da kuruldu.",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul"
+    "explanation": "Kulüp 1903 yılında İstanbul'da kuruldu."
   },
   {
     "id": "basketbol-140",
@@ -427,8 +418,7 @@
     ],
     "answerIndex": 2,
     "difficulty": "easy",
-    "explanation": "Dripling, oyuncunun topu kontrol ederek hareket etmesini sağlar.",
-    "source": "https://tr.wikipedia.org/wiki/Basketbol_pozisyonlar%C4%B1"
+    "explanation": "Dripling, oyuncunun topu kontrol ederek hareket etmesini sağlar."
   },
   {
     "id": "basketbol-142",
@@ -459,8 +449,7 @@
     ],
     "answerIndex": 1,
     "difficulty": "easy",
-    "explanation": "Beş oyuncunun görevleri arasında oyun kuruculuk da bulunur.",
-    "source": "https://tr.wikipedia.org/wiki/5_(anlam_ayr%C4%B1m%C4%B1)"
+    "explanation": "Beş oyuncunun görevleri arasında oyun kuruculuk da bulunur."
   },
   {
     "id": "basketbol-144",
@@ -621,7 +610,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Udoh aynı maçta dokuz ribaunt da aldı.",
     "source": "https://en.wikipedia.org/wiki/2016%E2%80%9317_Fenerbah%C3%A7e_S.K._%28basketball%29_season"
   },
   {

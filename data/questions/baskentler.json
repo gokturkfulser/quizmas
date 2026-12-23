@@ -374,5 +374,140 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium"
+  },
+  {
+    "id": "baskentler-118",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Nijerya'nın başkenti neresidir?",
+    "options": [
+      "Abuja",
+      "Lagos",
+      "Kano",
+      "İbadan"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nijerya"
+  },
+  {
+    "id": "baskentler-121",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Ekvador'un başkenti neresidir?",
+    "options": [
+      "Quito",
+      "Guayaquil",
+      "Manta",
+      "Cuenca"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ekvador"
+  },
+  {
+    "id": "baskentler-122",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Belize'nin başkenti neresidir?",
+    "options": [
+      "San Ignacio",
+      "Belmopan",
+      "Orange Walk",
+      "Belize City"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Belize"
+  },
+  {
+    "id": "baskentler-123",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Kamerun'un başkenti neresidir?",
+    "options": [
+      "Yaoundé",
+      "Garoua",
+      "Douala",
+      "Bamenda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kamerun"
+  },
+  {
+    "id": "baskentler-124",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Tanzanya'nın başkenti neresidir?",
+    "options": [
+      "Arusha",
+      "Darüsselam",
+      "Mwanza",
+      "Dodoma"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tanzanya"
+  },
+  {
+    "id": "baskentler-125",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Fildişi Sahili'nin başkenti neresidir?",
+    "options": [
+      "Yamoussoukro",
+      "Bouaké",
+      "Abidjan",
+      "San Pedro"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Fildi%C5%9Fi_Sahili"
+  },
+  {
+    "id": "baskentler-126",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Lihtenştayn'ın başkenti neresidir?",
+    "options": [
+      "Vaduz",
+      "Schaan",
+      "Balzers",
+      "Triesen"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Lihten%C5%9Ftayn"
+  },
+  {
+    "id": "baskentler-127",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Burundi'nin başkenti neresidir?",
+    "options": [
+      "Gitega",
+      "Bujumbura",
+      "Ngozi",
+      "Muyinga"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Burundi"
+  },
+  {
+    "id": "baskentler-128",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Palau'nun başkenti neresidir?",
+    "options": [
+      "Ngerulmud",
+      "Melekeok",
+      "Koror",
+      "Airai"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Palau"
   }
 ]
