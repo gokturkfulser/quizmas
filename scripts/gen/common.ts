@@ -361,6 +361,9 @@ function run(bin: string, args: string[], input: string, cwd: string, timeoutMs:
   });
 }
 
+/** Claude kullanım limiti (5 saatlik/haftalık): pipeline durur, önbellek korunur, soru atılmaz. */
+export class LimitError extends Error {}
+
 const SYS = 'Sen titiz bir Türkçe bilgi yarışması editörü ve denetçisisin. Yalnızca istenen JSON çıktısını verirsin; açıklama, markdown ya da kod bloğu yazmazsın.';
 let callSeq = 0;
 
@@ -372,7 +375,7 @@ export async function llm(model: Model, prompt: string, opts: { images?: string[
       mkdirSync(dir, { recursive: true });
       if (model === 'codex') {
         const out = join(dir, 'out.txt');
-        const args = ['exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-c', `model_reasoning_effort="${opts.effort ?? 'medium'}"`, ...(opts.images ?? []).map((i) => `--image=${i}`), '-o', out, '-'];
+        const args = [...(opts.web ? ['--search'] : []), 'exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-c', `model_reasoning_effort="${opts.effort ?? 'medium'}"`, ...(opts.images ?? []).map((i) => `--image=${i}`), '-o', out, '-'];
         const r = await run(CODEX_BIN, args, `${SYS}\n\n${prompt}`, dir, timeoutMs);
         usage.codexCalls++;
         const m = /tokens used\s+([\d.,]+)/i.exec(r.stderr);
@@ -389,7 +392,13 @@ export async function llm(model: Model, prompt: string, opts: { images?: string[
           const j = JSON.parse(r.stdout);
           usage.opusUsd += Number(j.total_cost_usd ?? 0);
           if (!j.is_error && typeof j.result === 'string') return j.result as string;
-        } catch {
+          // Kullanım limiti: yeniden denemek boşuna; çağıran taraf işi durdurup durumu korusun
+          if (j.api_error === 'usage_limit_reached' || /hit your .*limit/i.test(String(j.result ?? ''))) {
+            writeFileSync(join(dir, 'err.txt'), String(j.result));
+            throw new LimitError(String(j.result));
+          }
+        } catch (e) {
+          if (e instanceof LimitError) throw e;
           /* yeniden dene */
         }
         writeFileSync(join(dir, 'err.txt'), (r.stdout + '\n' + r.stderr).slice(-4000));
