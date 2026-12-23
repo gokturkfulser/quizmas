@@ -1,58 +1,6 @@
 [
   {
     "type": "final",
-    "question": "1958 Yunus Nadi Roman Ödülü'nde ikinci olan, Güler ve Ayşe'nin geçtiği roman hangisidir?",
-    "answer": "Aylak Adam",
-    "aliases": [],
-    "explanation": "Romanın ilk baskısı 1959'da Varlık Yayınları tarafından yapıldı.",
-    "id": "final-romanlar-101",
-    "category": "final-romanlar",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Aylak_Adam"
-  },
-  {
-    "type": "final",
-    "question": "Sabahattin Ali'nin önce 'Lüzumsuz Adam' adını vermeyi düşündüğü romanı hangisidir?",
-    "answer": "Kürk Mantolu Madonna",
-    "aliases": [],
-    "id": "final-romanlar-102",
-    "category": "final-romanlar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/K%C3%BCrk_Mantolu_Madonna"
-  },
-  {
-    "type": "final",
-    "question": "Oğuz Atay'ın Selim Işık'ın intiharıyla başlayan ilk romanı hangisidir?",
-    "answer": "Tutunamayanlar",
-    "aliases": [],
-    "explanation": "1970 yılında TRT Roman Ödülü'nü kazandı.",
-    "id": "final-romanlar-103",
-    "category": "final-romanlar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Tutunamayanlar"
-  },
-  {
-    "type": "final",
-    "question": "Yaşar Kemal'in 1947'de başlayıp 1953-54'te bitirdiği ilk romanı hangisidir?",
-    "answer": "İnce Memed",
-    "aliases": [],
-    "id": "final-romanlar-104",
-    "category": "final-romanlar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0nce_Memed"
-  },
-  {
-    "type": "final",
-    "question": "Dostoyevski'nin Kumarbaz'la aynı dönemde yetiştirmeye çalıştığı roman hangisidir?",
-    "answer": "Suç ve Ceza",
-    "aliases": [],
-    "id": "final-romanlar-105",
-    "category": "final-romanlar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Su%C3%A7_ve_Ceza"
-  },
-  {
-    "type": "final",
     "question": "Polis şefi Javert'in Seine nehrine atlayarak intihar ettiği roman hangisidir?",
     "answer": "Sefiller",
     "aliases": [
@@ -63,5 +11,82 @@
     "category": "final-romanlar",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Sefiller"
+  },
+  {
+    "type": "final",
+    "question": "Hürriyet Pazar jürisinin En İyi 100 Roman listesinde birinci seçtiği Çukurova romanı?",
+    "answer": "İnce Memed",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Roman 1956'da Varlık Roman Armağanı'nı kazandı.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0nce_Memed",
+    "id": "final-romanlar-107"
+  },
+  {
+    "type": "final",
+    "question": "Kemal ile tezgâhtar Füsun'un 1975'te başlayan aşkını anlatan roman hangisidir?",
+    "answer": "Masumiyet Müzesi",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Roman 29 Ağustos 2008'de İletişim Yayınları'nca yayımlandı.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Masumiyet_M%C3%BCzesi",
+    "id": "final-romanlar-108"
+  },
+  {
+    "type": "final",
+    "question": "Yusuf Atılgan'ın C. adlı karakteri anlatan 1959 tarihli ilk romanı hangisidir?",
+    "answer": "Aylak Adam",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Roman kış, ilkyaz, yaz ve güz olmak üzere dört mevsim başlığından oluşur.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Aylak_Adam",
+    "id": "final-romanlar-109"
+  },
+  {
+    "type": "final",
+    "question": "Bölümleri İhsan, Nuran, Suat ve Mümtaz adlarını taşıyan Tanpınar romanı hangisidir?",
+    "answer": "Huzur",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Tanpınar'ın ilk romanıdır ve 1949'da kitap olarak basılmıştır.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Huzur_(roman)",
+    "id": "final-romanlar-110"
+  },
+  {
+    "type": "final",
+    "question": "Orhan Pamuk'un, Şeküre ile teyze oğlu Kara'nın başkahraman olduğu romanı hangisidir?",
+    "answer": "Benim Adım Kırmızı",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Roman 2003'te International IMPAC Dublin Literary Award'u kazandı.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Benim_Ad%C4%B1m_K%C4%B1rm%C4%B1z%C4%B1",
+    "id": "final-romanlar-111"
+  },
+  {
+    "type": "final",
+    "question": "İlk kez 1935'te Londra'da 'The Clown and His Daughter' adıyla çıkan roman hangisidir?",
+    "answer": "Sinekli Bakkal",
+    "aliases": [],
+    "difficulty": "medium",
+    "explanation": "Eser Ekim 1935'ten itibaren Haber gazetesinde tefrika edildi.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Sinekli_Bakkal",
+    "id": "final-romanlar-112"
+  },
+  {
+    "type": "final",
+    "question": "İlk hali 'On yıl 1805' adıyla gazetede tefrika edilen Tolstoy romanı hangisidir?",
+    "answer": "Savaş ve Barış",
+    "aliases": [],
+    "difficulty": "medium",
+    "explanation": "2009'da Newsweek'in Top 100 Kitaplar listesinde birinci oldu.",
+    "category": "final-romanlar",
+    "source": "https://tr.wikipedia.org/wiki/Sava%C5%9F_ve_Bar%C4%B1%C5%9F",
+    "id": "final-romanlar-113"
   }
 ]

@@ -633,30 +633,6 @@
   },
   {
     "type": "number",
-    "question": "2003'te başlayan ilk Kurtlar Vadisi dizisi toplam kaç sezondan oluşur?",
-    "answer": 4,
-    "kind": "quantity",
-    "unit": "sezon",
-    "explanation": "Dizi Show TV'de başladı, son sezonunda Kanal D'ye geçti.",
-    "id": "diziler-189",
-    "category": "diziler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
-  },
-  {
-    "type": "number",
-    "question": "Kurtlar Vadisi Terör, RTÜK kararıyla kaldırılmadan önce kaç bölüm yayınlandı?",
-    "answer": 2,
-    "kind": "quantity",
-    "unit": "bölüm",
-    "explanation": "Kurtlar Vadisi Terör, 18 Şubat 2007'de yayına girmişti.",
-    "id": "diziler-190",
-    "category": "diziler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
-  },
-  {
-    "type": "number",
     "question": "Avrupa Yakası dizisi kaçıncı bölümüyle final yaptı?",
     "answer": 190,
     "kind": "quantity",
@@ -678,5 +654,17 @@
     "category": "diziler",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "type": "number",
+    "question": "2003'te Show TV'de başlayan ilk Kurtlar Vadisi dizisi kaç bölüm sürdü?",
+    "answer": 97,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "category": "diziler",
+    "difficulty": "easy",
+    "explanation": "Dizi son sezonunda Kanal D ekranlarına geçti.",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi",
+    "id": "diziler-193"
   }
 ]

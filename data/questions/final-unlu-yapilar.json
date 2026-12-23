@@ -1,34 +1,6 @@
 [
   {
     "type": "final",
-    "question": "Mübadeleyle göçen Rumların Veria'da adını yeni kiliseye verdiği Maçka'daki yapı?",
-    "answer": "Sümela Manastırı",
-    "aliases": [
-      "Sümela"
-    ],
-    "explanation": "2010'da 88 yıl aradan sonra burada ilk ayin düzenlendi.",
-    "id": "final-unlu-yapilar-101",
-    "category": "final-unlu-yapilar",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/S%C3%BCmela_Manast%C4%B1r%C4%B1"
-  },
-  {
-    "type": "final",
-    "question": "Asansörleri bozulunca Hitler'in yürüyerek çıkmak zorunda kaldığı Paris yapısı?",
-    "answer": "Eyfel Kulesi",
-    "aliases": [
-      "Eiffel Kulesi",
-      "Eyfel",
-      "Eiffel"
-    ],
-    "explanation": "Kamuya açık platformları 57 m, 115 m ve 276 m yüksekliktedir.",
-    "id": "final-unlu-yapilar-102",
-    "category": "final-unlu-yapilar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
-  },
-  {
-    "type": "final",
     "question": "İtalya'nın 5 euro centlik madeni parasının arka yüzünde tasvir edilen yapı?",
     "answer": "Kolezyum",
     "aliases": [
@@ -80,5 +52,35 @@
     "category": "final-unlu-yapilar",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Petra"
+  },
+  {
+    "type": "final",
+    "question": "1966-1981 arası 10 liralık banknotların arka yüzünde tasvir edilen yapı?",
+    "answer": "Kız Kulesi",
+    "aliases": [
+      "Kızkulesi",
+      "Leandros Kulesi"
+    ],
+    "difficulty": "easy",
+    "explanation": "Ulaşım Salacak ve Ortaköy'den sandallarla yapılmaktadır.",
+    "category": "final-unlu-yapilar",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1z_Kulesi",
+    "id": "final-unlu-yapilar-107"
+  },
+  {
+    "type": "final",
+    "question": "Kristof Kolomb'un Amerika seferi için onay aldığı Granada'daki saray?",
+    "answer": "Elhamra Sarayı",
+    "aliases": [
+      "Elhamra",
+      "El Hamra",
+      "El Hamra Sarayı",
+      "Alhambra"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yapımına 1238'de ilk Nasrî emiri I. Muhammed başladı.",
+    "category": "final-unlu-yapilar",
+    "source": "https://tr.wikipedia.org/wiki/Elhamra_Saray%C4%B1",
+    "id": "final-unlu-yapilar-108"
   }
 ]

@@ -44,6 +44,32 @@ export function answerInQuestion(question: string, answer: string): boolean {
   return ` ${normalize(question)} `.includes(` ${a} `);
 }
 
+/** Kısmi sızıntıda sayılmayan genel kelimeler (tür/yer/nesne adları). */
+const LEAK_GENERIC = new Set(
+  'film filmi filmleri dizi dizisi sarki sarkisi album albumu grup grubu peynir kulup kulubu takim takimi spor oyun oyunu program programi yarisma yarismasi kanal kanali sehir sehri kule kulesi kopru koprusu cami camii saray sarayi muze muzesi park parki stadyum stadyumu stadi ada adasi dagi nehir nehri golu deniz denizi universite universitesi turk turkiye kupa kupasi odul odulu festival festivali sezon sezonu kebap kebabi kebabi corba corbasi tatli tatlisi pasta borek baklava sosu salata kahve cay bira sarap ekmek ekmegi pilav pilavi dolma kofte koftesi tavuk balik marka markasi sirket sirketi reklam reklami kampanya roman romani kitap kitabi seri serisi bolum bolumu karakter karakteri bale balesi gram metre internet video videosu kamera kamerayi youtube the and los las del von van'
+    .split(' '),
+);
+const LEAK_SOFT: Record<string, string> = { p: 'b', c: 'c', t: 'd', k: 'g' };
+const ifold = (s: string) => s.replace(/ı/g, 'i');
+/**
+ * Kısmi sızıntı: doğru cevabın ayırt edici bir kelimesi (marka, isim; 4+ harf, genel kelime değil) soru metninde geçiyor mu.
+ * Türkçe ekler için kök eşleşmesi (soru kelimesi cevap kelimesiyle başlıyor; son ünsüz yumuşaması dahil). Bulunan kelimeyi döndürür.
+ */
+export function partialLeak(question: string, answer: string): string | null {
+  const qw = ifold(normalize(question)).split(' ');
+  for (const t of ifold(normalize(answer)).split(' ')) {
+    if (t.length < 4 || /\d/.test(t) || LEAK_GENERIC.has(t)) continue;
+    const stems = [t];
+    const soft = LEAK_SOFT[t.at(-1)!];
+    if (soft) stems.push(t.slice(0, -1) + soft);
+    if (qw.some((w) => stems.some((s) => w.startsWith(s)) && !LEAK_GENERIC.has(w))) return t;
+  }
+  return null;
+}
+
+/** Sayı tahmini: miktar sorularında cevap en az bu kadar olmalı (küçük sayı tahmin oyununu bozar). */
+export const NUMBER_QUANTITY_MIN = 20;
+
 const STOP = new Set(['hangi', 'hangisi', 'hangisidir', 'nedir', 'kimdir', 'kim', 'kac', 'bir', 've', 'ile', 'mi', 'midir', 'de', 'da', 'olan', 'neresidir', 'yil', 'yilda', 'yilinda']);
 function words(s: string): Set<string> {
   return new Set(normalize(s).split(' ').filter((w) => w.length > 1 && !STOP.has(w)));
@@ -165,6 +191,19 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
           errors.push(...(type === 'number' ? checkNumberQuestion(q, at) : checkFinalQuestion(q, at)));
           if (DIFFICULTIES.includes(q.difficulty)) rep[q.difficulty]++;
           else errors.push(`${at}: difficulty easy|medium|hard olmalı`);
+          if (!test && type === 'number' && q.kind === 'quantity' && Number(q.answer) < NUMBER_QUANTITY_MIN) errors.push(`${at}: miktar cevabı ${NUMBER_QUANTITY_MIN}'den küçük`);
+          if (!test && type === 'final') {
+            // Final tahtasında kategori adları görünür: cevap bir final kategori adıyla aynı olmasın
+            const boardNames = new Set(defs.filter((d) => d.parent === parent.id).map((d) => normalize(d.name)));
+            if ([String(q.answer ?? ''), ...(q.aliases ?? [])].some((a) => boardNames.has(normalize(a)))) errors.push(`${at}: final cevabı tahtadaki bir kategori adıyla aynı`);
+            for (const a of [String(q.answer ?? ''), ...(q.aliases ?? [])]) {
+              const w = partialLeak(q.question, a);
+              if (w) {
+                errors.push(`${at}: cevabın ayırt edici kelimesi soruda geçiyor (${w})`);
+                break;
+              }
+            }
+          }
           continue;
         }
         const n = optionCount(type);
@@ -206,6 +245,11 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         // Cevap sızıntısı: doğru şıkkın (normalize) metni soru metninde geçiyorsa hata (D/Y hariç)
         if (type !== 'tf' && Number.isInteger(q.answerIndex) && answerInQuestion(q.question, q.options[q.answerIndex] ?? ''))
           errors.push(`${at}: doğru cevap soru metninde geçiyor`);
+        // Kısmi sızıntı (Eğlence turu): cevabın ayırt edici kelimesi (marka, isim) soruda geçmesin
+        if (parent.round === 'fun' && type !== 'tf' && Number.isInteger(q.answerIndex) && q.answerIndex >= 0) {
+          const w = partialLeak(q.question, q.options[q.answerIndex] ?? '');
+          if (w) errors.push(`${at}: cevabın ayırt edici kelimesi soruda geçiyor (${w})`);
+        }
         if (n === 4 && Number.isInteger(q.answerIndex)) {
           rep.positions[q.answerIndex]!++;
           const lens = q.options.map((o) => [...o].length);

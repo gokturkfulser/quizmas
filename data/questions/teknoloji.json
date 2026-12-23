@@ -612,18 +612,6 @@
   },
   {
     "type": "number",
-    "question": "Orijinal Nokia 3310 kaç gram ağırlığındadır?",
-    "answer": 133,
-    "kind": "quantity",
-    "unit": "gram",
-    "explanation": "Nokia 3310, Nokia 3210'un yenilenmiş hâli olarak duyuruldu.",
-    "id": "teknoloji-159",
-    "category": "teknoloji",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
-  },
-  {
-    "type": "number",
     "question": "Apple, ilk iPhone'un yayımlanmasından kaç gün sonra milyonuncu iPhone'u sattı?",
     "answer": 74,
     "kind": "quantity",
@@ -632,29 +620,6 @@
     "id": "teknoloji-160",
     "category": "teknoloji",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0Phone_(1._nesil)"
-  },
-  {
-    "type": "number",
-    "question": "Google, YouTube'u 2006'da kaç milyar dolara satın aldı?",
-    "answer": 1.65,
-    "kind": "quantity",
-    "unit": "milyar dolar",
-    "id": "teknoloji-161",
-    "category": "teknoloji",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/YouTube"
-  },
-  {
-    "type": "number",
-    "question": "İlk nesil iPhone'un arka kamerası kaç megapiksel çözünürlüğe sahipti?",
-    "answer": 2,
-    "kind": "quantity",
-    "unit": "megapiksel",
-    "explanation": "İlk iPhone'un arka kapağı fırçalanmış alüminyumdan yapılmıştı.",
-    "id": "teknoloji-162",
-    "category": "teknoloji",
-    "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/%C4%B0Phone_(1._nesil)"
   }
 ]

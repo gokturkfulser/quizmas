@@ -2,23 +2,6 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🫴🌀💋",
-    "options": [
-      "Gece",
-      "Hüp",
-      "Ay",
-      "Para Yok"
-    ],
-    "answerIndex": 1,
-    "explanation": "Klip Baltalimanı, Beyoğlu ve Kuzguncuk'ta çekildi.",
-    "id": "emojiyle-sarki-101",
-    "category": "emojiyle-sarki",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/H%C3%BCp"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
     "emoji": "❄️🏔️❓",
     "options": [
       "Kar Mı Yağmış",
@@ -32,23 +15,6 @@
     "category": "emojiyle-sarki",
     "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Bir_Of_%C3%87eksem_Kar%C5%9F%C4%B1ki_Da%C4%9Flar_Y%C4%B1k%C4%B1l%C4%B1r_(Kar_M%C4%B1_Ya%C4%9Fm%C4%B1%C5%9F)"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🗡️🔙💔🍂",
-    "options": [
-      "Kaybolan Yıllar",
-      "Aşk Kadın Ruhundan Anlamıyor",
-      "İhanetten Geri Kalan",
-      "Yıldızların Altında"
-    ],
-    "answerIndex": 2,
-    "explanation": "Şarkının klibi Sezen Aksu'nun Kanlıca'daki yalısında çekildi.",
-    "id": "emojiyle-sarki-103",
-    "category": "emojiyle-sarki",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0hanetten_Geri_Kalan"
   },
   {
     "type": "emoji",
@@ -82,23 +48,6 @@
     "category": "emojiyle-sarki",
     "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Kimler_Geldi_Kimler_Ge%C3%A7ti"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🌨️🌍🏔️",
-    "options": [
-      "Boşvermişim Dünyaya",
-      "Dünya Dönüyor",
-      "Her Yerde Kar Var",
-      "Saklanbaç"
-    ],
-    "answerIndex": 2,
-    "explanation": "Bu plakta Fecri Ebcioğlu'nun aranjmanları seslendirildi.",
-    "id": "emojiyle-sarki-106",
-    "category": "emojiyle-sarki",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Ajda_Pekkan"
   },
   {
     "type": "emoji",
@@ -204,40 +153,6 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🍏🤷❓",
-    "options": [
-      "Taş",
-      "Olmamış mı?",
-      "Benim Ol",
-      "Bir Oluruz Yolunda"
-    ],
-    "answerIndex": 1,
-    "explanation": "Şarkı 10 Temmuz 2015'te PDND Müzik tarafından yayımlandı.",
-    "id": "emojiyle-sarki-113",
-    "category": "emojiyle-sarki",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Olmam%C4%B1%C5%9F_m%C4%B1%3F"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "☝️🫂🛣️⚽",
-    "options": [
-      "Taş",
-      "Benim Ol (Akustik)",
-      "Bir Oluruz Yolunda",
-      "Olmamış mı?"
-    ],
-    "answerIndex": 2,
-    "explanation": "2002 FIFA Dünya Kupası'nda Türkiye'ye destek için kullanıldı.",
-    "id": "emojiyle-sarki-114",
-    "category": "emojiyle-sarki",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Bir_Oluruz_Yolunda"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
     "emoji": "❤️⚰️⏳",
     "options": [
       "Bir Kız Sevdim Ermeni",
@@ -320,22 +235,6 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🌃🌌",
-    "options": [
-      "Ay",
-      "Hüp",
-      "Gece",
-      "Para Yok"
-    ],
-    "answerIndex": 2,
-    "id": "emojiyle-sarki-120",
-    "category": "emojiyle-sarki",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Gece_(%C5%9Fark%C4%B1)"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
     "emoji": "👂🎧",
     "options": [
       "Dinle",
@@ -353,68 +252,86 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🌙🌕",
+    "emoji": "👦⚔️🏰🚩",
     "options": [
-      "Ay",
-      "Kuzu Kuzu",
-      "Dan Dan",
-      "Geri Dön"
-    ],
-    "answerIndex": 0,
-    "id": "emojiyle-sarki-122",
-    "category": "emojiyle-sarki",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Ay_(%C5%9Fark%C4%B1)"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "🧔🙄😤",
-    "options": [
-      "Acele Etme",
-      "Kıl Oldum",
-      "Kırmızı",
-      "İşte Hendek İşte Deve"
-    ],
-    "answerIndex": 1,
-    "explanation": "Tarkan'ın 1992 tarihli ilk albümü Yine Sensiz'de yer alır.",
-    "id": "emojiyle-sarki-123",
-    "category": "emojiyle-sarki",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/K%C4%B1l_Oldum"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "😐➡️😊",
-    "options": [
-      "Gülümse",
-      "Her Şeyi Yak",
-      "Hadi Bakalım",
-      "El Gibi"
-    ],
-    "answerIndex": 0,
-    "explanation": "Sözleri Kemal Burkay'ın bir şiirinden alınmıştır.",
-    "id": "emojiyle-sarki-124",
-    "category": "emojiyle-sarki",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse_(%C5%9Fark%C4%B1)"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
-    "emoji": "✋🟰🧍",
-    "options": [
-      "Her Şeyi Yak",
-      "Hadi Bakalım",
-      "El Gibi",
-      "Romeo"
+      "Sarı Zeybek",
+      "Yoksay",
+      "Genç Osman",
+      "Tarcan Zeybeği"
     ],
     "answerIndex": 2,
-    "explanation": "Şarkının düzenlemesini Onno Tunç yapmıştır.",
-    "id": "emojiyle-sarki-125",
+    "difficulty": "medium",
+    "explanation": "Türkü, IV. Murad'ın Bağdat Seferi'nde şehit olan bir yeniçeri için yazıldı.",
     "category": "emojiyle-sarki",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/El_Gibi"
+    "source": "https://tr.wikipedia.org/wiki/Gen%C3%A7_Osman_T%C3%BCrk%C3%BCs%C3%BC",
+    "id": "emojiyle-sarki-126"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🏝️⚓🚢⚓",
+    "options": [
+      "Sarı Gelin",
+      "Kara Toprak",
+      "Mağusa Limanı Limandır",
+      "Hastane Önünde İncir Ağacı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Türkü, 1943'te öldürülen hamal Arap Ali için yakılmış bir ağıttır.",
+    "category": "emojiyle-sarki",
+    "source": "https://tr.wikipedia.org/wiki/Ma%C4%9Fusa_Liman%C4%B1_Limand%C4%B1r",
+    "id": "emojiyle-sarki-127"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👉🚖💨",
+    "options": [
+      "Sarışınım",
+      "Dom Dom Kurşunu",
+      "Yallah Şoför",
+      "Ah Bir Ataş Ver"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Söz ve bestesi Iraklı Türkmen sanatçı Muhammed Ahmed Erbilli'ye aittir.",
+    "category": "emojiyle-sarki",
+    "source": "https://tr.wikipedia.org/wiki/Yallah_%C5%9Eof%C3%B6r",
+    "id": "emojiyle-sarki-128"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🗑️🚮",
+    "options": [
+      "Çöp",
+      "Sopa",
+      "Bodrum",
+      "Kibir"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Klibi Kemal Doğulu yönetmenliğinde Silivri sahilinde çekildi.",
+    "category": "emojiyle-sarki",
+    "source": "https://tr.wikipedia.org/wiki/%C3%87%C3%B6p_(%C5%9Fark%C4%B1)",
+    "id": "emojiyle-sarki-129"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🥣🥣",
+    "options": [
+      "Sevdanın Son Vuruşu",
+      "2 Tas Çorba",
+      "Bodrum",
+      "Sopa"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Şarkı ilk kez 1996'da çıkan Gölgede Aynı albümünde yer aldı.",
+    "category": "emojiyle-sarki",
+    "source": "https://tr.wikipedia.org/wiki/2_Tas_%C3%87orba",
+    "id": "emojiyle-sarki-130"
   }
 ]

@@ -342,7 +342,7 @@ async function genFromWiki(spec: Spec, st: State, sources: Source[], n: number, 
   const existing = [...readSub(spec.id), ...st.cands.filter((c) => c.status !== 'flagged').map((c) => c.q as Question)];
   const avoid = existing.slice(-80).map((q) => `- ${q.question}${q.emoji ? ` ${q.emoji}` : ''} → ${correctOf(q as Cand['q'])}`);
   const prompt = `Görev: aşağıdaki kaynak metinlerden "${spec.id}" alt kategorisi için ${n} bilgi yarışması sorusu yaz (Türkçe).
-İçerik: ${spec.guide}
+İçerik: ${spec.guide}${AUDIT_GUIDE}
 ${kindRules(spec.kind)}
 ${COMMON_RULES}
 ${focusLine()}
@@ -371,7 +371,7 @@ async function genFromWeb(spec: Spec, st: State, topics: string[], n: number, ge
   const avoid = existing.slice(-80).map((q) => `- ${q.question}${q.lyric ? ` [${q.lyric.replace(/\n/g, ' / ')}]` : ''} → ${correctOf(q as Cand['q'])}`);
   const lyric = spec.kind === 'lyric';
   const prompt = `Görev: "${spec.id}" alt kategorisi için ${n} bilgi yarışması sorusu yaz (Türkçe). WEB ARAMASI kullan.
-İçerik: ${spec.guide}
+İçerik: ${spec.guide}${AUDIT_GUIDE}
 Konular (bunlardan seç, karışık): ${topics.join(', ')}
 KAYNAKTAN ÜRETİM: Önce her soru için güvenilir bir sayfa bul ve aç (${lyric ? 'şarkı sözü sitesi; sözü sayfadan aynen kopyala' : 'Wikipedia, güvenilir haber sitesi ya da resmi kaynak; Ekşi Sözlük/forum yalnızca başka kaynakla desteklenirse'}). Soruyu ve şıkları YALNIZCA o sayfadaki bilgiye dayandır, hafızandan yazma. "source" o sayfanın tam URL'si.
 ${lyric ? '"type":"lyric", "lyric": en fazla 2 satır (satırlar \\n ile ayrılır, satır ≤ 60 karakter), şıklar 4 şarkı adı ya da 4 sanatçı adı. "evidence": sözün sayfadaki hali. "songTitle": şarkının adı, "artist": sanatçı.' : '"type":"mcq", 4 şık. "evidence": cevabı gösteren cümle sayfadan kelimesi kelimesine.'}
@@ -458,7 +458,7 @@ ${items.map((x) => x.line).join('\n')}
       c.knowPct = pct;
       if (d === 'obscure') reasons.push(`çok obskür (%${pct})`);
       else c.difficulty = d;
-      if (c.q.type === 'final' && d === 'easy') reasons.push(`final için fazla kolay (%${pct})`);
+      if (c.q.type === 'final' && pct > 75) reasons.push(`final için fazla kolay (%${pct})`);
     }
     if (reasons.length) {
       c.status = 'flagged';
@@ -512,7 +512,20 @@ const focusLine = () =>
     : FOCUS === 'hard'
       ? 'BU TURDA YALNIZCA ZOR sorular yaz: grubun yalnızca birkaç kişisinin bileceği (bilme oranı %10–30) ama imkânsız olmayan ayrıntılar.'
       : 'Zorluk karışımı yaklaşık: %40 kolay, %40 orta, %20 zor.';
-const keepGoing = (st: State, spec: Spec) => (FOCUS ? accepted(st).filter((c) => c.difficulty === FOCUS).length < FOCUS_N : accepted(st).length < Math.ceil(spec.target * POOL_FACTOR));
+/** Ek tamamlama: EXTRA_N=bu koşuda eklenecek kabul sayısı (havuz zaten doluysa). */
+const EXTRA_N = Number(process.env.EXTRA_N ?? 0);
+const extraBase = new Map<string, number>();
+/** Denetim (fun-audit) ölçütleri üretim talimatına da eklenir: elenme oranını düşürür. */
+const AUDIT_GUIDE = EXTRA_N
+  ? '\nDENETİM ÖLÇÜTLERİ (zorunlu): 20-30 yaşında arkadaşlar partide bu soruya tepki vermeli (çok bilinen şarkı/video/marka/kişi; niş ayrıntı, kurum içi bilgi, kampanya adı ya da sergi gibi detay yok). Tek doğru cevap; başka şık savunulamaz. Soru metnindeki her bilgi (yıl dahil) kaynakta açıkça yazmalı, çıkarım yok. Emoji sorularında emojiler yalnız doğru şarkıyı açıkça çağrıştırmalı, diğer şıklara uymamalı.'
+  : '';
+const keepGoing = (st: State, spec: Spec) => {
+  if (EXTRA_N) {
+    if (!extraBase.has(spec.id)) extraBase.set(spec.id, accepted(st).length);
+    return accepted(st).length < extraBase.get(spec.id)! + EXTRA_N;
+  }
+  return FOCUS ? accepted(st).filter((c) => c.difficulty === FOCUS).length < FOCUS_N : accepted(st).length < Math.ceil(spec.target * POOL_FACTOR);
+};
 
 async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<State> {
   const st = loadState(spec.id);
@@ -559,15 +572,15 @@ async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<S
   while (keepGoing(st, spec) && st.rounds < MAX_ROUNDS) {
     st.rounds++;
     const need = Math.ceil(spec.target * POOL_FACTOR) - accepted(st).length;
-    const n = FOCUS ? 8 : Math.min(10, need + Math.max(3, Math.ceil(need * 0.5)));
+    const n = FOCUS || EXTRA_N ? 8 : Math.min(10, need + Math.max(3, Math.ceil(need * 0.5)));
     let cands: (Cand & { _text?: string })[] = [];
     try {
       if (spec.mode === 'wiki') {
         const srcs: Source[] = [];
         // Zorluk odaklı turda sayfalar yeniden kullanılabilir (aynı sayfadan farklı zorlukta soru)
-        for (const title of FOCUS ? shuffled(pool) : pool) {
+        for (const title of FOCUS || EXTRA_N ? shuffled(pool) : pool) {
           if (srcs.length >= (spec.kind === 'final' || spec.kind === 'number' ? 5 : 3)) break;
-          if (!FOCUS && st.usedSources.includes(title)) continue;
+          if (!FOCUS && !EXTRA_N && st.usedSources.includes(title)) continue;
           if (!st.usedSources.includes(title)) st.usedSources.push(title);
           const s = await wikiPage(title);
           if (s) srcs.push(s);

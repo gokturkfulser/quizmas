@@ -17,70 +17,6 @@
   },
   {
     "type": "mcq",
-    "question": "Murat Boz'un \"Sallana Sallana\" şarkısının düzenlemesini kim yaptı?",
-    "options": [
-      "Erhan Bayrak",
-      "Suat Aydoğan",
-      "Ersay Üner",
-      "Soner Sarıkabadayı"
-    ],
-    "answerIndex": 1,
-    "explanation": "Şarkı, Türkiye resmi listelerinde 4 numaraya kadar yükseldi.",
-    "id": "turk-pop-102",
-    "category": "turk-pop",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Sallana_Sallana"
-  },
-  {
-    "type": "mcq",
-    "question": "Demet Akalın'ın \"Dans Et\" şarkısının düzenlemesi kime ait?",
-    "options": [
-      "Suat Aydoğan",
-      "Ersay Üner",
-      "Erhan Bayrak",
-      "Soner Sarıkabadayı"
-    ],
-    "answerIndex": 2,
-    "explanation": "Klip, Midas stüdyolarında 16 mm formatında 18 saatte tamamlandı.",
-    "id": "turk-pop-103",
-    "category": "turk-pop",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Dans_Et_(%C5%9Fark%C4%B1)"
-  },
-  {
-    "type": "mcq",
-    "question": "Demet Akalın'ın 2009'da yayımlanan \"Dans Et\" klibini kim yönetti?",
-    "options": [
-      "Can Arbak",
-      "Teoman Topçu",
-      "Michael Kuyucu",
-      "Ersay Üner"
-    ],
-    "answerIndex": 1,
-    "explanation": "Klip ve set fotoğrafları Can Arbak tarafından çekildi.",
-    "id": "turk-pop-104",
-    "category": "turk-pop",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Dans_Et_(%C5%9Fark%C4%B1)"
-  },
-  {
-    "type": "mcq",
-    "question": "Soner Sarıkabadayı, Pas albümünde hangi şarkıyı yeniden yorumladı?",
-    "options": [
-      "Dans Et",
-      "Sallana Sallana",
-      "Özledim",
-      "Gül Döktüm Yollarına"
-    ],
-    "answerIndex": 1,
-    "explanation": "Bu yorumda albümdeki ikinci versiyona ek bir intro eklendi.",
-    "id": "turk-pop-105",
-    "category": "turk-pop",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Sallana_Sallana"
-  },
-  {
-    "type": "mcq",
     "question": "Tarkan'ın 1997 şarkısını tamamlayın: \"Salına Salına ___\"",
     "options": [
       "Sessizce",
@@ -177,22 +113,6 @@
   },
   {
     "type": "mcq",
-    "question": "Sertab Erener'in Rengârenk albümündeki şarkı: \"Koparılan ___\"",
-    "options": [
-      "Yapraklar",
-      "Kalpler",
-      "Çiçekler",
-      "Güller"
-    ],
-    "answerIndex": 2,
-    "explanation": "Rengârenk, sanatçının müzik piyasasına dönüşü olarak kabul edildi.",
-    "id": "turk-pop-112",
-    "category": "turk-pop",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
-  },
-  {
-    "type": "mcq",
     "question": "Demet Akalın şarkısını tamamlayın: \"Herkes Hak Ettiği Gibi ___\"",
     "options": [
       "Seviyor",
@@ -240,22 +160,6 @@
   },
   {
     "type": "mcq",
-    "question": "\"Şımarık\" şarkısını hangi sanatçı seslendirdi?",
-    "options": [
-      "Levent Yüksel",
-      "Tarkan",
-      "Yıldız Tilbe",
-      "Aşkın Nur Yengi"
-    ],
-    "answerIndex": 1,
-    "explanation": "Şarkı, Belçika listelerinde 1 numaraya yükseldi.",
-    "id": "turk-pop-116",
-    "category": "turk-pop",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Tarkan"
-  },
-  {
-    "type": "mcq",
     "question": "1991'de çıkan \"Hadi Bakalım\" şarkısı hangi sanatçıya ait?",
     "options": [
       "Ajda Pekkan",
@@ -288,38 +192,6 @@
   },
   {
     "type": "mcq",
-    "question": "Tarkan'ın Aacayipsin albümündeki şarkı: \"Gül Döktüm ___\"",
-    "options": [
-      "Kapılarına",
-      "Ellerine",
-      "Yollarına",
-      "Dizlerine"
-    ],
-    "answerIndex": 2,
-    "explanation": "Aacayipsin albümü iki buçuk milyon satış yaptı.",
-    "id": "turk-pop-119",
-    "category": "turk-pop",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Tarkan"
-  },
-  {
-    "type": "mcq",
-    "question": "Tarkan'ın 1992'de çıkış yaptığı şarkı: \"Kıl ___\"",
-    "options": [
-      "Kaldım",
-      "Oldum",
-      "Döndüm",
-      "Geldim"
-    ],
-    "answerIndex": 1,
-    "explanation": "Yine Sensiz albümünün toplam satışı 700.000 olarak açıklandı.",
-    "id": "turk-pop-120",
-    "category": "turk-pop",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Tarkan"
-  },
-  {
-    "type": "mcq",
     "question": "Ajda Pekkan'ın listelerde yükselen şarkısı: \"Eğlen ___\"",
     "options": [
       "Sevgilim",
@@ -333,22 +205,6 @@
     "category": "turk-pop",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Ajda_Pekkan"
-  },
-  {
-    "type": "mcq",
-    "question": "2006'da yayımlanan İngilizce \"Bounce\" single'ı kime ait?",
-    "options": [
-      "Sertab Erener",
-      "Tarkan",
-      "Levent Yüksel",
-      "Nilüfer"
-    ],
-    "answerIndex": 1,
-    "explanation": "Single, Come Closer adlı İngilizce albümden çıktı.",
-    "id": "turk-pop-122",
-    "category": "turk-pop",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Tarkan"
   },
   {
     "type": "mcq",
@@ -384,18 +240,82 @@
   },
   {
     "type": "mcq",
-    "question": "2003 Eurovision'da birinci olan \"Everyway That I Can\" kimin şarkısı?",
+    "question": "\"Bangır Bangır\" şarkısı hangi sanatçıya ait?",
     "options": [
+      "Demet Akalın",
+      "Gülşen",
       "Hande Yener",
-      "Sertab Erener",
-      "Mustafa Sandal",
-      "Gülben Ergen"
+      "Ajda Pekkan"
     ],
     "answerIndex": 1,
-    "explanation": "Bu başarı ona Devlet Üstün Hizmet Madalyası kazandırdı.",
-    "id": "turk-pop-125",
-    "category": "turk-pop",
     "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+    "explanation": "Aynı adlı albüm 2015'te yılın en çok satan ikinci albümü oldu.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C5%9Fen",
+    "id": "turk-pop-126"
+  },
+  {
+    "type": "mcq",
+    "question": "2007 Eurovision'da yarışan \"Shake It Up Şekerim\" kimin şarkısı?",
+    "options": [
+      "Hakan Peker",
+      "Tulga",
+      "Kenan Doğulu",
+      "Mahsun Kırmızıgül"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Şarkı, 12 Mayıs 2007 finalinde yarışmayı dördüncü sırada tamamladı.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_Do%C4%9Fulu",
+    "id": "turk-pop-127"
+  },
+  {
+    "type": "mcq",
+    "question": "Gülşen'in liste başı şarkısını tamamlayın: \"Yatcaz Kalkcaz ___\"",
+    "options": [
+      "Buradayım",
+      "Yanındayım",
+      "Seninleyim",
+      "Ordayım"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Şarkı Türkiye Resmî Listesi'nde haftalarca bir numarada kaldı.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C5%9Fen",
+    "id": "turk-pop-128"
+  },
+  {
+    "type": "mcq",
+    "question": "2009 Eurovision'da \"Düm Tek Tek\" ile Türkiye'yi temsil eden sanatçı kimdir?",
+    "options": [
+      "Gülşen",
+      "Hande Yener",
+      "Hadise",
+      "Sezen Aksu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Yarışma 16 Mayıs 2009'da Moskova'da düzenlendi.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/Hadise",
+    "id": "turk-pop-129"
+  },
+  {
+    "type": "mcq",
+    "question": "Temmuz 2017'de çıkan \"Sen Olsan Bari\" hangi sanatçının ilk solo teklisidir?",
+    "options": [
+      "Simge",
+      "Aleyna Tilki",
+      "Zeynep Dizdar",
+      "Gülşen"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Şarkı Türkiye resmî müzik listesinde 1 numaraya yükseldi.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/Aleyna_Tilki",
+    "id": "turk-pop-130"
   }
 ]

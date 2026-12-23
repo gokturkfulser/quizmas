@@ -16,25 +16,11 @@
     "type": "final",
     "question": "Japon hayranlarınca 'Futbolun Tanrısı' lakabı verilen Brezilyalı efsane kimdir?",
     "answer": "Zico",
-    "aliases": [],
     "explanation": "2002-2006 yılları arasında Japonya millî takımını çalıştırdı.",
     "id": "final-futbol-efsaneleri-102",
     "category": "final-futbol-efsaneleri",
     "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Zico"
-  },
-  {
-    "type": "final",
-    "question": "Avrupa kupalarında gol atan ilk Türk futbolcu kimdir?",
-    "answer": "Metin Oktay",
-    "aliases": [
-      "Oktay"
-    ],
-    "explanation": "O gol 1956'da deplasmanda Dinamo București'ye karşı atılmıştır.",
-    "id": "final-futbol-efsaneleri-103",
-    "category": "final-futbol-efsaneleri",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
   },
   {
     "type": "final",
@@ -52,29 +38,22 @@
   },
   {
     "type": "final",
-    "question": "Sepp Maier ve Gerd Müller ile Bayern'in efsanevi üçlüsünü oluşturan libero kimdir?",
-    "answer": "Beckenbauer",
-    "aliases": [
-      "Franz Beckenbauer"
-    ],
-    "explanation": "Lakabı Almancada \"imparator\" anlamına gelen der Kaiser'dir.",
-    "id": "final-futbol-efsaneleri-105",
+    "question": "1995-1998 arasında Brezilya Spor Bakanlığı yapan efsane futbolcu kimdir?",
+    "answer": "Pele",
+    "difficulty": "easy",
+    "explanation": "Kariyerinin son iki yılını New York Cosmos'ta geçirmiştir.",
     "category": "final-futbol-efsaneleri",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Franz_Beckenbauer"
+    "source": "https://tr.wikipedia.org/wiki/Pel%C3%A9",
+    "id": "final-futbol-efsaneleri-107"
   },
   {
     "type": "final",
-    "question": "Şampiyonlar Ligi'ni teknik direktör olarak üst üste üç kez kazanan ilk isim kimdir?",
-    "answer": "Zidane",
-    "aliases": [
-      "Zizou",
-      "Zinedine Zidane"
-    ],
-    "explanation": "2001'de 77,5 milyon avro bedelle Real Madrid'e transfer oldu.",
-    "id": "final-futbol-efsaneleri-106",
+    "question": "\"Kara Panter\" lakaplı, Mozambik doğumlu Portekizli futbol efsanesi kimdir?",
+    "answer": "Eusébio",
+    "difficulty": "easy",
+    "explanation": "Benfica formasıyla çıktığı 715 maçta toplam 727 gol attı.",
     "category": "final-futbol-efsaneleri",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Zinedine_Zidane"
+    "source": "https://tr.wikipedia.org/wiki/Eus%C3%A9bio",
+    "id": "final-futbol-efsaneleri-108"
   }
 ]

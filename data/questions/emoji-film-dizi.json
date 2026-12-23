@@ -512,90 +512,6 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "🫵🔦🌃",
-    "options": [
-      "Kelebeğin Rüyası",
-      "Sen Aydınlatırsın Geceyi",
-      "Hababam Sınıfı Sınıfta Kaldı",
-      "Bir Zamanlar Anadolu'da"
-    ],
-    "answerIndex": 1,
-    "explanation": "Film Manisa'nın Akhisar ilçesinde çekilmiştir.",
-    "id": "emoji-film-dizi-101",
-    "category": "emoji-film-dizi",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Sen_Ayd%C4%B1nlat%C4%B1rs%C4%B1n_Geceyi"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "🧳👨🚀🌌",
-    "options": [
-      "Hababam Sınıfı Sınıfta Kaldı",
-      "Turist Ömer Uzay Yolunda",
-      "Şakayla Karışık",
-      "Recep İvedik"
-    ],
-    "answerIndex": 1,
-    "explanation": "Bazı analizlere göre G.O.R.A.'nın ilham kaynağı olan bir filmdir.",
-    "id": "emoji-film-dizi-102",
-    "category": "emoji-film-dizi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "🐺🏞️🏜️🪖",
-    "options": [
-      "Fetih 1453",
-      "Kurtlar Vadisi Irak",
-      "Selvi Boylum Al Yazmalım",
-      "Vizontele Tuuba"
-    ],
-    "answerIndex": 1,
-    "id": "emoji-film-dizi-103",
-    "category": "emoji-film-dizi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Irak"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "⛏️🪨⛰️👷",
-    "options": [
-      "Maden",
-      "Vizontele",
-      "Fetih 1453",
-      "Vizontele Tuuba"
-    ],
-    "answerIndex": 0,
-    "explanation": "15. Altın Portakal'da Selvi Boylum Al Yazmalım'ın önünde yer aldı.",
-    "id": "emoji-film-dizi-104",
-    "category": "emoji-film-dizi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Selvi_Boylum_Al_Yazmal%C4%B1m"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "🗡️🎭🏛️👑",
-    "options": [
-      "Yahşi Batı",
-      "Hababam Sınıfı Merhaba",
-      "Kahpe Bizans",
-      "Hababam Sınıfı"
-    ],
-    "answerIndex": 2,
-    "explanation": "Filmin senaryosunu yazıp yönetmenliğini Gani Müjde üstlenmiştir.",
-    "id": "emoji-film-dizi-105",
-    "category": "emoji-film-dizi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Kahpe_Bizans"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
     "emoji": "👍🤠🌵🌅",
     "options": [
       "Kahpe Bizans",
@@ -647,23 +563,6 @@
   {
     "type": "emoji",
     "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "👨‍🦳👨👦",
-    "options": [
-      "Ayla",
-      "Babam ve Oğlum",
-      "Organize İşler",
-      "Organize İşler Sazan Sarmalı"
-    ],
-    "answerIndex": 1,
-    "explanation": "Film Türkiye'de 3.500.000 izleyici sınırını aştı.",
-    "id": "emoji-film-dizi-109",
-    "category": "emoji-film-dizi",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
     "emoji": "💍💃🥁🎉",
     "options": [
       "Eyyvah Eyvah",
@@ -694,22 +593,5 @@
     "category": "emoji-film-dizi",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/A.R.O.G"
-  },
-  {
-    "type": "emoji",
-    "question": "Bu emojiler hangi filmi anlatıyor?",
-    "emoji": "🙋‍♂️👨‍👩‍👧‍👦🏡",
-    "options": [
-      "Neşeli Günler",
-      "Bizim Aile",
-      "Mavi Boncuk",
-      "Gülen Gözler"
-    ],
-    "answerIndex": 1,
-    "explanation": "Filmde Münir Özkul ve Adile Naşit rol almıştır.",
-    "id": "emoji-film-dizi-112",
-    "category": "emoji-film-dizi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Bizim_Aile_(film)"
   }
 ]

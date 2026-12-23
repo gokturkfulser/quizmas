@@ -1,71 +1,6 @@
 [
   {
     "type": "final",
-    "question": "Halk arasında gevele, purç ve çekem adlarıyla da bilinen asalak bitki hangisi?",
-    "answer": "Ökse otu",
-    "aliases": [
-      "Ökseotu"
-    ],
-    "explanation": "Özellikle elma ağacının dalları üzerinde yarı asalak olarak yaşar.",
-    "id": "final-yilbasi-101",
-    "category": "final-yilbasi",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/%C3%96kse_otu"
-  },
-  {
-    "type": "final",
-    "question": "Çaykovski'nin 1891'de bestelediği son balesi hangisidir?",
-    "answer": "Fındıkkıran",
-    "aliases": [
-      "Fındık Kıran",
-      "Fındıkkıran Balesi"
-    ],
-    "explanation": "İlk kez 1892'de Sankt-Peterburg'da Mariinski Tiyatrosu'nda sahnelendi.",
-    "id": "final-yilbasi-102",
-    "category": "final-yilbasi",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/F%C4%B1nd%C4%B1kk%C4%B1ran_(bale)"
-  },
-  {
-    "type": "final",
-    "question": "İngilizlerin 1752'ye dek 25 Mart'ta, sonra 1 Ocak'ta kutladığı gün hangisi?",
-    "answer": "Yılbaşı",
-    "aliases": [
-      "Yeni Yıl"
-    ],
-    "explanation": "Papa XIII. Gregorius 1582'de takvim hatasını 10 günlük silmeyle düzeltti.",
-    "id": "final-yilbasi-103",
-    "category": "final-yilbasi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Y%C4%B1lba%C5%9F%C4%B1"
-  },
-  {
-    "type": "final",
-    "question": "Dickens'ın borçlarını kapatmak için altı haftada yazdığı 1843 tarihli eser hangisi?",
-    "answer": "Bir Noel Şarkısı",
-    "aliases": [
-      "A Christmas Carol",
-      "Noel Şarkısı"
-    ],
-    "explanation": "Kitap yayımlandıktan sonra bir hafta içinde altı bin kopya satmıştır.",
-    "id": "final-yilbasi-104",
-    "category": "final-yilbasi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Bir_Noel_%C5%9Eark%C4%B1s%C4%B1"
-  },
-  {
-    "type": "final",
-    "question": "Kömür ve 'black bun' kekiyle kutlanan İskoç yeni yıl geleneğinin adı nedir?",
-    "answer": "Hogmanay",
-    "aliases": [],
-    "explanation": "Gece yarısı dansın sonunda Auld Lang Syne şarkısı söylenir.",
-    "id": "final-yilbasi-105",
-    "category": "final-yilbasi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Hogmanay"
-  },
-  {
-    "type": "final",
     "question": "Milano kökenli, kubbe şeklindeki İtalyan Noel keki hangisidir?",
     "answer": "Panettone",
     "aliases": [
@@ -76,5 +11,62 @@
     "category": "final-yilbasi",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Panettone"
+  },
+  {
+    "type": "final",
+    "question": "Kuzey Amerika'da karibu adıyla bilinen geyik türü hangisidir?",
+    "answer": "Ren geyiği",
+    "aliases": [
+      "Rengeyiği"
+    ],
+    "difficulty": "easy",
+    "explanation": "Kanada'daki Cariboo ilinin adı bu hayvandan gelmektedir.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Ren_geyi%C4%9Fi",
+    "id": "final-yilbasi-107"
+  },
+  {
+    "type": "final",
+    "question": "Yılbaşında sahnelenmesi gelenekselleşen, Clara'nın rüyasını anlatan bale hangisi?",
+    "answer": "Fındıkkıran",
+    "aliases": [
+      "Fındık Kıran",
+      "Fındıkkıran Balesi"
+    ],
+    "difficulty": "easy",
+    "explanation": "Dünyanın en çok sahnelenen bale eserlerinden biri sayılır.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/F%C4%B1nd%C4%B1kk%C4%B1ran_(bale)",
+    "id": "final-yilbasi-108"
+  },
+  {
+    "type": "final",
+    "question": "Manowar'ın heavy metal formatında yeniden düzenlediği Noel şarkısı hangisi?",
+    "answer": "Sessiz Gece",
+    "aliases": [
+      "Silent Night",
+      "Stille Nacht",
+      "Sessiz Gece Kutsal Gece"
+    ],
+    "difficulty": "hard",
+    "explanation": "Elvis Presley ve Mariah Carey de bu şarkıyı yorumlamıştır.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Sessiz_Gece%2C_Kutsal_Gece",
+    "id": "final-yilbasi-109"
+  },
+  {
+    "type": "final",
+    "question": "Adı İbranicede 'adama, ithaf etmek' anlamına gelen sekiz günlük Yahudi bayramı?",
+    "answer": "Hanuka",
+    "aliases": [
+      "Hanukkah",
+      "Hanukah",
+      "Hanukka",
+      "Chanukah"
+    ],
+    "difficulty": "medium",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Hanuka",
+    "id": "final-yilbasi-110"
   }
 ]

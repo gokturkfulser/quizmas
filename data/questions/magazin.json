@@ -17,22 +17,6 @@
   },
   {
     "type": "mcq",
-    "question": "Kadir Doğulu oyunculuk nedeniyle hangi bölümdeki kaydını dondurdu?",
-    "options": [
-      "Mimarlık",
-      "İşletme",
-      "Gastronomi",
-      "Grafik Tasarım"
-    ],
-    "answerIndex": 2,
-    "explanation": "Kadir Doğulu, 19 Nisan 1982'de Mersin'de doğdu.",
-    "id": "magazin-102",
-    "category": "magazin",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Kadir_Do%C4%9Fulu"
-  },
-  {
-    "type": "mcq",
     "question": "Demet Özdemir ünlü olmadan önce hangi Mustafa Sandal klibinde yer aldı?",
     "options": [
       "Aya Benzer",
@@ -93,22 +77,6 @@
     "category": "magazin",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Kenan_%C4%B0mirzal%C4%B1o%C4%9Flu"
-  },
-  {
-    "type": "mcq",
-    "question": "Burak Özçivit oyunculuğa başlamadan önce hangi işi yapıyordu?",
-    "options": [
-      "Şarkıcılık",
-      "Basketbolculuk",
-      "Radyoculuk",
-      "Mankenlik"
-    ],
-    "answerIndex": 3,
-    "explanation": "Marmara Üniversitesi'nde fotoğraf bölümünde eğitim gördü.",
-    "id": "magazin-107",
-    "category": "magazin",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
   },
   {
     "type": "mcq",
@@ -207,70 +175,6 @@
   },
   {
     "type": "mcq",
-    "question": "Kenan İmirzalıoğlu 2016'da hangi oyuncuyla evlendi?",
-    "options": [
-      "Fahriye Evcen",
-      "Sinem Kobal",
-      "Neslihan Atagül",
-      "Afra Saraçoğlu"
-    ],
-    "answerIndex": 1,
-    "explanation": "Çiftin 2020'de Lalin, 2022'de Leyla adlı kızları doğdu.",
-    "id": "magazin-114",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Kenan_%C4%B0mirzal%C4%B1o%C4%9Flu"
-  },
-  {
-    "type": "mcq",
-    "question": "Burak Özçivit 2017'de hangi oyuncuyla evlendi?",
-    "options": [
-      "Sinem Kobal",
-      "Neslihan Atagül",
-      "Gülben Ergen",
-      "Fahriye Evcen"
-    ],
-    "answerIndex": 3,
-    "explanation": "Çiftin 2019'da Karan, 2023'te Kerem adlı oğulları doğdu.",
-    "id": "magazin-115",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
-  },
-  {
-    "type": "mcq",
-    "question": "Sinem Kobal, Kenan İmirzalıoğlu ile hangi yıl evlendi?",
-    "options": [
-      "2014",
-      "2015",
-      "2016",
-      "2017"
-    ],
-    "answerIndex": 2,
-    "explanation": "Sinem Kobal, Selena dizisindeki rolüyle geniş kitlelerce tanındı.",
-    "id": "magazin-116",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Sinem_Kobal"
-  },
-  {
-    "type": "mcq",
-    "question": "Burak Özçivit ile Fahriye Evcen hangi yıl evlendi?",
-    "options": [
-      "2015",
-      "2017",
-      "2016",
-      "2019"
-    ],
-    "answerIndex": 1,
-    "explanation": "Burak Özçivit ile Fahriye Evcen'in ilişkisi 2015'te başladı.",
-    "id": "magazin-117",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
-  },
-  {
-    "type": "mcq",
     "question": "Halit Ergenç 2009'da hangi oyuncuyla evlendi?",
     "options": [
       "Beren Saat",
@@ -281,37 +185,6 @@
     "answerIndex": 1,
     "explanation": "Çiftin Ali, Han ve Leyla adında üç çocuğu oldu.",
     "id": "magazin-118",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
-  },
-  {
-    "type": "mcq",
-    "question": "Halit Ergenç ile Bergüzar Korel hangi yıl evlendi?",
-    "options": [
-      "2007",
-      "2010",
-      "2011",
-      "2009"
-    ],
-    "answerIndex": 3,
-    "explanation": "İkili, Binbir Gece dizisinde rol arkadaşıydı.",
-    "id": "magazin-119",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
-  },
-  {
-    "type": "mcq",
-    "question": "Halit Ergenç Haziran 2007'de hangi oyuncuyla evlendi?",
-    "options": [
-      "Gizem Soysaldı",
-      "Beren Saat",
-      "Farah Zeynep Abdullah",
-      "Songül Öden"
-    ],
-    "answerIndex": 0,
-    "id": "magazin-120",
     "category": "magazin",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
@@ -331,38 +204,6 @@
     "category": "magazin",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
-  },
-  {
-    "type": "mcq",
-    "question": "Kıvanç Tatlıtuğ hangi yıl Best Model of the World seçildi?",
-    "options": [
-      "2000",
-      "2004",
-      "2005",
-      "2002"
-    ],
-    "answerIndex": 3,
-    "explanation": "Aynı yıl Best Model of Turkey yarışmasında da birinci oldu.",
-    "id": "magazin-122",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
-  },
-  {
-    "type": "mcq",
-    "question": "Fahriye Evcen ile Burak Özçivit'in 2019'da doğan oğullarının adı nedir?",
-    "options": [
-      "Kerem",
-      "Kaan",
-      "Karan",
-      "Kerim"
-    ],
-    "answerIndex": 2,
-    "explanation": "Çiftin ikinci oğulları 18 Ocak 2023'te dünyaya geldi.",
-    "id": "magazin-123",
-    "category": "magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Fahriye_Evcen"
   },
   {
     "type": "mcq",
@@ -394,5 +235,36 @@
     "category": "magazin",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Neslihan_Atag%C3%BCl"
+  },
+  {
+    "type": "mcq",
+    "question": "Kenan Doğulu 2014'te hangi oyuncuyla evlendi?",
+    "options": [
+      "Hazal Kaya",
+      "Beren Saat",
+      "Belçim Bilgin",
+      "Ece Uslu"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_Do%C4%9Fulu",
+    "id": "magazin-126"
+  },
+  {
+    "type": "mcq",
+    "question": "Kenan Doğulu ile Beren Saat 2014'te hangi ülkede evlendi?",
+    "options": [
+      "İtalya",
+      "Mısır",
+      "Romanya",
+      "ABD"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Düğün Los Angeles'ta yapıldı, nişan ise İstanbul'daydı.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_Do%C4%9Fulu",
+    "id": "magazin-127"
   }
 ]

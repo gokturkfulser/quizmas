@@ -1,0 +1,942 @@
+{
+  "fun": [
+    {
+      "type": "mcq",
+      "question": "Rapçi Ceza'nın gerçek adı nedir?",
+      "options": [
+        "Süleyman Burak Bodur",
+        "Bilgin Özçalkan",
+        "Ömer Sercan İpekçioğlu",
+        "Anıl Buğra Gürel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sanatçı 31 Aralık 1976'da İstanbul Üsküdar'da doğdu.",
+      "id": "turkce-rap-107",
+      "category": "turkce-rap",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Ceza_(m%C3%BCzisyen)"
+    },
+    {
+      "type": "mcq",
+      "question": "Sagopa Kajmer, 2006'da hangi sanatçıyla evlendi?",
+      "options": [
+        "Cem Adrian",
+        "Faruk Sabancı",
+        "Patron",
+        "Kolera"
+      ],
+      "answerIndex": 3,
+      "explanation": "Çift 2007'de İkimizi Anlatan Bir Şey adlı düet albümünü yayımladı.",
+      "id": "turkce-rap-119",
+      "category": "turkce-rap",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Sagopa_Kajmer"
+    },
+    {
+      "type": "mcq",
+      "question": "Ben Fero'nun 2019'da çıkan ilk stüdyo albümü hangisidir?",
+      "options": [
+        "Orman Kanunları",
+        "Yabani",
+        "Müptezhel",
+        "Bir Pesimistin Gözyaşları"
+      ],
+      "answerIndex": 0,
+      "difficulty": "medium",
+      "category": "turkce-rap",
+      "source": "https://tr.wikipedia.org/wiki/Ben_Fero",
+      "id": "turkce-rap-126"
+    },
+    {
+      "type": "mcq",
+      "question": "1991'de çıkan \"Hadi Bakalım\" şarkısı hangi sanatçıya ait?",
+      "options": [
+        "Ajda Pekkan",
+        "Sezen Aksu",
+        "Sertab Erener",
+        "Nilüfer"
+      ],
+      "answerIndex": 1,
+      "explanation": "Parça, Gülümse albümünün çıkış şarkısıydı.",
+      "id": "turk-pop-117",
+      "category": "turk-pop",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Sezen_Aksu"
+    },
+    {
+      "type": "mcq",
+      "question": "Demet Akalın şarkısını tamamlayın: \"Herkes Hak Ettiği Gibi ___\"",
+      "options": [
+        "Seviyor",
+        "Yaşıyor",
+        "Düşünüyor",
+        "Gülüyor"
+      ],
+      "answerIndex": 1,
+      "id": "turk-pop-113",
+      "category": "turk-pop",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Demet_Akal%C4%B1n"
+    },
+    {
+      "type": "mcq",
+      "question": "Sertab Erener'in 90'lar hitini tamamlayın: \"Aldırma Deli ___\"",
+      "options": [
+        "Gönlüm",
+        "Yüreğim",
+        "Sevdam",
+        "Kadın"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sanatçı 90'larda Sezen Aksu destekli albümlerle adını duyurdu.",
+      "id": "turk-pop-108",
+      "category": "turk-pop",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+      "emoji": "🌀😵‍💫👁️",
+      "options": [
+        "Pinokyo",
+        "Uçan Halı",
+        "Hipnoz",
+        "Zorba Aşk"
+      ],
+      "answerIndex": 2,
+      "explanation": "Klibi Kemal Doğulu yönetmenliğinde çekilmiştir.",
+      "id": "emojiyle-sarki-104",
+      "category": "emojiyle-sarki",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Hipnoz_(%C5%9Fark%C4%B1)"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+      "emoji": "😡🧘😌",
+      "options": [
+        "Coş Dalgalan",
+        "Sakin Ol!",
+        "Dinle",
+        "Beşinci Mevsim"
+      ],
+      "answerIndex": 1,
+      "explanation": "Şarkının sözünü Sezen Aksu yazdı, bestesini Uzay Heparı yaptı.",
+      "id": "emojiyle-sarki-111",
+      "category": "emojiyle-sarki",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Sakin_Ol!_(%C5%9Fark%C4%B1)"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+      "emoji": "🏝️⚓🚢⚓",
+      "options": [
+        "Sarı Gelin",
+        "Kara Toprak",
+        "Mağusa Limanı Limandır",
+        "Hastane Önünde İncir Ağacı"
+      ],
+      "answerIndex": 2,
+      "difficulty": "medium",
+      "explanation": "Türkü, 1943'te öldürülen hamal Arap Ali için yakılmış bir ağıttır.",
+      "category": "emojiyle-sarki",
+      "source": "https://tr.wikipedia.org/wiki/Ma%C4%9Fusa_Liman%C4%B1_Limand%C4%B1r",
+      "id": "emojiyle-sarki-127"
+    },
+    {
+      "type": "mcq",
+      "question": "Leyla ile Mecnun'da Mecnun'un rüyasından çıkıp onunla yaşamaya başlayan kim?",
+      "options": [
+        "Aksakallı Dede",
+        "Tatlımbaş Leyla",
+        "İsmail Abi",
+        "Erdal Bakkal"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bu karakteri dizide Köksal Engür canlandırmıştır.",
+      "id": "dizi-karakteri-123",
+      "category": "dizi-karakteri",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+    },
+    {
+      "type": "mcq",
+      "question": "Behzat Ç. dizisinde Güven Kıraç'ın canlandırdığı karakter kim?",
+      "options": [
+        "Ercüment Çözer",
+        "Hayalet",
+        "Memduh Başgan",
+        "Harun"
+      ],
+      "answerIndex": 2,
+      "id": "dizi-karakteri-112",
+      "category": "dizi-karakteri",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi"
+    },
+    {
+      "type": "mcq",
+      "question": "Gibi dizisinde Kıvanç Kılınç'ın canlandırdığı karakter kim?",
+      "options": [
+        "İlkkan",
+        "Yılmaz",
+        "Burhan",
+        "Ersoy"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "Dizinin ilk bölümü 1 Ocak 2021 tarihinde yayınlandı.",
+      "category": "dizi-karakteri",
+      "source": "https://tr.wikipedia.org/wiki/Gibi",
+      "id": "dizi-karakteri-129"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi filmi anlatıyor?",
+      "emoji": "💍💃🥁🎉",
+      "options": [
+        "Eyyvah Eyvah",
+        "Düğün Dernek",
+        "Hokkabaz",
+        "Fetih 1453"
+      ],
+      "answerIndex": 1,
+      "explanation": "Filmin yönetmeni ve senaristi Selçuk Aydemir'dir.",
+      "id": "emoji-film-dizi-110",
+      "category": "emoji-film-dizi",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi filmi anlatıyor?",
+      "emoji": "👍🤠🌵🌅",
+      "options": [
+        "Kahpe Bizans",
+        "Yahşi Batı",
+        "Hababam Sınıfı",
+        "Hababam Sınıfı Merhaba"
+      ],
+      "answerIndex": 1,
+      "explanation": "Filmin yönetmeni Ömer Faruk Sorak, senaristi Cem Yılmaz'dır.",
+      "id": "emoji-film-dizi-106",
+      "category": "emoji-film-dizi",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Yah%C5%9Fi_Bat%C4%B1"
+    },
+    {
+      "type": "emoji",
+      "question": "Bu emojiler hangi filmi anlatıyor?",
+      "emoji": "🛸👽🪐",
+      "options": [
+        "Şakayla Karışık",
+        "G.O.R.A.",
+        "Recep İvedik",
+        "Hababam Sınıfı Tatilde"
+      ],
+      "answerIndex": 1,
+      "explanation": "Film, Türkiye'de 12 Kasım 2004 tarihinde gösterime girdi.",
+      "id": "emoji-film-dizi-107",
+      "category": "emoji-film-dizi",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+    },
+    {
+      "type": "mcq",
+      "question": "Bergüzar Korel oyunculuktan önce öğrenciyken hangi sporu oynadı?",
+      "options": [
+        "Basketbol",
+        "Tenis",
+        "Voleybol",
+        "Hentbol"
+      ],
+      "answerIndex": 2,
+      "explanation": "Korel, orta öğrenimini Yıldız Kolejinde yaptı.",
+      "id": "magazin-113",
+      "category": "magazin",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Berg%C3%BCzar_Korel"
+    },
+    {
+      "type": "mcq",
+      "question": "Kıvanç Tatlıtuğ mankenlik döneminde 1,5 yıl hangi şehirde yaşadı?",
+      "options": [
+        "Milano",
+        "Londra",
+        "New York",
+        "Paris"
+      ],
+      "answerIndex": 3,
+      "explanation": "Success adlı mankenlik ajansından gelen teklifle oraya taşındı.",
+      "id": "magazin-109",
+      "category": "magazin",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
+    },
+    {
+      "type": "mcq",
+      "question": "Bergüzar Korel, Tanju Korel ve hangi ismin oluşturduğu çiftin kızıdır?",
+      "options": [
+        "Türkan Şoray",
+        "Hülya Darcan",
+        "Filiz Akın",
+        "Hülya Koçyiğit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Korel, Mimar Sinan Konservatuvarı tiyatro bölümünden mezun oldu.",
+      "id": "magazin-112",
+      "category": "magazin",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Berg%C3%BCzar_Korel"
+    },
+    {
+      "type": "mcq",
+      "question": "Survivor 2018'de Gönüllüler takımından üçüncü olan yarışmacı kimdi?",
+      "options": [
+        "Hakan Hatipoğlu",
+        "Turabi Çamkıran",
+        "Anıl Berk Baki",
+        "Hilmi Cem İntepe"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hilmi Cem İntepe ise yarışmayı dördüncü sırada tamamladı.",
+      "id": "yarisma-programlari-102",
+      "category": "yarisma-programlari",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
+    },
+    {
+      "type": "mcq",
+      "question": "Survivor 2021 Ünlüler-Gönüllüler'in şampiyonu kim oldu?",
+      "options": [
+        "Yusuf Karakaya",
+        "İsmail Balaban",
+        "Cemal Can Canseven",
+        "Yiğit Poyraz"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bu sezonda Aleyna Kalaycıoğlu dördüncü oldu.",
+      "id": "yarisma-programlari-117",
+      "category": "yarisma-programlari",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+    },
+    {
+      "type": "mcq",
+      "question": "MasterChef Türkiye'de 2019'da Hazer Amani'nin yerini hangi şef aldı?",
+      "options": [
+        "Danilo Zanna",
+        "Batuhan Piatti",
+        "Murat Bozok",
+        "Erol Kaynar"
+      ],
+      "answerIndex": 0,
+      "explanation": "2018 jürisi Yalçınkaya, Amani ve Sivrioğlu'ndan oluşuyordu.",
+      "id": "yarisma-programlari-110",
+      "category": "yarisma-programlari",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+    },
+    {
+      "type": "mcq",
+      "question": "Pqueen, iktisat bölümünden hangi üniversitede mezun oldu?",
+      "options": [
+        "Hacettepe Üniversitesi",
+        "Dumlupınar Üniversitesi",
+        "Afyon Kocatepe Üniversitesi",
+        "Pamukkale Üniversitesi"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aynı üniversitede pedagojik formasyon eğitimini de tamamladı.",
+      "id": "yayincilar-103",
+      "category": "yayincilar",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Pqueen"
+    },
+    {
+      "type": "mcq",
+      "question": "Pqueen lakaplı yayıncı Büşra Pelin'in soyadı nedir?",
+      "options": [
+        "Kalaycıoğlu",
+        "Baynazoğlu",
+        "Karaosmanoğlu",
+        "Yılmazoğlu"
+      ],
+      "answerIndex": 1,
+      "id": "yayincilar-113",
+      "category": "yayincilar",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Pqueen"
+    },
+    {
+      "type": "mcq",
+      "question": "Berkcan Güven, anneannesi adına açtığı bağış yayınıyla hangi kuruma bağış yaptı?",
+      "options": [
+        "LÖSEV",
+        "Darülaceze",
+        "Türk Kızılay",
+        "TEMA Vakfı"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bu yayında milli futbolcu Yusuf Yazıcı da bağışta bulundu.",
+      "id": "yayincilar-105",
+      "category": "yayincilar",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Berkcan_G%C3%BCven"
+    },
+    {
+      "type": "mcq",
+      "question": "2013’te viral olan kuş sesi taklitçisi hangi adla anılıyordu?",
+      "options": [
+        "Sabri",
+        "Şevket",
+        "Yiğithan",
+        "Mahir"
+      ],
+      "answerIndex": 1,
+      "id": "internet-kulturu-114",
+      "category": "internet-kulturu",
+      "difficulty": "medium",
+      "source": "https://m.haber7.com/amphtml/neler-oluyor-hayatta/haber/1111448-2013-yilinin-tik-rekoru-kiran-videolari"
+    },
+    {
+      "type": "mcq",
+      "question": "1999’da Mahir Çağrı’nın internet sayfasında öne çıkan selam neydi?",
+      "options": [
+        "I Kiss You",
+        "Welcome Home",
+        "See You Soon",
+        "Hello Turkey"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sayfası internette geniş kitlelere ulaşmıştı.",
+      "id": "internet-kulturu-109",
+      "category": "internet-kulturu",
+      "difficulty": "medium",
+      "source": "https://time.com/archive/6737034/internet/"
+    },
+    {
+      "type": "mcq",
+      "question": "2017'de Habertürk'ün yazısında Nusret hangi hareketiyle taklit edildi?",
+      "options": [
+        "Tuz dökme metodu",
+        "Kaşıkla yoğurt yeme",
+        "Bıçakla ekmek kesme",
+        "Kahve köpürtme"
+      ],
+      "answerIndex": 0,
+      "difficulty": "easy",
+      "explanation": "Nusret'in paylaşımı kısa sürede yayıldı.",
+      "category": "internet-kulturu",
+      "source": "https://www.haberturk.com/magazin/fiskos/haber/1346692-nusret-gokce-internet-fenomeni-oldu",
+      "id": "internet-kulturu-126"
+    },
+    {
+      "type": "mcq",
+      "question": "Çocuklar Duymasın, 2002'de ilk olarak hangi kanalda yayına başladı?",
+      "options": [
+        "Kanal 7",
+        "TGRT",
+        "Show TV",
+        "Star TV"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dizinin senaristliğini Birol Güven yapmıştır.",
+      "id": "2000ler-cocuklugu-102",
+      "category": "2000ler-cocuklugu",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/%C3%87ocuklar_Duymas%C4%B1n"
+    },
+    {
+      "type": "mcq",
+      "question": "Nokia 3330 modeline eklenen langırt oyununun adı neydi?",
+      "options": [
+        "Snake II",
+        "Space Impact",
+        "Bantumi",
+        "Bumper"
+      ],
+      "answerIndex": 3,
+      "id": "2000ler-cocuklugu-101",
+      "category": "2000ler-cocuklugu",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+    },
+    {
+      "type": "mcq",
+      "question": "2000'de duyurulan Nokia 3310'un ağırlığı kaç gramdı?",
+      "options": [
+        "98 gram",
+        "115 gram",
+        "150 gram",
+        "133 gram"
+      ],
+      "answerIndex": 3,
+      "id": "2000ler-cocuklugu-105",
+      "category": "2000ler-cocuklugu",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+    },
+    {
+      "type": "mcq",
+      "question": "Garanti’nin reklamlarında teknolojiyle ilişkilendirilen maskotun adı neydi?",
+      "options": [
+        "Gary",
+        "Ugi",
+        "Sefa",
+        "Cin"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karakter, insanlara bankanın çözümlerini hatırlatıyordu.",
+      "id": "reklamlar-markalar-120",
+      "category": "reklamlar-markalar",
+      "difficulty": "medium",
+      "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri"
+    },
+    {
+      "type": "mcq",
+      "question": "Ayşe Teyze hangi çamaşır suyu markasının reklamlarında yer aldı?",
+      "options": [
+        "Domestos",
+        "Ace",
+        "Porçöz",
+        "Hypo"
+      ],
+      "answerIndex": 1,
+      "id": "reklamlar-markalar-107",
+      "category": "reklamlar-markalar",
+      "difficulty": "medium",
+      "source": "https://www.aa.com.tr/tr/arsiv/pg-evi-istinye-parkta-ziyarete-acildi/299281"
+    },
+    {
+      "type": "mcq",
+      "question": "Çelik robot, hangi şirketin teknolojiyle kurulan bağı anlatmak için doğdu?",
+      "options": [
+        "Vestel",
+        "Arçelik",
+        "Beko",
+        "Profilo"
+      ],
+      "answerIndex": 1,
+      "id": "reklamlar-markalar-116",
+      "category": "reklamlar-markalar",
+      "difficulty": "easy",
+      "source": "https://www.arcelik.com.tr/blog/yenilenen-celik"
+    },
+    {
+      "type": "mcq",
+      "question": "Arda Turan Ocak 2018'de Barcelona'dan hangi takıma kiralandı?",
+      "options": [
+        "Başakşehir",
+        "Manisaspor",
+        "Antalyaspor",
+        "Galatasaray"
+      ],
+      "answerIndex": 0,
+      "explanation": "Kiralama, 2017-18 sezonunun ikinci yarısından itibaren iki buçuk sezonluktu.",
+      "id": "futbol-magazin-116",
+      "category": "futbol-magazin",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Arda_Turan"
+    },
+    {
+      "type": "mcq",
+      "question": "Arda Güler 2019'da Gençlerbirliği'nden hangi kulübün altyapısına geçti?",
+      "options": [
+        "Galatasaray",
+        "Fenerbahçe",
+        "Beşiktaş",
+        "Trabzonspor"
+      ],
+      "answerIndex": 1,
+      "explanation": "Transfer, 150 bin liralık bonservisle 20 Şubat 2019'da yapıldı.",
+      "id": "futbol-magazin-122",
+      "category": "futbol-magazin",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Arda_G%C3%BCler"
+    },
+    {
+      "type": "mcq",
+      "question": "Fatih Terim 1974'te Adana Demirspor'dan hangi kulübe transfer oldu?",
+      "options": [
+        "Fenerbahçe",
+        "Göztepe",
+        "Galatasaray",
+        "MKE Ankaragücü"
+      ],
+      "answerIndex": 2,
+      "explanation": "Terim, 1985'te futbolu bırakana dek takım kaptanlığını da üstlendi.",
+      "id": "futbol-magazin-110",
+      "category": "futbol-magazin",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
+    }
+  ],
+  "number": [
+    {
+      "type": "number",
+      "question": "Düğün Dernek filmi Türkiye'de hangi yıl gösterime girdi?",
+      "answer": 2013,
+      "kind": "year",
+      "unit": "yıl",
+      "id": "sinema-117",
+      "category": "sinema",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek"
+    },
+    {
+      "type": "number",
+      "question": "Yüzüklerin Efendisi: Kralın Dönüşü hangi yıl gösterime girdi?",
+      "answer": 2003,
+      "kind": "year",
+      "unit": "yıl",
+      "explanation": "Film, Yüzük Kardeşliği ve İki Kule'den sonra serinin üçüncü filmidir.",
+      "id": "sinema-124",
+      "category": "sinema",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Y%C3%BCz%C3%BCklerin_Efendisi%3A_Kral%C4%B1n_D%C3%B6n%C3%BC%C5%9F%C3%BC"
+    },
+    {
+      "type": "number",
+      "question": "20 Nisan 2017'deki Beşiktaş-Lyon maçını Beşiktaş Park'ta kaç kişi izledi?",
+      "answer": 39623,
+      "kind": "quantity",
+      "unit": "kişi",
+      "category": "futbol",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_Park",
+      "id": "futbol-142"
+    },
+    {
+      "type": "number",
+      "question": "Aile Arasında filmi vizyondaki ilk üç gününde kaç kişi tarafından izlendi?",
+      "answer": 504024,
+      "kind": "quantity",
+      "unit": "kişi",
+      "category": "sinema",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Aile_Aras%C4%B1nda",
+      "id": "sinema-133"
+    },
+    {
+      "type": "number",
+      "question": "Eyfel Kulesi hangi yılın Paris fuarının (Expo) giriş kapısı olarak inşa edildi?",
+      "answer": 1889,
+      "kind": "year",
+      "unit": "yıl",
+      "explanation": "Kulenin asıl tasarımcısı Stephen Sauvestre'dir.",
+      "id": "dunya-tarihi-139",
+      "category": "dunya-tarihi",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+    },
+    {
+      "type": "number",
+      "question": "Empire State Binası'na B-25 bombardıman uçağı hangi yıl çarptı?",
+      "answer": 1945,
+      "kind": "year",
+      "unit": "yıl",
+      "id": "dunya-tarihi-138",
+      "category": "dunya-tarihi",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Empire_State_Binas%C4%B1"
+    },
+    {
+      "type": "number",
+      "question": "Yavuz Sultan Selim Köprüsü kaç metre genişliğiyle dünyanın en geniş asma köprüsüdür?",
+      "answer": 59,
+      "kind": "quantity",
+      "unit": "metre",
+      "category": "turkiye",
+      "difficulty": "medium",
+      "explanation": "Köprü, Sarıyer'in Garipçe'si ile Beykoz'un Poyrazköy'ü arasındadır.",
+      "source": "https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_K%C3%B6pr%C3%BCs%C3%BC",
+      "id": "turkiye-143"
+    },
+    {
+      "type": "number",
+      "question": "İtalya'daki Pisa Kulesi'nin inşasına hangi yıl başlandı?",
+      "answer": 1173,
+      "kind": "year",
+      "unit": "yıl",
+      "explanation": "Kulenin mimarı kesin bilinmiyor; Bonanno Pisano ve Diotisalvi'ye atfedilir.",
+      "id": "dunya-tarihi-137",
+      "category": "dunya-tarihi",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Pisa_Kulesi"
+    },
+    {
+      "type": "number",
+      "question": "1915 Çanakkale Köprüsü'nün orta açıklığı kaç metredir?",
+      "answer": 2023,
+      "kind": "quantity",
+      "unit": "metre",
+      "explanation": "Köprü, Japonya'daki Akashi Kaikyō Köprüsü'nü geride bıraktı.",
+      "id": "turkiye-141",
+      "category": "turkiye",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/1915_%C3%87anakkale_K%C3%B6pr%C3%BCs%C3%BC"
+    },
+    {
+      "type": "number",
+      "question": "Kurtlar Vadisi Pusu dizisi toplam kaç bölüm boyunca seyirci karşısına çıktı?",
+      "answer": 300,
+      "kind": "quantity",
+      "unit": "bölüm",
+      "explanation": "Dizi 16 Haziran 2016'da yayınlanan bölümüyle son kez ekrana geldi.",
+      "id": "diziler-192",
+      "category": "diziler",
+      "difficulty": "easy",
+      "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+    }
+  ],
+  "final": [
+    {
+      "type": "final",
+      "question": "Manowar'ın heavy metal formatında yeniden düzenlediği Noel şarkısı hangisi?",
+      "answer": "Sessiz Gece",
+      "aliases": [
+        "Silent Night",
+        "Stille Nacht",
+        "Sessiz Gece Kutsal Gece"
+      ],
+      "difficulty": "hard",
+      "explanation": "Elvis Presley ve Mariah Carey de bu şarkıyı yorumlamıştır.",
+      "category": "final-yilbasi",
+      "source": "https://tr.wikipedia.org/wiki/Sessiz_Gece%2C_Kutsal_Gece",
+      "id": "final-yilbasi-109"
+    },
+    {
+      "type": "final",
+      "question": "Kuzey Amerika'da karibu adıyla bilinen geyik türü hangisidir?",
+      "answer": "Ren geyiği",
+      "aliases": [
+        "Rengeyiği"
+      ],
+      "difficulty": "easy",
+      "explanation": "Kanada'daki Cariboo ilinin adı bu hayvandan gelmektedir.",
+      "category": "final-yilbasi",
+      "source": "https://tr.wikipedia.org/wiki/Ren_geyi%C4%9Fi",
+      "id": "final-yilbasi-107"
+    },
+    {
+      "type": "final",
+      "question": "12 Eylül anılarını Anne Kafamda Bit Var kitabında anlatan oyuncu kimdir?",
+      "answer": "Tarık Akan",
+      "aliases": [],
+      "difficulty": "medium",
+      "explanation": "Yedi Altın Portakal En İyi Erkek Oyuncu ödülüyle bu alanda birincidir.",
+      "category": "final-turk-sinemasi",
+      "source": "https://tr.wikipedia.org/wiki/Tar%C4%B1k_Akan",
+      "id": "final-turk-sinemasi-109"
+    },
+    {
+      "type": "final",
+      "question": "1974'te Salako filmiyle ilk başrolünü alan komedi oyuncusu kimdir?",
+      "answer": "Kemal Sunal",
+      "aliases": [
+        "Ali Kemal Sunal"
+      ],
+      "difficulty": "easy",
+      "explanation": "Son filmi 1999'da vizyona giren Propaganda oldu.",
+      "category": "final-turk-sinemasi",
+      "source": "https://tr.wikipedia.org/wiki/Kemal_Sunal",
+      "id": "final-turk-sinemasi-107"
+    },
+    {
+      "type": "final",
+      "question": "Adı Japonca 'yumurta' ve 'izlemek' kelimelerinin birleşiminden gelen sanal evcil hayvan?",
+      "answer": "Tamagotchi",
+      "aliases": [
+        "Tamagoçi"
+      ],
+      "explanation": "1996'da Japonya'da, 1997'de diğer ülkelerde satışa sunuldu.",
+      "id": "final-90lar-2000ler-101",
+      "category": "final-90lar-2000ler",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Tamagotchi"
+    },
+    {
+      "type": "final",
+      "question": "1993'te Serebrov'un Mir'de Game Boy ile oynadığı, uzayda oynanan ilk oyun nedir?",
+      "answer": "Tetris",
+      "explanation": "Serebrov uzayda video oyun oynayan ilk insan olarak Guinness'e girdi.",
+      "id": "final-90lar-2000ler-102",
+      "category": "final-90lar-2000ler",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Tetris"
+    },
+    {
+      "type": "final",
+      "question": "İtalya'nın 5 euro centlik madeni parasının arka yüzünde tasvir edilen yapı?",
+      "answer": "Kolezyum",
+      "aliases": [
+        "Colosseum",
+        "Kolosseum",
+        "Koloseum",
+        "Colosseo"
+      ],
+      "explanation": "Ortalama izleyici sayısının yaklaşık 65.000 olduğu tahmin edilir.",
+      "id": "final-unlu-yapilar-103",
+      "category": "final-unlu-yapilar",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Kolezyum"
+    },
+    {
+      "type": "final",
+      "question": "1812'de İsviçreli gezgin Johann Burckhardt'ın yeniden keşfettiği antik kent?",
+      "answer": "Petra",
+      "aliases": [],
+      "id": "final-unlu-yapilar-106",
+      "category": "final-unlu-yapilar",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Petra"
+    },
+    {
+      "type": "final",
+      "question": "\"La Serenissima\" ve \"Adriyatik Kraliçesi\" lakaplarıyla bilinen İtalyan şehri hangisidir?",
+      "answer": "Venedik",
+      "aliases": [
+        "Venezia",
+        "Venice"
+      ],
+      "difficulty": "easy",
+      "explanation": "Lagün ve şehir 1987'de UNESCO Dünya Mirası olarak tescil edildi.",
+      "category": "final-sehirler",
+      "source": "https://tr.wikipedia.org/wiki/Venedik",
+      "id": "final-sehirler-107"
+    },
+    {
+      "type": "final",
+      "question": "Merkez ilçesinin adı 2012'de Artuklu olarak değiştirilen şehir hangisidir?",
+      "answer": "Mardin",
+      "aliases": [],
+      "id": "final-sehirler-103",
+      "category": "final-sehirler",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Mardin"
+    },
+    {
+      "type": "final",
+      "question": "Futbol yazarlarınca İngiltere'de üç kez yılın futbolcusu seçilen ilk oyuncu kimdir?",
+      "answer": "Henry",
+      "aliases": [
+        "Thierry Henry"
+      ],
+      "explanation": "2003'te Avrupa'nın en golcüsü olarak Altın Ayakkabı'yı kazandı.",
+      "id": "final-futbol-efsaneleri-101",
+      "category": "final-futbol-efsaneleri",
+      "difficulty": "hard",
+      "source": "https://tr.wikipedia.org/wiki/Thierry_Henry"
+    },
+    {
+      "type": "final",
+      "question": "1995-1998 arasında Brezilya Spor Bakanlığı yapan efsane futbolcu kimdir?",
+      "answer": "Pele",
+      "difficulty": "easy",
+      "explanation": "Kariyerinin son iki yılını New York Cosmos'ta geçirmiştir.",
+      "category": "final-futbol-efsaneleri",
+      "source": "https://tr.wikipedia.org/wiki/Pel%C3%A9",
+      "id": "final-futbol-efsaneleri-107"
+    },
+    {
+      "type": "final",
+      "question": "1930'da İsviçre Peynir Birliği'nin ulusal yiyecek olarak sunduğu yemek hangisi?",
+      "answer": "Fondü",
+      "aliases": [
+        "Fondue"
+      ],
+      "difficulty": "easy",
+      "explanation": "Çikolatalı türünde eritilmiş çikolataya meyve parçaları batırılır.",
+      "category": "final-yemekler",
+      "source": "https://tr.wikipedia.org/wiki/Fond%C3%BC",
+      "id": "final-yemekler-107"
+    },
+    {
+      "type": "final",
+      "question": "Sonunda Parmesan ve tereyağıyla \"mantecatura\" yapılan İtalyan pirinç yemeği hangisi?",
+      "answer": "Risotto",
+      "aliases": [
+        "Rizoto",
+        "Risoto"
+      ],
+      "explanation": "Pirinç, kremsi doku için önceden durulanmamalı ve süzülmemelidir.",
+      "id": "final-yemekler-104",
+      "category": "final-yemekler",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Risotto"
+    },
+    {
+      "type": "final",
+      "question": "İlk yansıtmalı teleskobu geliştiren İngiliz bilim insanı kimdir?",
+      "answer": "Newton",
+      "aliases": [
+        "Isaac Newton"
+      ],
+      "difficulty": "easy",
+      "explanation": "1672 yılında Royal Society'nin üyesi olmuştur.",
+      "category": "final-bilim-insanlari",
+      "source": "https://tr.wikipedia.org/wiki/Isaac_Newton",
+      "id": "final-bilim-insanlari-108"
+    },
+    {
+      "type": "final",
+      "question": "1914'te Paris Üniversitesi'nde kurulan Radyum Enstitüsü'nün ilk müdürü kimdir?",
+      "answer": "Curie",
+      "aliases": [
+        "Marie Curie"
+      ],
+      "explanation": "I. Dünya Savaşı sırasında taşınabilir röntgen cihazları yapmıştır.",
+      "id": "final-bilim-insanlari-103",
+      "category": "final-bilim-insanlari",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+      "type": "final",
+      "question": "Bölümleri İhsan, Nuran, Suat ve Mümtaz adlarını taşıyan Tanpınar romanı hangisidir?",
+      "answer": "Huzur",
+      "aliases": [],
+      "difficulty": "easy",
+      "explanation": "Tanpınar'ın ilk romanıdır ve 1949'da kitap olarak basılmıştır.",
+      "category": "final-romanlar",
+      "source": "https://tr.wikipedia.org/wiki/Huzur_(roman)",
+      "id": "final-romanlar-110"
+    },
+    {
+      "type": "final",
+      "question": "Yusuf Atılgan'ın C. adlı karakteri anlatan 1959 tarihli ilk romanı hangisidir?",
+      "answer": "Aylak Adam",
+      "aliases": [],
+      "difficulty": "easy",
+      "explanation": "Roman kış, ilkyaz, yaz ve güz olmak üzere dört mevsim başlığından oluşur.",
+      "category": "final-romanlar",
+      "source": "https://tr.wikipedia.org/wiki/Aylak_Adam",
+      "id": "final-romanlar-109"
+    },
+    {
+      "type": "final",
+      "question": "Yerli mobil tabanlı arama motoru Yaani'yi geliştiren Türk iletişim şirketi hangisidir?",
+      "answer": "Turkcell",
+      "aliases": [],
+      "explanation": "E-ticaret platformu Pasaj Aralık 2020'de hizmete girdi.",
+      "id": "final-markalar-105",
+      "category": "final-markalar",
+      "difficulty": "medium",
+      "source": "https://tr.wikipedia.org/wiki/Turkcell"
+    },
+    {
+      "type": "final",
+      "question": "1955'te Vehbi Koç ve Lütfi Doruk'un Sütlüce'de kurduğu beyaz eşya şirketi hangisidir?",
+      "answer": "Arçelik",
+      "aliases": [],
+      "difficulty": "easy",
+      "explanation": "Türkiye'de ilk çamaşır makinesini 1959'da üretmiştir.",
+      "category": "final-markalar",
+      "source": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik",
+      "id": "final-markalar-107"
+    }
+  ]
+}

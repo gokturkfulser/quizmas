@@ -576,18 +576,6 @@
   },
   {
     "type": "number",
-    "question": "Galata Kulesi hangi yıl müze ve sergi mekânı olarak düzenlendi?",
-    "answer": 2020,
-    "kind": "year",
-    "unit": "yıl",
-    "explanation": "Kulenin mülkiyeti 2019'da Vakıflar Genel Müdürlüğüne geçti.",
-    "id": "turkiye-137",
-    "category": "turkiye",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Galata_Kulesi"
-  },
-  {
-    "type": "number",
     "question": "Kız Kulesi, 2021'de başlayan restorasyonun ardından hangi yıl yeniden açıldı?",
     "answer": 2023,
     "kind": "year",
@@ -612,18 +600,6 @@
   },
   {
     "type": "number",
-    "question": "Atakule'nin kule bölümü kaç metre yükseklikte inşa edildi?",
-    "answer": 125,
-    "kind": "quantity",
-    "unit": "metre",
-    "explanation": "Kulenin üst kısmında döner platformlu bir restoran katı bulunur.",
-    "id": "turkiye-140",
-    "category": "turkiye",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Atakule"
-  },
-  {
-    "type": "number",
     "question": "1915 Çanakkale Köprüsü'nün orta açıklığı kaç metredir?",
     "answer": 2023,
     "kind": "quantity",
@@ -633,5 +609,29 @@
     "category": "turkiye",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/1915_%C3%87anakkale_K%C3%B6pr%C3%BCs%C3%BC"
+  },
+  {
+    "type": "number",
+    "question": "1915 Çanakkale Köprüsü'nün iki çelik kulesinin yüksekliği kaç metredir?",
+    "answer": 318,
+    "kind": "quantity",
+    "unit": "metre",
+    "category": "turkiye",
+    "difficulty": "medium",
+    "explanation": "Kule boyu, 18 Mart 1915 zaferine atfen 3 ve 18 sayılarından oluşturuldu.",
+    "source": "https://tr.wikipedia.org/wiki/1915_%C3%87anakkale_K%C3%B6pr%C3%BCs%C3%BC",
+    "id": "turkiye-142"
+  },
+  {
+    "type": "number",
+    "question": "Yavuz Sultan Selim Köprüsü kaç metre genişliğiyle dünyanın en geniş asma köprüsüdür?",
+    "answer": 59,
+    "kind": "quantity",
+    "unit": "metre",
+    "category": "turkiye",
+    "difficulty": "medium",
+    "explanation": "Köprü, Sarıyer'in Garipçe'si ile Beykoz'un Poyrazköy'ü arasındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_K%C3%B6pr%C3%BCs%C3%BC",
+    "id": "turkiye-143"
   }
 ]

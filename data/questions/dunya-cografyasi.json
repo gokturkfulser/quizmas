@@ -615,10 +615,10 @@
   },
   {
     "type": "number",
-    "question": "Big Ben'de zemin seviyesinden çan kulesine tırmanma kaç adımdır?",
+    "question": "Big Ben'de zemin seviyesinden çan kulesine tırmanma kaç basamaktır?",
     "answer": 334,
     "kind": "quantity",
-    "unit": "adım",
+    "unit": "basamak",
     "explanation": "Saatin kadranları 6,9 metre çapındadır.",
     "id": "dunya-cografyasi-144",
     "category": "dunya-cografyasi",
@@ -639,18 +639,6 @@
   },
   {
     "type": "number",
-    "question": "Eyfel Kulesi her 7 yılda bir yapılan boyamada kaç ton boyayla boyanır?",
-    "answer": 60,
-    "kind": "quantity",
-    "unit": "ton",
-    "explanation": "Boyama çalışmasında 25 boyacı görev alır ve iş 15 ay sürer.",
-    "id": "dunya-cografyasi-146",
-    "category": "dunya-cografyasi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
-  },
-  {
-    "type": "number",
     "question": "Dubai'deki Burc Halife'nin tamamlanmış yüksekliği kaç metredir?",
     "answer": 828,
     "kind": "quantity",
@@ -660,5 +648,17 @@
     "category": "dunya-cografyasi",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Burc_Halife"
+  },
+  {
+    "type": "number",
+    "question": "Tokyo'daki Tokyo Skytree kulesi kaç metre yüksekliğindedir?",
+    "answer": 634,
+    "kind": "quantity",
+    "unit": "metre",
+    "category": "dunya-cografyasi",
+    "difficulty": "easy",
+    "explanation": "Skytree 22 Mayıs 2012'de halka açıldı.",
+    "source": "https://tr.wikipedia.org/wiki/Tokyo_Skytree",
+    "id": "dunya-cografyasi-148"
   }
 ]

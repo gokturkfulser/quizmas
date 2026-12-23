@@ -569,37 +569,6 @@
   },
   {
     "type": "mcq",
-    "question": "Nokia 3310 hangi modelin yenilenmiş hâli olarak duyuruldu?",
-    "options": [
-      "Nokia 5110",
-      "Nokia 3210",
-      "Nokia 8210",
-      "Nokia 6110"
-    ],
-    "answerIndex": 1,
-    "id": "2000ler-cocuklugu-103",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
-  },
-  {
-    "type": "mcq",
-    "question": "Nokia 3310'un 2017'deki yeni sürümünü hangi şirket çıkardı?",
-    "options": [
-      "Microsoft",
-      "HMD Global",
-      "Foxconn",
-      "BlackBerry"
-    ],
-    "answerIndex": 1,
-    "explanation": "Yeni sürüm 2017'de Barselona'daki Mobil Dünya Kongresi'nde duyuruldu.",
-    "id": "2000ler-cocuklugu-104",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
-  },
-  {
-    "type": "mcq",
     "question": "2000'de duyurulan Nokia 3310'un ağırlığı kaç gramdı?",
     "options": [
       "98 gram",
@@ -644,52 +613,5 @@
     "category": "2000ler-cocuklugu",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
-  },
-  {
-    "type": "mcq",
-    "question": "Pepee çizgi dizisinin müziklerini hangi Anadolu rock şarkıcısı besteledi?",
-    "options": [
-      "Haluk Levent",
-      "Kıraç",
-      "Teoman",
-      "Cem Karaca"
-    ],
-    "answerIndex": 1,
-    "id": "2000ler-cocuklugu-108",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Pepee"
-  },
-  {
-    "type": "mcq",
-    "question": "Yapımına 2008'de başlanan Pepee hangi kanalda yayınlandı?",
-    "options": [
-      "Cartoon Network",
-      "Minika Çocuk",
-      "Yumurcak TV",
-      "TRT Çocuk"
-    ],
-    "answerIndex": 3,
-    "explanation": "Pepee, 3-6 yaş grubunu hedefleyen bir yapımdır.",
-    "id": "2000ler-cocuklugu-109",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Pepee"
-  },
-  {
-    "type": "mcq",
-    "question": "Pepee çizgi dizisinde Pepee'nin kız kardeşinin adı nedir?",
-    "options": [
-      "Şila",
-      "Zulu",
-      "Bebe",
-      "Maymuş"
-    ],
-    "answerIndex": 2,
-    "explanation": "Dizide Pepee'nin Şila adında bir kuzeni de vardır.",
-    "id": "2000ler-cocuklugu-110",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Pepee"
   }
 ]

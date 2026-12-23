@@ -16,7 +16,6 @@
     "type": "final",
     "question": "1993'te Serebrov'un Mir'de Game Boy ile oynadığı, uzayda oynanan ilk oyun nedir?",
     "answer": "Tetris",
-    "aliases": [],
     "explanation": "Serebrov uzayda video oyun oynayan ilk insan olarak Guinness'e girdi.",
     "id": "final-90lar-2000ler-102",
     "category": "final-90lar-2000ler",
@@ -25,34 +24,8 @@
   },
   {
     "type": "final",
-    "question": "Pocket, Light ve Advance SP modelleri olan, ilk üç yılda 32 milyon satan cihaz?",
-    "answer": "Game Boy",
-    "aliases": [
-      "Gameboy"
-    ],
-    "id": "final-90lar-2000ler-103",
-    "category": "final-90lar-2000ler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Game_Boy"
-  },
-  {
-    "type": "final",
-    "question": "Boş olanlarının seri üretimi 1964'te Hannover'de başlayan manyetik ses kayıt ortamı?",
-    "answer": "Kaset",
-    "aliases": [
-      "Kompakt Kaset"
-    ],
-    "explanation": "Önceden kaydedilmiş müzik kasetleri 1965 sonunda Avrupa'da piyasaya çıktı.",
-    "id": "final-90lar-2000ler-104",
-    "category": "final-90lar-2000ler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Kaset"
-  },
-  {
-    "type": "final",
     "question": "Khaled Mardam-Bey'in Windows için yazdığı, kendine özgü betik dili olan sohbet istemcisi?",
     "answer": "mIRC",
-    "aliases": [],
     "explanation": "Betik sistemi arayüzü değiştirmeye ve otomatik işlemlere olanak tanır.",
     "id": "final-90lar-2000ler-105",
     "category": "final-90lar-2000ler",
@@ -61,18 +34,35 @@
   },
   {
     "type": "final",
-    "question": "Ideal Toys'un \"Gordiyon düğümü\" ve \"İnka altını\" adlarını düşünüp vazgeçtiği oyuncak?",
-    "answer": "Rubik Küpü",
+    "question": "7.5 sürümü 23 Ağustos 2005'te yayımlanan Microsoft anında mesajlaşma programı?",
+    "answer": "MSN Messenger",
     "aliases": [
-      "Rubik",
-      "Rubiks Cube",
-      "Sabır Küpü",
-      "Zeka Küpü"
+      "MSN",
+      "Messenger"
     ],
-    "explanation": "Uluslararası pazara çıkış anlaşması 1979'da Ideal Toys ile yapıldı.",
-    "id": "final-90lar-2000ler-106",
+    "difficulty": "easy",
+    "explanation": "Ürünün ilk sürümü 22 Temmuz 1999'da yayınlandı.",
     "category": "final-90lar-2000ler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Rubik_K%C3%BCp%C3%BC"
+    "source": "https://tr.wikipedia.org/wiki/MSN_Messenger",
+    "id": "final-90lar-2000ler-107"
+  },
+  {
+    "type": "final",
+    "question": "Demo dosyasında 'it really whips the llama's ass' sloganı bulunan müzik oynatıcısı?",
+    "answer": "Winamp",
+    "difficulty": "easy",
+    "category": "final-90lar-2000ler",
+    "source": "https://tr.wikipedia.org/wiki/Winamp",
+    "id": "final-90lar-2000ler-108"
+  },
+  {
+    "type": "final",
+    "question": "İsrailli Mirabilis'in 1995-1996'da yazdığı, 2024'te kapanışını duyuran program?",
+    "answer": "ICQ",
+    "difficulty": "easy",
+    "explanation": "Kullanıcıları UIN adlı numaralarla kimliklendirilirdi.",
+    "category": "final-90lar-2000ler",
+    "source": "https://tr.wikipedia.org/wiki/ICQ",
+    "id": "final-90lar-2000ler-109"
   }
 ]
