@@ -114,6 +114,9 @@ const saveState = (s: SubState) => writeFileSync(statePath(s.sub), JSON.stringif
 function deficits(existing: Question[], st: SubState): Record<Difficulty, number> {
   const have = countBy([...existing, ...st.accepted]);
   // HARD_ONLY=n: yalnızca zor soru sayısını n'ye tamamla (denetim sonrası tamamlama)
+  // MIN_TARGETS='{"turk-tarihi":{"hard":6,"medium":10}}': yalnızca belirtilen zorlukları en az bu sayıya tamamla
+  const mins = process.env.MIN_TARGETS ? (JSON.parse(process.env.MIN_TARGETS) as Record<string, Partial<Record<Difficulty, number>>>)[st.sub] : undefined;
+  if (mins) return { easy: Math.max(0, (mins.easy ?? 0) - have.easy), medium: Math.max(0, (mins.medium ?? 0) - have.medium), hard: Math.max(0, (mins.hard ?? 0) - have.hard) };
   const hardOnly = Number(process.env.HARD_ONLY ?? 0);
   if (hardOnly > 0) return { easy: 0, medium: 0, hard: Math.max(0, hardOnly - have.hard) };
   const t = targetFor(st.sub);
@@ -265,7 +268,8 @@ async function runSub(sub: string, generator: Model, dedupe: Dedupe, dry: boolea
 
   // Tur sınırına gelindiyse, eksik zorluğu fazlalıktan (başka zorluk) tamamla: toplam sayı tutsun
   const missing = Object.values(deficits(existing, st)).reduce((a, b) => a + b, 0);
-  if (missing > 0) {
+  // NO_FILL=1: eksik zorluk başka zorlukla doldurulmaz (hedefli tamamlama turları)
+  if (missing > 0 && !process.env.NO_FILL) {
     for (const q of st.surplus.splice(0, missing)) {
       if (dedupe.find(q)) continue;
       st.accepted.push(q);

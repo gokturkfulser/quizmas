@@ -1,7 +1,7 @@
 // Soru üretim pipeline'ı ortak parçaları: banka okuma/yazma, ön denetim, tekrar tespiti,
 // kör doğrulama kararı, kaynak kontrolü, LLM çağrıları (Codex CLI / Claude Code CLI), ilerleme bildirimi.
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DIFFICULTIES, type Difficulty, type QuestionType } from '../../shared/protocol.js';
 import { findRoot } from '../../server/config.js';
@@ -50,6 +50,12 @@ export function allQuestions(): Question[] {
 /** Yeni soru id'leri: <alt-kategori>-101, -102 … (eski id'ler eski kategori önekli, çakışmaz). */
 export function nextIds(sub: string, existing: Question[], n: number): string[] {
   const used = new Set(existing.map((q) => q.id));
+  // trimmed.json'daki id'ler de dolu sayılır (geri alınırsa çakışmasın)
+  const tf = join(REVIEW, 'trimmed.json');
+  if (existsSync(tf)) for (const q of JSON.parse(readFileSync(tf, 'utf8')) as Question[]) used.add(q.id);
+  // atılan soruların id'leri de yeniden kullanılmaz (istatistik satırları karışmasın)
+  const rf = join(REVIEW, 'removed.json');
+  if (existsSync(rf)) for (const r of JSON.parse(readFileSync(rf, 'utf8')) as { id: string }[]) used.add(r.id);
   const out: string[] = [];
   for (let i = 101; out.length < n; i++) {
     const id = `${sub}-${i}`;
@@ -292,8 +298,28 @@ export function rootMatch(pageText: string, answer: string): boolean {
 // ------------------------------------------------------------------ LLM
 
 export type Model = 'codex' | 'opus';
-export const CODEX_BIN =
-  process.env.CODEX_BIN ?? 'C:/Program Files/WindowsApps/OpenAI.Codex_26.1215.5372.0_x64__2p2nqsd0c76g0/app/resources/codex.exe';
+export const CODEX_BIN = process.env.CODEX_BIN ?? findCodex();
+
+/** Codex Windows uygulaması güncellenince klasör adı (sürüm) değişir: en yeni OpenAI.Codex_* klasörünü bul. */
+function findCodex(): string {
+  const base = 'C:/Program Files/WindowsApps';
+  try {
+    const dirs = readdirSync(base).filter((d) => /^OpenAI\.Codex_[\d.]+_x64__/.test(d)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+    for (const d of dirs) {
+      const exe = join(base, d, 'app/resources/codex.exe');
+      if (existsSync(exe)) return exe;
+    }
+  } catch {
+    /* WindowsApps listelenemiyor (erişim izni): paket konumunu PowerShell'den al */
+  }
+  try {
+    const loc = execFileSync('powershell.exe', ['-NoProfile', '-Command', '(Get-AppxPackage OpenAI.Codex).InstallLocation'], { encoding: 'utf8' }).trim().split(/\r?\n/).pop();
+    if (loc && existsSync(join(loc, 'app/resources/codex.exe'))) return join(loc, 'app/resources/codex.exe');
+  } catch {
+    /* PowerShell yok */
+  }
+  return 'codex';
+}
 export const CLAUDE_BIN =
   process.env.CLAUDE_BIN ?? join(process.env.LOCALAPPDATA ?? '', 'Microsoft/WinGet/Packages/Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe/claude.exe');
 
