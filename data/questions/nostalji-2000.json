@@ -28,7 +28,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Bayhan Gürhan yarışmayı üçüncü sırada tamamladı.",
     "source": "https://en.wikipedia.org/wiki/Popstar_T%C3%BCrkiye"
   },
   {
@@ -156,7 +155,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Albümde aynı adlı hit şarkı da yer aldı.",
     "source": "https://tr.wikipedia.org/wiki/Karma_(albüm)"
   },
   {
@@ -236,7 +234,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "easy",
-    "explanation": "Haluk'un rahat tavrı, Meltem'in modern yaklaşımıyla sık sık çatışır.",
     "source": "https://tr.wikipedia.org/wiki/Çocuklar_Duymasın"
   },
   {
@@ -252,7 +249,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "easy",
-    "explanation": "Programda farklı ülkelerden eğlence ve gezi haberleri sunuluyordu.",
     "source": "https://tr.wikipedia.org/wiki/Acun_Firarda"
   },
   {
@@ -412,7 +408,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Ahu Türkpençe, dizide ailenin genç üyelerinden Esma'yı oynadı.",
     "source": "https://tr.wikipedia.org/wiki/Bir_İstanbul_Masalı"
   },
   {
@@ -444,7 +439,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Shore, üçleme için bestesiyle iki Oscar kazandı.",
     "source": "https://en.wikipedia.org/wiki/Music_of_The_Lord_of_the_Rings_film_series"
   },
   {
@@ -508,8 +502,7 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Grup bu parçayla 2008 Eurovision finalinde sahne aldı.",
-    "source": "https://tr.wikipedia.org/wiki/Delilik"
+    "explanation": "Grup bu parçayla 2008 Eurovision finalinde sahne aldı."
   },
   {
     "id": "nostalji-2000-140",

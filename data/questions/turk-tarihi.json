@@ -432,5 +432,69 @@
     "difficulty": "easy",
     "explanation": "Bu zafer, Büyük Selçuklu Devleti'nin kuruluşunu hızlandırdı.",
     "source": "https://tr.wikipedia.org/wiki/Dandanakan_Muharebesi"
+  },
+  {
+    "id": "turk-tarihi-110",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'nın Kıbrıs'ı fethettiği padişah kimdir?",
+    "options": [
+      "III. Murat",
+      "II. Selim",
+      "I. Ahmet",
+      "IV. Mehmet"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Kıbrıs'ın fethi 1571'de tamamlandı.",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1br%C4%B1s%27%C4%B1n_fethi"
+  },
+  {
+    "id": "turk-tarihi-111",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Türk Tarih Kurumu hangi yıl kuruldu?",
+    "options": [
+      "1923",
+      "1928",
+      "1931",
+      "1935"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Kurumun ilk adı Türk Tarihi Tetkik Cemiyeti idi.",
+    "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_Tarih_Kurumu"
+  },
+  {
+    "id": "turk-tarihi-113",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'da 1656'da sadrazam olan Köprülü Mehmed Paşa hangi şehirde öldü?",
+    "options": [
+      "Edirne",
+      "İstanbul",
+      "Bursa",
+      "Belgrad"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Ölümünden sonra yerine sadrazamlığa oğlu Fazıl Ahmed Paşa geçti.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%B6pr%C3%BCl%C3%BC_Mehmed_Pa%C5%9Fa"
+  },
+  {
+    "id": "turk-tarihi-114",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'nın 1533 İstanbul Antlaşması'nı imzaladığı Avusturya hükümdarı kimdi?",
+    "options": [
+      "I. Ferdinand",
+      "V. Karl",
+      "II. Rudolf",
+      "I. Maximilian"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Antlaşmayla Ferdinand, Osmanlı üstünlüğünü kabul etti.",
+    "source": "https://tr.wikipedia.org/wiki/İstanbul_Antlaşması_(1533)"
   }
 ]

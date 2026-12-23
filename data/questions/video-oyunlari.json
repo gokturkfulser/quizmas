@@ -108,7 +108,6 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Samus, ilk Metroid oyununda Nintendo Entertainment System'de tanıtıldı.",
     "source": "https://en.wikipedia.org/wiki/Samus_Aran"
   },
   {
@@ -396,8 +395,7 @@
     ],
     "answerIndex": 1,
     "difficulty": "medium",
-    "explanation": "Ryu, seride gezgin bir Japon dövüşçü olarak tanıtılır.",
-    "source": "https://tr.wikipedia.org/wiki/Japonya_imparatorluk_m%C3%BChr%C3%BC"
+    "explanation": "Ryu, seride gezgin bir Japon dövüşçü olarak tanıtılır."
   },
   {
     "id": "video-oyunlari-138",
@@ -460,7 +458,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "easy",
-    "explanation": "Kirby, Nintendo'nun yıldız biçimli düşmanları yuttuğu karakteridir.",
     "source": "https://en.wikipedia.org/wiki/Kirby_(character)"
   },
   {
@@ -492,8 +489,7 @@
     ],
     "answerIndex": 3,
     "difficulty": "medium",
-    "explanation": "Seri, Mars'ta iblislerle yapılan çatışmaları konu alır.",
-    "source": "https://tr.wikipedia.org/wiki/Melekler_ve_%C5%9Eeytanlar_(film)"
+    "explanation": "Seri, Mars'ta iblislerle yapılan çatışmaları konu alır."
   },
   {
     "id": "video-oyunlari-147",

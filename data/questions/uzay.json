@@ -317,9 +317,7 @@
       "Karbondioksit"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
-    "explanation": "Azot, kuru havanın yaklaşık yüzde 78'ini oluşturur.",
-    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya%27n%C4%B1n_atmosferi"
+    "difficulty": "medium"
   },
   {
     "id": "uzay-116",
@@ -462,8 +460,7 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Bu atmosfer olayı yüzyıllardır gözlemlenmektedir.",
-    "source": "https://tr.wikipedia.org/wiki/Rangitatahi"
+    "explanation": "Bu atmosfer olayı yüzyıllardır gözlemlenmektedir."
   },
   {
     "id": "uzay-126",
@@ -494,8 +491,7 @@
     ],
     "answerIndex": 0,
     "difficulty": "medium",
-    "explanation": "Güneş ile Dünya arasındaki ortalama uzaklık yaklaşık 150 milyon kilometredir.",
-    "source": "https://tr.wikipedia.org/wiki/20_Dakika_b%C3%B6l%C3%BCmleri_listesi"
+    "explanation": "Güneş ile Dünya arasındaki ortalama uzaklık yaklaşık 150 milyon kilometredir."
   },
   {
     "id": "uzay-129",
@@ -510,8 +506,7 @@
     ],
     "answerIndex": 1,
     "difficulty": "hard",
-    "explanation": "Elementler, belirli dalga boylarındaki ışığı soğurur.",
-    "source": "https://tr.wikipedia.org/wiki/Emerson_etkisi"
+    "explanation": "Elementler, belirli dalga boylarındaki ışığı soğurur."
   },
   {
     "id": "uzay-130",
@@ -590,8 +585,7 @@
     ],
     "answerIndex": 1,
     "difficulty": "medium",
-    "explanation": "Uzak galaksilerin ışığında bu etki evrenin genişlemesiyle ilişkilidir.",
-    "source": "https://tr.wikipedia.org/wiki/Chokito"
+    "explanation": "Uzak galaksilerin ışığında bu etki evrenin genişlemesiyle ilişkilidir."
   },
   {
     "id": "uzay-139",

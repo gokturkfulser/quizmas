@@ -1,19 +1,5 @@
 [
   {
-    "id": "bilim-doga-001",
-    "category": "genel-bilim",
-    "type": "mcq",
-    "question": "Suyun kimyasal formülü nedir?",
-    "options": [
-      "H₂O₂",
-      "O₂",
-      "CO₂",
-      "H₂O"
-    ],
-    "answerIndex": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "bilim-doga-005",
     "category": "genel-bilim",
     "type": "mcq",
@@ -53,20 +39,6 @@
       "Niels Bohr"
     ],
     "answerIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "id": "bilim-doga-009",
-    "category": "genel-bilim",
-    "type": "mcq",
-    "question": "Su deniz seviyesinde kaç °C'de kaynar?",
-    "options": [
-      "80",
-      "90",
-      "120",
-      "100"
-    ],
-    "answerIndex": 3,
     "difficulty": "easy"
   },
   {
@@ -516,8 +488,7 @@
     ],
     "answerIndex": 1,
     "difficulty": "hard",
-    "explanation": "S dalgaları sıvılarda yayılamaz; bu, dış çekirdeğin hâlini gösterir.",
-    "source": "https://tr.wikipedia.org/wiki/D%C3%BCnya'n%C4%B1n_i%C3%A7_%C3%A7ekirde%C4%9Fi"
+    "explanation": "S dalgaları sıvılarda yayılamaz; bu, dış çekirdeğin hâlini gösterir."
   },
   {
     "id": "genel-bilim-124",
@@ -564,8 +535,7 @@
     ],
     "answerIndex": 2,
     "difficulty": "hard",
-    "explanation": "Kanıt, olası harita durumlarının bilgisayarla incelenmesini içerir.",
-    "source": "https://tr.wikipedia.org/wiki/Bilgisayar_bilimi"
+    "explanation": "Kanıt, olası harita durumlarının bilgisayarla incelenmesini içerir."
   },
   {
     "id": "genel-bilim-129",
@@ -596,7 +566,38 @@
     ],
     "answerIndex": 0,
     "difficulty": "hard",
-    "explanation": "Bu sonuç, Basel problemi olarak bilinen toplamın çözümüdür.",
-    "source": "https://en.wikipedia.org/wiki/Pi"
+    "explanation": "Bu sonuç, Basel problemi olarak bilinen toplamın çözümüdür."
+  },
+  {
+    "id": "genel-bilim-133",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Hangi elementin sembolü W harfidir?",
+    "options": [
+      "Vanadyum",
+      "Tungsten",
+      "Galyum",
+      "Germanyum"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Tungsten adı, elementin Wolfram adından farklılaşır.",
+    "source": "https://tr.wikipedia.org/wiki/Tungsten"
+  },
+  {
+    "id": "genel-bilim-134",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Elektromanyetik indüksiyonu açıklayan yasa kimin adını taşır?",
+    "options": [
+      "Michael Faraday",
+      "André-Marie Ampère",
+      "Georg Ohm",
+      "James Joule"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Yasa, değişen manyetik akının indüklediği emk ile ilgilidir.",
+    "source": "https://tr.wikipedia.org/wiki/Faraday%27%C4%B1n_ind%C3%BCksiyon_yasas%C4%B1"
   }
 ]

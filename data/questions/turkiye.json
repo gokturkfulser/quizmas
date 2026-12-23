@@ -1,20 +1,5 @@
 [
   {
-    "id": "cografya-006",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
-    "options": [
-      "8",
-      "7",
-      "5",
-      "6"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/Geographical_regions_of_Turkey"
-  },
-  {
     "id": "cografya-007",
     "category": "turkiye",
     "type": "mcq",
@@ -43,21 +28,6 @@
     "answerIndex": 2,
     "difficulty": "easy",
     "source": "https://en.wikipedia.org/wiki/Pamukkale"
-  },
-  {
-    "id": "cografya-014",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye'nin en yüksek dağı hangisidir?",
-    "options": [
-      "Erciyes Dağı",
-      "Ağrı Dağı",
-      "Süphan Dağı",
-      "Uludağ"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Ağrı_Dağı"
   },
   {
     "id": "cografya-017",
@@ -275,22 +245,6 @@
     "source": "https://tr.wikipedia.org/wiki/Akyatan_Gölü"
   },
   {
-    "id": "turkiye-111",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye'nin en kalabalık şehri hangisidir?",
-    "options": [
-      "İstanbul",
-      "Ankara",
-      "İzmir",
-      "Bursa"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "İstanbul, ülkenin iki kıtaya yayılan şehridir.",
-    "source": "https://tr.wikipedia.org/wiki/İstanbul"
-  },
-  {
     "id": "turkiye-112",
     "category": "turkiye",
     "type": "mcq",
@@ -307,22 +261,6 @@
     "source": "https://tr.wikipedia.org/wiki/ Efes"
   },
   {
-    "id": "turkiye-113",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye'nin plaka kodu 06 olan ili hangisidir?",
-    "options": [
-      "Eskişehir",
-      "Ankara",
-      "Kayseri",
-      "Kırıkkale"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Ankara'nın telefon alan kodu da 312'dir.",
-    "source": "https://tr.wikipedia.org/wiki/Ankara"
-  },
-  {
     "id": "turkiye-114",
     "category": "turkiye",
     "type": "mcq",
@@ -337,22 +275,6 @@
     "difficulty": "easy",
     "explanation": "Nehir, Karasu ilçesi yakınlarında denize ulaşır.",
     "source": "https://tr.wikipedia.org/wiki/Sakarya_Nehri"
-  },
-  {
-    "id": "turkiye-115",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Türkiye'nin başkenti Ankara hangi bölgede yer alır?",
-    "options": [
-      "Ege Bölgesi",
-      "İç Anadolu Bölgesi",
-      "Karadeniz Bölgesi",
-      "Doğu Anadolu Bölgesi"
-    ],
-    "answerIndex": 1,
-    "difficulty": "easy",
-    "explanation": "Ankara, İç Anadolu'nun kuzeybatı kesimindedir.",
-    "source": "https://tr.wikipedia.org/wiki/Ankara"
   },
   {
     "id": "turkiye-116",
@@ -447,7 +369,6 @@
     ],
     "answerIndex": 1,
     "difficulty": "medium",
-    "explanation": "İlçe, Akdeniz kıyısında Suriye sınırına yakındır.",
     "source": "https://tr.wikipedia.org/wiki/Yaylada%C4%9F%C4%B1"
   },
   {
@@ -511,7 +432,6 @@
     ],
     "answerIndex": 0,
     "difficulty": "easy",
-    "explanation": "Saray, Ağrı Dağı'nın güney yamacında konumlanmıştır.",
     "source": "https://tr.wikipedia.org/wiki/%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1"
   },
   {
@@ -561,5 +481,85 @@
     "difficulty": "hard",
     "explanation": "Şelale, Van'ın Muradiye ilçesi yakınlarında bulunur.",
     "source": "https://tr.wikipedia.org/wiki/Muradiye_%C5%9Eelalesi"
+  },
+  {
+    "id": "turkiye-131",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Meke Gölü hangi ilimizde bulunur?",
+    "options": [
+      "Aksaray",
+      "Niğde",
+      "Karaman",
+      "Konya"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Göl, Karapınar ilçesi sınırları içindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Meke_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "turkiye-132",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en uzun kıyı şeridine sahip ili hangisidir?",
+    "options": [
+      "Muğla",
+      "Antalya",
+      "İzmir",
+      "Çanakkale"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Muğla kıyılarındaki çok sayıda koy, kıyı uzunluğunu artırır.",
+    "source": "https://tr.wikipedia.org/wiki/Mu%C4%9Fla"
+  },
+  {
+    "id": "turkiye-133",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Saklıkent Kanyonu hangi iki ilin sınırında yer alır?",
+    "options": [
+      "Antalya ve Burdur",
+      "Muğla ve Antalya",
+      "Aydın ve Muğla",
+      "Denizli ve Aydın"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Kanyonun içinden Eşen Çayı geçer.",
+    "source": "https://tr.wikipedia.org/wiki/Sakl%C4%B1kent_Kanyonu"
+  },
+  {
+    "id": "turkiye-134",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Köroğlu Dağları hangi coğrafi bölgede yer alır?",
+    "options": [
+      "Marmara Bölgesi",
+      "Karadeniz Bölgesi",
+      "Ege Bölgesi",
+      "Akdeniz Bölgesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Dağların önemli bir bölümü Bolu çevresindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Köroğlu_Dağları"
+  },
+  {
+    "id": "turkiye-135",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin ilk millî parkı hangi ilimizdedir?",
+    "options": [
+      "Bolu",
+      "Bursa",
+      "Yozgat",
+      "Antalya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Yozgat Çamlığı Millî Parkı, karaçam ormanlarıyla bilinir.",
+    "source": "https://tr.wikipedia.org/wiki/Yozgat_%C3%87aml%C4%B1%C4%9F%C4%B1_Mill%C3%AE_Park%C4%B1"
   }
 ]
