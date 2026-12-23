@@ -4408,5 +4408,156 @@
     ],
     "answerIndex": 1,
     "difficulty": "easy"
+  },
+  {
+    "id": "baskentler-117",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Brezilya'nın başkenti neresidir?",
+    "options": [
+      "Salvador",
+      "Rio de Janeiro",
+      "São Paulo",
+      "Brasília"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Brezilya"
+  },
+  {
+    "id": "baskentler-119",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Pakistan'ın başkenti neresidir?",
+    "options": [
+      "Lahor",
+      "İslamabad",
+      "Karaçi",
+      "Peşaver"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pakistan"
+  },
+  {
+    "id": "baskentler-120",
+    "category": "baskentler",
+    "type": "mcq",
+    "question": "Kazakistan'ın başkenti neresidir?",
+    "options": [
+      "Astana",
+      "Almatı",
+      "Şımkent",
+      "Karaganda"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kazakistan"
+  },
+  {
+    "id": "turkiye-111",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en kalabalık şehri hangisidir?",
+    "options": [
+      "İstanbul",
+      "Ankara",
+      "İzmir",
+      "Bursa"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "İstanbul, ülkenin iki kıtaya yayılan şehridir.",
+    "source": "https://tr.wikipedia.org/wiki/İstanbul"
+  },
+  {
+    "id": "turkiye-113",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin plaka kodu 06 olan ili hangisidir?",
+    "options": [
+      "Eskişehir",
+      "Ankara",
+      "Kayseri",
+      "Kırıkkale"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ankara'nın telefon alan kodu da 312'dir.",
+    "source": "https://tr.wikipedia.org/wiki/Ankara"
+  },
+  {
+    "id": "cografya-006",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "options": [
+      "8",
+      "7",
+      "5",
+      "6"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Geographical_regions_of_Turkey"
+  },
+  {
+    "id": "cografya-014",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en yüksek dağı hangisidir?",
+    "options": [
+      "Erciyes Dağı",
+      "Ağrı Dağı",
+      "Süphan Dağı",
+      "Uludağ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ağrı_Dağı"
+  },
+  {
+    "id": "turkiye-115",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin başkenti Ankara hangi bölgede yer alır?",
+    "options": [
+      "Ege Bölgesi",
+      "İç Anadolu Bölgesi",
+      "Karadeniz Bölgesi",
+      "Doğu Anadolu Bölgesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ankara, İç Anadolu'nun kuzeybatı kesimindedir.",
+    "source": "https://tr.wikipedia.org/wiki/Ankara"
+  },
+  {
+    "id": "bilim-doga-001",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Suyun kimyasal formülü nedir?",
+    "options": [
+      "H₂O₂",
+      "O₂",
+      "CO₂",
+      "H₂O"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-009",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Su deniz seviyesinde kaç °C'de kaynar?",
+    "options": [
+      "80",
+      "90",
+      "120",
+      "100"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
   }
 ]

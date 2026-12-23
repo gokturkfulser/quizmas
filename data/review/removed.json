@@ -7057,5 +7057,45 @@
     ],
     "question": "The Pogues'un \"Fairytale of New York\" şarkısında düet yapan kadın şarkıcı kimdir?",
     "answer": "Kirsty MacColl"
+  },
+  {
+    "id": "hayvanlar-130",
+    "subcategory": "hayvanlar",
+    "stage": "question-fixes",
+    "reasons": [
+      "cevap tartışmalı, açıklama sorunun ifadesiyle çelişiyor"
+    ],
+    "question": "Karıncaların kolonideki görevleri çoğunlukla neye göre belirlenir?",
+    "answer": "Yaşlarına"
+  },
+  {
+    "id": "turk-tarihi-109",
+    "subcategory": "turk-tarihi",
+    "stage": "question-fixes web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Osmanlı'nın Avrupa'daki ilk daimî elçiliği hangi şehirde açıldı?",
+    "answer": "Londra"
+  },
+  {
+    "id": "turk-tarihi-112",
+    "subcategory": "turk-tarihi",
+    "stage": "question-fixes web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Karlofça Antlaşması Osmanlı'nın hangi savaştan çekilmesini sağladı?",
+    "answer": "Kutsal İttifak Savaşı"
+  },
+  {
+    "id": "genel-bilim-132",
+    "subcategory": "genel-bilim",
+    "stage": "question-fixes web teyidi",
+    "reasons": [
+      "teyit edilemedi: sayfada cevap yok"
+    ],
+    "question": "Bir atomun kimyasal özelliklerini belirlemede başlıca rolü hangi parçacık oynar?",
+    "answer": "Elektron"
   }
 ]
