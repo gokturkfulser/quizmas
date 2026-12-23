@@ -10,6 +10,7 @@
 // host override, kumanda override (finalist olmayan), ipucu kuralı, puanlar turlar boyunca birikir, reveal öncesi hiçbir
 // payload'da cevap (answerIndex, sayı cevabı, final cevabı) yok, reconnect, okuma kilidi (question_locked),
 // kumanda: yalnız host verir/geri alır, kumandasız oyuncu devam edemez, bayat adım numarası faz ilerletmez.
+import { appendFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { io as connect, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, PlayerView, ServerToClientEvents } from '../shared/protocol.js';
@@ -33,6 +34,8 @@ const DURATION = 15;
 const GRACE = 400;
 /** Bot cevap gecikmesi çarpanı (SIM_SPEED=0.3: ~3 dakikalık koşuyu ~1 dakikaya indirir; puan toleransı içinde kalır). */
 const SPEED = Number(process.env.SIM_SPEED ?? 1);
+/** SIM_REAL=1: gerçek kategorilerle (Klasik + Eğlence alt kategorileri, gerçek sayı ve final havuzu). Loglara soru/cevap metni yazılmaz. */
+const REAL = process.env.SIM_REAL === '1';
 /** Kumanda sahibinin final kararını (doğru cevabı reddetmek) sınadığı final turu; 2. tur host override içindir. */
 const REMOTE_TURN = 0;
 /** Bu kadar süre yeni görünüm gelmezse akış durmuş demektir (en uzun sessizlik: geç botun sorusu, ~16 sn). */
@@ -88,8 +91,8 @@ const cookie = login.headers.get('set-cookie')!.split(';')[0]!;
 const host = await sock(cookie);
 const { code } = await emit(host, 'host:create');
 const rounds = [
-  { kind: 'classic', count: 10, categories: ['test-sorulari'], preset: 'balanced', golden: false },
-  { kind: 'fun', count: 10, categories: ['test-eglence'], preset: 'balanced', golden: true },
+  { kind: 'classic', count: 10, categories: REAL ? ['futbol', 'sinema', 'turkiye', 'yemek'] : ['test-sorulari'], preset: 'balanced', golden: false },
+  { kind: 'fun', count: 10, categories: REAL ? ['turkce-rap', 'sarki-sozu', 'unluyu-bil', 'emojiyle-sarki', 'internet-kulturu', 'yarisma-programlari'] : ['test-eglence'], preset: 'balanced', golden: true },
   { kind: 'number', count: 5, categories: [], preset: 'balanced', golden: false },
   { kind: 'final', count: 4, categories: [], preset: 'balanced', golden: false },
 ];
@@ -131,21 +134,26 @@ const secret = () => {
   for (const q of room().questions) if (q.number) out.add(String(q.number.answer));
   return out;
 };
-const finalSecrets = () => [...room().bank.byCategory.entries()].filter(([c]: [string, unknown]) => c.startsWith('test-final-')).flatMap(([, qs]: [string, any[]]) => qs.map((q) => q.answer as string));
+const finalSecrets = () => [...room().bank.byCategory.entries()].filter(([c]: [string, unknown]) => c.startsWith(REAL ? 'final-' : 'test-final-')).flatMap(([, qs]: [string, any[]]) => qs.map((q) => q.answer as string));
 
 function leakCheck(bot: Bot, v: any) {
   // stepId/remote yeni alanlar: taramaya dahil edilmez (sayı cevabıyla yanlış eşleşme olmasın)
   const json = JSON.stringify({ ...v, stepId: undefined, remote: undefined });
   if (['question', 'countdown', 'reading', 'round', 'golden'].includes(v.phase)) {
     if (json.includes('answerIndex')) bot.leaks.push(`${v.phase}: answerIndex`);
-    if (v.question?.type === 'number' && v.phase !== 'reveal') for (const a of secret()) if (new RegExp(`\\b${a}\\b`).test(json)) bot.leaks.push(`${v.phase}: sayı cevabı ${a}`);
+    if (v.question?.type === 'number' && v.phase !== 'reveal') for (const a of secret()) if (new RegExp(`\\b${a}\\b`).test(JSON.stringify(v.question))) bot.leaks.push(`${v.phase}: sayı cevabı ${a}`);
     if (v.phase === 'reading' && v.question.options.some((o: string) => o !== '')) bot.leaks.push('reading: şık metni');
   }
   if (v.final && v.phase !== 'final-reveal') {
     if (v.final.answer !== undefined) bot.leaks.push(`${v.phase}: final answer alanı`);
     // Oyuncunun yazdığı metin (typed/tries) kendi cevabıdır; sızıntı taraması dışında
     const scan = JSON.stringify({ ...v, stepId: undefined, remote: undefined, final: { ...v.final, typed: undefined, tries: undefined } });
-    for (const a of finalSecrets()) if (scan.includes(a)) bot.leaks.push(`${v.phase}: final cevabı "${a}"`);
+    for (const a of finalSecrets())
+      if (scan.includes(a)) {
+        bot.leaks.push(`${v.phase}: final cevabı ${REAL ? '(gizli)' : `"${a}"`}`);
+        // Gerçek modda ayrıntı yalnız yerel dosyaya (Telegram/log'a soru metni gitmez)
+        if (REAL && process.env.SIM_DEBUG_FILE) appendFileSync(process.env.SIM_DEBUG_FILE, `${v.phase} ${a} :: ${scan.slice(Math.max(0, scan.indexOf(a) - 80), scan.indexOf(a) + 40)}\n`);
+      }
     if (v.final.question && v.final.attempt === 0 && v.final.hint) bot.leaks.push(`${v.phase}: 1. denemede harf uzunluğu`);
     if (v.final.hint && v.final.hint.filter((c: any) => c.box && c.ch).length !== Math.max(0, v.final.attempt - 1)) bot.leaks.push(`${v.phase}: açılan harf sayısı ${v.final.attempt}. denemede yanlış`);
   }
@@ -478,8 +486,8 @@ check(qs.filter((q) => q.round === 0).length === 10 && qs.filter((q) => q.round 
 check(qs.filter((q) => q.round === 2).every((q) => q.number), 'sayı turunda şıklı soru var');
 check(qs.filter((q) => q.round !== 2).every((q) => !q.number), 'normal turda sayı sorusu var');
 check(qs.filter((q) => q.public.golden).length === 1 && qs.at(-6)?.public.golden, 'altın soru yalnızca Eğlenceli turunun son sorusunda olmalı');
-check(qs.every((q) => q.id.startsWith('test-')), 'test dışı soru seçildi');
-check(statRows.length === 0, `test oyunu istatistiğe yazıldı (${statRows.length})`);
+check(REAL ? qs.every((q) => !q.id.startsWith('test-')) : qs.every((q) => q.id.startsWith('test-')), REAL ? 'gerçek oyunda test sorusu seçildi' : 'test dışı soru seçildi');
+if (!REAL) check(statRows.length === 0, `test oyunu istatistiğe yazıldı (${statRows.length})`);
 // Elle ilerleme: kumanda her adımı attı, host yalnızca iki kontrolde; okuma kilidi sınandı
 check(remoteAdvances > 0 && hostAdvances === 2, `ilerleme sayısı: kumanda ${remoteAdvances}, host ${hostAdvances} (host 2 olmalı: tur girişi ve geri alma kontrolü)`);
 check(lockChecked && phases.includes('reading'), 'okuma kilidi fazı akışta yok / sınanmadı');

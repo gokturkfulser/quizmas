@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import type { Question } from '../../server/game/questionBank.js';
 import { normalizeAnswer } from '../../server/game/final.js';
 import { NUMBER_QUANTITY_MIN, normalize, partialLeak } from '../validate-questions.js';
-import { CACHE, DATA, LimitError, REVIEW, extractJson, llm, log, nextIds, readSub, usage, writeSub, type Model } from './common.js';
+import { CACHE, DATA, LimitError, REVIEW, extractJson, fetchPage, llm, log, nextIds, readSub, usage, writeSub, type Model } from './common.js';
 
 const BASE = '6c175df'; // eğlence içeriğinden önceki main
 const ADIR = join(CACHE, 'fun-audit');
@@ -121,10 +121,14 @@ function collect() {
       if (c.status === 'flagged' && c.reasons?.length === 1 && /final için fazla kolay/.test(c.reasons[0]) && c.knowPct >= 60 && c.knowPct <= 75)
         items.push({ key: qkey(c.q), origin: 'restore', sub: s.id, stateSub: s.id, q: { ...c.q, category: s.id, difficulty: c.difficulty, ...(c.source ? { source: c.source } : {}) }, source: c.source, evidence: c.evidence, generator: c.generator, knowPct: c.knowPct });
   // Belirleyici elemeler
+  const finalNames = new Set(
+    (JSON.parse(readFileSync(join(DATA, 'categories.json'), 'utf8')) as { id: string; name: string; parent?: string }[]).filter((c) => c.parent === 'final').map((c) => normalizeAnswer(c.name)),
+  );
   for (const it of items) {
     const d: string[] = [];
     if (it.id && MANUAL_DROP[it.id]) d.push(`elle: ${MANUAL_DROP[it.id]}`);
     const q = it.q;
+    if (q.type === 'final' && [String(q.answer), ...(q.aliases ?? [])].some((a) => finalNames.has(normalizeAnswer(a)))) d.push('cevap final kategori adıyla aynı (tahtada görünüyor)');
     if (q.type === 'final') {
       for (const a of [String(q.answer), ...(q.aliases ?? [])]) {
         const w = partialLeak(q.question, a);
@@ -226,16 +230,39 @@ async function audit() {
   log(`audit bitti · ${Object.keys(verdicts).length} karar · ${JSON.stringify(usage)}`);
 }
 
-const auditFail = (v?: Verdict): string[] => {
+const auditFail = (v?: Verdict, it?: Item): string[] => {
   if (!v) return ['denetim kararı yok'];
+  // Kaynak ölçütü: emoji sorusunda kaynak yalnız eserin varlığını gösterir (emoji eşleşmesi kaynakta olmaz) → uygulanmaz;
+  // şarkı sözünde söz, kaynak sayfa çekilip satır satır doğrulandıysa geçer (lyrics aşaması)
+  const lyricOk = it?.q.type === 'lyric' && LYRICS[it.key] === true;
   const r: string[] = [];
   if (!v.party) r.push('partide tepki yok (detay)');
   if (v.defensible) r.push('başka cevap savunulabilir/belirsiz');
   if (!v.happened) r.push('olay/bilgi doğru değil');
-  if (!v.sourceExplicit) r.push('kaynak açıkça söylemiyor');
+  if (!v.sourceExplicit && it?.q.type !== 'emoji' && !lyricOk) r.push('kaynak açıkça söylemiyor');
   if (!v.fits) r.push('konu/dönem uyumsuz');
   return r;
 };
+const LYRICS: Record<string, boolean> = rd('lyrics.json', {});
+
+/** Şarkı sözü: kaynak sayfayı çek, sözün her satırı sayfada geçiyor mu (normalize). */
+async function lyrics() {
+  const items = rd<Item[]>('items.json', []);
+  const out = rd<Record<string, boolean>>('lyrics.json', {});
+  for (const it of items.filter((i) => i.q.type === 'lyric' && !i.drop && out[i.key] === undefined)) {
+    let ok = false;
+    if (/^https?:\/\//.test(it.source)) {
+      const p = await fetchPage(it.source).catch(() => null);
+      if (p?.status === 200) {
+        const page = ` ${normalize(p.text)} `;
+        ok = String(it.q.lyric ?? '').split('\n').every((l) => page.includes(` ${normalize(l)} `));
+      }
+    }
+    out[it.key] = ok;
+    wr('lyrics.json', out);
+  }
+  log(`lyrics: ${Object.values(out).filter(Boolean).length}/${Object.keys(out).length} söz kaynak sayfada doğrulandı`);
+}
 
 // ------------------------------------------------------------------ dups
 
@@ -250,7 +277,7 @@ const overlap = (a: Set<string>, b: Set<string>) => {
 async function dups() {
   const items = rd<Item[]>('items.json', []);
   const verdicts = rd<Record<string, Verdict>>('audit.json', {});
-  const live = items.filter((i) => !i.drop && (i.q.type === 'image' || !auditFail(verdicts[i.key]).length));
+  const live = items.filter((i) => !i.drop && (i.q.type === 'image' || !auditFail(verdicts[i.key], i).length));
   const newKeys = new Set(live.map((i) => i.key));
   // Karşılaştırma evreni: eski banka (yeni olmayan tüm sorular) + canlı yeni adaylar
   const oldQs: { key: string; q: Question; sub: string }[] = [];
@@ -316,7 +343,7 @@ function apply() {
   const items = rd<Item[]>('items.json', []);
   const verdicts = rd<Record<string, Verdict>>('audit.json', {});
   const losers = rd<Record<string, string>>('dup-losers.json', {});
-  const reasonOf = (it: Item): string[] => [...(it.drop ?? []), ...(it.q.type === 'image' ? [] : auditFail(verdicts[it.key])), ...(losers[it.key] ? [losers[it.key]!] : [])];
+  const reasonOf = (it: Item): string[] => [...(it.drop ?? []), ...(it.q.type === 'image' ? [] : auditFail(verdicts[it.key], it)), ...(losers[it.key] ? [losers[it.key]!] : [])];
   const ok = (it: Item) => !reasonOf(it).length;
   const removed: { id: string; subcategory: string; stage: string; reasons: string[]; question: string; answer: string }[] = [];
   const report: Record<string, { dropped: number; restored: number; added: number; final: number }> = {};
@@ -488,4 +515,5 @@ const cmd = process.argv[2];
 if (cmd === 'collect' || cmd === 'all') collect();
 if (cmd === 'audit' || cmd === 'all') await audit();
 if (cmd === 'dups' || cmd === 'all') await dups();
+if (cmd === 'lyrics') await lyrics();
 if (cmd === 'apply') apply();

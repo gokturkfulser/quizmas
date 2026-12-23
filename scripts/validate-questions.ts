@@ -193,6 +193,9 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
           else errors.push(`${at}: difficulty easy|medium|hard olmalı`);
           if (!test && type === 'number' && q.kind === 'quantity' && Number(q.answer) < NUMBER_QUANTITY_MIN) errors.push(`${at}: miktar cevabı ${NUMBER_QUANTITY_MIN}'den küçük`);
           if (!test && type === 'final') {
+            // Final tahtasında kategori adları görünür: cevap bir final kategori adıyla aynı olmasın
+            const boardNames = new Set(defs.filter((d) => d.parent === parent.id).map((d) => normalize(d.name)));
+            if ([String(q.answer ?? ''), ...(q.aliases ?? [])].some((a) => boardNames.has(normalize(a)))) errors.push(`${at}: final cevabı tahtadaki bir kategori adıyla aynı`);
             for (const a of [String(q.answer ?? ''), ...(q.aliases ?? [])]) {
               const w = partialLeak(q.question, a);
               if (w) {
