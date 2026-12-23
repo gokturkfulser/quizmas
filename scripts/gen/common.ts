@@ -417,7 +417,26 @@ export function extractJson<T = unknown>(text: string): T {
   const open = cleaned[start]!;
   const close = open === '[' ? ']' : '}';
   const end = cleaned.lastIndexOf(close);
-  return JSON.parse(cleaned.slice(start, end + 1)) as T;
+  try {
+    return JSON.parse(cleaned.slice(start, end + 1)) as T;
+  } catch (e) {
+    // Arkasından metin/ikinci blok gelirse: ilk dengeli bloğu al (string içindeki parantezler sayılmaz)
+    let depth = 0;
+    let inStr = false;
+    for (let i = start; i < cleaned.length; i++) {
+      const ch = cleaned[i]!;
+      if (inStr) {
+        if (ch === '\\') i++;
+        else if (ch === '"') inStr = false;
+      } else if (ch === '"') inStr = true;
+      else if (ch === '[' || ch === '{') depth++;
+      else if (ch === ']' || ch === '}') {
+        depth--;
+        if (depth === 0) return JSON.parse(cleaned.slice(start, i + 1)) as T;
+      }
+    }
+    throw e;
+  }
 }
 
 // ------------------------------------------------------------------ kör doğrulama

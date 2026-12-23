@@ -79,16 +79,17 @@ const STREAMERS = ['Enes Batur', 'Ruhi Çenet', 'Danla Bilic', 'Reynmen', 'Orkun
 const NOSTALGIA = ['MSN Messenger', 'Tazo', 'Nokia 3310', 'Nokia 3210', 'Tamagotchi', 'Pepee', 'Akıllı Tavşan Momo', 'Sihirli Annem', 'Çocuklar Duymasın', 'Popstar (Türk TV programı)', 'Kim 500 Milyar İster?', 'Ben 10', 'Winx Club', 'Bakugan', 'Beyblade', 'PlayStation 2', 'Nokia N-Gage', 'Harry Potter ve Felsefe Taşı (film)', 'Yalan Rüzgârı', 'Kurtlar Vadisi', 'Avatar: Son Hava Bükücü', 'Sünger Bob Kare Pantolon', 'Scooby-Doo', 'Pokémon (anime)', 'Dragon Ball Z', 'Hayat Bilgisi (dizi)', 'Kaybolan Yıllar', 'Gilmore Girls', 'Bir Demet Tiyatro', 'Ekmek Teknesi (dizi)', 'Afacan Kızlar', 'Hayatım Senin İçin', 'Ice Age (film)', 'Shrek', 'Kayıp Balık Nemo', 'Bambaşka Biri', 'Dünya Kupası 2002', 'Eurovision Şarkı Yarışması 2003', 'Facebook', 'iPod', 'Counter-Strike', 'Need for Speed: Most Wanted (2005)', 'Grand Theft Auto: San Andreas', 'Pro Evolution Soccer 6', 'The Sims 2'];
 const FOOTBALLERS = ['Hakan Şükür', 'Rüştü Reçber', 'Arda Turan', 'Alex de Souza', 'Gheorghe Hagi', 'Sergen Yalçın', 'Tanju Çolak', 'Fatih Terim', 'Metin Oktay', 'Lefter Küçükandonyadis', 'Emre Belözoğlu', 'Hakan Çalhanoğlu', 'Arda Güler', 'Kerem Aktürkoğlu', 'Burak Yılmaz', 'Didier Drogba', 'Wesley Sneijder', 'Mesut Özil', 'Roberto Carlos', 'Nihat Kahveci', 'Tuncay Şanlı', 'Rıdvan Dilmen', 'Ümit Davala', 'Mauro Icardi', 'Dries Mertens', 'Edin Džeko', 'Fernando Muslera', 'Volkan Demirel', 'Feyyaz Uçar', 'Pierre van Hooijdonk', 'Cláudio Taffarel', 'Mário Jardel', 'Oğuz Çetin', 'Aykut Kocaman', 'Hasan Şaş', 'Bülent Korkmaz', 'Ricardo Quaresma', 'Pepe (futbolcu)', 'Robin van Persie', 'Radamel Falcao', 'Victor Osimhen', 'Cenk Tosun', 'Ridvan Dilmen', 'Alex Kahveci'];
 
+const MAGAZIN = ['Kenan İmirzalıoğlu', 'Sinem Kobal', 'Burak Özçivit', 'Fahriye Evcen', 'Kıvanç Tatlıtuğ', 'Halit Ergenç', 'Bergüzar Korel', 'Neslihan Atagül', 'Kadir Doğulu', 'Beren Saat', 'Kenan Doğulu', 'Demet Özdemir', 'Oğuzhan Koç', 'Hazal Kaya', 'Ali Atay', 'Tarkan', 'Arda Turan', 'Acun Ilıcalı', 'Tuba Büyüküstün', 'Engin Altan Düzyatan', 'Cem Yılmaz', 'Ata Demirer', 'Okan Bayülgen', 'Haluk Bilginer', 'Şener Şen', 'Hadise', 'Murat Boz', 'Gülşen', 'Ebru Gündeş', 'Serdar Ortaç', 'Ajda Pekkan', 'Sertab Erener', 'Meryem Uzerli', 'Çağatay Ulusoy', 'Pınar Deniz', 'Hande Erçel', 'Kerem Bürsin', 'Burak Deniz', 'Aras Bulut İynemli', 'Ezgi Mola', 'Ozan Güven', 'Afra Saraçoğlu', 'Mert Ramazan Demir', 'Serenay Sarıkaya', 'Hülya Avşar', 'Seda Sayan', 'Müge Anlı', 'Esra Erol', 'Beyazıt Öztürk', 'Ahmet Kural', 'Murat Cemcir', 'Şahan Gökbakar', 'Tolga Çevik', 'Demet Akalın', 'Bengü', 'Simge (şarkıcı)', 'Edis', 'Sıla Gençoğlu', 'Mabel Matiz', 'Zeynep Bastık', 'Ezhel', 'Ece Seçkin', 'Aleyna Tilki', 'Yıldız Tilbe', 'İbrahim Tatlıses', 'Mustafa Sandal', 'Emina Jahović', 'Kerem Aktürkoğlu', 'Mehmet Topal', 'Hakan Çalhanoğlu', 'Bülent Ersoy', 'Hande Yener', 'Nilüfer', 'Tuba Ünsal', 'Yasemin Özilhan', 'Cansu Dere', 'Songül Öden', 'Nurgül Yeşilçay', 'Özge Özpirinççi', 'Burcu Biricik', 'Erkan Petekkaya'];
 const MUSIC_GUIDE = 'Şıklar aynı türden gerçek isimler (sanatçı ↔ sanatçı, şarkı ↔ şarkı) olsun.';
 export const SPECS: Spec[] = [
   { id: 'turkce-rap', kind: 'mcq', mode: 'wiki', target: 25, seeds: RAPPERS, cats: ['Türk rapçiler'], guide: `Türkçe rap: sanatçı ↔ şarkı/albüm, feat'ler, lakaplar, gerçek adlar, çıkış yılları. Eski ve yeni sanatçılar karışık. ${MUSIC_GUIDE}` },
   { id: 'turk-pop', kind: 'mcq', mode: 'wiki', target: 25, seeds: POP, cats: SONG_CATS.slice(0, 14), guide: `Türk pop, 90'lardan bugüne: "Bu şarkı kimin?" ve şarkı adındaki eksik kelimeyi tamamlama ("___ Kuzu" gibi, şıklar tek kelime). ${MUSIC_GUIDE}` },
-  { id: 'emojiyle-sarki', kind: 'emoji', mode: 'wiki', target: 25, cats: SONG_CATS, seeds: POP.slice(0, 20), guide: 'Türkçe şarkı adını 2-5 emojiyle anlat. Soru: "Bu emojiler hangi şarkıyı anlatıyor?". Şıklar 4 gerçek Türkçe şarkı adı (sanatçı adı yazma). Emojiler şarkı ADINI (sözünü değil) çağrıştırsın, harf/rakam emojisi yok.' },
+  { id: 'emojiyle-sarki', kind: 'emoji', mode: 'wiki', target: 25, cats: ['Türkçe şarkılar', 'Tarkan şarkıları', 'Sezen Aksu şarkıları', 'Hande Yener şarkıları', 'Hadise şarkıları', 'Ajda Pekkan şarkıları', 'Murat Boz şarkıları', 'Gülşen şarkıları', 'Mustafa Sandal şarkıları', 'Sertab Erener şarkıları', 'Demet Akalın şarkıları', 'Kenan Doğulu şarkıları', 'Türk pop şarkıları'], guide: 'Türkçe şarkı adını 2-5 emojiyle anlat. Her soru, kaynağı olan ŞARKI SAYFASININ şarkısını sorsun (doğru cevap = sayfa başlığındaki şarkı adı). Soru: "Bu emojiler hangi şarkıyı anlatıyor?". Şıklar 4 gerçek Türkçe şarkı adı (sanatçı adı yazma). Emojiler şarkı ADINI (sözünü değil) çağrıştırsın, harf/rakam emojisi yok.' },
   { id: 'sarki-sozu', kind: 'lyric', mode: 'web', target: 25, topics: [...RAPPERS.slice(0, 14), ...POP.slice(0, 26)], guide: 'Şarkı sözünden bul: en fazla 2 satır, satır başına en fazla 60 karakter. Soru "Bu sözler hangi şarkıya ait?" ya da "Bu sözler hangi sanatçının?". Rap, pop ve arabesk karışık; ağırlık son 15 yıl (2010 ve sonrası). Sözü bir şarkı sözü sayfasından AYNEN al; şarkı adını içeren satırı (nakarattaki başlık) seçme.' },
   { id: 'dizi-karakteri', kind: 'mcq', mode: 'wiki', target: 25, seeds: [...TR_SERIES, ...FOREIGN_SERIES], guide: 'Dizi karakteri bilmecesi: 2-3 ipucuyla karakteri buldur ("Ezel dizisinde intikam için yüzünü değiştiren, eski adı Ömer olan karakter kim?" gibi). Türk dizileri ağırlıklı (~%75), yabancı da olsun. Şıklar aynı diziden ya da aynı türden karakter adları.' },
   { id: 'emoji-film-dizi', kind: 'emoji', mode: 'wiki', target: 12, seeds: [...TR_FILMS, ...TR_SERIES], guide: 'Türk filmi ya da dizisinin ADINI 2-5 emojiyle anlat. Soru "Bu emojiler hangi filmi anlatıyor?" ya da "…hangi diziyi…". Şıklar 4 gerçek Türk film/dizi adı.' },
   { id: 'unluyu-bil', kind: 'image', mode: 'wikidata', target: 25, guide: 'Fotoğraftaki ünlü kim?' },
-  { id: 'magazin', kind: 'mcq', mode: 'wiki', target: 25, seeds: [], guide: `Magazin: yalnızca doğrulanmış evlilikler (kiminle evlendi, hangi yıl), ünlü çiftler ve ünlülerin eski meslekleri/ünlü olmadan önceki işleri. Dedikodu, söylenti, boşanma sebebi, özel hayat skandalı YOK. ${YEAR_RULE}` },
+  { id: 'magazin', kind: 'mcq', mode: 'wiki', target: 25, seeds: MAGAZIN, guide: `Magazin: yalnızca doğrulanmış evlilikler (kiminle evlendi, hangi yıl), ünlü çiftler ve ünlülerin eski meslekleri/ünlü olmadan önceki işleri. Dedikodu, söylenti, boşanma sebebi, özel hayat skandalı YOK. ${YEAR_RULE}` },
   { id: 'yarisma-programlari', kind: 'mcq', mode: 'wiki', target: 25, seeds: ['Survivor Türkiye', 'MasterChef Türkiye', 'O Ses Türkiye', 'Survivor 2018 (Türkiye)', 'Survivor 2019 (Türkiye)', 'Survivor 2020 (Türkiye)', 'Survivor 2021 (Türkiye)', 'Survivor 2022 (Türkiye)', 'Survivor 2023 (Türkiye)', 'Survivor 2024 (Türkiye)', 'MasterChef Türkiye (2018)', 'MasterChef Türkiye (2019)', 'MasterChef Türkiye (2020)', 'MasterChef Türkiye (2021)', 'MasterChef Türkiye (2022)', 'MasterChef Türkiye (2023)', 'Acun Ilıcalı', 'Mehmet Yalçınkaya', 'Somer Sivrioğlu', 'Danilo Zanna'], cats: ['Survivor Türkiye', 'MasterChef Türkiye'], guide: `Yarışma programları: Survivor, MasterChef Türkiye, O Ses Türkiye. Kazananlar, sezonlar, sunucular, jüri, yayın kanalı. Her soruda sezon/yıl yazsın. ${YEAR_RULE}` },
   { id: 'yayincilar', kind: 'mcq', mode: 'wiki', target: 25, seeds: STREAMERS, cats: ['Türk YouTuberlar', 'Türk Twitch yayıncıları'], guide: `Twitch, Kick ve YouTube'daki Türk yayıncılar: lakaplar, gerçek adlar, kanal adları, bilinen olaylar (yılıyla). Takipçi/abone sayısı gibi değişen veriler YOK. ${YEAR_RULE}` },
   { id: 'internet-kulturu', kind: 'mcq', mode: 'web', target: 25, topics: ['Türk viral videoları', 'Türk internet memeleri', 'Ekşi Sözlük\'te meşhur videolar', 'televizyon programlarından viral olan sözler', 'Türk YouTube viral videoları 2010-2023', 'sokak röportajı viral sözleri', 'Türk Twitter (X) gündem memeleri'], guide: `Türk viral videoları ve meme'ler: "Bu söz hangi videodan/kimden?", olayın yılı. Hakaret, kişisel aşağılama ve özel hayat yok; yaygın bilinen ve kaynakta anlatılan memeler. ${YEAR_RULE}` },
@@ -101,6 +102,7 @@ const NUMBER_SEEDS = {
   films: ['Recep İvedik 5', 'Recep İvedik 4', 'Düğün Dernek', 'Ayla (film)', 'Müslüm (film)', '7. Koğuştaki Mucize', 'Dağ II', 'Kolpaçino', 'G.O.R.A.', 'Babam ve Oğlum (film)', 'Vizontele', 'Eyyvah Eyvah 3', 'Kurtlar Vadisi Irak', 'Organize İşler', 'Hokkabaz', 'Arif V 216', 'Aile Arasında', 'Avatar (2009 filmi)', 'Titanik (1997 filmi)', 'Yüzüklerin Efendisi: Kralın Dönüşü', 'Avengers: Endgame'],
   buildings: ['Burc Halife', 'Eyfel Kulesi', 'Galata Kulesi', 'Kız Kulesi', 'Sapphire (gökdelen)', 'Küçük Çamlıca TV-Radyo Kulesi', 'Petronas İkiz Kuleleri', 'Özgürlük Heykeli', 'Pisa Kulesi', 'Empire State Binası', 'Atakule', 'Anıtkabir', 'Ayasofya', 'Sultanahmet Camii', 'Boğaziçi Köprüsü', 'Osmangazi Köprüsü', '1915 Çanakkale Köprüsü', 'Golden Gate Köprüsü', 'Big Ben', 'Kolezyum'],
   songs: ['Şımarık', 'Kuzu Kuzu', 'Everyway That I Can', 'Hepsi Senin Mi?', 'Bangır Bangır', 'Dudu (şarkı)', 'Gangnam Style', 'Despacito', 'Bohemian Rhapsody', 'Thriller (albüm)', 'Bir Derdim Var', 'Felaket (Zeynep Bastık şarkısı)', 'Ölürüm Sana', 'Yolla', 'Gel Gör Beni Aşk Neyledi'],
+  qty: ['Atatürk Olimpiyat Stadı', 'Rams Park', 'Şükrü Saracoğlu Stadyumu', 'Tüpraş Stadyumu', 'Wembley Stadyumu', 'Camp Nou', 'Santiago Bernabéu Stadyumu', 'Avrasya Tüneli', 'Marmaray', 'Yavuz Sultan Selim Köprüsü', 'Fatih Sultan Mehmet Köprüsü', 'Ağrı Dağı', 'Erciyes Dağı', 'Van Gölü', 'Kızılırmak', 'Everest Dağı', 'Seine', 'Burj Al Arab', 'Shanghai Tower', 'Kuala Lumpur Kulesi', 'CN Kulesi', 'Tokyo Skytree', 'Aşk-ı Memnu (dizi)', 'Avrupa Yakası (dizi)', 'Ezel (dizi)', 'Muhteşem Yüzyıl', 'Behzat Ç. Bir Ankara Polisiyesi', 'Breaking Bad', 'Game of Thrones', 'Friends', 'Hababam Sınıfı', 'Recep İvedik 6', 'Bergen (film)', 'Çakallarla Dans', 'Eyyvah Eyvah 2', 'Hokkabaz', 'Babam ve Oğlum (film)', 'Atatürk Havalimanı', 'Ayasofya', 'Mısır piramitleri', 'Keops Piramidi', 'Titanik (gemi)'],
   events: ['Berlin Duvarı\'nın yıkılışı', 'Apollo 11', 'Titanik (gemi)', 'Eurovision Şarkı Yarışması 2003', '2000 UEFA Kupası Finali', '2002 FIFA Dünya Kupası', 'Avrupa Yakası (dizi)', 'Galatasaray (futbol takımı)', 'İstanbul\'un Fethi', 'Çanakkale Savaşı', 'İlk Facebook', 'YouTube', 'iPhone (1. nesil)', 'Nokia 3310', 'Windows XP', 'PlayStation', 'MSN Messenger', 'Survivor Türkiye', 'Kurtlar Vadisi', 'Harry Potter ve Felsefe Taşı'],
 };
 const NUMBER_CATS = ['sinema', 'turk-muzigi', 'yabanci-muzik', 'diziler', 'futbol', 'dunya-tarihi', 'turk-tarihi', 'turkiye', 'dunya-cografyasi', 'teknoloji', 'uzay', 'genel-bilim', 'sanat', 'video-oyunlari'];
@@ -109,18 +111,18 @@ const NUMBER_SPEC: Spec = {
   kind: 'number',
   mode: 'wiki',
   target: 60,
-  seeds: [...NUMBER_SEEDS.films, ...NUMBER_SEEDS.buildings, ...NUMBER_SEEDS.songs, ...NUMBER_SEEDS.events],
-  guide: 'Sayı tahmini. Yarısı "year" (yıl), yarısı "quantity" (miktar). Eğlenceli olanlar: film izleyici sayıları, şarkı/albüm çıkış yılları, yapı yükseklikleri, ünlü olayların yılları. Değer kaynakta TEK ve KESİN olsun; "yaklaşık", "civarında", aralık veren ya da zamanla değişen (nüfus, takipçi, güncel istatistik) değer KULLANMA. Yıl sorusunda hangi yılın kastedildiği net yazsın (vizyon/yayın/çıkış/açılış/tamamlanma). unit dolu olsun: yıl için "yıl", miktar için birim ("metre", "kişi", "seyirci", "puan", "gol", "bölüm" …).',
+  seeds: [...NUMBER_SEEDS.films, ...NUMBER_SEEDS.buildings, ...NUMBER_SEEDS.songs, ...NUMBER_SEEDS.events, ...NUMBER_SEEDS.qty],
+  guide: (process.env.NUMBER_KIND === 'quantity' ? 'BU TURDA YALNIZCA "quantity" (miktar) soruları yaz, yıl sorusu yazma. ' : '') + 'Sayı tahmini. Yarısı "year" (yıl), yarısı "quantity" (miktar). Eğlenceli olanlar: film izleyici sayıları, şarkı/albüm çıkış yılları, yapı yükseklikleri, ünlü olayların yılları. Değer kaynakta TEK ve KESİN olsun; "yaklaşık", "civarında", aralık veren ya da zamanla değişen (nüfus, takipçi, güncel istatistik) değer KULLANMA. Yıl sorusunda hangi yılın kastedildiği net yazsın (vizyon/yayın/çıkış/açılış/tamamlanma). unit dolu olsun: yıl için "yıl", miktar için birim ("metre", "kişi", "seyirci", "puan", "gol", "bölüm" …).',
 };
 
 const FINAL_CATS: Record<string, { seeds: string[]; guide: string }> = {
-  'final-yilbasi': { seeds: ['Noel Baba', 'Noel ağacı', 'Kardan adam', 'Ren geyiği', 'Jingle Bells', 'Evde Tek Başına', 'Grinch', 'Ökse otu', 'Kestane şekeri', 'Sihirli Kumbara', 'Rudolph', 'Kurabiye adam', 'Yılbaşı', 'Fındıkkıran', 'Hristiyan Noel gelenekleri', 'Aziz Nikolaos', 'Silent Night', 'Last Christmas'], guide: 'Yılbaşı, Noel ve kış gelenekleri.' },
+  'final-yilbasi': { seeds: ['Noel Baba', 'Noel ağacı', 'Kardan adam', 'Ren geyiği', 'Jingle Bells', 'Evde Tek Başına', 'Grinch', 'Ökse otu', 'Kestane şekeri', 'Sihirli Kumbara', 'Rudolph', 'Kurabiye adam', 'Yılbaşı', 'Fındıkkıran', 'Hristiyan Noel gelenekleri', 'Aziz Nikolaos', 'Silent Night', 'Last Christmas', 'Noel', 'Advent takvimi', 'Atatürk ve yılbaşı', 'Gregoryen takvim', 'Julian takvimi', 'Bir Noel Şarkısı', 'Ebenezer Scrooge', 'Hogmanay', 'Times Square', 'Panettone', 'Stollen', 'Glühwein', 'Yılbaşı piyangosu', 'Milli Piyango', 'Kar tanesi', 'Ponsetya', 'Mantar (kozalak)', 'Çam', 'Julbord', 'Befana', 'Kwanzaa', 'Hanuka', 'Krampus', 'Noel Eve', 'Love Actually', 'Kış gündönümü', 'Saturnalia'], guide: 'Yılbaşı, Noel ve kış gelenekleri (dünyadan ve Türkiye\'den). Çok bilinen cevapları (Noel Baba, kardan adam gibi) doğrudan sorma; az bilinen bir açıdan sor ki zor olsun.' },
   'final-turk-sinemasi': { seeds: ['Yılmaz Güney', 'Nuri Bilge Ceylan', 'Kemal Sunal', 'Türkan Şoray', 'Hababam Sınıfı', 'Selvi Boylum Al Yazmalım', 'Yol (film)', 'Uzak (film)', 'Eşkıya (film)', 'Tarık Akan', 'Şener Şen', 'Adile Naşit', 'Ertem Eğilmez', 'Münir Özkul', 'Metin Akpınar', 'Zeki Alasya', 'Fatma Girik', 'Cüneyt Arkın', 'Yeşilçam', 'Atıf Yılmaz', 'Zeki Demirkubuz', 'Altın Portakal Film Festivali'], guide: 'Türk sineması: yönetmenler, oyuncular, filmler, Yeşilçam.' },
   'final-90lar-2000ler': { seeds: ['Tamagotchi', 'Tetris', 'Walkman', 'Tazo', 'Pokémon', 'MSN Messenger', 'Nokia 3310', 'Atari', 'Game Boy', 'Discman', 'Tetris', 'Pager', 'Disket', 'Kaset', 'VHS', 'Winamp', 'ICQ', 'Mirc', 'Polaroid', 'Rubik küpü'], guide: "90'lar ve 2000'ler: cihazlar, oyunlar, popüler kültür nesneleri." },
   'final-unlu-yapilar': { seeds: ['Eyfel Kulesi', 'Kolezyum', 'Tac Mahal', 'Ayasofya', 'Kız Kulesi', 'Galata Kulesi', 'Machu Picchu', 'Petra', 'Alhambra', 'Sagrada Família', 'Çin Seddi', 'Stonehenge', 'Akropolis', 'Göbeklitepe', 'Sümela Manastırı', 'Angkor Vat', 'Neuschwanstein Şatosu', 'Brandenburg Kapısı', 'Pisa Kulesi', 'Burc Halife'], guide: 'Ünlü yapılar ve anıtlar.' },
   'final-sehirler': { seeds: ['Venedik', 'Prag', 'Safranbolu', 'Mardin', 'Kyoto', 'Lizbon', 'Edinburgh', 'Amsterdam', 'Barselona', 'Dubrovnik', 'Marakeş', 'Rio de Janeiro', 'Petersburg', 'Saraybosna', 'Bakü', 'Semerkant', 'Efes', 'Beypazarı', 'Şanlıurfa', 'Kapadokya'], guide: 'Şehirler: lakapları, simgeleri, tarihleri. Cevap şehir adı.' },
   'final-futbol-efsaneleri': { seeds: ['Pelé', 'Diego Maradona', 'Lefter Küçükandonyadis', 'Metin Oktay', 'Gheorghe Hagi', 'Johan Cruyff', 'Ferenc Puskás', 'Eusébio', 'Franz Beckenbauer', 'Zinédine Zidane', 'Ronaldinho', 'Ronaldo Nazário', 'Lev Yaşin', 'Paolo Maldini', 'Thierry Henry', 'Hakan Şükür', 'Alex de Souza', 'Zico'], guide: 'Futbol efsaneleri. Cevap futbolcunun bilinen adı (ör. soyadı ya da lakabı tek başına).' },
-  'final-yemekler': { seeds: ['İskender kebap', 'Mantı', 'Baklava', 'Paella', 'Suşi', 'Ratatouille (yemek)', 'Tiramisu', 'Hünkârbeğendi', 'Lahmacun', 'Künefe', 'Kokoreç', 'Menemen', 'Karnıyarık', 'İmambayıldı', 'Aşure', 'Gazpaço', 'Risotto', 'Fondü', 'Guacamole', 'Kumpir'], guide: 'Yemekler: köken, malzeme, yapılış. Cevap yemeğin adı.' },
+  'final-yemekler': { seeds: ['İskender kebap', 'Mantı', 'Baklava', 'Paella', 'Suşi', 'Ratatouille (yemek)', 'Tiramisu', 'Hünkârbeğendi', 'Lahmacun', 'Künefe', 'Kokoreç', 'Menemen', 'Karnıyarık', 'İmambayıldı', 'Aşure', 'Gazpaço', 'Risotto', 'Fondü', 'Guacamole', 'Kumpir', 'Tantuni', 'Çiğ köfte', 'Kuzu tandır', 'Pastırma', 'Sucuk', 'Simit', 'Boza', 'Salep', 'Ayran', 'Gözleme', 'Börek', 'Kazandibi', 'Tavuk göğsü', 'Sütlaç', 'Lokum', 'Pide', 'Döner kebap', 'Adana kebabı', 'Testi kebabı', 'Mıhlama', 'Hamsi', 'Pizza', 'Lazanya', 'Croissant', 'Borş', 'Gulaş', 'Falafel', 'Humus', 'Ramen', 'Taco', 'Kimchi', 'Moussaka', 'Pad thai'], guide: 'Yemekler: köken, malzeme, yapılış. Cevap yemeğin adı. Çok bilinenleri doğrudan sorma, az bilinen bir ipucuyla sor (orta-zor).' },
   'final-bilim-insanlari': { seeds: ['Aziz Sancar', 'Cahit Arf', 'Marie Curie', 'Nikola Tesla', 'Isaac Newton', 'Galileo Galilei', 'Charles Darwin', 'Albert Einstein', 'Uluğ Bey', 'Ali Kuşçu', 'Gazi Yaşargil', 'Feza Gürsey', 'Behçet Uz', 'Hulusi Behçet', 'Louis Pasteur', 'Alexander Fleming', 'Stephen Hawking', 'Ada Lovelace', 'Harezmi', 'İbn-i Sina'], guide: 'Bilim insanları. Cevap kişinin bilinen soyadı ya da adı (kısa).' },
   'final-romanlar': { seeds: ['Kürk Mantolu Madonna', 'Tutunamayanlar', 'İnce Memed', 'Saatleri Ayarlama Enstitüsü', 'Suç ve Ceza', 'Sefiller', 'Simyacı', 'Masumiyet Müzesi', 'Aylak Adam', 'Çalıkuşu', 'Yaban (roman)', 'Sinekli Bakkal', 'Huzur (roman)', 'Benim Adım Kırmızı', 'Bin Dokuz Yüz Seksen Dört', 'Hayvan Çiftliği', 'Don Kişot', 'Savaş ve Barış', 'Küçük Prens', 'Madame Bovary'], guide: 'Romanlar: yazar, karakter, konu ipuçlarıyla romanın adı. Cevap roman adı (rakamsız).' },
   'final-markalar': { seeds: ['Arçelik', 'Ülker', 'Vestel', 'Turkcell', 'Koton', 'Nike', 'Adidas', 'Apple Inc.', 'Nokia', 'Coca-Cola', 'IKEA', 'Lego', 'Toyota', 'Ferrari', 'Rolex', 'Samsung', 'Starbucks', 'Eti (şirket)', 'Beko', 'Mavi (şirket)'], guide: 'Markalar: kuruluş, köken ülke, logo, ürün ipuçlarıyla marka adı.' },
@@ -490,6 +492,9 @@ function bankDedupe(): Dedupe {
 /** Final ve sayı soruları için cevap tekilliği / tekrar anahtarı. */
 const answerKey = (q: Cand['q']) => (q.type === 'final' ? `final:${normalizeAnswer(String(q.answer))}` : q.type === 'number' ? `num:${normalize(q.question)}` : '');
 
+/** Tekrar denetimi girdisi: söz sorularında metin hep aynı, ayırt eden söz + cevap. */
+const dq = (q: Cand['q']) => ({ ...q, question: q.type === 'lyric' ? `${q.question} ${q.lyric ?? ''} ${correctOf(q)}` : q.question, options: q.options ?? [], answerIndex: q.answerIndex ?? -1 }) as never;
+
 const accepted = (st: State) => st.cands.filter((c) => c.status === 'accepted');
 
 /** Seçilebilir havuz hedefin bu kadar katına ulaşınca dur (zorluk dağılımı için pay). */
@@ -500,7 +505,7 @@ async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<S
   const st = loadState(spec.id);
   if (st.done) return st;
   for (const c of accepted(st)) {
-    dedupe.add({ ...c.q, options: c.q.options ?? [], answerIndex: c.q.answerIndex ?? -1 } as never);
+    dedupe.add(dq(c.q));
     if (answerKey(c.q)) keys.add(answerKey(c.q));
   }
   if (spec.mode === 'wikidata') return runCelebs(spec, st, dedupe);
@@ -517,14 +522,14 @@ async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<S
       if (ok.length) await checkExplanations(ok, verifier);
       for (const c of live) {
         if (c.status === 'flagged') continue;
-        const dup = dedupe.find({ ...c.q, options: c.q.options ?? [], answerIndex: c.q.answerIndex ?? -1 } as never);
+        const dup = dedupe.find(dq(c.q));
         if (dup || (answerKey(c.q) && keys.has(answerKey(c.q)))) {
           c.status = 'flagged';
           c.reasons = ['tekrar (aynı turda)'];
           continue;
         }
         c.status = 'accepted';
-        dedupe.add({ ...c.q, options: c.q.options ?? [], answerIndex: c.q.answerIndex ?? -1 } as never);
+        dedupe.add(dq(c.q));
         if (answerKey(c.q)) keys.add(answerKey(c.q));
       }
     } catch (e) {
@@ -578,7 +583,7 @@ async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<S
           const w = await checkWebSource(c);
           if (w) reasons.push(w);
         }
-        const dup = dedupe.find({ ...c.q, options: c.q.options ?? [], answerIndex: c.q.answerIndex ?? -1 } as never);
+        const dup = dedupe.find(dq(c.q));
         if (dup) reasons.push(`tekrar: ${dup}`);
         const k = answerKey(c.q);
         if (k && keys.has(k)) reasons.push('aynı cevap/soru zaten var');
@@ -629,26 +634,34 @@ interface Person {
 
 async function celebPool(): Promise<{ withImg: Person[]; missing: number }> {
   const occVals = Object.keys(OCC).map((q) => `wd:${q}`).join(' ');
-  const rows = await sparql(`SELECT ?p ?pLabel ?occ ?g ?sl ?img ?art WHERE {
-    VALUES ?occ { ${occVals} }
-    ?p wdt:P27 wd:Q43 ; wdt:P106 ?occ ; wdt:P21 ?g ; wikibase:sitelinks ?sl .
-    FILTER NOT EXISTS { ?p wdt:P570 ?d }
-    ?art schema:about ?p ; schema:isPartOf <https://tr.wikipedia.org/> .
-    OPTIONAL { ?p wdt:P18 ?img }
-    FILTER(?sl >= 12)
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
-  }`);
-  const by = new Map<string, Person>();
+  // 1) Hafif SPARQL (ağır birleşimler zaman aşımına düşüyor): Türk vatandaşı + meslek + sitelink
+  const rows = await sparql(`SELECT ?p ?occ ?sl WHERE { VALUES ?occ { ${occVals} } ?p wdt:P106 ?occ ; wdt:P27 wd:Q43 ; wikibase:sitelinks ?sl . FILTER(?sl >= 12) }`);
+  const base = new Map<string, { occ: string; sl: number }>();
   for (const r of rows) {
     const qid = r.p.value.split('/').pop();
-    const prev = by.get(qid);
-    const sl = Number(r.sl.value);
-    const p: Person = prev ?? { qid, name: r.pLabel.value, occ: OCC[r.occ.value.split('/').pop()]!, gender: r.g.value.endsWith('Q6581072') ? 'k' : 'e', sl, trwiki: r.art?.value };
-    if (r.img && !p.image) p.image = r.img.value;
-    by.set(qid, p);
+    if (!base.has(qid)) base.set(qid, { occ: OCC[r.occ.value.split('/').pop()]!, sl: Number(r.sl.value) });
   }
-  // Ünlü: sitelink sırası; ilk 160 içinde P18'i olmayanlar sayılır
-  const all = [...by.values()].filter((p) => !/^Q\d+$/.test(p.name)).sort((a, b) => b.sl - a.sl).slice(0, 160);
+  // 2) Ayrıntı: wbgetentities (P18, P21, P570, tr etiketi, trwiki)
+  const by = new Map<string, Person>();
+  const ids = [...base.keys()];
+  for (let i = 0; i < ids.length; i += 50) {
+    const u = `https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: 'wbgetentities', format: 'json', ids: ids.slice(i, i + 50).join('|'), props: 'labels|claims|sitelinks', languages: 'tr|en', sitefilter: 'trwiki' })}`;
+    const j = await (await fetch(u, { headers: UA })).json().catch(() => ({}));
+    for (const [qid, e] of Object.entries<any>(j.entities ?? {})) {
+      if (e.claims?.P570) continue; // yaşamıyor
+      const tw = e.sitelinks?.trwiki?.title;
+      const name = e.labels?.tr?.value ?? e.labels?.en?.value;
+      if (!tw || !name) continue;
+      const g = e.claims?.P21?.[0]?.mainsnak?.datavalue?.value?.id;
+      const img = e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+      const b = base.get(qid)!;
+      by.set(qid, { qid, name, occ: b.occ, gender: g === 'Q6581072' ? 'k' : 'e', sl: b.sl, trwiki: `https://tr.wikipedia.org/wiki/${encodeURIComponent(tw.replace(/ /g, '_'))}`, ...(img ? { image: `http://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img)}` } : {}) });
+    }
+  }
+  // Ünlü havuzu: her meslek grubundan sitelink sırasıyla ilk 40 (sporcular sitelink'te baskın, karışık olsun)
+  const group = (o: string) => (['futbolcu', 'basketbolcu', 'voleybolcu'].includes(o) ? 'sporcu' : o === 'YouTuber' || o === 'sunucu' ? 'yayıncı' : o);
+  const all: Person[] = [];
+  for (const g of ['oyuncu', 'şarkıcı', 'sporcu', 'yayıncı']) all.push(...[...by.values()].filter((p) => group(p.occ) === g).sort((a, b) => b.sl - a.sl).slice(0, 40));
   return { withImg: all.filter((p) => p.image), missing: all.filter((p) => !p.image).length };
 }
 
@@ -669,7 +682,7 @@ async function runCelebs(spec: Spec, st: State, dedupe: Dedupe): Promise<State> 
   mkdirSync(imgDir, { recursive: true });
   const bankNames = new Set(readSub(spec.id).map((q) => normalize(q.options![q.answerIndex!]!)));
   const tried = new Set(st.cands.map((c) => c.sourceTitle));
-  const people = shuffled(withImg.slice(0, 90)).filter((p) => !tried.has(p.name) && !bankNames.has(normalize(p.name)));
+  const people = shuffled(withImg).filter((p) => !tried.has(p.name) && !bankNames.has(normalize(p.name)));
   for (let i = 0; i < people.length && accepted(st).length < Math.ceil(spec.target * POOL_FACTOR); i += 6) {
     const batch: Cand[] = [];
     for (const p of people.slice(i, i + 6)) {
