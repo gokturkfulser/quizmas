@@ -1,0 +1,401 @@
+[
+  {
+    "type": "mcq",
+    "question": "Kenan Doğulu 2014'te \"Bize Müsaade Ettim\"i hangi sanatçıyla söyledi?",
+    "options": [
+      "Kaan Gülsoy",
+      "Ferman Akgül",
+      "Erdem Kınay",
+      "Müslüm Gürses"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, Manga'nın Işıkları Söndürseler Bile albümünde yer aldı.",
+    "id": "turk-pop-101",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_Do%C4%9Fulu"
+  },
+  {
+    "type": "mcq",
+    "question": "Murat Boz'un \"Sallana Sallana\" şarkısının düzenlemesini kim yaptı?",
+    "options": [
+      "Erhan Bayrak",
+      "Suat Aydoğan",
+      "Ersay Üner",
+      "Soner Sarıkabadayı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, Türkiye resmi listelerinde 4 numaraya kadar yükseldi.",
+    "id": "turk-pop-102",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sallana_Sallana"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Akalın'ın \"Dans Et\" şarkısının düzenlemesi kime ait?",
+    "options": [
+      "Suat Aydoğan",
+      "Ersay Üner",
+      "Erhan Bayrak",
+      "Soner Sarıkabadayı"
+    ],
+    "answerIndex": 2,
+    "explanation": "Klip, Midas stüdyolarında 16 mm formatında 18 saatte tamamlandı.",
+    "id": "turk-pop-103",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dans_Et_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Akalın'ın 2009'da yayımlanan \"Dans Et\" klibini kim yönetti?",
+    "options": [
+      "Can Arbak",
+      "Teoman Topçu",
+      "Michael Kuyucu",
+      "Ersay Üner"
+    ],
+    "answerIndex": 1,
+    "explanation": "Klip ve set fotoğrafları Can Arbak tarafından çekildi.",
+    "id": "turk-pop-104",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dans_Et_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "mcq",
+    "question": "Soner Sarıkabadayı, Pas albümünde hangi şarkıyı yeniden yorumladı?",
+    "options": [
+      "Dans Et",
+      "Sallana Sallana",
+      "Özledim",
+      "Gül Döktüm Yollarına"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu yorumda albümdeki ikinci versiyona ek bir intro eklendi.",
+    "id": "turk-pop-105",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sallana_Sallana"
+  },
+  {
+    "type": "mcq",
+    "question": "Tarkan'ın 1997 şarkısını tamamlayın: \"Salına Salına ___\"",
+    "options": [
+      "Sessizce",
+      "Gizlice",
+      "Sinsice",
+      "Yavaşça"
+    ],
+    "answerIndex": 2,
+    "explanation": "Şarkı, 1997 tarihli Ölürüm Sana albümünde yer aldı.",
+    "id": "turk-pop-106",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "2001'de En İyi Klip ödülü alan \"Hüp\" kimin şarkısı?",
+    "options": [
+      "Levent Yüksel",
+      "Sertab Erener",
+      "Tarkan",
+      "Yıldız Tilbe"
+    ],
+    "answerIndex": 2,
+    "explanation": "Şarkı, 2001 tarihli Karma albümünde yer aldı.",
+    "id": "turk-pop-107",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "Sertab Erener'in 90'lar hitini tamamlayın: \"Aldırma Deli ___\"",
+    "options": [
+      "Gönlüm",
+      "Yüreğim",
+      "Sevdam",
+      "Kadın"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sanatçı 90'larda Sezen Aksu destekli albümlerle adını duyurdu.",
+    "id": "turk-pop-108",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  },
+  {
+    "type": "mcq",
+    "question": "Sertab Erener'in 90'lar hitini tamamlayın: \"Ateşle ___\"",
+    "options": [
+      "Kibir",
+      "Detay",
+      "Barut",
+      "Mevcut"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sanatçının ilk albümü Sezen Aksu destekli Sakin Ol oldu.",
+    "id": "turk-pop-109",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  },
+  {
+    "type": "mcq",
+    "question": "Hande Yener'in listelerde yükselen şarkısını tamamlayın: \"Bakıcaz ___\"",
+    "options": [
+      "Sonra",
+      "Artık",
+      "Yarına",
+      "Bize"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, sanatçının ikinci pop döneminde listelerde yükselen işlerindendir.",
+    "id": "turk-pop-110",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hande_Yener"
+  },
+  {
+    "type": "mcq",
+    "question": "Mustafa Sandal 2019'da \"Mod\" şarkısında hangi sanatçıyla düet yaptı?",
+    "options": [
+      "Gülben Ergen",
+      "Zeynep Bastık",
+      "Yonca Evcimik",
+      "Ferda Anıl Yarkın"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı 2019'da müzik listelerinde 1 numaraya yükseldi.",
+    "id": "turk-pop-111",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Mustafa_Sandal"
+  },
+  {
+    "type": "mcq",
+    "question": "Sertab Erener'in Rengârenk albümündeki şarkı: \"Koparılan ___\"",
+    "options": [
+      "Yapraklar",
+      "Kalpler",
+      "Çiçekler",
+      "Güller"
+    ],
+    "answerIndex": 2,
+    "explanation": "Rengârenk, sanatçının müzik piyasasına dönüşü olarak kabul edildi.",
+    "id": "turk-pop-112",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Akalın şarkısını tamamlayın: \"Herkes Hak Ettiği Gibi ___\"",
+    "options": [
+      "Seviyor",
+      "Yaşıyor",
+      "Düşünüyor",
+      "Gülüyor"
+    ],
+    "answerIndex": 1,
+    "id": "turk-pop-113",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Demet_Akal%C4%B1n"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Akalın'ın hitini tamamlayın: \"Toz ___\"",
+    "options": [
+      "Mavi",
+      "Pembe",
+      "Beyaz",
+      "Kırmızı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Akalın, Pırlanta (2015) albümüyle altın sertifika aldı.",
+    "id": "turk-pop-114",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Demet_Akal%C4%B1n"
+  },
+  {
+    "type": "mcq",
+    "question": "Hadise'nin 2011 klipli şarkısını tamamlayın: \"Mesajımı ___ O\"",
+    "options": [
+      "Almıştır",
+      "Okumuştur",
+      "Görmüştür",
+      "Silmiştir"
+    ],
+    "answerIndex": 0,
+    "explanation": "Şarkı, Aşk Kaç Beden Giyer? albümünün üçüncü klibiydi.",
+    "id": "turk-pop-115",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hadise"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Şımarık\" şarkısını hangi sanatçı seslendirdi?",
+    "options": [
+      "Levent Yüksel",
+      "Tarkan",
+      "Yıldız Tilbe",
+      "Aşkın Nur Yengi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, Belçika listelerinde 1 numaraya yükseldi.",
+    "id": "turk-pop-116",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "1991'de çıkan \"Hadi Bakalım\" şarkısı hangi sanatçıya ait?",
+    "options": [
+      "Ajda Pekkan",
+      "Sezen Aksu",
+      "Sertab Erener",
+      "Nilüfer"
+    ],
+    "answerIndex": 1,
+    "explanation": "Parça, Gülümse albümünün çıkış şarkısıydı.",
+    "id": "turk-pop-117",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Sezen_Aksu"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Yakar Geçerim\" şarkısı hangi sanatçıya ait?",
+    "options": [
+      "Aşkın Nur Yengi",
+      "Ajda Pekkan",
+      "Nilüfer",
+      "Nazan Öncel"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sanatçı, 1970'lerden bu yana \"Süperstar\" lakabıyla anılır.",
+    "id": "turk-pop-118",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ajda_Pekkan"
+  },
+  {
+    "type": "mcq",
+    "question": "Tarkan'ın Aacayipsin albümündeki şarkı: \"Gül Döktüm ___\"",
+    "options": [
+      "Kapılarına",
+      "Ellerine",
+      "Yollarına",
+      "Dizlerine"
+    ],
+    "answerIndex": 2,
+    "explanation": "Aacayipsin albümü iki buçuk milyon satış yaptı.",
+    "id": "turk-pop-119",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "Tarkan'ın 1992'de çıkış yaptığı şarkı: \"Kıl ___\"",
+    "options": [
+      "Kaldım",
+      "Oldum",
+      "Döndüm",
+      "Geldim"
+    ],
+    "answerIndex": 1,
+    "explanation": "Yine Sensiz albümünün toplam satışı 700.000 olarak açıklandı.",
+    "id": "turk-pop-120",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "Ajda Pekkan'ın listelerde yükselen şarkısı: \"Eğlen ___\"",
+    "options": [
+      "Sevgilim",
+      "Güzelim",
+      "Gönlüm",
+      "Bebeğim"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sanatçı, 1980 Eurovision'da Türkiye'yi temsil etti.",
+    "id": "turk-pop-121",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ajda_Pekkan"
+  },
+  {
+    "type": "mcq",
+    "question": "2006'da yayımlanan İngilizce \"Bounce\" single'ı kime ait?",
+    "options": [
+      "Sertab Erener",
+      "Tarkan",
+      "Levent Yüksel",
+      "Nilüfer"
+    ],
+    "answerIndex": 1,
+    "explanation": "Single, Come Closer adlı İngilizce albümden çıktı.",
+    "id": "turk-pop-122",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Aya Benzer\" şarkısı hangi sanatçıya ait?",
+    "options": [
+      "Hande Yener",
+      "Mustafa Sandal",
+      "Sertab Erener",
+      "Ferda Anıl Yarkın"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, 1998'de çıkan Detay albümünün çıkış şarkısıydı.",
+    "id": "turk-pop-123",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Mustafa_Sandal"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Yalanın Batsın\" şarkısı hangi sanatçıya ait?",
+    "options": [
+      "Sertab Erener",
+      "Demet Akalın",
+      "Hande Yener",
+      "Gülben Ergen"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sanatçının ilk albümü Senden İbaret 2000'de DMC'den çıktı.",
+    "id": "turk-pop-124",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Hande_Yener"
+  },
+  {
+    "type": "mcq",
+    "question": "2003 Eurovision'da birinci olan \"Everyway That I Can\" kimin şarkısı?",
+    "options": [
+      "Hande Yener",
+      "Sertab Erener",
+      "Mustafa Sandal",
+      "Gülben Ergen"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu başarı ona Devlet Üstün Hizmet Madalyası kazandırdı.",
+    "id": "turk-pop-125",
+    "category": "turk-pop",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  }
+]

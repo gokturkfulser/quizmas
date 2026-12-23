@@ -508,5 +508,208 @@
     "emoji": "🚪🧠🎭🎎",
     "explanation": "Gizli kapıdan ünlü bir aktörün zihnine girilen, Spike Jonze imzalı bir film.",
     "source": "https://tr.wikipedia.org/wiki/John_Malkovich_Olmak"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🫵🔦🌃",
+    "options": [
+      "Kelebeğin Rüyası",
+      "Sen Aydınlatırsın Geceyi",
+      "Hababam Sınıfı Sınıfta Kaldı",
+      "Bir Zamanlar Anadolu'da"
+    ],
+    "answerIndex": 1,
+    "explanation": "Film Manisa'nın Akhisar ilçesinde çekilmiştir.",
+    "id": "emoji-film-dizi-101",
+    "category": "emoji-film-dizi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sen_Ayd%C4%B1nlat%C4%B1rs%C4%B1n_Geceyi"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🧳👨🚀🌌",
+    "options": [
+      "Hababam Sınıfı Sınıfta Kaldı",
+      "Turist Ömer Uzay Yolunda",
+      "Şakayla Karışık",
+      "Recep İvedik"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bazı analizlere göre G.O.R.A.'nın ilham kaynağı olan bir filmdir.",
+    "id": "emoji-film-dizi-102",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🐺🏞️🏜️🪖",
+    "options": [
+      "Fetih 1453",
+      "Kurtlar Vadisi Irak",
+      "Selvi Boylum Al Yazmalım",
+      "Vizontele Tuuba"
+    ],
+    "answerIndex": 1,
+    "id": "emoji-film-dizi-103",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Irak"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "⛏️🪨⛰️👷",
+    "options": [
+      "Maden",
+      "Vizontele",
+      "Fetih 1453",
+      "Vizontele Tuuba"
+    ],
+    "answerIndex": 0,
+    "explanation": "15. Altın Portakal'da Selvi Boylum Al Yazmalım'ın önünde yer aldı.",
+    "id": "emoji-film-dizi-104",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Selvi_Boylum_Al_Yazmal%C4%B1m"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🗡️🎭🏛️👑",
+    "options": [
+      "Yahşi Batı",
+      "Hababam Sınıfı Merhaba",
+      "Kahpe Bizans",
+      "Hababam Sınıfı"
+    ],
+    "answerIndex": 2,
+    "explanation": "Filmin senaryosunu yazıp yönetmenliğini Gani Müjde üstlenmiştir.",
+    "id": "emoji-film-dizi-105",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kahpe_Bizans"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "👍🤠🌵🌅",
+    "options": [
+      "Kahpe Bizans",
+      "Yahşi Batı",
+      "Hababam Sınıfı",
+      "Hababam Sınıfı Merhaba"
+    ],
+    "answerIndex": 1,
+    "explanation": "Filmin yönetmeni Ömer Faruk Sorak, senaristi Cem Yılmaz'dır.",
+    "id": "emoji-film-dizi-106",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Yah%C5%9Fi_Bat%C4%B1"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🛸👽🪐",
+    "options": [
+      "Şakayla Karışık",
+      "G.O.R.A.",
+      "Recep İvedik",
+      "Hababam Sınıfı Tatilde"
+    ],
+    "answerIndex": 1,
+    "explanation": "Film, Türkiye'de 12 Kasım 2004 tarihinde gösterime girdi.",
+    "id": "emoji-film-dizi-107",
+    "category": "emoji-film-dizi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🏫📚🏖️☀️",
+    "options": [
+      "Hababam Sınıfı Merhaba",
+      "Hababam Sınıfı Tatilde",
+      "Hababam Sınıfı Üç Buçuk",
+      "Hababam Sınıfı Askerde"
+    ],
+    "answerIndex": 1,
+    "explanation": "Okula dört kız öğrencinin kabul edilmesini konu alır.",
+    "id": "emoji-film-dizi-108",
+    "category": "emoji-film-dizi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "👨‍🦳👨👦",
+    "options": [
+      "Ayla",
+      "Babam ve Oğlum",
+      "Organize İşler",
+      "Organize İşler Sazan Sarmalı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Film Türkiye'de 3.500.000 izleyici sınırını aştı.",
+    "id": "emoji-film-dizi-109",
+    "category": "emoji-film-dizi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "💍💃🥁🎉",
+    "options": [
+      "Eyyvah Eyvah",
+      "Düğün Dernek",
+      "Hokkabaz",
+      "Fetih 1453"
+    ],
+    "answerIndex": 1,
+    "explanation": "Filmin yönetmeni ve senaristi Selçuk Aydemir'dir.",
+    "id": "emoji-film-dizi-110",
+    "category": "emoji-film-dizi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%BC%C4%9F%C3%BCn_Dernek"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🪨🦖⏳🧔",
+    "options": [
+      "A.R.O.G",
+      "Hokkabaz",
+      "Fetih 1453",
+      "Arif V 216"
+    ],
+    "answerIndex": 0,
+    "explanation": "Filmi Cem Yılmaz ve Ali Taner Baltacı birlikte yönetti.",
+    "id": "emoji-film-dizi-111",
+    "category": "emoji-film-dizi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/A.R.O.G"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🙋‍♂️👨‍👩‍👧‍👦🏡",
+    "options": [
+      "Neşeli Günler",
+      "Bizim Aile",
+      "Mavi Boncuk",
+      "Gülen Gözler"
+    ],
+    "answerIndex": 1,
+    "explanation": "Filmde Münir Özkul ve Adile Naşit rol almıştır.",
+    "id": "emoji-film-dizi-112",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Bizim_Aile_(film)"
   }
 ]

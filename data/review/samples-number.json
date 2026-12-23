@@ -1,0 +1,122 @@
+[
+  {
+    "type": "number",
+    "question": "Eyfel Kulesi her 7 yılda bir yapılan boyamada kaç ton boyayla boyanır?",
+    "answer": 60,
+    "kind": "quantity",
+    "unit": "ton",
+    "explanation": "Boyama çalışmasında 25 boyacı görev alır ve iş 15 ay sürer.",
+    "id": "dunya-cografyasi-146",
+    "category": "dunya-cografyasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "İtalya, Bernabéu'daki 1982 Dünya Kupası finalinde Batı Almanya'ya kaç gol attı?",
+    "answer": 3,
+    "kind": "quantity",
+    "unit": "gol",
+    "explanation": "Bernabéu, 2010 Şampiyonlar Ligi finaline de ev sahipliği yaptı.",
+    "id": "futbol-140",
+    "category": "futbol",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Bernab%C3%A9u_Stadyumu"
+  },
+  {
+    "type": "number",
+    "question": "Recep İvedik 5 filmi sinemalarda hangi yıl vizyona girdi?",
+    "answer": 2017,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Filmin yönetmenliğini Togan Gökbakar üstlendi.",
+    "id": "sinema-115",
+    "category": "sinema",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_5"
+  },
+  {
+    "type": "number",
+    "question": "Müslüm Gürses'in hayatını anlatan Müslüm filmi hangi yıl vizyona girdi?",
+    "answer": 2018,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Filmin senaryosunu Hakan Günday ve Gürhan Özçiftçi yazdı.",
+    "id": "sinema-116",
+    "category": "sinema",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/M%C3%BCsl%C3%BCm_(film)"
+  },
+  {
+    "type": "number",
+    "question": "Big Ben'de zemin seviyesinden çan kulesine tırmanma kaç adımdır?",
+    "answer": 334,
+    "kind": "quantity",
+    "unit": "adım",
+    "explanation": "Saatin kadranları 6,9 metre çapındadır.",
+    "id": "dunya-cografyasi-144",
+    "category": "dunya-cografyasi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "type": "number",
+    "question": "Felsefe Taşı'nda Neville cesareti için Gryffindor'a kaç puan kazandırır?",
+    "answer": 10,
+    "kind": "quantity",
+    "unit": "puan",
+    "explanation": "Kazanılan puanlar sayesinde Gryffindor okul kupasını kazanır.",
+    "id": "sanat-128",
+    "category": "sanat",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Harry_Potter_ve_Felsefe_Ta%C5%9F%C4%B1"
+  },
+  {
+    "type": "number",
+    "question": "Arif V 216'da Arif ile 216 zaman makinesiyle hangi yıla gider?",
+    "answer": 1969,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Filmde Ozan Güven, 216'nın yanı sıra Barış Manço'yu da canlandırdı.",
+    "id": "sinema-114",
+    "category": "sinema",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Arif_V_216"
+  },
+  {
+    "type": "number",
+    "question": "Kurtlar Vadisi Pusu dizisi toplam kaç bölüm boyunca seyirci karşısına çıktı?",
+    "answer": 300,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "explanation": "Dizi 16 Haziran 2016'da yayınlanan bölümüyle son kez ekrana geldi.",
+    "id": "diziler-192",
+    "category": "diziler",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "type": "number",
+    "question": "Vizontele'de Hakkâri'ye televizyon hangi yılın başlarında gelir?",
+    "answer": 1974,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Hikâye Hakkâri'de geçse de çekimler Van'ın Gevaş ilçesinde yapıldı.",
+    "id": "sinema-113",
+    "category": "sinema",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Vizontele"
+  },
+  {
+    "type": "number",
+    "question": "Orijinal Nokia 3310 kaç gram ağırlığındadır?",
+    "answer": 133,
+    "kind": "quantity",
+    "unit": "gram",
+    "explanation": "Nokia 3310, Nokia 3210'un yenilenmiş hâli olarak duyuruldu.",
+    "id": "teknoloji-159",
+    "category": "teknoloji",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  }
+]

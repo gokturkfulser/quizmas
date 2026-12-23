@@ -1,0 +1,393 @@
+[
+  {
+    "type": "mcq",
+    "question": "Gülümse Yeter dizisinde Pamir Pekin'in canlandırdığı karakter kim?",
+    "options": [
+      "Sarp Civan",
+      "Kemal Kaleli",
+      "Lütfü Özdemir",
+      "Ahmet Civan"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dizi, Güney Kore dizisi Smile You'dan uyarlanmıştır.",
+    "id": "dizi-karakteri-101",
+    "category": "dizi-karakteri",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse_Yeter"
+  },
+  {
+    "type": "mcq",
+    "question": "Dark dizisinde 2019'da Helge Doppler'e bakan hemşire kim?",
+    "options": [
+      "Edda Heimann",
+      "Clara Schrage",
+      "Charlotte Doppler",
+      "Jasmin Trewen"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dark, Almanca olan ilk Netflix orijinal dizisidir.",
+    "id": "dizi-karakteri-102",
+    "category": "dizi-karakteri",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dark_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Dark dizisinde 2019'da patolog olarak görev yapan karakter kim?",
+    "options": [
+      "Selma Ahrens",
+      "Jasmin Trewen",
+      "Edda Heimann",
+      "Clara Schrage"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dizinin temel çekimleri 18 Ekim 2016'da Berlin'de başladı.",
+    "id": "dizi-karakteri-103",
+    "category": "dizi-karakteri",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dark_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Vikings'te Lagertha'nın ikinci kocası olan Hedeby Earl'ü kim?",
+    "options": [
+      "Haraldson",
+      "Sigvard",
+      "Jarl Borg",
+      "Horik"
+    ],
+    "answerIndex": 1,
+    "id": "dizi-karakteri-104",
+    "category": "dizi-karakteri",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Vikings_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Dexter'da evlatlık ebeveynlerinin yakın arkadaşı olan kayıt bürosu çalışanı kim?",
+    "options": [
+      "Gail Brandon",
+      "Ellen Wolf",
+      "Christine Hill",
+      "Camilla Figg"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bu tekrarlayan rolü dizide Margo Martindale üstlendi.",
+    "id": "dizi-karakteri-105",
+    "category": "dizi-karakteri",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dexter_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'in 2. sezonunda Ramiz Karaeski'den daha güçlü olarak ortaya çıkan kim?",
+    "options": [
+      "Ali (Kerpeten)",
+      "Kenan Birkan",
+      "Mümtaz Bey",
+      "Ömer Uçar"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu karakteri dizide Haluk Bilginer canlandırmıştır.",
+    "id": "dizi-karakteri-106",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ramiz Dayı'nın oğlu gibi sevip Kenan Birkan'a karşı sağ kol yetiştirdiği kim?",
+    "options": [
+      "Ezel",
+      "Cengiz",
+      "Ali",
+      "Mümtaz"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bu karakteri Kenan İmirzalıoğlu canlandırmıştır.",
+    "id": "dizi-karakteri-107",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'un gerçekleşmeyen final planında Mecnun'un taksici babası kim?",
+    "options": [
+      "Erdal Bakkal",
+      "Ömer",
+      "İskender",
+      "Kaan"
+    ],
+    "answerIndex": 2,
+    "id": "dizi-karakteri-108",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da hırsız olarak hayal edilen, eve hep pencereden giren kim?",
+    "options": [
+      "Kaan",
+      "Erdal Bakkal",
+      "Yavuz",
+      "İskender"
+    ],
+    "answerIndex": 2,
+    "id": "dizi-karakteri-109",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da Mecnun'un çocukluk arkadaşı olan, hiç büyümeyen karakter kim?",
+    "options": [
+      "Kaan",
+      "Yavuz",
+      "İskender",
+      "Ömer"
+    ],
+    "answerIndex": 0,
+    "id": "dizi-karakteri-110",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Behzat Ç. dizisinde İnanç Konukçu'nun canlandırdığı karakter hangisi?",
+    "options": [
+      "Memduh Başgan",
+      "Hayalet",
+      "Ercüment Çözer",
+      "Harun"
+    ],
+    "answerIndex": 1,
+    "id": "dizi-karakteri-111",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi"
+  },
+  {
+    "type": "mcq",
+    "question": "Behzat Ç. dizisinde Güven Kıraç'ın canlandırdığı karakter kim?",
+    "options": [
+      "Ercüment Çözer",
+      "Hayalet",
+      "Memduh Başgan",
+      "Harun"
+    ],
+    "answerIndex": 2,
+    "id": "dizi-karakteri-112",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi"
+  },
+  {
+    "type": "mcq",
+    "question": "Kardeş Payı'nda Şinasi Yurtsever'in oynadığı, mahallenin cimri zengini kim?",
+    "options": [
+      "Tahsin",
+      "Yiğit",
+      "Hilmi",
+      "Metin"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bu karakter sürekli zenginliğiyle ilgili espriler yapar.",
+    "id": "dizi-karakteri-113",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Karde%C5%9F_Pay%C4%B1"
+  },
+  {
+    "type": "mcq",
+    "question": "Kardeş Payı'nda Hilmi'nin petrol istasyonunda müdür olarak çalışan kim?",
+    "options": [
+      "Feyyza",
+      "Şükriye",
+      "Hamiyet",
+      "Eda"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bu karakteri dizide Seda Bakan canlandırdı.",
+    "id": "dizi-karakteri-114",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Karde%C5%9F_Pay%C4%B1"
+  },
+  {
+    "type": "mcq",
+    "question": "Diriliş Ertuğrul'da şehzadeyi ve ailesini Kayılardan geri isteyen Selçuklu komutanı kim?",
+    "options": [
+      "Kara Toygar",
+      "Nasır",
+      "Kurdoğlu",
+      "Üstad Petruccio"
+    ],
+    "answerIndex": 0,
+    "explanation": "Süleyman Şah, şehzadeyi geri verme isteğini yerine getirmez.",
+    "id": "dizi-karakteri-115",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Dirili%C5%9F_Ertu%C4%9Frul"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'de Ömer'in tamirhanede ağabeyi saydığı, Kerpeten lakaplı karakter kim?",
+    "options": [
+      "Ali",
+      "Cengiz",
+      "Mümtaz",
+      "Ramiz"
+    ],
+    "answerIndex": 0,
+    "id": "dizi-karakteri-116",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'de Yiğit Özşener'in oynadığı, Ömer'in çocukluk arkadaşı olan karakter kim?",
+    "options": [
+      "Cengiz",
+      "Mümtaz",
+      "Kerpeten Ali",
+      "Ramiz"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ömer'e ihanet edip onu cezaevine düşüren üç kişiden biridir.",
+    "id": "dizi-karakteri-117",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'de marangoz olan ve dürüstlüğü ilke edinmiş, Ömer'in babası kim?",
+    "options": [
+      "Ramiz",
+      "Mümtaz",
+      "Kenan Birkan",
+      "Cengiz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu karakteri dizide Beyazıt Gülercan canlandırmıştır.",
+    "id": "dizi-karakteri-118",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'de ihanete uğrayıp cezaevine giren Ömer'in orada tanıştığı \"Dayı\" kim?",
+    "options": [
+      "Mümtaz",
+      "Cengiz",
+      "Ramiz",
+      "Kenan"
+    ],
+    "answerIndex": 2,
+    "id": "dizi-karakteri-119",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezel'in 1. sezonunda İsmail Filiz'in oynadığı, tamirhanede çırak olan kim?",
+    "options": [
+      "Cengiz",
+      "Ali",
+      "Mümtaz",
+      "Ömer"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dizi, Dumas'ın Monte Kristo Kontu romanından uyarlanmıştır.",
+    "id": "dizi-karakteri-120",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Muhteşem Yüzyıl'da Mahidevran Sultan'ın oğlu olan şehzade kim?",
+    "options": [
+      "Süleyman",
+      "İbrahim",
+      "Mustafa",
+      "Selim"
+    ],
+    "answerIndex": 2,
+    "explanation": "Annesi, Hürrem'in iktidar oyununa en büyük engellerden biridir.",
+    "id": "dizi-karakteri-121",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+  },
+  {
+    "type": "mcq",
+    "question": "Muhteşem Yüzyıl'ın 4. sezonunda Vahide Perçin'in canlandırdığı karakter kim?",
+    "options": [
+      "Valide Sultan",
+      "Hürrem Sultan",
+      "Mahidevran Sultan",
+      "Şehzade Mustafa"
+    ],
+    "answerIndex": 1,
+    "explanation": "Önceki sezonlarda bu rolü Meryem Uzerli üstlenmişti.",
+    "id": "dizi-karakteri-122",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da Mecnun'un rüyasından çıkıp onunla yaşamaya başlayan kim?",
+    "options": [
+      "Aksakallı Dede",
+      "Tatlımbaş Leyla",
+      "İsmail Abi",
+      "Erdal Bakkal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bu karakteri dizide Köksal Engür canlandırmıştır.",
+    "id": "dizi-karakteri-123",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da trafik kazasında ölen Leyla'nın kalbini alan karakter kim?",
+    "options": [
+      "Sedef",
+      "Şirin",
+      "Nurten",
+      "Pakize"
+    ],
+    "answerIndex": 1,
+    "id": "dizi-karakteri-124",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Kıdem tenzilleri yüzünden başkomiser kalan, Ankara'da cinayet çözen polis kim?",
+    "options": [
+      "Memduh Başgan",
+      "Behzat Ç.",
+      "Ercüment Çözer",
+      "Hayalet"
+    ],
+    "answerIndex": 1,
+    "explanation": "Karakteri dizide başrol oyuncusu Erdal Beşikçioğlu canlandırmıştır.",
+    "id": "dizi-karakteri-125",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi"
+  }
+]

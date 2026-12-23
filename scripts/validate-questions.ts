@@ -238,7 +238,8 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
       for (const d of DIFFICULTIES) {
         const share = pr[d] / pr.count;
         const [lo, hi] = LIMITS.share[d]!;
-        if (share < lo || share > hi) errors.push(`${parent.id}: ${d} payı %${Math.round(share * 100)} (hedef %${lo * 100}–%${hi * 100})`);
+        // Eğlence turu: oyun eksik zorluğu komşusundan tamamladığı için sapma uyarıdır (klasik turda hata)
+        if (share < lo || share > hi) (parent.round === 'fun' ? warnings : errors).push(`${parent.id}: ${d} payı %${Math.round(share * 100)} (hedef %${lo * 100}–%${hi * 100})`);
       }
       const four = pr.types.mcq + pr.types.flag + pr.types.emoji + pr.types.image + pr.types.lyric;
       if (four && pr.longestCorrect / four > LIMITS.longestCorrectMax) errors.push(`${parent.id}: doğru cevap ${pr.longestCorrect}/${four} soruda tek başına en uzun şık`);

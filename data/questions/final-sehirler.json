@@ -1,0 +1,77 @@
+[
+  {
+    "type": "final",
+    "question": "801'de Dindar Louis'nin Endülüs'ten aldığı, sonradan Katalan başkenti olan şehir?",
+    "answer": "Barselona",
+    "aliases": [
+      "Barcelona"
+    ],
+    "explanation": "Kentin adı eski İberce Barkeno sözcüğünden gelmektedir.",
+    "id": "final-sehirler-101",
+    "category": "final-sehirler",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Barselona"
+  },
+  {
+    "type": "final",
+    "question": "1618'deki \"Pencereden Atılmaları\" olayıyla Otuz Yıl Savaşları'nın başladığı şehir?",
+    "answer": "Prag",
+    "aliases": [
+      "Praha",
+      "Prague"
+    ],
+    "explanation": "Şehir 1918'de Çekoslovakya'nın başkenti oldu.",
+    "id": "final-sehirler-102",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Prag"
+  },
+  {
+    "type": "final",
+    "question": "Merkez ilçesinin adı 2012'de Artuklu olarak değiştirilen şehir hangisidir?",
+    "answer": "Mardin",
+    "aliases": [],
+    "id": "final-sehirler-103",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Mardin"
+  },
+  {
+    "type": "final",
+    "question": "Kültürel zenginliği yüzünden ABD'nin atom bombası planından çıkarılan Japon şehri?",
+    "answer": "Kyoto",
+    "aliases": [
+      "Kioto"
+    ],
+    "explanation": "Şehirde 1600'den fazla Budist tapınağı bulunur.",
+    "id": "final-sehirler-104",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kyoto"
+  },
+  {
+    "type": "final",
+    "question": "Efsaneye göre Odysseus'un kurduğu, Eski Yunanların Olissipo dediği başkent?",
+    "answer": "Lizbon",
+    "aliases": [
+      "Lisbon",
+      "Lisboa"
+    ],
+    "explanation": "Antik dönemde garum adlı bir balık sosuyla tanınıyordu.",
+    "id": "final-sehirler-105",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Lizbon"
+  },
+  {
+    "type": "final",
+    "question": "1602'de kurulan, dünyanın en eski modern menkul kıymetler borsası hangi şehirdedir?",
+    "answer": "Amsterdam",
+    "aliases": [],
+    "explanation": "Ülkenin ana hükûmet kurumları ve yabancı elçilikler Lahey'dedir.",
+    "id": "final-sehirler-106",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Amsterdam"
+  }
+]

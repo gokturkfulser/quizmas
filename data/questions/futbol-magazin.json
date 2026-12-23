@@ -1,0 +1,397 @@
+[
+  {
+    "type": "mcq",
+    "question": "Hakan Şükür 1995'te Galatasaray'dan hangi Serie A ekibine transfer oldu?",
+    "options": [
+      "Torino",
+      "Inter",
+      "Parma",
+      "Juventus"
+    ],
+    "answerIndex": 0,
+    "explanation": "Bu kulüpteki 4 aylık kariyerinin ardından aynı yıl Galatasaray'a döndü.",
+    "id": "futbol-magazin-101",
+    "category": "futbol-magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
+  },
+  {
+    "type": "mcq",
+    "question": "Hangi kulübün FIFA şikâyeti Çalhanoğlu'na 2017'de 4 ay men cezası getirdi?",
+    "options": [
+      "Galatasaray",
+      "Fenerbahçe",
+      "Beşiktaş",
+      "Trabzonspor"
+    ],
+    "answerIndex": 3,
+    "explanation": "CAS, FIFA'nın 2016'daki kararını 3 Şubat 2017'de onadı.",
+    "id": "futbol-magazin-102",
+    "category": "futbol-magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Hakan Şükür 2002 yazında hangi kulübe transfer oldu?",
+    "options": [
+      "Blackburn Rovers",
+      "Manchester United",
+      "Arsenal",
+      "Celtic"
+    ],
+    "answerIndex": 0,
+    "id": "futbol-magazin-103",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
+  },
+  {
+    "type": "mcq",
+    "question": "Hakan Şükür 1990'da Sakaryaspor'dan hangi kulübe transfer oldu?",
+    "options": [
+      "Bursaspor",
+      "Eskişehirspor",
+      "Zonguldakspor",
+      "Denizlispor"
+    ],
+    "answerIndex": 0,
+    "explanation": "Yeni kulübündeki ilk lig maçına Sarıyer karşısında çıktı.",
+    "id": "futbol-magazin-104",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
+  },
+  {
+    "type": "mcq",
+    "question": "2012'de Alex de Souza'nın heykeli Kadıköy'de hangi parkta açıldı?",
+    "options": [
+      "Yoğurtçu Parkı",
+      "Kalamış Parkı",
+      "Fenerbahçe Parkı",
+      "Göztepe Parkı"
+    ],
+    "answerIndex": 0,
+    "explanation": "Heykel, taraftarların topladığı paralarla yaptırıldı.",
+    "id": "futbol-magazin-105",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Alex_de_Souza"
+  },
+  {
+    "type": "mcq",
+    "question": "Alex de Souza 2012'de Fenerbahçe'den ayrılınca hangi kulüple anlaştı?",
+    "options": [
+      "Palmeiras",
+      "Cruzeiro",
+      "Flamengo",
+      "Coritiba"
+    ],
+    "answerIndex": 3,
+    "explanation": "Alex, futbolu 7 Aralık 2014'te Bahia maçıyla bıraktı.",
+    "id": "futbol-magazin-106",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Alex_de_Souza"
+  },
+  {
+    "type": "mcq",
+    "question": "Sergen Yalçın 1997'de 5 milyon dolar karşılığında hangi kulübe gitti?",
+    "options": [
+      "Trabzonspor",
+      "Kocaelispor",
+      "Gençlerbirliği",
+      "İstanbulspor"
+    ],
+    "answerIndex": 3,
+    "id": "futbol-magazin-107",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sergen_Yal%C3%A7%C4%B1n"
+  },
+  {
+    "type": "mcq",
+    "question": "Tanju Çolak 1987-88 sezonunda Samsunspor'dan hangi kulübe transfer oldu?",
+    "options": [
+      "Galatasaray",
+      "Fenerbahçe",
+      "İstanbulspor",
+      "Adana Demirspor"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tanju Çolak futbola 10 yaşında Samsun Yolspor'da başladı.",
+    "id": "futbol-magazin-108",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tanju_%C3%87olak"
+  },
+  {
+    "type": "mcq",
+    "question": "Tanju Çolak 1991-92 sezonunda olaylı biçimde hangi kulübe transfer oldu?",
+    "options": [
+      "İstanbulspor",
+      "Bursaspor",
+      "Samsunspor",
+      "Fenerbahçe"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tanju, bu kulüpte 1992-1993 sezonunda beşinci ve son kez gol kralı oldu.",
+    "id": "futbol-magazin-109",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tanju_%C3%87olak"
+  },
+  {
+    "type": "mcq",
+    "question": "Fatih Terim 1974'te Adana Demirspor'dan hangi kulübe transfer oldu?",
+    "options": [
+      "Fenerbahçe",
+      "Göztepe",
+      "Galatasaray",
+      "MKE Ankaragücü"
+    ],
+    "answerIndex": 2,
+    "explanation": "Terim, 1985'te futbolu bırakana dek takım kaptanlığını da üstlendi.",
+    "id": "futbol-magazin-110",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
+  },
+  {
+    "type": "mcq",
+    "question": "Metin Oktay 1961'de hangi Serie A ekibiyle sözleşme imzaladı?",
+    "options": [
+      "Palermo",
+      "Fiorentina",
+      "Milan",
+      "Torino"
+    ],
+    "answerIndex": 0,
+    "explanation": "Oktay, bir sezona yakın oynadıktan sonra Galatasaray'a döndü.",
+    "id": "futbol-magazin-111",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+  },
+  {
+    "type": "mcq",
+    "question": "Lefter 1951'de Fenerbahçe'den hangi İtalyan kulübüne transfer oldu?",
+    "options": [
+      "Juventus",
+      "Fiorentina",
+      "Internazionale",
+      "Lazio"
+    ],
+    "answerIndex": 1,
+    "explanation": "Lefter, ardından bir yıl Fransa'nın OGC Nice takımında oynadı.",
+    "id": "futbol-magazin-112",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Lefter_K%C3%BC%C3%A7%C3%BCkandonyadis"
+  },
+  {
+    "type": "mcq",
+    "question": "2002 Dünya Kupası'nda 10,8 saniyede gol atan Türk futbolcu kimdir?",
+    "options": [
+      "Hakan Şükür",
+      "Tugay Kerimoğlu",
+      "Bülent Korkmaz",
+      "Suat Kaya"
+    ],
+    "answerIndex": 0,
+    "id": "futbol-magazin-113",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
+  },
+  {
+    "type": "mcq",
+    "question": "Rüştü Reçber, 2002 Dünya Kupası performansının ardından hangi kulübe gitti?",
+    "options": [
+      "Barcelona",
+      "Atlético Madrid",
+      "Espanyol",
+      "Osasuna"
+    ],
+    "answerIndex": 0,
+    "id": "futbol-magazin-114",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/R%C3%BC%C5%9Ft%C3%BC_Re%C3%A7ber"
+  },
+  {
+    "type": "mcq",
+    "question": "Arda Turan 2011'de Galatasaray'dan hangi kulübe transfer oldu?",
+    "options": [
+      "Atlético Madrid",
+      "Barcelona",
+      "Shakhtar Donetsk",
+      "İstanbul Başakşehir"
+    ],
+    "answerIndex": 0,
+    "explanation": "Yeni kulübündeki ilk resmî maçına Osasuna karşısında çıktı.",
+    "id": "futbol-magazin-115",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Arda_Turan"
+  },
+  {
+    "type": "mcq",
+    "question": "Arda Turan Ocak 2018'de Barcelona'dan hangi takıma kiralandı?",
+    "options": [
+      "Başakşehir",
+      "Manisaspor",
+      "Antalyaspor",
+      "Galatasaray"
+    ],
+    "answerIndex": 0,
+    "explanation": "Kiralama, 2017-18 sezonunun ikinci yarısından itibaren iki buçuk sezonluktu.",
+    "id": "futbol-magazin-116",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Arda_Turan"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Karpatların Maradonası\" lakabıyla bilinen futbolcu kimdir?",
+    "options": [
+      "Gheorghe Popescu",
+      "Gheorghe Hagi",
+      "Adrian Mutu",
+      "Florin Răducioiu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hagi, hem Real Madrid hem Barcelona forması giymiş az sayıdaki oyuncudandır.",
+    "id": "futbol-magazin-117",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Gheorghe_Hagi"
+  },
+  {
+    "type": "mcq",
+    "question": "Beşiktaş'ın 100. yılında şampiyonluğu getiren golü atan futbolcu kimdir?",
+    "options": [
+      "İlhan Mansız",
+      "Sergen Yalçın",
+      "Mehmet Özdilek",
+      "Pascal Nouma"
+    ],
+    "answerIndex": 1,
+    "explanation": "Golün sahibi, 2002'de Beşiktaş'a geri dönmüştü.",
+    "id": "futbol-magazin-118",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Sergen_Yal%C3%A7%C4%B1n"
+  },
+  {
+    "type": "mcq",
+    "question": "\"İmparator\" lakabıyla bilinen teknik direktör kimdir?",
+    "options": [
+      "Sepp Piontek",
+      "Fatih Terim",
+      "Tomislav Kaloperović",
+      "Brian Birch"
+    ],
+    "answerIndex": 1,
+    "explanation": "Terim, İtalya'da Fiorentina ve Milan'ı çalıştırdı.",
+    "id": "futbol-magazin-119",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Taçsız Kral\" lakabıyla anılan futbolcu kimdir?",
+    "options": [
+      "Tanju Çolak",
+      "Hakan Şükür",
+      "Metin Oktay",
+      "Fatih Terim"
+    ],
+    "answerIndex": 2,
+    "explanation": "Metin Oktay futbola 1952'de İzmir'de Damlacıkspor'da başladı.",
+    "id": "futbol-magazin-120",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+  },
+  {
+    "type": "mcq",
+    "question": "Fatih Terim 26 Aralık 2023'te hangi kulüple anlaştı?",
+    "options": [
+      "Fiorentina",
+      "MKE Ankaragücü",
+      "Milan",
+      "Panathinaikos"
+    ],
+    "answerIndex": 3,
+    "explanation": "Terim, 17 Mayıs 2024'te bu kulüpten ayrıldı.",
+    "id": "futbol-magazin-121",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
+  },
+  {
+    "type": "mcq",
+    "question": "Arda Güler 2019'da Gençlerbirliği'nden hangi kulübün altyapısına geçti?",
+    "options": [
+      "Galatasaray",
+      "Fenerbahçe",
+      "Beşiktaş",
+      "Trabzonspor"
+    ],
+    "answerIndex": 1,
+    "explanation": "Transfer, 150 bin liralık bonservisle 20 Şubat 2019'da yapıldı.",
+    "id": "futbol-magazin-122",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Arda_G%C3%BCler"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Ordinaryüs\" lakabıyla anılan Fenerbahçe efsanesi kimdir?",
+    "options": [
+      "Can Bartu",
+      "Metin Oktay",
+      "Lefter",
+      "Turgay Şeren"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bu futbolcunun adı Fenerbahçe Marşı'nda da geçmektedir.",
+    "id": "futbol-magazin-123",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Lefter_K%C3%BC%C3%A7%C3%BCkandonyadis"
+  },
+  {
+    "type": "mcq",
+    "question": "Emre Belözoğlu 2001'de Inter'e hangi futbolcuyla birlikte bedelsiz transfer oldu?",
+    "options": [
+      "Ümit Davala",
+      "Okan Buruk",
+      "Hasan Şaş",
+      "Bülent Korkmaz"
+    ],
+    "answerIndex": 1,
+    "id": "futbol-magazin-124",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Emre_Bel%C3%B6zo%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Emre Belözoğlu Temmuz 2005'te hangi Premier Lig kulübüne transfer oldu?",
+    "options": [
+      "Manchester United",
+      "Aston Villa",
+      "Tottenham Hotspur",
+      "Newcastle United"
+    ],
+    "answerIndex": 3,
+    "explanation": "Emre, Premier Lig'de Sunderland'e attığı golle hatırlanmaktadır.",
+    "id": "futbol-magazin-125",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Emre_Bel%C3%B6zo%C4%9Flu"
+  }
+]

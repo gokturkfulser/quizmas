@@ -1,0 +1,84 @@
+[
+  {
+    "type": "final",
+    "question": "Mübadeleyle göçen Rumların Veria'da adını yeni kiliseye verdiği Maçka'daki yapı?",
+    "answer": "Sümela Manastırı",
+    "aliases": [
+      "Sümela"
+    ],
+    "explanation": "2010'da 88 yıl aradan sonra burada ilk ayin düzenlendi.",
+    "id": "final-unlu-yapilar-101",
+    "category": "final-unlu-yapilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/S%C3%BCmela_Manast%C4%B1r%C4%B1"
+  },
+  {
+    "type": "final",
+    "question": "Asansörleri bozulunca Hitler'in yürüyerek çıkmak zorunda kaldığı Paris yapısı?",
+    "answer": "Eyfel Kulesi",
+    "aliases": [
+      "Eiffel Kulesi",
+      "Eyfel",
+      "Eiffel"
+    ],
+    "explanation": "Kamuya açık platformları 57 m, 115 m ve 276 m yüksekliktedir.",
+    "id": "final-unlu-yapilar-102",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "final",
+    "question": "İtalya'nın 5 euro centlik madeni parasının arka yüzünde tasvir edilen yapı?",
+    "answer": "Kolezyum",
+    "aliases": [
+      "Colosseum",
+      "Kolosseum",
+      "Koloseum",
+      "Colosseo"
+    ],
+    "explanation": "Ortalama izleyici sayısının yaklaşık 65.000 olduğu tahmin edilir.",
+    "id": "final-unlu-yapilar-103",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kolezyum"
+  },
+  {
+    "type": "final",
+    "question": "Baş mimarı Üstad Ahmed Lahori olan, Yamuna Nehri kıyısındaki anıt mezar?",
+    "answer": "Tac Mahal",
+    "aliases": [
+      "Taj Mahal",
+      "Tacmahal"
+    ],
+    "id": "final-unlu-yapilar-104",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tac_Mahal"
+  },
+  {
+    "type": "final",
+    "question": "Perulu kâşif Agustín Lizárraga'nın 20. yüzyıl başında ulaştığı İnka kalesi?",
+    "answer": "Machu Picchu",
+    "aliases": [
+      "Machu Pikchu",
+      "Maçu Piçu",
+      "Maçu Piççu"
+    ],
+    "explanation": "Yapı 2007'de Dünyanın Yeni Yedi Harikası'ndan biri seçildi.",
+    "id": "final-unlu-yapilar-105",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Machu_Picchu"
+  },
+  {
+    "type": "final",
+    "question": "1812'de İsviçreli gezgin Johann Burckhardt'ın yeniden keşfettiği antik kent?",
+    "answer": "Petra",
+    "aliases": [],
+    "id": "final-unlu-yapilar-106",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Petra"
+  }
+]

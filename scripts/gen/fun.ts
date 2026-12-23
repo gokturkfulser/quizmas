@@ -841,9 +841,33 @@ function select(ids: string[]) {
 
 // ------------------------------------------------------------------ main
 
+/** Rapor örnekleri: HEAD'de olmayan (yeni eklenen) sorulardan rastgele. */
+function samples() {
+  const headIds = new Set<string>();
+  const fresh = (sub: string) => {
+    let old: Question[] = [];
+    try {
+      old = JSON.parse(execSync(`git show HEAD:data/questions/${sub}.json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch {
+      /* yeni dosya */
+    }
+    for (const q of old) headIds.add(q.id);
+    return readSub(sub).filter((q) => !headIds.has(q.id));
+  };
+  const pickN = (l: Question[], n: number) => shuffled(l).slice(0, n);
+  const fun = SPECS.filter((s) => s.id !== 'sarki-sozu' && s.id !== 'unluyu-bil').flatMap((s) => pickN(fresh(s.id), 3));
+  const num = pickN(NUMBER_CATS.flatMap((c) => fresh(c).filter((q) => q.type === 'number')), 10);
+  const fin = FINAL_SPECS.flatMap((s) => pickN(fresh(s.id), 2));
+  writeFileSync(join(REVIEW, 'samples-fun.json'), JSON.stringify(fun, null, 2) + '\n');
+  writeFileSync(join(REVIEW, 'samples-number.json'), JSON.stringify(num, null, 2) + '\n');
+  writeFileSync(join(REVIEW, 'samples-final.json'), JSON.stringify(fin, null, 2) + '\n');
+  console.log(`samples: fun ${fun.length}, number ${num.length}, final ${fin.length}`);
+}
+
 async function main() {
   const [cmd, ...ids] = process.argv.slice(2);
   if (cmd === 'select') return select(ids);
+  if (cmd === 'samples') return samples();
   if (cmd !== 'run') return console.log('kullanım: fun.ts <run|select> [id…]');
   const dedupe = bankDedupe();
   const keys = new Set<string>(allQuestions().filter((q) => q.type === 'final').map((q) => `final:${normalizeAnswer(String(q.answer))}`));

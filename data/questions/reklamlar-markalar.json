@@ -1,0 +1,381 @@
+[
+  {
+    "type": "mcq",
+    "question": "“Bir Bilmecem Var Çocuklar” adlı reklam müziği kimin eseridir?",
+    "options": [
+      "Oktay Tem",
+      "Melih Kibar",
+      "Çiğdem Talu",
+      "Barış Manço"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-101",
+    "category": "reklamlar-markalar",
+    "difficulty": "hard",
+    "source": "https://www.etietieti.com/tr-tr/biz-kimiz/tarihcemiz"
+  },
+  {
+    "type": "mcq",
+    "question": "2019’da yayımlanan, Coca-Cola Türkiye’nin 55. yılına özel reklam filminin dış sesi kimdi?",
+    "options": [
+      "Haluk Bilginer",
+      "Mehmet Aslantuğ",
+      "Nejat İşler",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-102",
+    "category": "reklamlar-markalar",
+    "difficulty": "hard",
+    "source": "https://mediacat.com/coca-cola-turkiye-55inci-yil-reklami/"
+  },
+  {
+    "type": "mcq",
+    "question": "Coca-Cola Türkiye'nin 2017 reklam filminde hangi milli futbolcu yer aldı?",
+    "options": [
+      "Arda Turan",
+      "Cenk Tosun",
+      "Hakan Çalhanoğlu",
+      "Burak Yılmaz"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-103",
+    "category": "reklamlar-markalar",
+    "difficulty": "hard",
+    "source": "https://www.aa.com.tr/tr/isdunyasi/gida/coca-cola-turkiyedeki-yatirimlarina-devam-ediyor/642058"
+  },
+  {
+    "type": "mcq",
+    "question": "Algida’nın 2014’teki projesi hangi sloganı taşıyordu?",
+    "options": [
+      "Yazın Tadını Çıkar",
+      "Gökten Dondurma Yağsa",
+      "Mutluluk Paylaşınca Güzel",
+      "Dondurmanın Keyfi"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-104",
+    "category": "reklamlar-markalar",
+    "difficulty": "hard",
+    "source": "https://www.marketingturkiye.com.tr/soylesiler/algida-mutluluk-yayiyor/"
+  },
+  {
+    "type": "mcq",
+    "question": "Algida’nın 2016 yaz reklamı hangi sloganı kullandı?",
+    "options": [
+      "Yaza Merhaba",
+      "Başlayalım Bu Yaza",
+      "Yaz Bizi Çağırıyor",
+      "Dondurmanın Tam Zamanı"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-105",
+    "category": "reklamlar-markalar",
+    "difficulty": "hard",
+    "source": "https://thebrandage.com/haber/manajans-j-walter-thompsondan-algida-icin-sicacik-bir-reklam-filmi"
+  },
+  {
+    "type": "mcq",
+    "question": "“Pınar yaparsa en güzelini yapar” sloganı hangi peynir ürününün kampanyasında kullanıldı?",
+    "options": [
+      "Sütaş Süzme",
+      "Pınar Süzme Peynir",
+      "İçim Labne",
+      "Torku Beyaz"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-106",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.marketingturkiye.com.tr/kampanyalar/pinar-yaparsa-en-guzelini-yapar-pinar-suzme-peynir/"
+  },
+  {
+    "type": "mcq",
+    "question": "Ayşe Teyze hangi çamaşır suyu markasının reklamlarında yer aldı?",
+    "options": [
+      "Domestos",
+      "Ace",
+      "Porçöz",
+      "Hypo"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-107",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/arsiv/pg-evi-istinye-parkta-ziyarete-acildi/299281"
+  },
+  {
+    "type": "mcq",
+    "question": "2020'de hangi oyuncu Türk Telekom'un marka yüzüydü?",
+    "options": [
+      "Kıvanç Tatlıtuğ",
+      "Kenan İmirzalıoğlu",
+      "Çağatay Ulusoy",
+      "Engin Akyürek"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-108",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/isdunyasi/guncel/yilin-en-cok-hatirlanan-reklam-filmi-turk-telekomdan/663996"
+  },
+  {
+    "type": "mcq",
+    "question": "2024'te Turkcell'in 30. yıl reklam yüzü kim oldu?",
+    "options": [
+      "Murat Boz",
+      "Kerem Bürsin",
+      "Barış Arduç",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-109",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/ekonomi/turkcell-30uncu-yilini-kutluyor/3195246"
+  },
+  {
+    "type": "mcq",
+    "question": "2022'de Turkcell'in reklam yüzü olarak anlaşılan komedyen kimdi?",
+    "options": [
+      "Cem Yılmaz",
+      "Doğu Demirkol",
+      "Ata Demirer",
+      "Şahan Gökbakar"
+    ],
+    "answerIndex": 1,
+    "explanation": "İlk filminde Esneyen Paket'i anlatacağı belirtilmişti.",
+    "id": "reklamlar-markalar-110",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/isdunyasi/bilisim/turkcellin-reklam-yuzu-komedyen-dogu-demirkol-oldu/674617"
+  },
+  {
+    "type": "mcq",
+    "question": "2021'de Türk Telekom'un iki reklam filminde başrol kimdi?",
+    "options": [
+      "Kenan İmirzalıoğlu",
+      "Halit Ergenç",
+      "Bergüzar Korel",
+      "Ozan Güven"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-111",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/isdunyasi/bilisim/turk-telekom-reklamlari-ile-en-cok-hatirlanan-marka-oldu/666956"
+  },
+  {
+    "type": "mcq",
+    "question": "P&G'nin 2012'deki nostalji köşesinde Zeki Müren hangi markanın reklamıyla anıldı?",
+    "options": [
+      "Alo",
+      "Omo",
+      "Bingo",
+      "Persil"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-112",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.aa.com.tr/tr/arsiv/pg-evi-istinye-parkta-ziyarete-acildi/299281"
+  },
+  {
+    "type": "mcq",
+    "question": "“Gökten dondurma yağsa” sloganı hangi markanın reklam filmindeydi?",
+    "options": [
+      "Mado",
+      "Algida",
+      "Golf",
+      "Carte d'Or"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-113",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.marketingturkiye.com.tr/haberler/reklam-ilk-gununde-1-milyon-izleyiciyi-gecti/"
+  },
+  {
+    "type": "mcq",
+    "question": "2024’te “Her günün en güzel anı” sloganlı reklamda hangi oyuncu rol aldı?",
+    "options": [
+      "Afra Saraçoğlu",
+      "Demet Özdemir",
+      "Hande Erçel",
+      "Beren Saat"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-114",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.dha.com.tr/kurumsal/ulker-cikolatanin-yeni-reklam-yuzu-afra-saracoglu-oldu-2393281"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapı Kredi reklamlarında Robot Gary’ye hayat veren oyunculardan biri kimdi?",
+    "options": [
+      "Cem Yılmaz",
+      "Ahmet Kural",
+      "Şahan Gökbakar",
+      "Ata Demirer"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-115",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri"
+  },
+  {
+    "type": "mcq",
+    "question": "Çelik robot, hangi şirketin teknolojiyle kurulan bağı anlatmak için doğdu?",
+    "options": [
+      "Vestel",
+      "Arçelik",
+      "Beko",
+      "Profilo"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-116",
+    "category": "reklamlar-markalar",
+    "difficulty": "easy",
+    "source": "https://www.arcelik.com.tr/blog/yenilenen-celik"
+  },
+  {
+    "type": "mcq",
+    "question": "2023’te Turkcell reklam serisinde hangi dijital müzik platformu yer aldı?",
+    "options": [
+      "Muud",
+      "fizy",
+      "Spotify",
+      "FizyGo"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-117",
+    "category": "reklamlar-markalar",
+    "difficulty": "easy",
+    "source": "https://medya.turkcell.com.tr/bulletins/turkcell-ekosistem-markalarini-turkiyenin-ciftlerinin-hikayeleriyle-anlatiyor/"
+  },
+  {
+    "type": "mcq",
+    "question": "“Mutluluk Denince Akla” jingle'ı hangi markayla özdeşleşmişti?",
+    "options": [
+      "Ülker",
+      "Eti",
+      "Torku",
+      "Ülker Dankek"
+    ],
+    "answerIndex": 1,
+    "explanation": "Marka 1962 yılında üretime başladı.",
+    "id": "reklamlar-markalar-118",
+    "category": "reklamlar-markalar",
+    "difficulty": "easy",
+    "source": "https://www.etietieti.com/tr-tr/biz-kimiz/tarihcemiz"
+  },
+  {
+    "type": "mcq",
+    "question": "Enpara.com reklamlarında bankacılık hizmetleri hangi karakterle anlatıldı?",
+    "options": [
+      "Ugi",
+      "Kıllanan Adam",
+      "Robot Gary",
+      "Sihirli Cin"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-119",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri"
+  },
+  {
+    "type": "mcq",
+    "question": "Garanti’nin reklamlarında teknolojiyle ilişkilendirilen maskotun adı neydi?",
+    "options": [
+      "Gary",
+      "Ugi",
+      "Sefa",
+      "Cin"
+    ],
+    "answerIndex": 1,
+    "explanation": "Karakter, insanlara bankanın çözümlerini hatırlatıyordu.",
+    "id": "reklamlar-markalar-120",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri"
+  },
+  {
+    "type": "mcq",
+    "question": "Eti Cin hangi sembolün etkisini işaret diliyle anlatan 2022 kampanyası yaptı?",
+    "options": [
+      "Mutluluk",
+      "Gülümseme",
+      "Paylaşım",
+      "Dostluk"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-121",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.find.com.tr/News/18455/eti-cin-in-sevenlerini-isaret-diliyle-gulumsettigi-yeni-kampanyasi-yayinda-etigidasanayiveticaretanonimsirketi"
+  },
+  {
+    "type": "mcq",
+    "question": "2016’da Cinojilerle tüketiciler arasında bağ kurmayı amaçlayan kampanya hangi markanındı?",
+    "options": [
+      "Eti Cin",
+      "Ülker Çizi",
+      "Pınar Frii",
+      "Alpella"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-122",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://iabtr.org/odul/eti-cinoji-kampanyasi/"
+  },
+  {
+    "type": "mcq",
+    "question": "2016’da Eti Cin’in maskotu olarak anılan karakter topluluğunun adı neydi?",
+    "options": [
+      "Cinojiler",
+      "Emocanlar",
+      "Çizimenler",
+      "Selocanlar"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-123",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://iabtr.org/odul/eti-cinoji-kampanyasi/"
+  },
+  {
+    "type": "mcq",
+    "question": "2024’te Turkcell’in teknoloji odaklı dönüşümünü temsil eden karakterin adı neydi?",
+    "options": [
+      "Teknocan",
+      "Selocan",
+      "Emocan",
+      "Gary"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-124",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.donanimhaber.com/turkcell-de-selocan-gitti-teknocan-geldi-iste-turkcell-in-yeni-m--182724"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapay zekâ destekli sanal asistan Maxi hangi bankanın maskotu olarak tanıtıldı?",
+    "options": [
+      "İş Bankası",
+      "Yapı Kredi",
+      "Garanti BBVA",
+      "Akbank"
+    ],
+    "answerIndex": 0,
+    "explanation": "Maxi’ye bankanın İşCep uygulamasıyla ulaşılabiliyor.",
+    "id": "reklamlar-markalar-125",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.scispace.com/pdf/maskot-kullaniminin-marka-kisiligi-uzerindeki-rolu-4tt4xly6fg.pdf#page=14"
+  }
+]

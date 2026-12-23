@@ -1,0 +1,254 @@
+[
+  {
+    "type": "final",
+    "question": "Halk arasında gevele, purç ve çekem adlarıyla da bilinen asalak bitki hangisi?",
+    "answer": "Ökse otu",
+    "aliases": [
+      "Ökseotu"
+    ],
+    "explanation": "Özellikle elma ağacının dalları üzerinde yarı asalak olarak yaşar.",
+    "id": "final-yilbasi-101",
+    "category": "final-yilbasi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%96kse_otu"
+  },
+  {
+    "type": "final",
+    "question": "Kömür ve 'black bun' kekiyle kutlanan İskoç yeni yıl geleneğinin adı nedir?",
+    "answer": "Hogmanay",
+    "aliases": [],
+    "explanation": "Gece yarısı dansın sonunda Auld Lang Syne şarkısı söylenir.",
+    "id": "final-yilbasi-105",
+    "category": "final-yilbasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hogmanay"
+  },
+  {
+    "type": "final",
+    "question": "2014'te Kış Uykusu ile Cannes'da Altın Palmiye kazanan Türk yönetmen kimdir?",
+    "answer": "Nuri Bilge Ceylan",
+    "aliases": [],
+    "explanation": "Uzak filmi 2003 Cannes'da Büyük Jüri Ödülü'nü kazanmıştı.",
+    "id": "final-turk-sinemasi-102",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nuri_Bilge_Ceylan"
+  },
+  {
+    "type": "final",
+    "question": "Yol filmini yazıp Şerif Gören'le yöneten, 1982'de Altın Palmiye alan sinemacı kim?",
+    "answer": "Yılmaz Güney",
+    "aliases": [
+      "Yılmaz Pütün"
+    ],
+    "explanation": "1981'de izinli çıktığı Isparta cezaevine dönmeyip yurt dışına firar etti.",
+    "id": "final-turk-sinemasi-101",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney"
+  },
+  {
+    "type": "final",
+    "question": "Pocket, Light ve Advance SP modelleri olan, ilk üç yılda 32 milyon satan cihaz?",
+    "answer": "Game Boy",
+    "aliases": [
+      "Gameboy"
+    ],
+    "id": "final-90lar-2000ler-103",
+    "category": "final-90lar-2000ler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+    "type": "final",
+    "question": "Ideal Toys'un \"Gordiyon düğümü\" ve \"İnka altını\" adlarını düşünüp vazgeçtiği oyuncak?",
+    "answer": "Rubik Küpü",
+    "aliases": [
+      "Rubik",
+      "Rubiks Cube",
+      "Sabır Küpü",
+      "Zeka Küpü"
+    ],
+    "explanation": "Uluslararası pazara çıkış anlaşması 1979'da Ideal Toys ile yapıldı.",
+    "id": "final-90lar-2000ler-106",
+    "category": "final-90lar-2000ler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Rubik_K%C3%BCp%C3%BC"
+  },
+  {
+    "type": "final",
+    "question": "İtalya'nın 5 euro centlik madeni parasının arka yüzünde tasvir edilen yapı?",
+    "answer": "Kolezyum",
+    "aliases": [
+      "Colosseum",
+      "Kolosseum",
+      "Koloseum",
+      "Colosseo"
+    ],
+    "explanation": "Ortalama izleyici sayısının yaklaşık 65.000 olduğu tahmin edilir.",
+    "id": "final-unlu-yapilar-103",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kolezyum"
+  },
+  {
+    "type": "final",
+    "question": "Asansörleri bozulunca Hitler'in yürüyerek çıkmak zorunda kaldığı Paris yapısı?",
+    "answer": "Eyfel Kulesi",
+    "aliases": [
+      "Eiffel Kulesi",
+      "Eyfel",
+      "Eiffel"
+    ],
+    "explanation": "Kamuya açık platformları 57 m, 115 m ve 276 m yüksekliktedir.",
+    "id": "final-unlu-yapilar-102",
+    "category": "final-unlu-yapilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "final",
+    "question": "1618'deki \"Pencereden Atılmaları\" olayıyla Otuz Yıl Savaşları'nın başladığı şehir?",
+    "answer": "Prag",
+    "aliases": [
+      "Praha",
+      "Prague"
+    ],
+    "explanation": "Şehir 1918'de Çekoslovakya'nın başkenti oldu.",
+    "id": "final-sehirler-102",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Prag"
+  },
+  {
+    "type": "final",
+    "question": "Merkez ilçesinin adı 2012'de Artuklu olarak değiştirilen şehir hangisidir?",
+    "answer": "Mardin",
+    "aliases": [],
+    "id": "final-sehirler-103",
+    "category": "final-sehirler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Mardin"
+  },
+  {
+    "type": "final",
+    "question": "Otobiyografisi \"My Turn\" adıyla yayımlanan Hollandalı efsane futbolcu kimdir?",
+    "answer": "Cruyff",
+    "aliases": [
+      "Cruijff",
+      "Johan Cruyff"
+    ],
+    "explanation": "24 Mart 2016'da akciğer kanseri nedeniyle Barselona'da öldü.",
+    "id": "final-futbol-efsaneleri-104",
+    "category": "final-futbol-efsaneleri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Johan_Cruyff"
+  },
+  {
+    "type": "final",
+    "question": "Sepp Maier ve Gerd Müller ile Bayern'in efsanevi üçlüsünü oluşturan libero kimdir?",
+    "answer": "Beckenbauer",
+    "aliases": [
+      "Franz Beckenbauer"
+    ],
+    "explanation": "Lakabı Almancada \"imparator\" anlamına gelen der Kaiser'dir.",
+    "id": "final-futbol-efsaneleri-105",
+    "category": "final-futbol-efsaneleri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Franz_Beckenbauer"
+  },
+  {
+    "type": "final",
+    "question": "Orta Anadolu'nun bazı kesimlerinde patatese verilen ad, hangi yemeğin de adıdır?",
+    "answer": "Kumpir",
+    "aliases": [],
+    "explanation": "Bu ad 1990'larda fırınlanmış patates yemeğinin adı olarak yaygınlaştı.",
+    "id": "final-yemekler-105",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kumpir"
+  },
+  {
+    "type": "final",
+    "question": "İlk kez Mersin'deki Çukurova İplik Fabrikası'nın duvarlarında satıldığı söylenen dürüm?",
+    "answer": "Tantuni",
+    "aliases": [],
+    "explanation": "Geleneksel olarak ayran veya şalgam suyu ile beraber tüketilir.",
+    "id": "final-yemekler-106",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tantuni"
+  },
+  {
+    "type": "final",
+    "question": "Fatih'in davetiyle İstanbul'a gelip Ayasofya Medresesi'nde müderris olan astronom kim?",
+    "answer": "Ali Kuşçu",
+    "aliases": [
+      "Kuşçu"
+    ],
+    "explanation": "Mezarı İstanbul'da Eyüp Sultan Türbesi çevresindeki hazirededir.",
+    "id": "final-bilim-insanlari-102",
+    "category": "final-bilim-insanlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Ali_Ku%C5%9F%C3%A7u"
+  },
+  {
+    "type": "final",
+    "question": "Büyükbabası 1794'te Zoonomia adlı eseri yazan doğa bilimci kimdir?",
+    "answer": "Darwin",
+    "aliases": [
+      "Charles Darwin"
+    ],
+    "explanation": "Edinburgh'da tıp okudu ama dersleri sıkıcı bulup eğitimini ihmal etti.",
+    "id": "final-bilim-insanlari-105",
+    "category": "final-bilim-insanlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Charles_Darwin"
+  },
+  {
+    "type": "final",
+    "question": "Polis şefi Javert'in Seine nehrine atlayarak intihar ettiği roman hangisidir?",
+    "answer": "Sefiller",
+    "aliases": [
+      "Les Miserables"
+    ],
+    "explanation": "Jean Valjean, ekmek çaldığı için on dokuz yıl hapiste kaldı.",
+    "id": "final-romanlar-106",
+    "category": "final-romanlar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sefiller"
+  },
+  {
+    "type": "final",
+    "question": "Oğuz Atay'ın Selim Işık'ın intiharıyla başlayan ilk romanı hangisidir?",
+    "answer": "Tutunamayanlar",
+    "aliases": [],
+    "explanation": "1970 yılında TRT Roman Ödülü'nü kazandı.",
+    "id": "final-romanlar-103",
+    "category": "final-romanlar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tutunamayanlar"
+  },
+  {
+    "type": "final",
+    "question": "1988'de Yılmaz ve Gülden Yılmaz çiftinin İstanbul'da kurduğu giyim zinciri hangisidir?",
+    "answer": "Koton",
+    "aliases": [],
+    "explanation": "Kurucu çiftin asıl meslekleri subaylık ve öğretmenlikti.",
+    "id": "final-markalar-106",
+    "category": "final-markalar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Koton"
+  },
+  {
+    "type": "final",
+    "question": "Yerli korku oyunu Kâbus 22'yi 2006'da piyasaya süren Türk elektronik şirketi hangisi?",
+    "answer": "Vestel",
+    "aliases": [],
+    "explanation": "Çevrimiçi futbol oyunu I Can Football'u da Türk oyunculara sundu.",
+    "id": "final-markalar-101",
+    "category": "final-markalar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Vestel"
+  }
+]

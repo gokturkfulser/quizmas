@@ -1,0 +1,70 @@
+[
+  {
+    "type": "final",
+    "question": "Yol filmini yazıp Şerif Gören'le yöneten, 1982'de Altın Palmiye alan sinemacı kim?",
+    "answer": "Yılmaz Güney",
+    "aliases": [
+      "Yılmaz Pütün"
+    ],
+    "explanation": "1981'de izinli çıktığı Isparta cezaevine dönmeyip yurt dışına firar etti.",
+    "id": "final-turk-sinemasi-101",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Y%C4%B1lmaz_G%C3%BCney"
+  },
+  {
+    "type": "final",
+    "question": "2014'te Kış Uykusu ile Cannes'da Altın Palmiye kazanan Türk yönetmen kimdir?",
+    "answer": "Nuri Bilge Ceylan",
+    "aliases": [],
+    "explanation": "Uzak filmi 2003 Cannes'da Büyük Jüri Ödülü'nü kazanmıştı.",
+    "id": "final-turk-sinemasi-102",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nuri_Bilge_Ceylan"
+  },
+  {
+    "type": "final",
+    "question": "Yeşilçam'ın \"dört yapraklı yoncası\"nda yönetmenlik de yapan tek oyuncu kimdir?",
+    "answer": "Türkan Şoray",
+    "aliases": [],
+    "explanation": "1991 yılında devlet sanatçısı seçildi.",
+    "id": "final-turk-sinemasi-103",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkan_%C5%9Eoray"
+  },
+  {
+    "type": "final",
+    "question": "Rıfat Ilgaz'ın 1957'de Dolmuş Dergisi'nde tefrika ettiği gençlik romanı hangisi?",
+    "answer": "Hababam Sınıfı",
+    "aliases": [],
+    "explanation": "Roman 78 sayı tefrika edildikten sonra 1959'da kitaplaştı.",
+    "id": "final-turk-sinemasi-104",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hababam_S%C4%B1n%C4%B1f%C4%B1"
+  },
+  {
+    "type": "final",
+    "question": "Bayram iznine çıkan beş mahkûmu anlatan, Altın Küre'ye aday 1981 filmi hangisi?",
+    "answer": "Yol",
+    "aliases": [],
+    "explanation": "Film, yasak kalktıktan sonra 1999'da Türkiye'de gösterime girebildi.",
+    "id": "final-turk-sinemasi-105",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Yol_(film)"
+  },
+  {
+    "type": "final",
+    "question": "Nuri Bilge Ceylan'a 2003'te Cannes'da Büyük Ödül kazandıran film hangisi?",
+    "answer": "Uzak",
+    "aliases": [],
+    "explanation": "Film, 2002 Altın Portakal'da En İyi Film ve En İyi Yönetmen ödülü aldı.",
+    "id": "final-turk-sinemasi-106",
+    "category": "final-turk-sinemasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Uzak_(film%2C_2002)"
+  }
+]

@@ -1,0 +1,420 @@
+[
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🫴🌀💋",
+    "options": [
+      "Gece",
+      "Hüp",
+      "Ay",
+      "Para Yok"
+    ],
+    "answerIndex": 1,
+    "explanation": "Klip Baltalimanı, Beyoğlu ve Kuzguncuk'ta çekildi.",
+    "id": "emojiyle-sarki-101",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/H%C3%BCp"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "❄️🏔️❓",
+    "options": [
+      "Kar Mı Yağmış",
+      "Kuzu Kuzu",
+      "Cemalım",
+      "Kalbime Gömerim O Zaman"
+    ],
+    "answerIndex": 0,
+    "explanation": "Türkü hüseyni makamında ve 4/4 usulündedir.",
+    "id": "emojiyle-sarki-102",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Of_%C3%87eksem_Kar%C5%9F%C4%B1ki_Da%C4%9Flar_Y%C4%B1k%C4%B1l%C4%B1r_(Kar_M%C4%B1_Ya%C4%9Fm%C4%B1%C5%9F)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🗡️🔙💔🍂",
+    "options": [
+      "Kaybolan Yıllar",
+      "Aşk Kadın Ruhundan Anlamıyor",
+      "İhanetten Geri Kalan",
+      "Yıldızların Altında"
+    ],
+    "answerIndex": 2,
+    "explanation": "Şarkının klibi Sezen Aksu'nun Kanlıca'daki yalısında çekildi.",
+    "id": "emojiyle-sarki-103",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0hanetten_Geri_Kalan"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌀😵‍💫👁️",
+    "options": [
+      "Pinokyo",
+      "Uçan Halı",
+      "Hipnoz",
+      "Zorba Aşk"
+    ],
+    "answerIndex": 2,
+    "explanation": "Klibi Kemal Doğulu yönetmenliğinde çekilmiştir.",
+    "id": "emojiyle-sarki-104",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hipnoz_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👥🚪🚶⏳",
+    "options": [
+      "Kaderimin Oyunu",
+      "Hoşgör Sen",
+      "Kimler Geldi Kimler Geçti",
+      "Ben Bu Şarkıyı Sana Yazdım"
+    ],
+    "answerIndex": 2,
+    "id": "emojiyle-sarki-105",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kimler_Geldi_Kimler_Ge%C3%A7ti"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌨️🌍🏔️",
+    "options": [
+      "Boşvermişim Dünyaya",
+      "Dünya Dönüyor",
+      "Her Yerde Kar Var",
+      "Saklanbaç"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bu plakta Fecri Ebcioğlu'nun aranjmanları seslendirildi.",
+    "id": "emojiyle-sarki-106",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ajda_Pekkan"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🧑‍💼🧑‍💼🤝",
+    "options": [
+      "İki Medeni İnsan",
+      "Kalamam Arkadaş",
+      "Geri Dönüş Olsa",
+      "Buralardan Giderim"
+    ],
+    "answerIndex": 0,
+    "explanation": "Düet, 2011 Kral Müzik Ödülleri'nde En İyi Düet dalında aday oldu.",
+    "id": "emojiyle-sarki-107",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Murat_Boz"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👤🌼",
+    "options": [
+      "Nasılsın Aşkta",
+      "Babamı Beklerken",
+      "Yalnız Çiçek",
+      "Miş Miş"
+    ],
+    "answerIndex": 2,
+    "explanation": "Şarkı, Yıldız Tilbe'nin Yıldızlı Şarkıları albümünde yer aldı.",
+    "id": "emojiyle-sarki-108",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Aleyna_Tilki"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🍷👊👨‍🔧",
+    "options": [
+      "Boğaziçi",
+      "Kenar Süsü",
+      "Vur Kadehi Ustam",
+      "Acısa da Öldürmez"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sıla'nın kalemiyle Ferhat Göçer'in albümünde yer aldı.",
+    "id": "emojiyle-sarki-109",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/S%C4%B1la"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👤🐦",
+    "options": [
+      "Haklıydın",
+      "Yalnız Kuş",
+      "Burda Kalayım",
+      "Sen Varsın"
+    ],
+    "answerIndex": 1,
+    "explanation": "Göksel bu şarkının klibini 2012 Kasım ayında yayımladı.",
+    "id": "emojiyle-sarki-110",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%B6ksel"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "😡🧘😌",
+    "options": [
+      "Coş Dalgalan",
+      "Sakin Ol!",
+      "Dinle",
+      "Beşinci Mevsim"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkının sözünü Sezen Aksu yazdı, bestesini Uzay Heparı yaptı.",
+    "id": "emojiyle-sarki-111",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sakin_Ol!_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌊🌊🔥💃",
+    "options": [
+      "Sakin Ol!",
+      "Dinle",
+      "Coş Dalgalan",
+      "Beşinci Mevsim"
+    ],
+    "answerIndex": 2,
+    "id": "emojiyle-sarki-112",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Co%C5%9F_Dalgalan"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🍏🤷❓",
+    "options": [
+      "Taş",
+      "Olmamış mı?",
+      "Benim Ol",
+      "Bir Oluruz Yolunda"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı 10 Temmuz 2015'te PDND Müzik tarafından yayımlandı.",
+    "id": "emojiyle-sarki-113",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Olmam%C4%B1%C5%9F_m%C4%B1%3F"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "☝️🫂🛣️⚽",
+    "options": [
+      "Taş",
+      "Benim Ol (Akustik)",
+      "Bir Oluruz Yolunda",
+      "Olmamış mı?"
+    ],
+    "answerIndex": 2,
+    "explanation": "2002 FIFA Dünya Kupası'nda Türkiye'ye destek için kullanıldı.",
+    "id": "emojiyle-sarki-114",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Oluruz_Yolunda"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "❤️⚰️⏳",
+    "options": [
+      "Bir Kız Sevdim Ermeni",
+      "Kalbime Gömerim O Zaman",
+      "Dağlar Dağlar Kurban Olam",
+      "Yalnız Çiçek"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı 2006'da önce vokal kayıt olarak MSN Messenger'dan yayıldı.",
+    "id": "emojiyle-sarki-115",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kalbime_G%C3%B6merim_O_Zaman"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🐑🐑",
+    "options": [
+      "Şımarık",
+      "Kuzu Kuzu",
+      "Kış Güneşi",
+      "Dön Bebeğim"
+    ],
+    "answerIndex": 1,
+    "id": "emojiyle-sarki-116",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🏖️👙☀️",
+    "options": [
+      "Sakin Ol!",
+      "Vur Yüreğim",
+      "Açık Adres",
+      "Kumsalda"
+    ],
+    "answerIndex": 3,
+    "id": "emojiyle-sarki-117",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🤕💔😣",
+    "options": [
+      "Haklıydın",
+      "Acıyor",
+      "Unutulmaz",
+      "Lütufsuz Yaz"
+    ],
+    "answerIndex": 1,
+    "id": "emojiyle-sarki-118",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%B6ksel"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "💸🚫",
+    "options": [
+      "Gece",
+      "Para Yok",
+      "Hüp Remix 8",
+      "Ay"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkıyı Ersay Üner yazıp besteledi.",
+    "id": "emojiyle-sarki-119",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Para_Yok"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌃🌌",
+    "options": [
+      "Ay",
+      "Hüp",
+      "Gece",
+      "Para Yok"
+    ],
+    "answerIndex": 2,
+    "id": "emojiyle-sarki-120",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Gece_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👂🎧",
+    "options": [
+      "Dinle",
+      "Sakin Ol!",
+      "Coş Dalgalan",
+      "Beşinci Mevsim"
+    ],
+    "answerIndex": 0,
+    "explanation": "Şarkı 1997 Eurovision'da 121 puanla 25 ülke arasında 3. oldu.",
+    "id": "emojiyle-sarki-121",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Dinle"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌙🌕",
+    "options": [
+      "Ay",
+      "Kuzu Kuzu",
+      "Dan Dan",
+      "Geri Dön"
+    ],
+    "answerIndex": 0,
+    "id": "emojiyle-sarki-122",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ay_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🧔🙄😤",
+    "options": [
+      "Acele Etme",
+      "Kıl Oldum",
+      "Kırmızı",
+      "İşte Hendek İşte Deve"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tarkan'ın 1992 tarihli ilk albümü Yine Sensiz'de yer alır.",
+    "id": "emojiyle-sarki-123",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1l_Oldum"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "😐➡️😊",
+    "options": [
+      "Gülümse",
+      "Her Şeyi Yak",
+      "Hadi Bakalım",
+      "El Gibi"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sözleri Kemal Burkay'ın bir şiirinden alınmıştır.",
+    "id": "emojiyle-sarki-124",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "✋🟰🧍",
+    "options": [
+      "Her Şeyi Yak",
+      "Hadi Bakalım",
+      "El Gibi",
+      "Romeo"
+    ],
+    "answerIndex": 2,
+    "explanation": "Şarkının düzenlemesini Onno Tunç yapmıştır.",
+    "id": "emojiyle-sarki-125",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/El_Gibi"
+  }
+]
