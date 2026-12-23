@@ -14,6 +14,7 @@
 // Ünlüyü bil: Wikidata (Türk vatandaşı, meslek, P18 fotoğrafı) → Commons'tan indirme + yazar/lisans → CREDITS.md;
 // doğrulama Codex'e fotoğrafla (yüz net mi + kim). Kullanım: npx tsx scripts/gen/fun.ts <run|select|report> [alt-kategori…]
 import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LYRIC_LINE_MAX_CHARS, LYRIC_MAX_LINES, type Difficulty } from '../../shared/protocol.js';
@@ -344,7 +345,7 @@ async function genFromWiki(spec: Spec, st: State, sources: Source[], n: number, 
 İçerik: ${spec.guide}
 ${kindRules(spec.kind)}
 ${COMMON_RULES}
-Zorluk karışımı yaklaşık: %40 kolay, %40 orta, %20 zor.
+${focusLine()}
 Zaten olan sorular (tekrar etme, aynı eseri/kişiyi aynı açıdan sorma):
 ${avoid.join('\n') || '(yok)'}
 
@@ -375,6 +376,7 @@ Konular (bunlardan seç, karışık): ${topics.join(', ')}
 KAYNAKTAN ÜRETİM: Önce her soru için güvenilir bir sayfa bul ve aç (${lyric ? 'şarkı sözü sitesi; sözü sayfadan aynen kopyala' : 'Wikipedia, güvenilir haber sitesi ya da resmi kaynak; Ekşi Sözlük/forum yalnızca başka kaynakla desteklenirse'}). Soruyu ve şıkları YALNIZCA o sayfadaki bilgiye dayandır, hafızandan yazma. "source" o sayfanın tam URL'si.
 ${lyric ? '"type":"lyric", "lyric": en fazla 2 satır (satırlar \\n ile ayrılır, satır ≤ 60 karakter), şıklar 4 şarkı adı ya da 4 sanatçı adı. "evidence": sözün sayfadaki hali. "songTitle": şarkının adı, "artist": sanatçı.' : '"type":"mcq", 4 şık. "evidence": cevabı gösteren cümle sayfadan kelimesi kelimesine.'}
 ${COMMON_RULES.replace('verilen kaynak metindeki', 'açtığın kaynak sayfadaki').replace('- "sourceIndex": kullandığın kaynağın numarası.\n', '')}
+${focusLine()}
 Zaten olan sorular (tekrar etme):
 ${avoid.join('\n') || '(yok)'}
 
@@ -501,6 +503,17 @@ const accepted = (st: State) => st.cands.filter((c) => c.status === 'accepted');
 const POOL_FACTOR = 1.35;
 const MAX_ROUNDS = Number(process.env.MAX_ROUNDS ?? 12);
 
+/** Zorluk odaklı tamamlama: DIFF_FOCUS=easy|hard, FOCUS_N=o zorluktan hedeflenen kabul sayısı. */
+const FOCUS = process.env.DIFF_FOCUS as Difficulty | undefined;
+const FOCUS_N = Number(process.env.FOCUS_N ?? 0);
+const focusLine = () =>
+  FOCUS === 'easy'
+    ? 'BU TURDA YALNIZCA KOLAY sorular yaz: 20-30 yaş Türk gençlerinin en az %60\'ının bileceği, çok tanınan konular/şarkılar/kişiler/olaylar (hit şarkılar, herkesin bildiği lakap ve olaylar).'
+    : FOCUS === 'hard'
+      ? 'BU TURDA YALNIZCA ZOR sorular yaz: grubun yalnızca birkaç kişisinin bileceği (bilme oranı %10–30) ama imkânsız olmayan ayrıntılar.'
+      : 'Zorluk karışımı yaklaşık: %40 kolay, %40 orta, %20 zor.';
+const keepGoing = (st: State, spec: Spec) => (FOCUS ? accepted(st).filter((c) => c.difficulty === FOCUS).length < FOCUS_N : accepted(st).length < Math.ceil(spec.target * POOL_FACTOR));
+
 async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<State> {
   const st = loadState(spec.id);
   if (st.done) return st;
@@ -543,18 +556,19 @@ async function runSpec(spec: Spec, dedupe: Dedupe, keys: Set<string>): Promise<S
     await verify(pending.slice(i, i + 10));
     saveState(st);
   }
-  while (accepted(st).length < Math.ceil(spec.target * POOL_FACTOR) && st.rounds < MAX_ROUNDS) {
+  while (keepGoing(st, spec) && st.rounds < MAX_ROUNDS) {
     st.rounds++;
     const need = Math.ceil(spec.target * POOL_FACTOR) - accepted(st).length;
-    const n = Math.min(10, need + Math.max(3, Math.ceil(need * 0.5)));
+    const n = FOCUS ? 8 : Math.min(10, need + Math.max(3, Math.ceil(need * 0.5)));
     let cands: (Cand & { _text?: string })[] = [];
     try {
       if (spec.mode === 'wiki') {
         const srcs: Source[] = [];
-        for (const title of pool) {
+        // Zorluk odaklı turda sayfalar yeniden kullanılabilir (aynı sayfadan farklı zorlukta soru)
+        for (const title of FOCUS ? shuffled(pool) : pool) {
           if (srcs.length >= (spec.kind === 'final' || spec.kind === 'number' ? 5 : 3)) break;
-          if (st.usedSources.includes(title)) continue;
-          st.usedSources.push(title);
+          if (!FOCUS && st.usedSources.includes(title)) continue;
+          if (!st.usedSources.includes(title)) st.usedSources.push(title);
           const s = await wikiPage(title);
           if (s) srcs.push(s);
         }
@@ -774,7 +788,15 @@ function select(ids: string[]) {
   const flagged: unknown[] = [];
   const summary: Record<string, unknown> = {};
   const writes = new Map<string, Question[]>();
-  const getList = (sub: string) => writes.get(sub) ?? (writes.set(sub, readSub(sub)), writes.get(sub)!);
+  // Seçim her zaman HEAD'deki bankadan başlar (yeniden çalıştırınca soru iki kez eklenmez)
+  const fromHead = (sub: string): Question[] => {
+    try {
+      return JSON.parse(execSync(`git show HEAD:data/questions/${sub}.json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch {
+      return [];
+    }
+  };
+  const getList = (sub: string) => writes.get(sub) ?? (writes.set(sub, fromHead(sub)), writes.get(sub)!);
   for (const spec of ALL_SPECS.filter((s) => !ids.length || ids.includes(s.id))) {
     const st = loadState(spec.id);
     const acc = accepted(st);
@@ -810,7 +832,7 @@ function select(ids: string[]) {
   writeFileSync(join(REVIEW, 'flagged-fun.json'), JSON.stringify(flagged, null, 2) + '\n', 'utf8');
   if (credits.length) {
     const f = join(DATA, 'images', 'CREDITS.md');
-    const head = existsSync(f) ? readFileSync(f, 'utf8') : '# Görsel kaynakları\n\nÜnlüyü bil fotoğrafları Wikimedia Commons\'tan (Wikidata P18). Her dosyanın yazarı ve lisansı:\n\n| Kişi | Dosya | Yazar | Lisans | Commons |\n|---|---|---|---|---|\n';
+    const head = '# Görsel kaynakları\n\nÜnlüyü bil fotoğrafları Wikimedia Commons\'tan (Wikidata P18). Her dosyanın yazarı ve lisansı:\n\n| Kişi | Dosya | Yazar | Lisans | Commons |\n|---|---|---|---|---|\n';
     writeFileSync(f, head + credits.join('\n') + '\n', 'utf8');
   }
   writeFileSync(join(FDIR, 'summary.json'), JSON.stringify(summary, null, 2));
