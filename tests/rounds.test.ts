@@ -753,7 +753,8 @@ function fixture(): string {
   return dir;
 }
 const base = (id: string, category: string, extra: object) => ({ id, category, question: `${id} için bir soru metni?`, difficulty: 'easy', ...extra });
-const opts = { options: ['Bir', 'İki', 'Üç', 'Dört'], answerIndex: 0 };
+// Şıklar soru metniyle kelime paylaşmasın: main'deki cevap sızıntısı kontrolü ("bir" ↔ "Bir") yanlış alarm vermesin
+const opts = { options: ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü'], answerIndex: 0 };
 
 describe('yeni tipler: yükleyici ve validate-questions', () => {
   it('image adresi içerik hash\'i (dosya adı yok); eksik görsel yükleyici hatası', () => {
