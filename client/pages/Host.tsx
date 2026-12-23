@@ -1,9 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { DURATIONS_SEC, PRESET_SHARES, QUESTION_COUNTS, type HostView, type Preset, type QuestionPublic } from '../../shared/protocol';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { DURATIONS_SEC, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CategoryTree } from '../components/CategoryTree';
+import { PRESET_LABEL, Segmented, Switch, presetSub } from '../components/Controls';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { DifficultyBadge, EmojiLine, Flag, GoldenIntro, preloadFlag, visualIndex } from '../components/QuestionBits';
+import { LyricQuote, NumberLine, NumberWinners, QuestionImage, ROUND_STYLE, RoundIntro, preloadImage, roundLabel, withUnit } from '../components/RoundBits';
+import { AttemptLadder, FinalBoard, FinalScores, HintBoxes, SayBanner, TieScreen, Tries, TypedReveal, finalName } from '../components/FinalBits';
+import { RoundsEditor, kindAvailable, lastNormal, roundsTest } from '../components/RoundsEditor';
+import { GamepadIcon, HostAdvanceButton, OverrideButtons, RemoteOwnerBadge, RemotePicker, canAdvance, useHostAdvanceKeys } from '../components/RemoteBits';
 import { Confetti } from '../components/Confetti';
 import { formatScore } from '../lib/format';
 import { Leaderboard } from '../components/Leaderboard';
@@ -134,6 +139,8 @@ function TopBar({ h, children }: { h: H; children?: ReactNode }) {
     <header className="flex h-20 shrink-0 items-center justify-between gap-4 px-8">
       <Logo size="sm" />
       <div className="flex items-center gap-3">
+        {v && v.phase === 'lobby' && <RemoteOwnerBadge owner={v.remote} />}
+        {v && v.phase !== 'lobby' && <RemotePicker roster={h.s.roster} owner={v.remote} onAssign={(playerId) => void h.remote(playerId)} />}
         {children}
         {v && (
           <span className="rounded-full bg-white/6 px-4 py-2 text-sm font-semibold text-ink-300">
@@ -155,6 +162,7 @@ function TopBar({ h, children }: { h: H; children?: ReactNode }) {
 
 function Game({ h, view }: { h: H; view: HostView }) {
   useSounds(view, h.s);
+  useHostAdvanceKeys(view, h.s.connected, h.next);
   const inGame = view.phase !== 'lobby' && view.phase !== 'podium';
   return (
     <div className="flex flex-1 flex-col">
@@ -165,88 +173,45 @@ function Game({ h, view }: { h: H; view: HostView }) {
           </ConfirmButton>
         )}
       </TopBar>
-      <div key={view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal' ? 'stage' : `${view.phase}:${'index' in view ? view.index : ''}`} className="anim-phase flex flex-1 flex-col px-8 pb-8">
+      <div key={stageKey(view)} className={`anim-phase flex min-h-0 flex-1 flex-col px-8 ${canAdvance(view.phase) ? 'pb-0' : 'pb-8'}`}>
         {view.phase === 'lobby' && <Lobby h={h} view={view} />}
+        {view.phase === 'round' && <RoundIntro round={view.round} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
-        {view.phase === 'countdown' && <Countdown view={view} deadline={h.s.deadline} />}
+        {view.phase === 'countdown' && <Countdown view={view} />}
         {(view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
-        {view.phase === 'leaderboard' && <Standings h={h} view={view} />}
+        {view.phase === 'leaderboard' && <Standings view={view} />}
         {view.phase === 'podium' && <Final h={h} view={view} />}
+        {view.phase.startsWith('final-') && 'final' in view && <FinalStage h={h} view={view} />}
       </div>
+      <HostAdvanceButton view={view} connected={h.s.connected} onAdvance={h.next} />
     </div>
   );
 }
 
+/** Ekran geçiş anahtarı: aynı sahnede kalan fazlar (okuma→soru→reveal, final denemeleri) yeniden animasyon oynatmaz. */
+function stageKey(view: HostView): string {
+  if (view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal') return 'stage';
+  if (view.phase === 'final-say' || view.phase === 'final-judge' || view.phase === 'final-reveal') return `final-q:${view.final.turn}`;
+  if (view.phase === 'round') return `round:${view.round.no}`;
+  return `${view.phase}:${'index' in view ? view.index : ''}`;
+}
+
 function useSounds(view: HostView, s: HostState) {
-  const left = useSecondsLeft(view.phase === 'countdown' || view.phase === 'question' ? s.deadline : null);
-  const key = `${view.phase}:${'index' in view ? view.index : view.phase === 'question' ? view.question.index : ''}`;
+  const left = useSecondsLeft(view.phase === 'question' ? s.deadline : null);
+  const key = `${view.phase}:${'index' in view ? view.index : view.phase === 'question' ? view.question.index : 'final' in view ? `${view.final.turn}.${view.final.attempt}` : ''}`;
   const prev = useRef('');
   useEffect(() => {
     if (prev.current === key) return;
     prev.current = key;
     if (view.phase === 'question') sfx.go();
     if (view.phase === 'reveal') sfx.reveal();
-    if (view.phase === 'golden' || view.phase === 'podium') sfx.fanfare();
+    if (view.phase === 'golden' || view.phase === 'podium' || view.phase === 'round' || view.phase === 'final-tie') sfx.fanfare();
+    if (view.phase === 'final-say') sfx.go();
+    if (view.phase === 'final-reveal' || view.phase === 'final-judge') sfx.reveal();
   }, [key, view.phase]);
   useEffect(() => {
-    if (view.phase === 'countdown' && left > 0) sfx.tick();
     if (view.phase === 'question' && left > 0 && left <= 5) sfx.last();
   }, [left, view.phase]);
-}
-
-interface SegItem<T> {
-  value: T;
-  label: ReactNode;
-  sub?: string;
-}
-
-function Segmented<T extends string | number>({ value, items, onChange, label }: { value: T; items: SegItem<T>[]; onChange: (v: T) => void; label: string }) {
-  const idx = Math.max(0, items.findIndex((i) => i.value === value));
-  const tall = items.some((i) => i.sub);
-  return (
-    <div role="radiogroup" aria-label={label} className="relative grid rounded-2xl bg-night-950/60 p-1 ring-1 ring-white/8" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
-      <div
-        className="absolute inset-y-1 left-1 rounded-xl bg-gold-300"
-        style={{
-          width: `calc((100% - .5rem) / ${items.length})`,
-          transform: `translate3d(${idx * 100}%,0,0)`,
-          transition: 'transform 320ms var(--ease-out-expo)',
-        }}
-      />
-      {items.map((o) => (
-        <button
-          key={String(o.value)}
-          role="radio"
-          aria-checked={o.value === value}
-          onClick={() => onChange(o.value)}
-          className={`relative flex flex-col items-center justify-center rounded-xl font-display font-semibold ${tall ? 'h-13' : 'h-11 text-lg'} ${o.value === value ? 'text-night-950' : 'text-ink-300'}`}
-        >
-          <span className={tall ? 'text-[15px] leading-tight' : ''}>{o.label}</span>
-          {o.sub && <span className="font-sans text-[10.5px] leading-tight font-bold opacity-70 tabular-nums">{o.sub}</span>}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const PRESET_LABEL: Record<Preset, string> = { relaxed: 'Rahat', balanced: 'Dengeli', hard: 'Zorlu' };
-const presetSub = (p: Preset) => {
-  const s = PRESET_SHARES[p];
-  return `${s.easy * 100}/${s.medium * 100}/${s.hard * 100}`;
-};
-
-function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
-  return (
-    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className={`relative h-7 w-12 shrink-0 rounded-full ring-1 ${on ? 'ring-gold-300' : 'ring-white/15'}`}>
-      <span aria-hidden className="absolute inset-0 rounded-full bg-gold-300" style={{ opacity: on ? 1 : 0, transition: 'opacity 200ms' }} />
-      <span aria-hidden className="absolute inset-0 rounded-full bg-white/8" style={{ opacity: on ? 0 : 1, transition: 'opacity 200ms' }} />
-      <span
-        aria-hidden
-        className={`absolute top-1 left-1 size-5 rounded-full shadow ${on ? 'bg-night-950' : 'bg-ink-300'}`}
-        style={{ transform: `translate3d(${on ? 20 : 0}px,0,0)`, transition: 'transform 260ms var(--ease-spring)' }}
-      />
-    </button>
-  );
 }
 
 function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> }) {
@@ -254,18 +219,23 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   const roster = s.roster;
   const joinHost = s.joinOrigin.replace(/^https?:\/\//, '');
   const settings = view.settings;
-  const canStart = roster.length > 0 && settings.categories.length > 0;
-  const testOnly = settings.categories.length > 0 && settings.categories.every((id) => s.categories.find((c) => c.id === id)?.test);
+  const rounds = settings.mode === 'rounds';
+  const [sel, setSel] = useState(0);
+  const cats = s.categories;
+  const test = rounds ? roundsTest(cats, settings.rounds) : settings.categories.length > 0 && settings.categories.every((id) => cats.find((c) => c.id === id)?.test);
+  const problem = rounds ? roundsProblem(settings, cats) : settings.categories.length === 0 ? 'En az bir kategori seç' : null;
+  const canStart = roster.length > 0 && !problem;
+  const label = rounds ? `Başlat · ${settings.rounds.length} tur` : `Başlat · ${settings.questionCount} soru`;
   return (
-    // ≥1280: QR | kategori ağacı | ayarlar + oyuncular · 1024–1279: QR solda, sağda alt alta · mobil: tek sütun
-    <div className="my-auto grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,7.5fr)_minmax(0,4.2fr)] 2xl:gap-6">
+    // ≥1280: QR | tur akışı / kategori ağacı | ayarlar + oyuncular · 1024–1279: QR solda, sağda alt alta · mobil: tek sütun
+    <div className="my-auto grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,3.6fr)_minmax(0,7.8fr)_minmax(0,4.3fr)] 2xl:gap-6">
       {/* katılım kartı */}
       <section className="anim-rise glass relative flex flex-col items-center justify-center self-stretch overflow-hidden rounded-[2rem] px-6 py-8 text-center lg:row-span-2 xl:row-span-1">
         <div className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gold-300/10 blur-3xl" />
         <p className="eyebrow">Telefonundan katıl</p>
         <p className="mt-2 max-w-full truncate font-display text-xl font-semibold text-ink-300 2xl:text-2xl">{joinHost}</p>
         <div className="mt-5 rounded-3xl bg-white p-3.5 shadow-[0_20px_60px_-20px_rgba(242,210,122,.5)] 2xl:p-4">
-          <img src={`/api/rooms/${view.code}/qr.svg`} alt={`Katılım QR kodu, oda ${view.code}`} width={220} height={220} className="size-[190px] 2xl:size-[240px]" />
+          <img src={`/api/rooms/${view.code}/qr.svg`} alt={`Katılım QR kodu, oda ${view.code}`} width={220} height={220} className="size-[180px] 2xl:size-[240px]" />
         </div>
         <p className="eyebrow mt-7">Oda kodu</p>
         <div className="mt-2 flex gap-2.5">
@@ -281,41 +251,32 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
         </div>
       </section>
 
-      {/* kategori ağacı */}
-      <section className="anim-rise glass rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '80ms' }}>
-        <CategoryTree categories={s.categories} selected={settings.categories} onChange={(categories) => h.updateSettings({ categories })} />
+      {/* tur akışı (turlu) ya da kategori ağacı (tek tur) */}
+      <section className="anim-rise glass flex min-h-0 flex-col rounded-[2rem] p-5 xl:max-h-[calc(100dvh-7rem)] 2xl:p-6" style={{ animationDelay: '80ms' }}>
+        <div className="mb-4">
+          <Segmented
+            label="Oyun biçimi"
+            value={settings.mode}
+            items={[
+              { value: 'rounds' as const, label: 'Turlu oyun', sub: 'Klasik → Eğlenceli → Sayı → Final' },
+              { value: 'single' as const, label: 'Tek tur', sub: 'Klasik bilgi yarışması' },
+            ]}
+            onChange={(mode) => h.updateSettings({ mode })}
+          />
+        </div>
+        {rounds ? (
+          <RoundsEditor categories={cats} settings={settings} onChange={h.updateSettings} sel={sel} setSel={setSel} />
+        ) : (
+          <div className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2">
+            <CategoryTree categories={cats.filter((c) => (c.round ?? 'classic') !== 'final')} selected={settings.categories} onChange={(categories) => h.updateSettings({ mode: 'single', categories })} />
+          </div>
+        )}
       </section>
 
       {/* ayarlar + oyuncular */}
       <section className="flex flex-col gap-5 lg:col-start-2 xl:col-start-3 xl:row-start-1">
         <div className="anim-rise glass flex flex-col gap-4 rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '120ms' }}>
-          <div>
-            <p className="eyebrow mb-2">Zorluk</p>
-            <Segmented
-              label="Zorluk"
-              value={settings.preset}
-              items={(['relaxed', 'balanced', 'hard'] as const).map((p) => ({ value: p, label: PRESET_LABEL[p], sub: presetSub(p) }))}
-              onChange={(preset) => h.updateSettings({ preset })}
-            />
-            <p className="mt-1.5 text-[11px] text-ink-400">Kolay / orta / zor yüzdesi. Kolay ×1 · orta ×1,5 · zor ×2 puan, zor sorulara +5 sn.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <p className="eyebrow mb-2">Soru</p>
-              <Segmented label="Soru sayısı" value={settings.questionCount} items={QUESTION_COUNTS.map((n) => ({ value: n, label: n }))} onChange={(questionCount) => h.updateSettings({ questionCount })} />
-            </div>
-            <div>
-              <p className="eyebrow mb-2">Süre (sn)</p>
-              <Segmented label="Soru başına süre" value={settings.durationSec} items={DURATIONS_SEC.map((n) => ({ value: n, label: n }))} onChange={(durationSec) => h.updateSettings({ durationSec })} />
-            </div>
-          </div>
-          <label className="flex items-center gap-3 rounded-2xl bg-gold-300/6 px-4 py-3 ring-1 ring-gold-300/20">
-            <span className="min-w-0 flex-1">
-              <span className="block font-display font-bold text-gold-200">Altın soru</span>
-              <span className="block text-[11px] text-ink-400">Son soru ×3 puan, orta ya da zor sorudan</span>
-            </span>
-            <Switch on={settings.golden} onChange={(golden) => h.updateSettings({ golden })} label="Altın soru" />
-          </label>
+          {rounds ? <RoundSettings h={h} settings={settings} sel={Math.min(sel, settings.rounds.length - 1)} /> : <SingleSettings h={h} settings={settings} />}
         </div>
 
         <div className="anim-rise glass flex flex-col rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '160ms' }}>
@@ -331,7 +292,15 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           ) : (
             <ul className="mt-3 flex max-h-48 flex-wrap content-start gap-2 overflow-y-auto">
               {roster.map((p) => (
-                <PlayerChip key={p.id} name={p.nickname} connected={p.connected} onKick={() => void h.kick(p.id)} />
+                <PlayerChip
+                  key={p.id}
+                  name={p.nickname}
+                  connected={p.connected}
+                  isOwner={view.remote?.id === p.id}
+                  onGrant={() => void h.remote(p.id)}
+                  onRevoke={() => void h.remote(null)}
+                  onKick={() => void h.kick(p.id)}
+                />
               ))}
             </ul>
           )}
@@ -343,7 +312,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
               void h.start();
             }}
           >
-            {roster.length === 0 ? 'Oyuncu bekleniyor' : settings.categories.length === 0 ? 'En az bir kategori seç' : `${testOnly ? '🧪 ' : ''}Başlat · ${settings.questionCount} soru`}
+            {roster.length === 0 ? 'Oyuncu bekleniyor' : problem ?? `${test ? '🧪 ' : ''}${label}`}
           </button>
         </div>
       </section>
@@ -351,7 +320,111 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   );
 }
 
-function PlayerChip({ name, connected, onKick }: { name: string; connected: boolean; onKick: () => void }) {
+/** Turlu oyunda başlatmayı engelleyen ilk sorun (buton metni olarak gösterilir). */
+function roundsProblem(settings: Settings, cats: HostState['categories']): string | null {
+  const test = roundsTest(cats, settings.rounds);
+  for (const [i, r] of settings.rounds.entries()) {
+    if ((r.kind === 'classic' || r.kind === 'fun') && !r.categories.length) return `${i + 1}. tur için kategori seç`;
+    if (!kindAvailable(cats, r.kind, test)) return `${ROUND_META[r.kind].name} turu için soru yok`;
+  }
+  return settings.rounds.length ? null : 'En az bir tur ekle';
+}
+
+function DurationPicker({ h, settings }: { h: H; settings: Settings }) {
+  return (
+    <div>
+      <p className="eyebrow mb-2">Süre (sn)</p>
+      <Segmented label="Soru başına süre" value={settings.durationSec} items={DURATIONS_SEC.map((n) => ({ value: n, label: n }))} onChange={(durationSec) => h.updateSettings({ durationSec })} />
+    </div>
+  );
+}
+
+function PresetPicker({ value, onChange }: { value: Settings['preset']; onChange: (p: Settings['preset']) => void }) {
+  return (
+    <div>
+      <p className="eyebrow mb-2">Zorluk</p>
+      <Segmented label="Zorluk" value={value} items={(['relaxed', 'balanced', 'hard'] as const).map((p) => ({ value: p, label: PRESET_LABEL[p], sub: presetSub(p) }))} onChange={onChange} />
+      <p className="mt-1.5 text-[11px] text-ink-400">Kolay / orta / zor yüzdesi. Kolay ×1 · orta ×1,5 · zor ×2 puan, zor sorulara +5 sn.</p>
+    </div>
+  );
+}
+
+function GoldenSwitch({ on, onChange, disabledNote }: { on: boolean; onChange: (v: boolean) => void; disabledNote?: string }) {
+  return (
+    <label className={`flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ${disabledNote ? 'bg-white/3 ring-white/8' : 'bg-gold-300/6 ring-gold-300/20'}`} aria-disabled={!!disabledNote}>
+      <span className="min-w-0 flex-1">
+        <span className={`block font-display font-bold ${disabledNote ? 'text-ink-300' : 'text-gold-200'}`}>Altın soru</span>
+        <span className="block text-[11px] text-ink-400">{disabledNote ?? 'Son soru ×3 puan, orta ya da zor sorudan'}</span>
+      </span>
+      {/* Son normal tur değilse ayar saklanır ama etkisizdir: anahtar kapalı görünür ve değiştirilemez */}
+      <span className={disabledNote ? 'pointer-events-none opacity-35' : ''}>
+        <Switch on={disabledNote ? false : on} onChange={onChange} label="Altın soru" />
+      </span>
+    </label>
+  );
+}
+
+function SingleSettings({ h, settings }: { h: H; settings: Settings }) {
+  return (
+    <>
+      <PresetPicker value={settings.preset} onChange={(preset) => h.updateSettings({ mode: 'single', preset })} />
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <p className="eyebrow mb-2">Soru</p>
+          <Segmented label="Soru sayısı" value={settings.questionCount} items={QUESTION_COUNTS.map((n) => ({ value: n, label: n }))} onChange={(questionCount) => h.updateSettings({ mode: 'single', questionCount })} />
+        </div>
+        <DurationPicker h={h} settings={settings} />
+      </div>
+      <GoldenSwitch on={settings.golden} onChange={(golden) => h.updateSettings({ mode: 'single', golden })} />
+    </>
+  );
+}
+
+/** Seçili turun ayarları: Klasik/Eğlenceli için zorluk preseti ve altın soru (yalnızca son normal turda geçerli). */
+function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: number }) {
+  const r = settings.rounds[sel];
+  const patch = (p: Partial<Settings['rounds'][number]>) => h.updateSettings({ rounds: settings.rounds.map((x, i) => (i === sel ? { ...x, ...p } : x)) });
+  const normal = r && (r.kind === 'classic' || r.kind === 'fun');
+  const isLast = sel === lastNormal(settings.rounds);
+  return (
+    <>
+      <div className="flex items-center gap-2.5">
+        {r && <span className="emoji-font text-2xl">{ROUND_STYLE[r.kind].emoji}</span>}
+        <div className="min-w-0">
+          <p className="eyebrow">Seçili tur ayarları</p>
+          <p className="truncate font-display text-lg font-bold">{r ? `${sel + 1}. tur · ${ROUND_META[r.kind].name}` : '—'}</p>
+        </div>
+      </div>
+      {normal ? (
+        <>
+          <PresetPicker value={r.preset} onChange={(preset) => patch({ preset })} />
+          <GoldenSwitch on={r.golden} onChange={(golden) => patch({ golden })} disabledNote={isLast ? undefined : 'Yalnızca son normal turun son sorusunda geçerli'} />
+        </>
+      ) : (
+        <p className="rounded-2xl bg-white/4 px-4 py-3 text-sm text-ink-300 ring-1 ring-white/8">
+          {r?.kind === 'number' ? 'Sayı tahmininde zorluk preseti ve altın soru yok; soru puanı 1000 × zorluk çarpanı.' : 'Final ayarı yok: 4 tur, deneme başına 1000 / 900 / 800 / 700 puan.'}
+        </p>
+      )}
+      <DurationPicker h={h} settings={settings} />
+    </>
+  );
+}
+
+function PlayerChip({
+  name,
+  connected,
+  isOwner,
+  onGrant,
+  onRevoke,
+  onKick,
+}: {
+  name: string;
+  connected: boolean;
+  isOwner: boolean;
+  onGrant: () => void;
+  onRevoke: () => void;
+  onKick: () => void;
+}) {
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     if (!armed) return;
@@ -359,10 +432,41 @@ function PlayerChip({ name, connected, onKick }: { name: string; connected: bool
     return () => clearTimeout(t);
   }, [armed]);
   return (
-    <li className={`anim-pop group flex items-center gap-2 rounded-full bg-white/7 py-1 pr-1.5 pl-1 font-semibold ring-1 ring-white/8 ${connected ? '' : 'opacity-45'}`}>
+    <li
+      className={`anim-pop group flex items-center gap-1.5 rounded-full py-1 pr-1.5 pl-1 font-semibold ring-1 ${
+        isOwner ? 'bg-gold-300/10 ring-gold-300/50' : 'bg-white/7 ring-white/8'
+      } ${connected ? '' : 'opacity-45'}`}
+    >
       <Avatar name={name} className="size-8 text-sm" />
-      {name}
+      <span className="max-w-32 truncate">{name}</span>
       {!connected && <span className="text-xs font-medium text-ink-400">çevrimdışı</span>}
+      {isOwner ? (
+        <>
+          <span className="flex items-center gap-1 rounded-full bg-gold-300/18 px-2 py-0.5 text-[10px] font-black tracking-wide text-gold-200 ring-1 ring-gold-300/40" title="Kumanda sahibi">
+            <GamepadIcon className="size-3.5" />
+            KUMANDA
+          </span>
+          <button
+            type="button"
+            onClick={onRevoke}
+            aria-label="Kumandayı geri al"
+            title={`${name} oyuncusundan kumandayı geri al`}
+            className="h-7 rounded-full bg-white/10 px-2.5 text-xs font-bold text-silver-200 ring-1 ring-white/12 hover:bg-white/15"
+          >
+            Geri al
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={onGrant}
+          title={`${name} oyuncusuna kumandayı ver`}
+          className="flex h-7 items-center gap-1 rounded-full bg-white/8 px-2.5 text-xs font-bold text-gold-200 ring-1 ring-gold-300/30 hover:bg-gold-300/15"
+        >
+          <GamepadIcon className="size-3.5" />
+          Kumandayı ver
+        </button>
+      )}
       {armed ? (
         <button onClick={onKick} className="anim-pop h-7 rounded-full bg-[#f0506e] px-2.5 text-xs font-bold text-white">
           Çıkar
@@ -380,37 +484,37 @@ function PlayerChip({ name, connected, onKick }: { name: string; connected: bool
   );
 }
 
-function Countdown({ view, deadline }: { view: Extract<HostView, { phase: 'countdown' }>; deadline: number | null }) {
-  const left = Math.max(1, useSecondsLeft(deadline));
+/** Geri sayım ekranı: otomatik zamanlayıcı yok; host "Devam" deyince okuma/soruya geçilir. */
+function Countdown({ view }: { view: Extract<HostView, { phase: 'countdown' }> }) {
   useEffect(() => preloadFlag(view.preload?.flag), [view.preload?.flag]);
+  useEffect(() => preloadImage(view.preload?.image), [view.preload?.image]);
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
       <p className="eyebrow text-base">
-        Soru {view.index + 1} / {view.total}
+        {view.round ? `${roundLabel(view.round)} · ` : ''}Soru {questionLabel(view)}
       </p>
       <p className="anim-rise mt-3 font-display text-5xl font-bold text-gold-300">{view.categoryName}</p>
       {view.golden && <p className="anim-pop mt-4 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 text-sm font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
-      <div className="relative mt-12 grid size-72 place-items-center">
+      <div className="relative mt-10 grid size-56 place-items-center">
         <div className="absolute inset-0 rounded-full border border-gold-300/25" />
-        <div className="anim-pulse absolute inset-10 rounded-full bg-gold-300/10 blur-sm" />
-        <span key={left} className="anim-count font-display text-[11rem] leading-none font-black gold-text">
-          {left}
-        </span>
+        <div className="anim-pulse absolute inset-8 rounded-full bg-gold-300/10 blur-sm" />
+        <Snowflake className="anim-spin relative size-24 text-gold-300 [animation-duration:14s]" />
       </div>
+      <p className="anim-rise mt-8 text-lg font-semibold text-ink-300">Hazır ol · Devam ile soruyu aç</p>
     </div>
   );
 }
 
 function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; q: QuestionPublic }) {
   const reveal = view.phase === 'reveal';
-  // Okuma kilidi: soru şıksız; şık alanı yer tutar ama görünmez, ince "okuma" çubuğu akar
+  // Okuma kilidi: şık alanı yer tutar ama Devam basılana kadar gizli
   const reading = view.phase === 'reading';
   const left = useSecondsLeft(reveal || reading ? null : h.s.deadline);
   const counts = reveal ? view.counts : null;
-  const maxCount = counts ? Math.max(1, ...counts) : 1;
-  const answered = reveal ? counts!.reduce((a, b) => a + b, 0) : h.s.answered.count;
-  const tf = q.type === 'tf';
-  const visual = q.type === 'flag' || q.type === 'emoji';
+  const answered = reveal ? (view.number ? view.number.guesses.length : counts!.reduce((a, b) => a + b, 0)) : h.s.answered.count;
+  const visual = q.type === 'flag' || q.type === 'emoji' || q.type === 'lyric';
+  const image = q.type === 'image';
+  const number = q.type === 'number';
   const explanation = view.phase === 'reveal' ? view.explanation : undefined;
   const answerIndex = view.phase === 'reveal' ? view.answerIndex : -1;
   const [barIn, setBarIn] = useState(false);
@@ -422,9 +526,8 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold tracking-[0.18em] text-ink-400 uppercase">
-        <span>
-          Soru {q.index + 1} / {q.total}
-        </span>
+        {q.round && <span className="text-silver-200">{roundLabel(q.round)}</span>}
+        <span>Soru {questionLabel(q)}</span>
         <span className="text-gold-300">{q.categoryName}</span>
         <DifficultyBadge difficulty={q.difficulty} golden={q.golden} />
       </div>
@@ -451,22 +554,70 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         <div key={`v${q.index}`} className="anim-pop mt-4 flex justify-center" style={{ animationDelay: '80ms' }}>
           {q.type === 'flag' && q.flag && <Flag code={q.flag} className="h-[clamp(9rem,24vh,16rem)]" />}
           {q.type === 'emoji' && q.emoji && <EmojiLine text={q.emoji} className="text-[clamp(4.5rem,11vh,8rem)]" />}
+          {q.type === 'lyric' && q.lyric && (
+            <div className="w-full max-w-5xl py-6">
+              <LyricQuote text={q.lyric} />
+            </div>
+          )}
         </div>
       )}
       {reading ? (
-        <div className="mt-5 flex items-center gap-3" data-reading-bar>
-          <span className="shrink-0 text-xs font-bold tracking-[0.2em] text-ink-400 uppercase">Okuma</span>
-          <ReadBar deadline={h.s.deadline} readMs={view.readMs} />
-        </div>
+        <p className="mt-5 text-sm font-semibold text-ink-300" data-reading-bar>{number ? 'Tuşları' : 'Şıkları'} açmak için Devam’a bas.</p>
       ) : (
         <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />
       )}
+      {/* Fotoğraf sorusu: solda büyük fotoğraf, sağda şıklar alt alta */}
+      {image && q.image && (
+        <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6">
+          <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(56vh,36rem)] w-full" />
+          <Options q={q} view={view} reading={reading} barIn={barIn} stacked className="min-h-0" />
+        </div>
+      )}
 
-      <div className={`mt-6 grid flex-1 gap-4 ${tf ? 'grid-cols-2' : 'grid-cols-2'}`} style={{ visibility: reading ? 'hidden' : 'visible' }}>
+      {number ? (
+        <NumberPanel view={view} q={q} reading={reading} />
+      ) : image ? null : (
+        <Options q={q} view={view} reading={reading} barIn={barIn} className="mt-6 flex-1" />
+      )}
+
+      {/* reveal: doğru cevabın altında tek satır açıklama */}
+      {explanation && !number && (
+        <p className="anim-rise mt-4 flex min-w-0 items-center gap-3 rounded-2xl bg-white/5 px-5 py-3 text-lg ring-1 ring-white/10" style={{ animationDelay: '450ms' }}>
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#22b07d] text-sm font-black text-white">✓</span>
+          <span className="shrink-0 font-bold text-silver-200">{q.options[answerIndex]}</span>
+          <span className="text-ink-500">·</span>
+          <span className="min-w-0 truncate text-ink-300" title={explanation}>
+            {explanation}
+          </span>
+        </p>
+      )}
+
+      <div className="mt-5 flex items-center justify-between">
+        <div className="flex items-baseline gap-1.5 text-lg font-semibold text-ink-300">
+          <span key={answered} className="anim-bump inline-block font-display text-3xl leading-none font-black text-silver-200 tabular-nums">
+            {answered}
+          </span>
+          <span className="font-display text-xl leading-none tabular-nums">/ {view.players}</span>
+          <span className="ml-1">{number ? 'tahmin etti' : 'cevapladı'}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Şık kartları (reveal'de doğru şık ve dağılım). `stacked`: tek sütun (fotoğraf yanında). */
+function Options({ q, view, reading, barIn, stacked = false, className = '' }: { q: QuestionPublic; view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; reading: boolean; barIn: boolean; stacked?: boolean; className?: string }) {
+  const reveal = view.phase === 'reveal';
+  const counts = reveal ? view.counts : null;
+  const maxCount = counts ? Math.max(1, ...counts) : 1;
+  const tf = q.type === 'tf';
+  const visual = q.type !== 'mcq' && q.type !== 'tf';
+  return (
+    <div className={`grid gap-4 ${stacked ? 'grid-cols-1 grid-rows-4' : 'grid-cols-2'} ${className}`} style={{ visibility: reading ? 'hidden' : 'visible' }}>
         {q.options.map((opt, i) => {
           const vi = visualIndex(q.type, i);
           const a = ANSWERS[vi]!;
-          const correct = reveal && i === view.answerIndex;
+          const correct = reveal && i === (view as { answerIndex: number }).answerIndex;
           const dim = reveal && !correct;
           return (
             // Dış katman giriş animasyonu; iç katman reveal soldurması (animasyon fill'i inline opacity'yi ezmesin)
@@ -505,77 +656,48 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           );
         })}
       </div>
+  );
+}
 
-      {/* reveal: doğru cevabın altında tek satır açıklama */}
-      {explanation && (
-        <p className="anim-rise mt-4 flex min-w-0 items-center gap-3 rounded-2xl bg-white/5 px-5 py-3 text-lg ring-1 ring-white/10" style={{ animationDelay: '450ms' }}>
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#22b07d] text-sm font-black text-white">✓</span>
-          <span className="shrink-0 font-bold text-silver-200">{q.options[answerIndex]}</span>
-          <span className="text-ink-500">·</span>
-          <span className="min-w-0 truncate text-ink-300" title={explanation}>
-            {explanation}
-          </span>
-        </p>
-      )}
-
-      <div className="mt-5 flex items-center justify-between">
-        <div className="flex items-baseline gap-1.5 text-lg font-semibold text-ink-300">
-          <span key={answered} className="anim-bump inline-block font-display text-3xl leading-none font-black text-silver-200 tabular-nums">
-            {answered}
-          </span>
-          <span className="font-display text-xl leading-none tabular-nums">/ {view.players}</span>
-          <span className="ml-1">cevapladı</span>
-        </div>
-        <button onClick={() => void h.next()} className="btn-ghost h-12 rounded-full px-6">
-          {reveal ? 'Devam →' : reading ? 'Şıkları aç' : 'Süreyi bitir'}
-        </button>
+/** Sayı tahmini: soru sırasında tahminler gizli; reveal'de sayı doğrusu. */
+function NumberPanel({ view, q, reading }: { view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; q: QuestionPublic; reading: boolean }) {
+  if (view.phase === 'reveal' && view.number)
+    return (
+      <div className="mt-6 flex flex-1 flex-col justify-center gap-4">
+        <NumberLine reveal={view.number} />
+        <NumberWinners reveal={view.number} />
       </div>
-    </div>
-  );
-}
-
-/** İnce okuma çubuğu: soluk gümüş, soldan sağa dolar (yalnız transform). */
-function ReadBar({ deadline, readMs }: { deadline: number | null; readMs: number }) {
-  const fill = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = fill.current;
-    if (!el) return;
-    const remaining = deadline === null ? 0 : Math.max(0, deadline - performance.now());
-    el.style.transition = 'none';
-    el.style.transform = `scaleX(${1 - Math.min(1, remaining / Math.max(1, readMs))})`;
-    const id = requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        el.style.transition = `transform ${remaining}ms linear`;
-        el.style.transform = 'scaleX(1)';
-      }),
     );
-    return () => cancelAnimationFrame(id);
-  }, [deadline, readMs]);
   return (
-    <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/8" role="progressbar" aria-label="Okuma süresi">
-      <div ref={fill} className="absolute inset-0 origin-left rounded-full bg-silver-200/70 will-change-transform" style={{ transform: 'scaleX(0)' }} />
+    <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-5 rounded-[2rem] bg-white/3 ring-1 ring-white/8">
+      <span className="emoji-font text-7xl">🔢</span>
+      <p className="font-display text-4xl font-bold">{reading ? 'Soruyu oku…' : 'Tahminini telefonuna yaz!'}</p>
+      <p className="text-xl text-ink-300">
+        {q.kind === 'year' ? 'Cevap bir yıl.' : q.unit ? `Birim: ${q.unit}.` : 'Cevap bir sayı.'} Tahminler süre bitince ya da herkes onaylayınca aynı anda açılır.
+      </p>
+      <p className="rounded-full bg-white/6 px-4 py-1.5 text-sm font-bold text-ink-300">En yakın kazanır · tam isabet ×2 · hız puanı yok</p>
     </div>
   );
 }
 
-function Standings({ h, view }: { h: H; view: Extract<HostView, { phase: 'leaderboard' }> }) {
-  const left = useSecondsLeft(h.s.deadline);
+function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }> }) {
+  const finalists = view.finalists?.map((id) => view.top.find((r) => r.id === id)?.nickname ?? '').filter(Boolean);
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
       <div className="anim-rise text-center">
-        <p className="eyebrow text-sm">
-          {view.index + 1} / {view.total} soru sonrası
-        </p>
-        <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">Sıralama</h1>
+        <p className="eyebrow text-sm">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
+        <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">{view.roundEnd ? 'Genel sıralama' : 'Sıralama'}</h1>
       </div>
       <div className="mt-10">
         <Leaderboard rows={view.top} />
       </div>
+      {finalists && finalists.length === 2 && (
+        <p className="anim-rise mt-6 text-center text-xl font-semibold text-ink-300" style={{ animationDelay: '900ms' }}>
+          👑 Finale kalanlar: <span className="font-display font-bold text-gold-300">{finalists.join(' & ')}</span>
+        </p>
+      )}
       <div className="mt-auto flex items-center justify-between pt-8 text-ink-400">
-        <span className="font-semibold">Sonraki soru {left} sn içinde</span>
-        <button onClick={() => void h.next()} className="btn-gold h-12 rounded-full px-6">
-          Sonraki soru →
-        </button>
+        <span className="font-semibold">{view.roundEnd ? 'Sıradaki tur' : 'Sonraki soru'} için Devam'a bas</span>
       </div>
     </div>
   );
@@ -591,9 +713,17 @@ function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }>
   return (
     <div className="flex flex-1 flex-col items-center">
       <Confetti fire={fire} />
-      <p className="eyebrow anim-rise text-sm">Final</p>
+      <p className="eyebrow anim-rise text-sm">Oyun bitti</p>
       <h1 className="anim-rise mt-2 font-display text-6xl font-bold tracking-tight">
-        Yılın <span className="gold-text">şampiyonu</span>
+        {view.finalTie ? (
+          <>
+            Yılın <span className="gold-text">şampiyonları</span>
+          </>
+        ) : (
+          <>
+            Yılın <span className="gold-text">şampiyonu</span>
+          </>
+        )}
       </h1>
       <div className="mt-12">
         <Podium ranking={view.ranking} />
@@ -617,6 +747,85 @@ function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }>
           Tekrar oyna
         </button>
       </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ final
+
+function FinalStage({ h, view }: { h: H; view: Extract<HostView, { final: unknown }> }) {
+  const f = view.final;
+  if (view.phase === 'final-tie') return <TieScreen final={f} />;
+  const picking = view.phase === 'final-board';
+  const active = picking ? f.picker : view.phase === 'final-reveal' ? (f.winner ?? undefined) : f.attempter;
+  const label = picking ? 'kategori seçiyor' : view.phase === 'final-reveal' ? (f.winner ? `+${f.gained}` : undefined) : `${f.attempt + 1}. deneme`;
+  return (
+    <div className="flex flex-1 flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <p className="eyebrow text-sm">
+          Final · Tur {f.turn + 1} / {f.turns}
+          {f.question && <span className="ml-3 text-gold-300">{f.question.categoryName}</span>}
+        </p>
+        {!picking && <AttemptLadder final={f} />}
+      </div>
+      <FinalScores final={f} active={active} label={label} />
+      {picking ? (
+        <div className="flex flex-1 flex-col justify-center gap-8">
+          <h1 className="anim-rise text-center font-display text-5xl font-bold tracking-tight">
+            🎯 <span className="gold-text">{finalName(f, f.picker)}</span>, kategorini seç!
+          </h1>
+          <FinalBoard final={f} onPick={(id) => void h.finalPick(id)} />
+          <p className="text-center text-sm text-ink-400">Finalist telefonundan seçer. Telefonu yoksa bir kategoriye tıklayıp onun yerine seçebilirsin.</p>
+        </div>
+      ) : (
+        <FinalQuestion h={h} view={view} />
+      )}
+    </div>
+  );
+}
+
+function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unknown }> }) {
+  const f = view.final;
+  const reveal = view.phase === 'final-reveal';
+  const judge = view.phase === 'final-judge';
+  return (
+    <div className="flex flex-1 flex-col items-center gap-6 text-center">
+      {f.question && (
+        <h2 key={f.question.text} className="anim-rise max-w-5xl font-display text-[clamp(2rem,3.2vw,3.2rem)] leading-tight font-bold text-balance">
+          {f.question.text}
+        </h2>
+      )}
+      {f.hint && <HintBoxes key={`h${f.attempt}${reveal}`} cells={f.hint} tone={reveal ? 'answer' : 'idle'} />}
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+        {view.phase === 'final-say' && <SayBanner key={`say${f.attempt}`} name={finalName(f, f.attempter)} />}
+        {judge && <TypedReveal typed={f.typed} verdict={!!f.verdict} overridden={f.overridden} />}
+        {reveal && (
+          <div className="anim-pop flex flex-col items-center gap-3">
+            {f.winner ? (
+              <p className="font-display text-5xl font-black">
+                <span className="text-[#3ddc97]">✓ {finalName(f, f.winner)}</span> <span className="gold-text">+{formatScore(f.gained ?? 0)}</span>
+              </p>
+            ) : (
+              <p className="font-display text-4xl font-bold text-ink-300">Kimse bilemedi. Doğru cevap:</p>
+            )}
+            {!f.winner && <p className="font-display text-6xl font-black gold-text">{f.answer}</p>}
+          </div>
+        )}
+      </div>
+      <Tries final={f} />
+      {(view.phase === 'final-say' || judge) && (
+        <div className="flex w-full items-center justify-between gap-4">
+          <span className="text-sm text-ink-400">
+            {view.phase === 'final-say' ? `Sıra ${finalName(f, f.attempter)}'de: söyledikten sonra telefonuna yazacak.` : 'Otomatik kontrol: büyük/küçük harf, Türkçe karakter ve noktalama yok sayılır.'}
+          </span>
+          <OverrideButtons
+            key={view.stepId}
+            answered={judge && f.typed !== undefined}
+            disabled={!h.s.connected}
+            onDecide={(accept) => void h.finalOverride(accept, view.stepId)}
+          />
+        </div>
+      )}
     </div>
   );
 }

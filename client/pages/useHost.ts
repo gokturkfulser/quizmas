@@ -54,7 +54,7 @@ export function useHost() {
         next.answered = { count: v.phase === 'question' ? v.answered : 0, total: v.players };
       }
       if (v.phase === 'reveal' && v.question) next.question = v.question;
-      next.deadline = 'remainingMs' in v ? deadlineFrom(v.remainingMs) : null;
+      next.deadline = v.phase === 'question' ? deadlineFrom(v.remainingMs) : null;
       return next;
     });
   }, []);
@@ -160,10 +160,13 @@ export function useHost() {
     createRoom,
     updateSettings,
     start: () => act('host:start'),
-    next: () => act('host:next'),
+    next: (stepId: number) => act('host:next', { stepId }),
     end: () => act('host:end'),
     again: (restart: boolean) => act('host:again', { restart }),
     kick: (playerId: string) => act('host:kick', { playerId }),
+    finalPick: (category: string) => act('host:final-pick', { category }),
+    finalOverride: (accept: boolean, stepId: number) => act('host:final-override', { accept, stepId }),
+    remote: (playerId: string | null) => act('host:remote', { playerId }),
     clearError: () => patch({ error: null }),
   };
 }

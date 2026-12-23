@@ -6,8 +6,7 @@ import { createServer } from '../server/app.js';
 import { findRoot } from '../server/config.js';
 
 const server = createServer({
-  config: { port: 0, hostPassword: 'x', publicUrl: null, transports: ['websocket'], production: true, root: findRoot() },
-  timings: { countdownMs: 500, answerGraceMs: 400, revealMs: 60_000, leaderboardMs: 60_000, goldenIntroMs: 300 },
+  config: { port: 0, hostPassword: 'x', publicUrl: null, transports: ['websocket'], production: true, root: findRoot(), testMode: true },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -40,13 +39,20 @@ await phone.waitForSelector('text=Hazırsın, Rudolf');
 if (room.roster().length !== 1) fail('lobide yenileme yeni oyuncu yarattı');
 
 // Başlat, cevapla, soru ortasında yenile
+await host.click('button[role=radio]:has-text("Tek tur")');
+await host.click('button:has-text("🧪 Test")');
 await host.click('button:has-text("Başlat")');
-await phone.waitForSelector('button[aria-label^="Üçgen"]');
+await phone.waitForSelector('text=Hazır ol');
+await host.locator('[data-host-advance]').click(); // countdown → reading
+const options = 'button[aria-label*=": "]';
+await phone.waitForSelector('button[disabled][aria-label*=": "]');
+await host.locator('[data-host-advance]').click(); // reading → question
+await phone.locator(options).first().waitFor();
 // Tek oyuncu var; cevap verirse soru hemen biter. Önce yenile, sonra cevapla.
 await phone.reload();
-await phone.waitForSelector('button[aria-label^="Üçgen"]');
+await phone.locator(options).first().waitFor();
 const correct = room.questions[0].answerIndex;
-await phone.locator('button[aria-label]').nth(correct).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
+await phone.locator(options).nth(correct).dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
 await phone.waitForSelector('text=Doğru!');
 await phone.reload();
 await phone.waitForSelector('text=Doğru!'); // reveal fazına aynı oyuncu olarak döner

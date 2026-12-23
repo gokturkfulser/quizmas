@@ -3,7 +3,9 @@ import type { GameTimings } from '../server/config.js';
 import { Room, RoomError } from '../server/game/room.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded } from './helpers.js';
 
-const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 300, readScale: 0 }; // okuma kilidi gameplayV2/scoring testlerinde
+// Zamanlı tek faz soru (süre + tolerans); diğer tüm fazlar host "devam" (skip) ile ilerler.
+// readScale=0 → okuma kilidi fazı yok (legacy testler); gerçek kilit gameplayV2/scoringFix'te.
+const T: GameTimings = { answerGraceMs: 400, readScale: 0 };
 const DUR = 20_000;
 
 function setup(n = 3) {
@@ -15,11 +17,18 @@ function setup(n = 3) {
   return { clock, sink, room, players };
 }
 
-/** Oyunu başlatır ve ilk sorunun açıldığı ana getirir. */
+/** Oyunu başlatır, countdown'ı elle geçer ve ilk sorunun açıldığı ana getirir. */
 function toFirstQuestion(ctx: ReturnType<typeof setup>) {
   ctx.room.start();
   expect(ctx.room.phase).toBe('countdown');
-  ctx.clock.advance(T.countdownMs);
+  expect(ctx.clock.pending).toBe(0); // countdown zamanlayıcısız
+  ctx.room.skip();
+  expect(ctx.room.phase).toBe('question');
+}
+
+/** Mevcut fazdan sonraki sorunun sorusuna kadar elle ilerler (reveal/leaderboard/countdown). */
+function nextQuestion(ctx: ReturnType<typeof setup>) {
+  for (let i = 0; i < 4 && ctx.room.phase !== 'question'; i++) ctx.room.skip();
   expect(ctx.room.phase).toBe('question');
 }
 
@@ -40,19 +49,24 @@ function expectError(fn: () => void, code: string) {
 }
 
 describe('akış', () => {
-  it('lobby → countdown → question → reveal → leaderboard → … → podium', () => {
+  it('lobby → countdown → question → reveal → leaderboard → … → podium (elle ilerler)', () => {
     const ctx = setup(2);
     toFirstQuestion(ctx);
     for (let i = 0; i < 10; i++) {
       expect(ctx.room.phase).toBe('question');
       ctx.clock.advance(DUR + T.answerGraceMs);
       expect(ctx.room.phase).toBe('reveal');
-      ctx.clock.advance(T.revealMs);
+      // Reveal artık elle: uzun bekleme kendiliğinden ilerletmez
+      ctx.clock.advance(60_000);
+      expect(ctx.room.phase).toBe('reveal');
+      ctx.room.skip();
       if (i < 9) {
         expect(ctx.room.phase).toBe('leaderboard');
-        ctx.clock.advance(T.leaderboardMs);
+        ctx.clock.advance(60_000);
+        expect(ctx.room.phase).toBe('leaderboard');
+        ctx.room.skip();
         expect(ctx.room.phase).toBe('countdown');
-        ctx.clock.advance(T.countdownMs);
+        ctx.room.skip();
       }
     }
     expect(ctx.room.phase).toBe('podium');
@@ -64,6 +78,7 @@ describe('akış', () => {
     toFirstQuestion(ctx);
     ctx.players.forEach((p) => ctx.room.answer(p.id, 0, 1));
     expect(ctx.room.phase).toBe('reveal');
+    expect(ctx.clock.pending).toBe(0); // soru zamanlayıcısı temizlendi
   });
 
   it('bağlantısı kopan oyuncu beklenmez', () => {
@@ -124,7 +139,7 @@ describe('puanlama (süreyi yalnızca sunucu ölçer)', () => {
     for (let i = 0; i < 4; i++) {
       ctx.room.answer(p.id, i, correctChoice(ctx));
       gains.push(ctx.room.playerView(p.id).me.last!.bonus);
-      ctx.clock.advance(T.revealMs + T.leaderboardMs + T.countdownMs);
+      if (i < 3) nextQuestion(ctx);
     }
     expect(gains).toEqual([0, 0, 100, 200]);
     expect(ctx.room.playerView(p.id).me.score).toBe(4 * 1000 + 300);
@@ -135,7 +150,7 @@ describe('puanlama (süreyi yalnızca sunucu ölçer)', () => {
     toFirstQuestion(ctx);
     const p = ctx.players[0]!;
     ctx.room.answer(p.id, 0, correctChoice(ctx));
-    ctx.clock.advance(T.revealMs + T.leaderboardMs + T.countdownMs);
+    nextQuestion(ctx);
     ctx.room.answer(p.id, 1, (correctChoice(ctx) + 1) % 4);
     expect(ctx.room.playerView(p.id).me.streak).toBe(0);
   });
@@ -187,8 +202,9 @@ describe('edge case: geç gelen cevap ve tolerans penceresi', () => {
   it('önceki soruya ait gecikmiş cevap reddedilir', () => {
     const ctx = setup(1);
     toFirstQuestion(ctx);
-    ctx.clock.advance(DUR + T.answerGraceMs + T.revealMs + T.leaderboardMs + T.countdownMs);
-    expect(ctx.room.phase).toBe('question');
+    ctx.clock.advance(DUR + T.answerGraceMs);
+    expect(ctx.room.phase).toBe('reveal');
+    nextQuestion(ctx);
     expectError(() => ctx.room.answer(ctx.players[0]!.id, 0, 1), 'too_late');
   });
 
@@ -278,7 +294,9 @@ describe('edge case: reconnect', () => {
     const p = ctx.players[0]!;
     for (let i = 0; i < 3; i++) {
       ctx.room.answer(p.id, i, correctChoice(ctx));
-      ctx.clock.advance(DUR + T.answerGraceMs + T.revealMs + T.leaderboardMs + T.countdownMs);
+      ctx.room.skip(); // diğer oyuncuları beklemeden soruyu bitir → reveal
+      expect(ctx.room.phase).toBe('reveal');
+      nextQuestion(ctx);
     }
     const before = ctx.room.playerView(p.id).me;
     expect(before.streak).toBe(3);
@@ -294,5 +312,73 @@ describe('edge case: reconnect', () => {
 
   it('geçersiz token reddedilir', () => {
     expectError(() => ctx.room.resume('yok'), 'invalid_token');
+  });
+});
+
+describe('zamanlayıcı yok: uzun bekleme regresyonu (fake clock)', () => {
+  const WAIT = 3 * 60 * 60 * 1000; // 3 saat
+
+  it('soru dışındaki fazlarda zamanlayıcı kurulmaz; saat ilerlese de faz değişmez', () => {
+    const clock = new FakeClock();
+    const sink = new RecordingSink();
+    const room = new Room('1234', makeBank(), sink, clock, { answerGraceMs: 400 }, seeded(5)); // readScale=1 (okuma kilidi var)
+    const players = Array.from({ length: 2 }, (_, i) => room.join(`Oyuncu${i + 1}`).player);
+    room.updateSettings({ questionCount: 10, durationSec: 20 });
+    room.start();
+    expect(room.phase).toBe('countdown');
+    expect(clock.pending).toBe(0);
+    clock.advance(WAIT);
+    expect(room.phase).toBe('countdown');
+    room.skip();
+    expect(room.phase).toBe('reading'); // okuma kilidi de elle açılır
+    expect(clock.pending).toBe(0);
+    clock.advance(WAIT);
+    expect(room.phase).toBe('reading');
+    room.skip();
+    expect(room.phase).toBe('question');
+    expect(clock.pending).toBe(1); // yalnızca soru zamanlayıcısı
+    // Soru hâlâ süre + toleransla otomatik biter
+    clock.advance(DUR + 400);
+    expect(room.phase).toBe('reveal');
+    expect(clock.pending).toBe(0);
+    clock.advance(WAIT);
+    expect(room.phase).toBe('reveal');
+    room.skip();
+    expect(room.phase).toBe('leaderboard');
+    expect(clock.pending).toBe(0);
+    clock.advance(WAIT);
+    expect(room.phase).toBe('leaderboard');
+    room.skip();
+    expect(room.phase).toBe('countdown');
+    // Herkes cevaplayınca erken reveal da hâlâ çalışır
+    room.skip(); // reading
+    room.skip(); // question
+    const q = (room as any).questions[(room as any).index];
+    room.answer(players[0]!.id, q.public.index, q.answerIndex);
+    room.answer(players[1]!.id, q.public.index, q.answerIndex);
+    expect(room.phase).toBe('reveal');
+    expect(clock.pending).toBe(0);
+  });
+
+  it('uzun beklemelerden sonra host devam ile legacy oyun sonuna kadar ilerler (podyum öncesi son reveal)', () => {
+    const ctx = setup(2);
+    ctx.room.start();
+    const seen: string[] = [];
+    for (let g = 0; g < 200 && ctx.room.phase !== 'podium'; g++) {
+      const phase = ctx.room.phase;
+      seen.push(phase);
+      if (phase === 'question') {
+        ctx.clock.advance(DUR + T.answerGraceMs);
+      } else {
+        expect(ctx.clock.pending, `${phase} fazında bekleyen zamanlayıcı`).toBe(0);
+        ctx.clock.advance(3_600_000);
+        expect(ctx.room.phase, `${phase} fazı uzun beklemede değişmemeli`).toBe(phase);
+        ctx.room.skip();
+      }
+    }
+    expect(ctx.room.phase).toBe('podium');
+    expect(seen.at(-1)).toBe('reveal'); // podyumdan önceki faz: son sorunun reveal'i
+    expect(seen.filter((p) => p === 'leaderboard')).toHaveLength(9);
+    expect(ctx.clock.pending).toBe(0);
   });
 });

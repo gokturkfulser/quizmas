@@ -5,8 +5,8 @@ import { Room, RoomError } from '../server/game/room.js';
 import { readMsFor } from '../server/game/scoring.js';
 import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded, type CatSpec } from './helpers.js';
 
-/** Gerçek okuma kilidi (readScale varsayılan = 1). */
-const T: GameTimings = { countdownMs: 3000, answerGraceMs: 400, revealMs: 4500, leaderboardMs: 5000, goldenIntroMs: 300 };
+// Zamanlı tek faz soru; diğer fazlar host "devam" (skip) ile ilerler. readScale yok → gerçek okuma kilidi.
+const T: GameTimings = { answerGraceMs: 400 };
 
 function setup(spec: Record<string, CatSpec> = { a: { easy: 12 } }, n = 2, settings: Parameters<Room['updateSettings']>[0] = {}) {
   const clock = new FakeClock();
@@ -30,26 +30,31 @@ const expectCode = (fn: () => void, code: string) => {
 };
 
 describe('okuma kilidi', () => {
-  it('countdown → reading (readMs) → question; readMs formülle hesaplanır', () => {
+  it('countdown → reading (readMs) → question elle ilerler; readMs formülle hesaplanır', () => {
     const ctx = setup();
     ctx.room.start();
     expect(ctx.room.phase).toBe('countdown');
-    ctx.clock.advance(T.countdownMs);
+    expect(ctx.clock.pending).toBe(0);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('reading');
     const q = live(ctx);
     expect(q.readMs).toBe(readMsFor('mcq', q.public.text));
     expect(q.readMs).toBe(1500 + 35 * [...q.public.text].length);
-    expect(ctx.sink.lastState('host')).toMatchObject({ phase: 'reading', readMs: q.readMs, remainingMs: q.readMs });
+    expect(ctx.sink.lastState('host')).toMatchObject({ phase: 'reading', readMs: q.readMs });
     ctx.clock.advance(q.readMs - 1);
     expect(ctx.room.phase).toBe('reading');
     ctx.clock.advance(1);
+    expect(ctx.room.phase).toBe('reading'); // okuma kilidi süreyle değil, host "devam" ile açılır
+    expect(ctx.clock.pending).toBe(0);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('question');
+    expect(ctx.sink.lastState('host')).toMatchObject({ phase: 'question', remainingMs: q.public.durationMs });
   });
 
   it('kilit sırasında gelen cevap reddedilir (question_locked); cevap hakkı yanmaz', () => {
     const ctx = setup();
     ctx.room.start();
-    ctx.clock.advance(T.countdownMs);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('reading');
     const q = live(ctx);
     const [a, b] = ctx.players;
@@ -58,31 +63,36 @@ describe('okuma kilidi', () => {
     expectCode(() => ctx.room.answer(b!.id, 0, q.answerIndex), 'question_locked');
     expect((ctx.room as any).answers.size).toBe(0);
     // Kilit açılınca aynı oyuncu cevap verebilir ve anında cevap tam puan alır
-    ctx.clock.advance(10);
+    ctx.room.skip();
     expect(ctx.room.phase).toBe('question');
     ctx.room.answer(a!.id, 0, q.answerIndex);
     ctx.room.answer(b!.id, 0, q.answerIndex);
     expect(ctx.room.playerView(a!.id).me.last).toMatchObject({ correct: true, speed: 1000, points: 1000 });
   });
 
-  it('süre ölçümü şıkların açıldığı andan başlar (okuma süresi puanı düşürmez)', () => {
+  it('süre ölçümü şıkların açıldığı andan başlar (okuma sırasında bekleme puanı düşürmez)', () => {
     const ctx = setup();
     ctx.room.start();
-    ctx.clock.advance(T.countdownMs);
+    ctx.room.skip();
     const q = live(ctx);
-    ctx.clock.advance(q.readMs); // şıklar açıldı
+    ctx.clock.advance(q.readMs); // okuma boyunca beklendi; okuma elle biter
+    expect(ctx.room.phase).toBe('reading');
+    ctx.clock.advance(30_000);
+    expect(ctx.room.phase).toBe('reading');
+    ctx.room.skip(); // şıklar açıldı, süre başladı
+    expect(ctx.room.phase).toBe('question');
+    // Süre çubuğu tam süreyle başlar
+    const qState = ctx.sink.lastState('host');
+    expect(qState.remainingMs).toBe(q.public.durationMs);
     ctx.clock.advance(10_000); // yarı süre
     for (const p of ctx.players) ctx.room.answer(p.id, 0, q.answerIndex);
     expect(ctx.room.playerView(ctx.players[0]!.id).me.last).toMatchObject({ speed: 825, points: 825 });
-    // Süre çubuğu da tam süreyle başlamıştı
-    const qState = ctx.sink.sent.filter((s) => s.event === 'state' && (s.payload as any).phase === 'question').at(-1)!.payload as any;
-    expect(qState.remainingMs).toBe(q.public.durationMs);
   });
 
   it('kilit görünümü şık metinlerini ve doğru cevabı içermez; şık sayısı bellidir', () => {
     const ctx = setup({ a: { easy: 6, type: 'mcq' }, b: { easy: 6, type: 'tf' } });
     ctx.room.start();
-    ctx.clock.advance(T.countdownMs);
+    ctx.room.skip();
     const q = live(ctx);
     const states = ctx.sink.sent.filter((s) => s.event === 'state' && (s.payload as any).phase === 'reading');
     expect(states.length).toBeGreaterThan(0);
@@ -95,14 +105,16 @@ describe('okuma kilidi', () => {
     }
   });
 
-  it('bayrak ve emoji sorularında sabit 2000 ms', () => {
+  it('bayrak ve emoji sorularında sabit 2000 ms; kilit yine elle açılır', () => {
     for (const type of ['flag', 'emoji'] as const) {
       const ctx = setup({ a: { easy: 12, type } });
       ctx.room.start();
-      ctx.clock.advance(T.countdownMs);
+      ctx.room.skip();
       expect(ctx.room.phase).toBe('reading');
       expect(live(ctx).readMs).toBe(2000);
       ctx.clock.advance(2000);
+      expect(ctx.room.phase).toBe('reading');
+      ctx.room.skip();
       expect(ctx.room.phase).toBe('question');
     }
   });

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import type { PlayerView } from '../../shared/protocol';
+import { questionLabel, type PlayerView } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CountUp } from '../components/CountUp';
 import { formatScore } from '../lib/format';
@@ -13,16 +13,21 @@ import { ConnectionBanner, FullMessage, Spinner } from '../components/Status';
 import { TimerBar } from '../components/TimerBar';
 import { Confetti } from '../components/Confetti';
 import { DifficultyBadge, EmojiLine, Flag, GoldenIntro, visualIndex } from '../components/QuestionBits';
+import { Keypad, LyricQuote, QuestionImage, RoundIntro, formatNumber, roundLabel, withUnit } from '../components/RoundBits';
+import { AttemptLadder, FinalBoard, FinalScores, HintBoxes, TieScreen, Tries, TypedReveal, finalName } from '../components/FinalBits';
 import { LAST_NICK_KEY, store } from '../lib/storage';
+import { PhoneRemoteBar } from '../components/RemoteBits';
 import { useSecondsLeft } from '../lib/time';
 import { useWakeLock } from '../lib/wakeLock';
 import { usePlayer, type PlayerState } from './usePlayer';
 
 export default function Play() {
-  const { s, join, answer, leave, reset } = usePlayer();
+  const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset } = usePlayer();
   // Final ekranında oyun bitmiştir; kopma bandı gösterilmez, arka planda sessizce yeniden bağlanır
   const showBanner = s.status === 'in' && !s.connected && s.view?.phase !== 'podium';
   useWakeLock(s.status === 'in');
+  // Kumanda sahibi: sabit kumanda çubuğu görünür, içerik altta çubuk kadar boşluk bırakır
+  const remoteBar = !!s.view && s.view.remote?.id === s.view.me.id;
 
   let body;
   if (s.status === 'boot') body = <Spinner label="Bağlanıyor…" />;
@@ -42,14 +47,21 @@ export default function Play() {
   else if (s.view)
     body = (
       <div key={phaseKey(s)} className="anim-phase flex flex-1 flex-col">
-        <InGame s={s} view={s.view} onAnswer={answer} onLeave={leave} />
+        <InGame s={s} view={s.view} actions={{ onAnswer: answer, onGuess: guess, onPick: finalPick, onFinalAnswer: finalAnswer }} onLeave={leave} />
       </div>
     );
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
+    <main
+      className={`mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] ${
+        remoteBar ? 'pb-[calc(max(env(safe-area-inset-bottom),1rem)+4.75rem)]' : 'pb-[max(env(safe-area-inset-bottom),1rem)]'
+      }`}
+    >
       <ConnectionBanner show={showBanner} />
       {body}
+      {s.view && remoteBar && (
+        <PhoneRemoteBar view={s.view} connected={s.connected} onNext={(stepId) => void remoteNext(stepId)} onOverride={(accept, stepId) => void remoteOverride(accept, stepId)} />
+      )}
     </main>
   );
 }
@@ -58,9 +70,11 @@ export default function Play() {
 function phaseKey(s: PlayerState): string {
   const v = s.view!;
   // Okuma kilidi ve soru aynı ekran: kilit açılınca ekran yeniden animasyonla gelmesin
-  const phase = v.phase === 'reading' ? 'question' : v.phase;
+  const phase = v.phase === 'reading' ? 'question' : v.phase === 'final-judge' || v.phase === 'final-reveal' ? 'final-say' : v.phase;
+  if ('final' in v) return `${phase}:${v.final.turn}:${v.phase === 'final-say' ? v.final.attempt : ''}`;
+  if (v.phase === 'round') return `round:${v.round.no}`;
   const idx = 'index' in v ? v.index : v.phase === 'question' || v.phase === 'reading' ? v.question.index : '';
-  return `${phase}:${idx}:${v.phase === 'question' && s.myChoice !== null ? 'a' : ''}`;
+  return `${phase}:${idx}:${v.phase === 'question' && (s.myChoice !== null || s.myGuess !== null) ? 'a' : ''}`;
 }
 
 // ------------------------------------------------------------------ katılım
@@ -144,8 +158,24 @@ function JoinForm({ onJoin, error, connected }: { onJoin: (code: string, nick: s
 
 // ------------------------------------------------------------------ oyun içi
 
-function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerView; onAnswer: (i: number) => void; onLeave: () => void }) {
+interface Actions {
+  onAnswer: (i: number) => void;
+  onGuess: (v: number) => void;
+  onPick: (category: string) => Promise<boolean>;
+  onFinalAnswer: (text: string) => Promise<boolean>;
+}
+
+function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerView; actions: Actions; onLeave: () => void }) {
+  const { onAnswer } = actions;
+  if ('final' in view) return <FinalPhone s={s} view={view} actions={actions} />;
   switch (view.phase) {
+    case 'round':
+      return (
+        <div className="flex flex-1 flex-col">
+          <Header view={view} />
+          <RoundIntro round={view.round} compact />
+        </div>
+      );
     case 'lobby':
       return <Lobby s={s} view={view} onLeave={onLeave} />;
     case 'golden':
@@ -156,23 +186,26 @@ function InGame({ s, view, onAnswer, onLeave }: { s: PlayerState; view: PlayerVi
         </div>
       );
     case 'countdown':
-      return <Countdown view={view} deadline={s.deadline} />;
+      return <Countdown view={view} />;
     case 'reading':
-      return <QuestionScreen s={s} onAnswer={onAnswer} />;
+      return view.question.type === 'number' ? <NumberScreen s={s} onGuess={actions.onGuess} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'question':
+      if (view.question.type === 'number') return s.myGuess !== null ? <Guessed s={s} /> : <NumberScreen s={s} onGuess={actions.onGuess} />;
       return s.myChoice !== null ? <Answered s={s} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'reveal':
-      return <Reveal s={s} view={view} />;
+      return view.number ? <NumberRevealPhone view={view} /> : <Reveal s={s} view={view} />;
     case 'leaderboard':
       return <Standing view={view} />;
     case 'podium':
       return <Final view={view} />;
+    default:
+      return null;
   }
 }
 
 function Header({ view, right }: { view: PlayerView; right?: React.ReactNode }) {
   // Puan pill'i oyun gerçekten başladıktan sonra görünür (lobide ve ilk geri sayımda gereksiz)
-  const started = !(view.phase === 'lobby' || (view.phase === 'countdown' && view.index === 0));
+  const started = !(view.phase === 'lobby' || (view.phase === 'countdown' && view.index === 0) || (view.phase === 'round' && view.round.no === 1));
   return (
     <header className="flex h-12 items-center justify-between">
       <Logo size="sm" />
@@ -218,6 +251,11 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
             <li key={p.id} className={`anim-pop flex items-center gap-2 rounded-full bg-white/6 py-1 pr-3 pl-1 text-sm font-semibold ${p.connected ? '' : 'opacity-40'}`}>
               <Avatar name={p.nickname} className="size-7 text-xs" />
               {p.nickname}
+              {view.remote?.id === p.id && (
+                <span className="text-xs" title="Kumanda sahibi" aria-label="Kumanda sahibi">
+                  🎮
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -229,23 +267,21 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
   );
 }
 
-function Countdown({ view, deadline }: { view: Extract<PlayerView, { phase: 'countdown' }>; deadline: number | null }) {
-  const left = Math.max(1, useSecondsLeft(deadline));
+/** Geri sayım ekranı: otomatik zamanlayıcı yok; host/kumanda "Devam" deyince okuma ya da soru gelir. */
+function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }> }) {
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <p className="eyebrow">
-          Soru {view.index + 1} / {view.total}
+          {view.round ? `${roundLabel(view.round)} · ` : ''}Soru {questionLabel(view)}
         </p>
         <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
         {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
-        <div className="relative mt-10 grid size-48 place-items-center">
+        <div className="relative mt-10 grid size-44 place-items-center">
           <div className="absolute inset-0 rounded-full border border-gold-300/30" />
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
-          <span key={left} className="anim-count font-display text-[7rem] leading-none font-black gold-text">
-            {left}
-          </span>
+          <Snowflake className="anim-spin relative size-20 text-gold-300 [animation-duration:14s]" />
         </div>
         <p className="mt-10 text-ink-300">Hazır ol…</p>
       </div>
@@ -259,7 +295,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
   // Okuma kilidi: soru görünür, butonlar soluk ve basılamaz; süre çubuğu dolu bekler
   const locked = view.phase === 'reading';
   const tf = q.type === 'tf';
-  const visual = q.type === 'flag' || q.type === 'emoji';
+  const visual = q.type === 'flag' || q.type === 'emoji' || q.type === 'image' || q.type === 'lyric';
   return (
     <div className="flex flex-1 flex-col">
       <Header
@@ -277,9 +313,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
       />
       <div className="anim-fade mt-2">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
-          <span className="shrink-0">
-            {q.index + 1} / {q.total}
-          </span>
+          <span className="shrink-0">{questionLabel(q)}</span>
           <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
           <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
         </div>
@@ -289,6 +323,12 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 py-3">
         {q.type === 'flag' && q.flag && <Flag key={`f${q.index}`} code={q.flag} className="anim-pop h-[min(17dvh,8.5rem)]" />}
         {q.type === 'emoji' && q.emoji && <EmojiLine key={`e${q.index}`} text={q.emoji} className="anim-pop text-[min(13vw,3.6rem)]" />}
+        {q.type === 'image' && q.image && <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(25dvh,13rem)] w-full shrink-0" />}
+        {q.type === 'lyric' && q.lyric && (
+          <div key={`l${q.index}`} className="w-full pt-5 pb-9">
+            <LyricQuote text={q.lyric} compact />
+          </div>
+        )}
         <h1
           key={q.index}
           className={`anim-rise w-full font-display leading-[1.16] font-semibold tracking-tight text-balance ${visual ? 'line-clamp-3 text-[clamp(1.2rem,5.4vw,1.5rem)]' : 'line-clamp-6 text-[clamp(1.55rem,7vw,2rem)]'}`}
@@ -440,7 +480,7 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
     <div className="flex flex-1 flex-col">
       <Header view={view} />
       <div className="anim-rise mt-6 text-center">
-        <p className="eyebrow">Soru {view.index + 1} / {view.total} sonrası</p>
+        <p className="eyebrow">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti · genel sıralama` : `Soru ${questionLabel(view)} sonrası`}</p>
         <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">
           <span className="gold-text">#{view.me.rank}</span>
           <span className="text-2xl text-ink-400"> / {view.players}</span>
@@ -481,7 +521,7 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
     const t = setTimeout(() => setFire(Date.now()), PODIUM_FIRST_MS);
     return () => clearTimeout(t);
   }, []);
-  const title = place === 1 ? 'Şampiyon sensin!' : place <= 3 ? 'Podyumdasın!' : 'Oyun bitti';
+  const title = place === 1 ? (view.finalTie ? 'Ortak şampiyonsun!' : 'Şampiyon sensin!') : place <= 3 ? 'Podyumdasın!' : 'Oyun bitti';
   return (
     <div className="flex flex-1 flex-col">
       <Confetti fire={fire} />
@@ -501,5 +541,239 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
         Host yeni bir oyun başlatabilir, burada bekle.
       </p>
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ sayı tahmini
+
+function NumberScreen({ s, onGuess }: { s: PlayerState; onGuess: (v: number) => void }) {
+  const view = s.view as Extract<PlayerView, { phase: 'question' | 'reading' }>;
+  const q = view.question;
+  const locked = view.phase === 'reading';
+  const [value, setValue] = useState('');
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header
+        view={view}
+        right={
+          locked ? (
+            <span className="flex items-center gap-2 rounded-full bg-white/6 px-3 py-1 text-xs font-bold tracking-[0.18em] text-silver-200 uppercase">
+              <span className="anim-pulse size-1.5 rounded-full bg-silver-200" />
+              Oku
+            </span>
+          ) : (
+            <Clock deadline={s.deadline} durationMs={q.durationMs} />
+          )
+        }
+      />
+      <div className="anim-fade mt-2">
+        <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
+          <span className="shrink-0">{questionLabel(q)}</span>
+          <span className="min-w-0 truncate text-gold-300">Sayı tahmini</span>
+          <DifficultyBadge difficulty={q.difficulty} size="sm" />
+        </div>
+        <TimerBar deadline={locked ? null : s.deadline} durationMs={q.durationMs} paused={locked} full={locked} />
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center py-3">
+        <h1 key={q.index} className="anim-rise line-clamp-5 w-full text-center font-display text-[clamp(1.3rem,6vw,1.65rem)] leading-[1.18] font-semibold tracking-tight text-balance">
+          {q.text}
+        </h1>
+      </div>
+      <div className={locked ? 'pointer-events-none opacity-40' : ''} style={{ transition: 'opacity 260ms' }}>
+        <Keypad value={value} onChange={setValue} onSubmit={() => onGuess(Number(value))} kind={q.kind ?? 'quantity'} unit={q.unit} disabled={locked} />
+      </div>
+      {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+    </div>
+  );
+}
+
+function Guessed({ s }: { s: PlayerState }) {
+  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
+  const q = view.question;
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} right={<Clock deadline={s.deadline} durationMs={q.durationMs} />} />
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <span className="emoji-font anim-pop text-6xl">🔢</span>
+        <p className="eyebrow mt-6">Tahminin alındı</p>
+        <p className="anim-pop mt-2 font-display text-6xl font-black tabular-nums gold-text" style={{ animationDelay: '80ms' }}>
+          {formatNumber(s.myGuess!, q.kind)}
+        </p>
+        {q.unit && <p className="mt-1 text-lg font-semibold text-ink-300">{q.unit}</p>}
+        <div className="anim-rise mt-8 flex items-center gap-2 rounded-full bg-white/6 px-4 py-2 text-sm font-semibold text-ink-300" style={{ animationDelay: '200ms' }}>
+          <span className="anim-pulse size-2 rounded-full bg-gold-300" />
+          {s.answered.count} / {s.answered.total} kişi tahmin etti
+        </div>
+        <p className="mt-4 max-w-xs text-sm text-ink-400">Tüm tahminler süre bitince ya da herkes onaylayınca aynı anda açılır.</p>
+        {s.notice && <p className="mt-4 text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+      </div>
+    </div>
+  );
+}
+
+function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'reveal' }> }) {
+  const r = view.number!;
+  const mine = view.me.last?.number;
+  const won = !!mine?.winner;
+  const none = !mine || mine.guess === null;
+  const tone = won ? { bg: 'from-[#22b07d]/35', title: mine!.exact ? 'TAM İSABET!' : 'En yakın sensin!', emoji: mine!.exact ? '🎯' : '🏆', ring: 'bg-[#22b07d]' } : none ? { bg: 'from-white/10', title: 'Tahmin yok', emoji: '⏱', ring: 'bg-ink-500' } : { bg: 'from-[#4c7dff]/25', title: 'Bu sefer olmadı', emoji: '📏', ring: 'bg-[#4c7dff]' };
+  const extra = !none && !won && mine!.diff !== null && mine!.winnerDiff !== null ? mine!.diff - mine!.winnerDiff : null;
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className={`pointer-events-none fixed inset-0 -z-1 bg-gradient-to-b ${tone.bg} to-transparent anim-fade`} />
+      <Header view={view} />
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <div className={`anim-pop relative grid size-24 place-items-center rounded-full text-5xl ${tone.ring}`}>
+          <span className="emoji-font">{tone.emoji}</span>
+        </div>
+        <h1 className={`anim-rise mt-5 font-display font-bold tracking-tight ${mine?.exact ? 'text-5xl text-[#3ddc97]' : 'text-4xl'}`}>{tone.title}</h1>
+        {won && <CountUp value={view.me.last!.gained} from={0} sign className="anim-rise mt-2 font-display text-5xl font-black gold-text" />}
+        {mine?.exact && <span className="anim-pop mt-1 text-sm font-bold text-[#9ff0c9]">×2 puan</span>}
+        <div className="anim-rise mt-6 grid w-full grid-cols-2 gap-2.5 text-left" style={{ animationDelay: '150ms' }} data-number-phone>
+          <Fact label="Senin tahminin" value={none ? '—' : withUnit(mine!.guess!, r.kind, r.unit)} />
+          <Fact label="Doğru cevap" value={withUnit(r.answer, r.kind, r.unit)} gold />
+          <Fact label="Senin farkın" value={none ? '—' : formatNumber(mine!.diff!, r.kind === 'year' ? 'quantity' : r.kind)} />
+          {won ? (
+            // Kazanan kendi farkını zaten görür: sayı yok, yalnızca ünvan (eşitlikte ortak kazanan)
+            <div className="flex items-center rounded-2xl bg-[#22b07d]/18 px-3.5 py-2.5 ring-1 ring-[#3ddc97]/50" data-winner-box>
+              <span className="font-display text-[15px] leading-tight font-bold text-[#9ff0c9]">🏆 {r.guesses.filter((g) => g.winner).length > 1 ? 'Kazananlardan birisin' : 'Kazanan sensin'}</span>
+            </div>
+          ) : (
+            <Fact label="Kazananın farkı" value={mine?.winnerDiff === null || mine?.winnerDiff === undefined ? '—' : formatNumber(mine.winnerDiff, r.kind === 'year' ? 'quantity' : r.kind)} />
+          )}
+        </div>
+        {extra !== null && extra > 0 && (
+          <p className="anim-rise mt-4 text-sm font-semibold text-ink-300" style={{ animationDelay: '260ms' }}>
+            Kazanandan <span className="font-bold text-silver-200">{formatNumber(extra, 'quantity')}</span> daha uzaktaydın
+          </p>
+        )}
+      </div>
+      <div className="anim-rise glass grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '320ms' }}>
+        <Stat label="Sıran" value={`#${view.me.rank}`} />
+        <Stat label="Puan" value={<CountUp value={view.me.score} from={view.me.score - (view.me.last?.gained ?? 0)} />} />
+        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+      </div>
+    </div>
+  );
+}
+
+function Fact({ label, value, gold = false }: { label: string; value: string; gold?: boolean }) {
+  return (
+    <div className={`rounded-2xl px-3.5 py-2.5 ring-1 ${gold ? 'bg-gold-300/12 ring-gold-300/40' : 'bg-white/5 ring-white/8'}`}>
+      <div className="text-[10.5px] font-bold tracking-wider text-ink-400 uppercase">{label}</div>
+      <div className={`truncate font-display text-xl font-bold tabular-nums ${gold ? 'text-gold-200' : ''}`}>{value}</div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ final
+
+function FinalPhone({ s, view, actions }: { s: PlayerState; view: Extract<PlayerView, { final: unknown }>; actions: Actions }) {
+  const f = view.final;
+  const me = view.me.id;
+  if (view.phase === 'final-tie')
+    return (
+      <div className="flex flex-1 flex-col">
+        <Header view={view} />
+        <TieScreen final={f} compact />
+      </div>
+    );
+  const finalist = f.finalists.some((x) => x.id === me);
+  const picking = view.phase === 'final-board';
+  const active = picking ? f.picker : view.phase === 'final-reveal' ? (f.winner ?? undefined) : f.attempter;
+  const myTurnToType = view.phase === 'final-say' && f.attempter === me;
+  return (
+    <div className="flex flex-1 flex-col">
+      <Header view={view} right={<span className="rounded-full bg-gold-300/14 px-3 py-1 text-xs font-black tracking-wider text-gold-300">FİNAL · {f.turn + 1}/{f.turns}</span>} />
+      <div className="mt-2">
+        <FinalScores final={f} active={active} compact me={me} label={picking ? 'seçiyor' : view.phase === 'final-reveal' ? undefined : `${f.attempt + 1}. deneme`} />
+      </div>
+      {picking ? (
+        <div className="flex flex-1 flex-col justify-center gap-4 py-4">
+          <h1 className="anim-rise text-center font-display text-2xl font-bold">{f.picker === me ? '🎯 Kategorini seç!' : `${finalName(f, f.picker)} kategori seçiyor…`}</h1>
+          <FinalBoard final={f} compact onPick={f.picker === me ? (id) => void actions.onPick(id) : undefined} />
+          {!finalist && <p className="text-center text-xs text-ink-400">Finali izliyorsun. Sıradaki: {finalName(f, f.picker)}</p>}
+        </div>
+      ) : myTurnToType ? (
+        <TypeAnswer key={`${f.turn}.${f.attempt}`} s={s} view={view} onSubmit={actions.onFinalAnswer} />
+      ) : (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-4 text-center">
+          {f.question && <p className="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">{f.question.categoryName}</p>}
+          {f.question && <h1 className="font-display text-[1.35rem] leading-snug font-semibold text-balance">{f.question.text}</h1>}
+          {f.hint && <HintBoxes cells={f.hint} compact tone={view.phase === 'final-reveal' ? 'answer' : 'idle'} />}
+          {view.phase === 'final-say' && (
+            <p className="anim-pop flex items-center gap-2 rounded-full bg-white/6 px-4 py-2 font-semibold text-ink-300">
+              <span className="emoji-font anim-mic">🎤</span> {f.attempter === me ? 'Sıra sende' : `Sıra ${finalName(f, f.attempter)}'de`} · {f.points} puan
+            </p>
+          )}
+          {view.phase === 'final-judge' && <TypedReveal typed={f.typed} verdict={!!f.verdict} overridden={f.overridden} compact />}
+          {view.phase === 'final-reveal' && (
+            <div className="anim-pop">
+              {f.winner ? (
+                <p className="font-display text-2xl font-black">
+                  <span className="text-[#3ddc97]">{f.winner === me ? 'Bildin!' : `${finalName(f, f.winner)} bildi`}</span> <span className="gold-text">+{f.gained}</span>
+                </p>
+              ) : (
+                <p className="font-display text-xl font-bold text-ink-300">Kimse bilemedi: <span className="gold-text">{f.answer}</span></p>
+              )}
+            </div>
+          )}
+          <Tries final={f} compact />
+          {!finalist && <p className="text-xs text-ink-400">Finali izliyorsun</p>}
+        </div>
+      )}
+      {s.notice && <p className="mt-2 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+    </div>
+  );
+}
+
+function TypeAnswer({ view, onSubmit }: { s: PlayerState; view: Extract<PlayerView, { final: unknown }>; onSubmit: (text: string) => Promise<boolean> }) {
+  const f = view.final;
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const t = setTimeout(() => ref.current?.focus(), 700);
+    return () => clearTimeout(t);
+  }, []);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!text.trim() || busy) return;
+    setBusy(true);
+    const ok = await onSubmit(text);
+    if (!ok) setBusy(false);
+  };
+  return (
+    <form onSubmit={submit} className="flex flex-1 flex-col gap-4 py-4" data-type-answer>
+      <div className="text-center">
+        {f.question && <p className="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">{f.question.categoryName}</p>}
+        {f.question && <h1 className="mt-1 font-display text-[1.25rem] leading-snug font-semibold text-balance">{f.question.text}</h1>}
+      </div>
+      {f.hint && <HintBoxes cells={f.hint} compact />}
+      <div className="flex justify-center">
+        <AttemptLadder final={f} compact />
+      </div>
+      <div className="anim-say-in mt-auto rounded-3xl bg-gold-300/10 p-4 ring-1 ring-gold-300/40">
+        <p className="font-display text-lg leading-snug font-bold">✍️ Söylediğini yaz.</p>
+        <p className="mt-0.5 text-sm font-semibold text-[#ffb3c0]">Yazım hatası yapma, dikkatli yaz!</p>
+        <input
+          ref={ref}
+          className="field mt-3 text-2xl font-bold"
+          value={text}
+          maxLength={80}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          enterKeyHint="send"
+          placeholder="Cevabın"
+          onChange={(e) => setText(e.target.value)}
+          aria-label="Cevabını yaz"
+        />
+        <button type="submit" disabled={!text.trim() || busy} className="btn-gold mt-3 h-14 w-full rounded-2xl text-lg">
+          {busy ? 'Gönderiliyor…' : `Gönder · ${f.points} puan`}
+        </button>
+      </div>
+    </form>
   );
 }

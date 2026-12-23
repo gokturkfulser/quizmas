@@ -4,6 +4,7 @@ import { call, createSocket, type QSocket } from '../lib/socket';
 import { LAST_NICK_KEY, PLAYER_KEY, store, type PlayerSession } from '../lib/storage';
 import { deadlineFrom } from '../lib/time';
 import { preloadFlag } from '../components/QuestionBits';
+import { preloadImage } from '../components/RoundBits';
 
 export type PlayerStatus = 'boot' | 'form' | 'in' | 'kicked' | 'closed';
 
@@ -17,6 +18,8 @@ export interface PlayerState {
   answered: { count: number; total: number };
   /** Optimistic: butona basıldığı an set edilir, sunucu onayı beklenmez. */
   myChoice: number | null;
+  /** Sayı tahmini: onaylanan tahmin (optimistic). */
+  myGuess: number | null;
   notice: string | null;
   error: string | null;
 }
@@ -30,6 +33,7 @@ const initial: PlayerState = {
   roster: [],
   answered: { count: 0, total: 0 },
   myChoice: null,
+  myGuess: null,
   notice: null,
   error: null,
 };
@@ -45,33 +49,35 @@ export function usePlayer() {
 
   const applyView = useCallback((v: PlayerView) => {
     setS((prev) => {
-      const next: PlayerState = { ...prev, view: v, status: 'in' };
+      const next: PlayerState = { ...prev, view: v, status: 'in', deadline: v.phase === 'question' ? deadlineFrom(v.remainingMs) : null };
       if (v.phase === 'reading' || v.phase === 'question') {
         const isNew = prev.question?.index !== v.question.index || (prev.view?.phase !== 'question' && prev.view?.phase !== 'reading');
         next.question = v.question;
-        next.deadline = deadlineFrom(v.remainingMs);
         if (v.phase === 'reading') {
           // Kilit: cevap verilemez; sıradaki "question" görünümü şıkları ve süreyi getirir
           next.myChoice = null;
+          next.myGuess = null;
           next.notice = null;
           next.answered = { count: 0, total: v.players };
         } else {
           next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
+          next.myGuess = v.me.guess ?? (isNew ? null : prev.myGuess);
           next.answered = { count: v.answered, total: v.players };
           next.notice = isNew ? null : prev.notice;
         }
       } else if (v.phase === 'reveal') {
         if (v.question) next.question = v.question;
-        next.deadline = null;
       } else if (v.phase === 'golden') {
-        next.deadline = deadlineFrom(v.remainingMs);
         next.myChoice = null;
       } else if (v.phase === 'countdown') {
         lockedIndex.current = null;
         preloadFlag(v.preload?.flag);
-        next.deadline = deadlineFrom(v.remainingMs);
+        preloadImage(v.preload?.image);
         next.myChoice = null;
+        next.myGuess = null;
         next.notice = null;
+      } else if (v.phase === 'round' || v.phase.startsWith('final-')) {
+        next.notice = prev.view?.phase === v.phase ? prev.notice : null;
       } else if (v.phase === 'lobby') {
         lockedIndex.current = null;
         next.roster = v.roster;
@@ -172,6 +178,50 @@ export function usePlayer() {
     });
   }, []);
 
+  /** Sayı tahmini: tek onay; tuş takımındaki değer. */
+  const guess = useCallback((value: number) => {
+    const prev = ref.current;
+    const v = prev.view;
+    if (!v || v.phase !== 'question' || prev.myGuess !== null) return;
+    const index = v.question.index;
+    if (lockedIndex.current === index) return;
+    lockedIndex.current = index;
+    patch({ myGuess: value });
+    void call(sock.current!, 'player:guess', { index, value }).then((r) => {
+      if (r.ok || r.error === 'already_answered') return;
+      if (r.error === 'too_late' || r.error === 'wrong_phase') {
+        patch((p) => (p.question?.index === index ? { notice: 'Süre doldu, tahminin sayılmadı.' } : {}));
+        return;
+      }
+      lockedIndex.current = null;
+      patch((p) => (p.question?.index === index ? { myGuess: null, notice: r.message } : {}));
+    });
+  }, []);
+
+  const finalPick = useCallback(async (category: string) => {
+    const r = await call(sock.current!, 'player:final-pick', { category });
+    if (!r.ok) patch({ notice: r.message });
+    return r.ok;
+  }, []);
+
+  const finalAnswer = useCallback(async (text: string) => {
+    const r = await call(sock.current!, 'player:final-answer', { text });
+    if (!r.ok) patch({ notice: r.message });
+    return r.ok;
+  }, []);
+
+  /** Kumanda sahibi telefonundan host yerine ilerletir (aynı adımı iki kez ilerletmez: stepId). */
+  const remoteNext = useCallback(async (stepId: number) => {
+    const r = await call(sock.current!, 'player:remote-next', { stepId });
+    if (!r.ok) patch({ notice: r.error === 'unauthorized' ? 'Kumanda artık sende değil.' : r.message });
+  }, []);
+
+  /** Kumanda sahibi telefonundan final kararını değiştirir (final-say/final-judge; finalist olamaz). */
+  const remoteOverride = useCallback(async (accept: boolean, stepId: number) => {
+    const r = await call(sock.current!, 'player:remote-override', { accept, stepId });
+    if (!r.ok) patch({ notice: r.error === 'unauthorized' ? 'Bu kararı kumandayla veremezsin.' : r.message });
+  }, []);
+
   const leave = useCallback(async () => {
     await call(sock.current!, 'player:leave');
     store.del(PLAYER_KEY);
@@ -180,5 +230,5 @@ export function usePlayer() {
 
   const reset = useCallback(() => setS({ ...initial, status: 'form', connected: sock.current?.connected ?? false }), []);
 
-  return { s, join, answer, leave, reset };
+  return { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset };
 }

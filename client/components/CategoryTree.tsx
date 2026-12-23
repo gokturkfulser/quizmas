@@ -48,7 +48,7 @@ function Check({ state }: { state: Tri }) {
   );
 }
 
-export function CategoryTree({ categories, selected, onChange }: { categories: CategoryInfo[]; selected: string[]; onChange: (next: string[]) => void }) {
+export function CategoryTree({ categories, selected, onChange, title = 'Kategoriler' }: { categories: CategoryInfo[]; selected: string[]; onChange: (next: string[]) => void; title?: string }) {
   const sel = new Set(selected);
   const groups = groupCategories(categories);
   const real = groups.filter((g) => !g.parent.test);
@@ -125,22 +125,27 @@ export function CategoryTree({ categories, selected, onChange }: { categories: C
     );
   };
 
+  const testFirst = test.length > 0 && test.some((g) => g.subs.some((s) => sel.has(s.id)));
+  const testBlock =
+    test.length > 0 ? (
+      <div className={testFirst ? 'mt-3 border-b border-white/8 pb-3' : 'mt-3 border-t border-white/8 pt-3'}>
+        <p className="mb-2 text-xs font-semibold text-[#c7b8ff]">Yalnızca deneme için (TEST_MODE açık). Gerçek kategorilerle birlikte seçilemez.</p>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{test.map(renderGroup)}</div>
+      </div>
+    ) : null;
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-xl font-bold">Kategoriler</h2>
+        <h2 className="min-w-0 truncate font-display text-xl font-bold">{title}</h2>
         <span className="ml-auto text-xs font-semibold text-ink-400 tabular-nums">{pickedCount} soru havuzda</span>
         <button className="text-sm font-semibold text-gold-300" onClick={() => onChange(allReal ? [] : applySelection(categories, selected, realPlayable, []))}>
           {allReal ? 'Hiçbiri' : 'Tümü'}
         </button>
       </div>
+      {/* Test seçiliyse test grubu üstte (seçim görünür kalsın) */}
+      {testFirst && testBlock}
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">{real.map(renderGroup)}</div>
-      {test.length > 0 && (
-        <div className="mt-3 border-t border-white/8 pt-3">
-          <p className="mb-2 text-xs font-semibold text-[#c7b8ff]">Yalnızca deneme için (TEST_MODE açık). Gerçek kategorilerle birlikte seçilemez.</p>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">{test.map(renderGroup)}</div>
-        </div>
-      )}
+      {!testFirst && testBlock}
     </div>
   );
 }

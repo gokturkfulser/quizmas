@@ -62,28 +62,14 @@ exit
 
 ## 5. Oyun sırasında
 
-**Kendiliğinden ilerleyenler:**
+Yalnızca cevaplama aşaması kendiliğinden biter: süre dolunca ya da bağlı herkes cevabını verince sonuç ekranı açılır. Diğer ekranlar (geri sayım, okuma, sonuç, sıralama ve tur girişleri dahil) host'un **Devam →** komutunu bekler. Host ekranında **Boşluk** veya **Sağ ok** da aynı işi yapar; soru açıksa **Süreyi bitir** komutu gönderir.
 
-| Adım | Süre | Sonra |
-|---|---|---|
-| 3-2-1 geri sayım | 3 sn | Soru |
-| Soru | Seçilen süre | Herkes cevaplayınca **beklemeden**, yoksa süre bitince → Doğru cevap |
-| Doğru cevap (reveal) | 4,5 sn | Sıralama (son soruda doğrudan podyum) |
-| Sıralama (ilk 5) | 9 sn | Sonraki sorunun geri sayımı |
-| Altın soru girişi (yalnızca son sorudan önce, açıksa) | 3,2 sn | Son sorunun geri sayımı |
+- Geri sayım ekranında **Devam →** ile soru metni açılır; okuma ekranında **Devam →** ile şıklar veya sayı tuşları açılır ve süre başlar.
+- **Süreyi bitir** o ana kadar verilen cevapları değerlendirir; cevap vermeyenler 0 alır.
+- **Oyunu bitir** üst barda onay ister. Onaylarsan kalan sorular atlanır ve podyum açılır.
+- **Ses** üst bardan açılıp kapatılabilir.
 
-Bağlantısı kopmuş oyuncular beklenmez.
-
-**Butonlar** (hepsi bekleme süresini kısaltır; basmazsan akış kendiliğinden devam eder):
-
-- **Şıkları aç** (okuma kilidinde): şıkları ve süreyi hemen başlatır.
-- **Süreyi bitir** (soru ekranında): soruyu hemen kapatır. O ana kadar verilen cevaplar sayılır, cevap vermeyenler 0 alır.
-- **Devam →** (doğru cevap ekranında): sıralamaya geçer (son soruysa podyuma).
-- **Sonraki soru →** (sıralama ekranında): 9 sn'yi beklemeden sonraki soruya geçer. Altın soru girişi de kendiliğinden geçer.
-- **Oyunu bitir** (üst bar): "Oyun bitsin mi? Evet / Vazgeç" diye sorar. Evet dersen kalan sorular atlanır, doğrudan podyuma gidilir. Soru ortasındaysan o ana kadarki cevaplar sayılır.
-- **Ses** (üst bar): geri sayım ve doğru cevap seslerini açar/kapatır.
-
-**Okuma kilidi:** her soru önce şıksız gelir; şıklar ve süre, soru uzunluğuna göre 1,5–4 sn sonra açılır (bayrak ve emoji sorularında 2 sn). Bu sırada telefonlarda butonlar soluktur ve basılamaz. Beklemek istemezsen **Şıkları aç** kilidi hemen açar.
+**Telefonu kumanda yapma:** Lobide oyuncu adına tıkla ve **Kumandayı ver** de. Oyun sırasında üst bardaki kumanda menüsüyle de verebilir, başka bir oyuncuya aktarabilir veya geri alabilirsin. Yetki aynı anda bir oyuncudadır ve yeniden bağlanınca korunur. Kumanda sahibi oynamaya devam eder; telefonunun altındaki çubuktan **Devam →** veya **Süreyi bitir** komutunu verebilir. Finalde kumanda sahibi finalistse **Kabul et / Reddet** yalnızca TV'deki host ekranında çalışır.
 
 **Puan:** süre şıklar açıldığı anda başlar. Doğru cevap anında 1.000, süre bitiminde 650 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda zorluk çarpanı yerine sabit ×3 (orta da zor da; anında doğru = 3.000). Doğru/Yanlış sorularında bunun üstüne ×0,75. Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500. Telefonda reveal ekranında puanın altında küçük bir döküm satırı görünür (ör. "Hız 912 × ⭐⭐ 1,5 + Seri 200").
 
@@ -135,6 +121,14 @@ docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv TEST_MO
 
 - İkisi de konteyneri yeniden oluşturur: **açık odalar kapanır**, oyun yokken yap. Host sayfasını yenileyip yeni oda aç.
 - Sonraki her güncellemede (`git pull && … up -d --build`) `TEST_MODE` yazmazsan test modu kendiliğinden kapanır.
+
+## 10. Turlu oyun ve final
+
+- Lobide üstte **Turlu oyun / Tek tur** seçimi var. Turlu oyunda **Tur akışı** listesinden tur ekle (+ Klasik, + Eğlenceli, + Sayı tahmini, + Final), sırala (↑ ↓), kaldır (×) ve her turun soru sayısını seç. Bir tura tıklayınca altında o turun kategorileri, sağda zorluk preseti ve altın soru anahtarı açılır (altın soru yalnızca son Klasik/Eğlenceli turun son sorusunda geçerli). Şıklı soruların süresi tüm turlar için ortaktır.
+- Her tur bir giriş ekranıyla başlar; **Devam →** ile geç. Tur sonu genel sıralamadan da **Devam →** ile ilerlenir.
+- **Sayı tahmini:** oyuncular telefondaki tuş takımıyla sayıyı yazıp onaylar. Herkes onaylayınca ya da süre bitince tahminler sayı doğrusunda isimleriyle belirir, doğru cevap çizgisi düşer, en yakın(lar) puanı alır; tam isabette "TAM İSABET! ×2".
+- **Final:** ilk iki kişi finale kalır. Sırası gelen finalist telefonundan kategori seçer (telefonu yoksa host ekranında kategoriye tıkla). Ekranda "🎤 İsim, cevabını SÖYLE!" çıkınca finalist cevabı yüksek sesle söyler, sonra telefonuna yazar. Yazılan cevap harf harf açılır, yeşil (doğru) ya da kırmızı (yanlış) olur. **Kabul et / Reddet** ile kararı değiştirebilirsin; yazma beklenirken **Kabul et** sözlü cevabı doğru sayar, **Reddet** o denemeyi yanlış sayar. Her yanlışta sıra rakibe geçer, harf kutuları ve ipucu harfleri açılır, puan 100 düşer. Kategori seçimi ve yazma beklenirken süre yoktur.
+- Final sonunda puanlar eşitse "BERABERE!" ekranı gelir, iki finalist de 1. olur.
 
 ## Gece öncesi kontrol listesi
 
