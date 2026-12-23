@@ -17,6 +17,7 @@ import { normalizeAnswer } from '../../server/game/final.js';
 import { NUMBER_QUANTITY_MIN, normalize, partialLeak } from '../validate-questions.js';
 import { CACHE, DATA, LimitError, REVIEW, extractJson, fetchPage, llm, log, nextIds, readSub, usage, writeSub, type Model } from './common.js';
 
+const DRY = !!process.env.DRY;
 const BASE = '6c175df'; // eğlence içeriğinden önceki main
 const ADIR = join(CACHE, 'fun-audit');
 const FDIR = join(CACHE, 'fun');
@@ -343,7 +344,7 @@ function apply() {
   const items = rd<Item[]>('items.json', []);
   const verdicts = rd<Record<string, Verdict>>('audit.json', {});
   const losers = rd<Record<string, string>>('dup-losers.json', {});
-  const reasonOf = (it: Item): string[] => [...(it.drop ?? []), ...(it.q.type === 'image' ? [] : auditFail(verdicts[it.key], it)), ...(losers[it.key] ? [losers[it.key]!] : [])];
+  const reasonOf = (it: Item): string[] => (it.drop?.length ? it.drop : [...(it.q.type === 'image' ? [] : auditFail(verdicts[it.key], it)), ...(losers[it.key] ? [losers[it.key]!] : [])]);
   const ok = (it: Item) => !reasonOf(it).length;
   const removed: { id: string; subcategory: string; stage: string; reasons: string[]; question: string; answer: string }[] = [];
   const report: Record<string, { dropped: number; restored: number; added: number; final: number }> = {};
@@ -488,7 +489,7 @@ function apply() {
         }),
       ];
     }
-    if (dropIds.size || adds.length || out.some((q, i) => q !== list[i])) writeSub(sub, out);
+    if (!DRY && (dropIds.size || adds.length || out.some((q, i) => q !== list[i]))) writeSub(sub, out);
   }
   for (const sub of [...FUN_SUBS, ...FINAL_SUBS]) rep(sub).final = readSub(sub).length;
   const nums = NUMBER_CATS.flatMap((c) => readSub(c).filter((q) => q.type === 'number'));
@@ -501,7 +502,8 @@ function apply() {
   for (const c of NUMBER_CATS) delete report[c];
   const rf = join(REVIEW, 'removed.json');
   const prev = JSON.parse(readFileSync(rf, 'utf8'));
-  writeFileSync(rf, JSON.stringify([...prev, ...removed], null, 2) + '\n');
+  if (!DRY) writeFileSync(rf, JSON.stringify([...prev, ...removed], null, 2) + '\n');
+  if (DRY) for (const r of removed) if (r.reasons.includes('denetim kararı yok')) console.log('NOV', r.id, r.subcategory);
   wr('report.json', { report, numbers: { total: nums.length, year: nums.filter((q) => q.kind === 'year').length, quantity: nums.filter((q) => q.kind === 'quantity').length } });
   console.table(report);
   console.log(`sayı: yıl ${nums.filter((q) => q.kind === 'year').length}, miktar ${nums.filter((q) => q.kind === 'quantity').length}`);
