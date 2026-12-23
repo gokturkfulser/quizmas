@@ -479,35 +479,5 @@
     "answerIndex": 0,
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Lihten%C5%9Ftayn"
-  },
-  {
-    "id": "baskentler-127",
-    "category": "baskentler",
-    "type": "mcq",
-    "question": "Burundi'nin başkenti neresidir?",
-    "options": [
-      "Gitega",
-      "Bujumbura",
-      "Ngozi",
-      "Muyinga"
-    ],
-    "answerIndex": 0,
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Burundi"
-  },
-  {
-    "id": "baskentler-128",
-    "category": "baskentler",
-    "type": "mcq",
-    "question": "Palau'nun başkenti neresidir?",
-    "options": [
-      "Ngerulmud",
-      "Melekeok",
-      "Koror",
-      "Airai"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Palau"
   }
 ]

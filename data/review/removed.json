@@ -7097,5 +7097,25 @@
     ],
     "question": "Bir atomun kimyasal özelliklerini belirlemede başlıca rolü hangi parçacık oynar?",
     "answer": "Elektron"
+  },
+  {
+    "id": "baskentler-128",
+    "subcategory": "baskentler",
+    "stage": "elle inceleme",
+    "reasons": [
+      "kitle için çok obskür"
+    ],
+    "question": "Palau'nun başkenti neresidir?",
+    "answer": "Ngerulmud"
+  },
+  {
+    "id": "baskentler-127",
+    "subcategory": "baskentler",
+    "stage": "elle inceleme",
+    "reasons": [
+      "başkent 2019da değişti, eski başkent şıklarda; tartışmalı ve zamana bağlı"
+    ],
+    "question": "Burundi'nin başkenti neresidir?",
+    "answer": "Gitega"
   }
 ]
