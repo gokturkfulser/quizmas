@@ -1,0 +1,395 @@
+[
+  {
+    "type": "mcq",
+    "question": "O Ses Türkiye'nin 2013'te başlayan 3. sezonunda final dörtlüsü kimin takımındandı?",
+    "options": [
+      "Ebru Gündeş",
+      "Gökhan Özoğuz",
+      "Murat Boz",
+      "Hadise Açıkgöz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu sezonda Mustafa Sandal ve Hülya Avşar jüriden ayrıldı.",
+    "id": "yarisma-programlari-101",
+    "category": "yarisma-programlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/O_Ses_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2018'de Gönüllüler takımından üçüncü olan yarışmacı kimdi?",
+    "options": [
+      "Hakan Hatipoğlu",
+      "Turabi Çamkıran",
+      "Anıl Berk Baki",
+      "Hilmi Cem İntepe"
+    ],
+    "answerIndex": 2,
+    "explanation": "Hilmi Cem İntepe ise yarışmayı dördüncü sırada tamamladı.",
+    "id": "yarisma-programlari-102",
+    "category": "yarisma-programlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2019'da Yunanistan şampiyonu kim oldu?",
+    "options": [
+      "Dimitra Vamvakousi",
+      "Katerina Dalaka",
+      "Nikos Kosmas",
+      "Afroditi Skafida"
+    ],
+    "answerIndex": 1,
+    "explanation": "Yunanistan ikincisi Dimitra Vamvakousi oldu.",
+    "id": "yarisma-programlari-103",
+    "category": "yarisma-programlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2019'da Türkiye ikincisi kim oldu?",
+    "options": [
+      "Seda Ocak",
+      "Okay Köksal",
+      "Bora Edin",
+      "Sude Burcu"
+    ],
+    "answerIndex": 0,
+    "explanation": "Türkiye üçüncüsü Okay Köksal, dördüncüsü Emre Durak oldu.",
+    "id": "yarisma-programlari-104",
+    "category": "yarisma-programlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2023'te üçüncü olan yarışmacı kimdi?",
+    "options": [
+      "Asena Demirbağ",
+      "Yusuf Yıldız",
+      "Cansu Büşra Tuman",
+      "Özgür Tetik"
+    ],
+    "answerIndex": 1,
+    "id": "yarisma-programlari-105",
+    "category": "yarisma-programlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2023"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2026'nın şampiyonu kim oldu?",
+    "options": [
+      "Batuhan Karacakaya",
+      "Ogeday Girişken",
+      "Yusuf Yıldız",
+      "Mert Nobre"
+    ],
+    "answerIndex": 3,
+    "id": "yarisma-programlari-106",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor Türkiye'nin 2005'teki ilk sezonu hangi kanalda yayınlandı?",
+    "options": [
+      "Show TV",
+      "Kanal D",
+      "Star TV",
+      "TV8"
+    ],
+    "answerIndex": 1,
+    "explanation": "İlk sezonda rakip takımlar Kuzey ve Güney olarak adlandırıldı.",
+    "id": "yarisma-programlari-107",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor Türkiye'nin 2005'teki ilk sezonunu kim kazandı?",
+    "options": [
+      "Turabi Çamkıran",
+      "Ogeday Girişken",
+      "Uğur Pektaş",
+      "Merve Aydın"
+    ],
+    "answerIndex": 2,
+    "id": "yarisma-programlari-108",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "MasterChef Türkiye'nin 2011 sezonunun sunuculuğunu kim yaptı?",
+    "options": [
+      "Acun Ilıcalı",
+      "Hanzade Durmuş",
+      "Öykü Serter",
+      "Hadise"
+    ],
+    "answerIndex": 2,
+    "explanation": "2011 sezonu bir sezon boyunca Show TV'de yayınlandı.",
+    "id": "yarisma-programlari-109",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "MasterChef Türkiye'de 2019'da Hazer Amani'nin yerini hangi şef aldı?",
+    "options": [
+      "Danilo Zanna",
+      "Batuhan Piatti",
+      "Murat Bozok",
+      "Erol Kaynar"
+    ],
+    "answerIndex": 0,
+    "explanation": "2018 jürisi Yalçınkaya, Amani ve Sivrioğlu'ndan oluşuyordu.",
+    "id": "yarisma-programlari-110",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "O Ses Türkiye'nin 2011-2012 ilk sezonunda şampiyon jüri kim oldu?",
+    "options": [
+      "Mustafa Sandal",
+      "Hülya Avşar",
+      "Hadise Açıkgöz",
+      "Murat Boz"
+    ],
+    "answerIndex": 3,
+    "explanation": "İlk sezonun büyük finali 19 Şubat 2012'de yapıldı.",
+    "id": "yarisma-programlari-111",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/O_Ses_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2018'de ikinci olan yarışmacı kimdi?",
+    "options": [
+      "Hilmi Cem İntepe",
+      "Nagihan Karadere",
+      "Turabi Çamkıran",
+      "Mustafa Kemal Kurt"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu yarışmacı All Star'dan kendi isteğiyle Gönüllülere geçti.",
+    "id": "yarisma-programlari-112",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2019'u Acun Ilıcalı ile birlikte kim sundu?",
+    "options": [
+      "Alp Kırşan",
+      "Murat Ceylan",
+      "Adem Kılıçcı",
+      "Hakan Hatipoğlu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Survivor 2019 TV8'de yayınlandı ve Dominik Cumhuriyeti'nde düzenlendi.",
+    "id": "yarisma-programlari-113",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2020'de ikinci olan yarışmacı kimdi?",
+    "options": [
+      "Yasin Obuz",
+      "Barış Murat Yağcı",
+      "Berkan Karabulut",
+      "Elif Yıldırım Gören"
+    ],
+    "answerIndex": 1,
+    "explanation": "Gönüllülerden Yasin Obuz üçüncü, Berkan Karabulut dördüncü oldu.",
+    "id": "yarisma-programlari-114",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2020"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2021'de ikinci olan yarışmacı kimdi?",
+    "options": [
+      "Ayşe Yüksel",
+      "Batuhan Karacakaya",
+      "Yiğit Poyraz",
+      "Berkay Yuvakuran"
+    ],
+    "answerIndex": 2,
+    "id": "yarisma-programlari-115",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2021"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2023'ün şampiyonu kim oldu?",
+    "options": [
+      "Nefise Karatay",
+      "Aleyna Kalaycıoğlu",
+      "Sema Aydemir",
+      "Seda Ocak"
+    ],
+    "answerIndex": 0,
+    "explanation": "Survivor 2023'ün ikincisi Özgür Tetik oldu.",
+    "id": "yarisma-programlari-116",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2021 Ünlüler-Gönüllüler'in şampiyonu kim oldu?",
+    "options": [
+      "Yusuf Karakaya",
+      "İsmail Balaban",
+      "Cemal Can Canseven",
+      "Yiğit Poyraz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu sezonda Aleyna Kalaycıoğlu dördüncü oldu.",
+    "id": "yarisma-programlari-117",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor All Star 2022'nin şampiyonu kim oldu?",
+    "options": [
+      "Ayşe Yüksel",
+      "Nagihan Karadere",
+      "Nisa Bölükbaşı",
+      "Merve Aydın"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bu sezonda Adem Kılıçcı ikinci oldu.",
+    "id": "yarisma-programlari-118",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2018'in şampiyonu kim oldu?",
+    "options": [
+      "Nagihan Karadere",
+      "Adem Kılıçcı",
+      "Hilmi Cem İntepe",
+      "Anıl Berk Baki"
+    ],
+    "answerIndex": 1,
+    "explanation": "Survivor 2018 TV8'de yayınlandı ve Dominik Cumhuriyeti'nde düzenlendi.",
+    "id": "yarisma-programlari-119",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2019'da Türkiye şampiyonu kim oldu?",
+    "options": [
+      "Seda Ocak",
+      "Okay Köksal",
+      "Yusuf Karakaya",
+      "Atakan Işıktutan"
+    ],
+    "answerIndex": 2,
+    "explanation": "Survivor 2019, Survivor: Türkiye-Yunanistan formatında düzenlendi.",
+    "id": "yarisma-programlari-120",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2020'nin şampiyonu kim oldu?",
+    "options": [
+      "Barış Murat Yağcı",
+      "Cemal Can Canseven",
+      "Yasin Obuz",
+      "Elif Yıldırım Gören"
+    ],
+    "answerIndex": 1,
+    "explanation": "Survivor 2020, 16 Şubat 2020'de TV8'de yayımlanmaya başladı.",
+    "id": "yarisma-programlari-121",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2020"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2021 hangi kanalda yayımlandı?",
+    "options": [
+      "Kanal D",
+      "TV8",
+      "Show TV",
+      "ATV"
+    ],
+    "answerIndex": 1,
+    "id": "yarisma-programlari-122",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2021"
+  },
+  {
+    "type": "mcq",
+    "question": "MasterChef Türkiye 1 Eylül 2018'de hangi kanalda yayımlanmaya başladı?",
+    "options": [
+      "Show TV",
+      "Kanal D",
+      "TV8",
+      "Star TV"
+    ],
+    "answerIndex": 2,
+    "id": "yarisma-programlari-123",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "2019'da MasterChef Türkiye jürisine katılan Danilo Zanna hangi uyruklu bir şeftir?",
+    "options": [
+      "Fransız",
+      "İtalyan",
+      "İspanyol",
+      "Yunan"
+    ],
+    "answerIndex": 1,
+    "explanation": "Zanna, 2019 sezonundan itibaren Hazer Amani'nin yerini aldı.",
+    "id": "yarisma-programlari-124",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2021'de üçüncü olan yarışmacı kimdi?",
+    "options": [
+      "Ayşe Yüksel",
+      "Aleyna Kalaycıoğlu",
+      "Merve Aydın",
+      "Sergen Bayar"
+    ],
+    "answerIndex": 0,
+    "id": "yarisma-programlari-125",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2021"
+  }
+]

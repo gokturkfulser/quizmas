@@ -1,0 +1,74 @@
+[
+  {
+    "type": "final",
+    "question": "Melceü't-Tabbâhîn'de tarifi bulunan zeytinyağlı, dolgulu patlıcan yemeği hangisi?",
+    "answer": "İmambayıldı",
+    "aliases": [
+      "İmam bayıldı"
+    ],
+    "explanation": "Balkanlar ve Doğu Akdeniz mutfaklarında da benzer tariflerle bulunur.",
+    "id": "final-yemekler-101",
+    "category": "final-yemekler",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0mambay%C4%B1ld%C4%B1"
+  },
+  {
+    "type": "final",
+    "question": "Adını pişirildiği geniş, sığ tavadan alan Valensiya pirinç yemeği hangisi?",
+    "answer": "Paella",
+    "aliases": [
+      "Paelya"
+    ],
+    "explanation": "Modern hali Albufera lagünü çevresinde 19. yüzyıl ortasına uzanır.",
+    "id": "final-yemekler-102",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Paella"
+  },
+  {
+    "type": "final",
+    "question": "Tarsus'ta 'fındık' adlı küçük ve 'kuş gözü' adlı daha küçük türleri yapılan yemek hangisi?",
+    "answer": "Lahmacun",
+    "aliases": [],
+    "id": "final-yemekler-103",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Lahmacun"
+  },
+  {
+    "type": "final",
+    "question": "Sonunda Parmesan ve tereyağıyla \"mantecatura\" yapılan İtalyan pirinç yemeği hangisi?",
+    "answer": "Risotto",
+    "aliases": [
+      "Rizoto",
+      "Risoto"
+    ],
+    "explanation": "Pirinç, kremsi doku için önceden durulanmamalı ve süzülmemelidir.",
+    "id": "final-yemekler-104",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Risotto"
+  },
+  {
+    "type": "final",
+    "question": "Orta Anadolu'nun bazı kesimlerinde patatese verilen ad, hangi yemeğin de adıdır?",
+    "answer": "Kumpir",
+    "aliases": [],
+    "explanation": "Bu ad 1990'larda fırınlanmış patates yemeğinin adı olarak yaygınlaştı.",
+    "id": "final-yemekler-105",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kumpir"
+  },
+  {
+    "type": "final",
+    "question": "İlk kez Mersin'deki Çukurova İplik Fabrikası'nın duvarlarında satıldığı söylenen dürüm?",
+    "answer": "Tantuni",
+    "aliases": [],
+    "explanation": "Geleneksel olarak ayran veya şalgam suyu ile beraber tüketilir.",
+    "id": "final-yemekler-106",
+    "category": "final-yemekler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Tantuni"
+  }
+]

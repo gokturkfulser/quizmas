@@ -496,5 +496,29 @@
     "difficulty": "hard",
     "explanation": "Antlaşmayla Ferdinand, Osmanlı üstünlüğünü kabul etti.",
     "source": "https://tr.wikipedia.org/wiki/İstanbul_Antlaşması_(1533)"
+  },
+  {
+    "type": "number",
+    "question": "Anıtkabir'in inşası hangi yıl tamamlandı?",
+    "answer": 1953,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Anıtkabir'i mimarlar Emin Onat ile Orhan Arda tasarladı.",
+    "id": "turk-tarihi-115",
+    "category": "turk-tarihi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
+  },
+  {
+    "type": "number",
+    "question": "Anıtkabir'in proje yarışmasına toplam kaç proje gönderildi?",
+    "answer": 49,
+    "kind": "quantity",
+    "unit": "proje",
+    "explanation": "Yarışmaya en çok proje 25 adetle Türkiye'den gönderildi.",
+    "id": "turk-tarihi-116",
+    "category": "turk-tarihi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
   }
 ]

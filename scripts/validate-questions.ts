@@ -126,6 +126,8 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
 
   for (const parent of parents) {
     const test = !!parent.testOnly;
+    // Final turu: oyun sunucusu 1+ soruyu oynanabilir sayar; zorluk orta-zor olarak tasarlanır (40/40/20 kuralı yok)
+    const finalPool = parent.round === 'final';
     const pr = emptyReport(parent.id, parent.name, null, test);
     const subReports: CategoryReport[] = [];
     for (const def of defs.filter((d) => d.parent === parent.id)) {
@@ -222,7 +224,7 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
         }
         seen.push({ id: at, norm, words: w });
       }
-      rep.playable = test ? rep.count > 0 : rep.count >= MIN_PLAYABLE;
+      rep.playable = test || finalPool ? rep.count > 0 : rep.count >= MIN_PLAYABLE;
     }
     for (const r of subReports) {
       pr.count += r.count;
@@ -232,16 +234,17 @@ export function checkQuestionBank(dataDir = join(findRoot(), 'data'), opts: Chec
       pr.longestCorrect += r.longestCorrect;
     }
     pr.playable = subReports.some((r) => r.playable);
-    if (!test && pr.count >= LIMITS.shareMinQuestions) {
+    if (!test && !finalPool && pr.count >= LIMITS.shareMinQuestions) {
       for (const d of DIFFICULTIES) {
         const share = pr[d] / pr.count;
         const [lo, hi] = LIMITS.share[d]!;
-        if (share < lo || share > hi) errors.push(`${parent.id}: ${d} payı %${Math.round(share * 100)} (hedef %${lo * 100}–%${hi * 100})`);
+        // Eğlence turu: oyun eksik zorluğu komşusundan tamamladığı için sapma uyarıdır (klasik turda hata)
+        if (share < lo || share > hi) (parent.round === 'fun' ? warnings : errors).push(`${parent.id}: ${d} payı %${Math.round(share * 100)} (hedef %${lo * 100}–%${hi * 100})`);
       }
       const four = pr.types.mcq + pr.types.flag + pr.types.emoji + pr.types.image + pr.types.lyric;
       if (four && pr.longestCorrect / four > LIMITS.longestCorrectMax) errors.push(`${parent.id}: doğru cevap ${pr.longestCorrect}/${four} soruda tek başına en uzun şık`);
     }
-    if (!test && !pr.playable) warnings.push(`${parent.id}: hiçbir alt kategoride ${MIN_PLAYABLE} soru yok, lobide tamamen "yakında"`);
+    if (!test && !pr.playable) warnings.push(`${parent.id}: hiçbir alt kategoride ${finalPool ? 1 : MIN_PLAYABLE} soru yok, lobide tamamen "yakında"`);
     reports.push(pr, ...subReports);
   }
   for (const f of files) warnings.push(`questions/${basename(f)} categories.json'da kayıtlı değil (yüklenmez)`);

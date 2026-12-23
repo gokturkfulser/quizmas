@@ -1,0 +1,69 @@
+[
+  {
+    "type": "final",
+    "question": "Yerli korku oyunu Kâbus 22'yi 2006'da piyasaya süren Türk elektronik şirketi hangisi?",
+    "answer": "Vestel",
+    "aliases": [],
+    "explanation": "Çevrimiçi futbol oyunu I Can Football'u da Türk oyunculara sundu.",
+    "id": "final-markalar-101",
+    "category": "final-markalar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Vestel"
+  },
+  {
+    "type": "final",
+    "question": "Hüseyin Çağlayan'ın ilk kez bir Türk markası için tasarım yaptığı denim firması?",
+    "answer": "Mavi",
+    "aliases": [
+      "Mavi Jeans"
+    ],
+    "explanation": "Firma 1991'de İstanbul'da kuruldu, 1996'da yurt dışına açıldı.",
+    "id": "final-markalar-102",
+    "category": "final-markalar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Mavi_(%C5%9Firket)"
+  },
+  {
+    "type": "final",
+    "question": "2011'de Güney Afrikalı Defy'ı satın almak için anlaşan Türk beyaz eşya şirketi hangisi?",
+    "answer": "Arçelik",
+    "aliases": [],
+    "id": "final-markalar-103",
+    "category": "final-markalar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik"
+  },
+  {
+    "type": "final",
+    "question": "Adı bir yıldız kümesiyle aynı olan İstanbul merkezli Türk gıda şirketi hangisidir?",
+    "answer": "Ülker",
+    "aliases": [],
+    "explanation": "Aynı adlı yıldız kümesi Dünya'ya yaklaşık 444 ışık yılı uzaklıktadır.",
+    "id": "final-markalar-104",
+    "category": "final-markalar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/%C3%9Clker"
+  },
+  {
+    "type": "final",
+    "question": "Yerli mobil tabanlı arama motoru Yaani'yi geliştiren Türk iletişim şirketi hangisidir?",
+    "answer": "Turkcell",
+    "aliases": [],
+    "explanation": "E-ticaret platformu Pasaj Aralık 2020'de hizmete girdi.",
+    "id": "final-markalar-105",
+    "category": "final-markalar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Turkcell"
+  },
+  {
+    "type": "final",
+    "question": "1988'de Yılmaz ve Gülden Yılmaz çiftinin İstanbul'da kurduğu giyim zinciri hangisidir?",
+    "answer": "Koton",
+    "aliases": [],
+    "explanation": "Kurucu çiftin asıl meslekleri subaylık ve öğretmenlikti.",
+    "id": "final-markalar-106",
+    "category": "final-markalar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Koton"
+  }
+]

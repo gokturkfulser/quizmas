@@ -608,5 +608,41 @@
     "difficulty": "medium",
     "explanation": "Neşet Ertaş, bozlak geleneğinin önemli temsilcilerindendir.",
     "source": "https://tr.wikipedia.org/wiki/Ne%C5%9Fet_Erta%C5%9F"
+  },
+  {
+    "type": "number",
+    "question": "Tarkan'ın Şımarık'ı içeren Ölürüm Sana albümü hangi yıl yayımlandı?",
+    "answer": 1997,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Şımarık'ın sözlerini Sezen Aksu yazmıştır.",
+    "id": "turk-muzigi-139",
+    "category": "turk-muzigi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
+  },
+  {
+    "type": "number",
+    "question": "Tarkan'ın Kuzu Kuzu şarkısı tekli olarak hangi yıl yayımlandı?",
+    "answer": 2001,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Şarkının klip yönetmenliğini Metin Arolat üstlenmiştir.",
+    "id": "turk-muzigi-140",
+    "category": "turk-muzigi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kuzu_Kuzu"
+  },
+  {
+    "type": "number",
+    "question": "Gülşen'in Bangır Bangır albümü toplam kaç şarkıdan oluşur?",
+    "answer": 10,
+    "kind": "quantity",
+    "unit": "şarkı",
+    "explanation": "Albümün kapanış şarkısı Can Yeleğim'dir.",
+    "id": "turk-muzigi-141",
+    "category": "turk-muzigi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Bang%C4%B1r_Bang%C4%B1r"
   }
 ]

@@ -600,5 +600,65 @@
     "difficulty": "hard",
     "explanation": "Komşu Eritre'nin para birimi ise Nakfa'dır.",
     "source": "https://tr.wikipedia.org/wiki/Etiyopya"
+  },
+  {
+    "type": "number",
+    "question": "Dubai'deki Burc Halife gökdeleninin inşası hangi yıl tamamlandı?",
+    "answer": 2010,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Binanın eski adı Burc Dubai'dir.",
+    "id": "dunya-cografyasi-143",
+    "category": "dunya-cografyasi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Burc_Halife"
+  },
+  {
+    "type": "number",
+    "question": "Big Ben'de zemin seviyesinden çan kulesine tırmanma kaç adımdır?",
+    "answer": 334,
+    "kind": "quantity",
+    "unit": "adım",
+    "explanation": "Saatin kadranları 6,9 metre çapındadır.",
+    "id": "dunya-cografyasi-144",
+    "category": "dunya-cografyasi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "type": "number",
+    "question": "Zirvedeki vericiler hariç Eyfel Kulesi kaç metre yüksekliktedir?",
+    "answer": 300,
+    "kind": "quantity",
+    "unit": "metre",
+    "explanation": "Zirvedeki televizyon vericileri kuleye 27 m daha yükseklik kazandırır.",
+    "id": "dunya-cografyasi-145",
+    "category": "dunya-cografyasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "Eyfel Kulesi her 7 yılda bir yapılan boyamada kaç ton boyayla boyanır?",
+    "answer": 60,
+    "kind": "quantity",
+    "unit": "ton",
+    "explanation": "Boyama çalışmasında 25 boyacı görev alır ve iş 15 ay sürer.",
+    "id": "dunya-cografyasi-146",
+    "category": "dunya-cografyasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "Dubai'deki Burc Halife'nin tamamlanmış yüksekliği kaç metredir?",
+    "answer": 828,
+    "kind": "quantity",
+    "unit": "metre",
+    "explanation": "Binada saatte 64 km hıza ulaşan bir asansör bulunur.",
+    "id": "dunya-cografyasi-147",
+    "category": "dunya-cografyasi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Burc_Halife"
   }
 ]

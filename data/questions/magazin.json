@@ -1,0 +1,398 @@
+[
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit 2005'te Best Model of The World'de kaçıncı oldu?",
+    "options": [
+      "Birinci",
+      "İkinci",
+      "Üçüncü",
+      "Dördüncü"
+    ],
+    "answerIndex": 1,
+    "explanation": "2003'te Best Model of Turkey'de gelecek vadeden seçilmişti.",
+    "id": "magazin-101",
+    "category": "magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "Kadir Doğulu oyunculuk nedeniyle hangi bölümdeki kaydını dondurdu?",
+    "options": [
+      "Mimarlık",
+      "İşletme",
+      "Gastronomi",
+      "Grafik Tasarım"
+    ],
+    "answerIndex": 2,
+    "explanation": "Kadir Doğulu, 19 Nisan 1982'de Mersin'de doğdu.",
+    "id": "magazin-102",
+    "category": "magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kadir_Do%C4%9Fulu"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Özdemir ünlü olmadan önce hangi Mustafa Sandal klibinde yer aldı?",
+    "options": [
+      "Aya Benzer",
+      "Ateş Et ve Unut",
+      "İsyankar",
+      "Bu Kız Beni Görmeli"
+    ],
+    "answerIndex": 1,
+    "id": "magazin-103",
+    "category": "magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Demet_%C3%96zdemir"
+  },
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit ve Fahriye Evcen'in 2017'deki düğünü nerede yapıldı?",
+    "options": [
+      "Çırağan Sarayı",
+      "Fethi Ahmet Paşa Yalısı",
+      "Sait Halim Paşa Yalısı",
+      "Kont Ostrorog Yalısı"
+    ],
+    "answerIndex": 2,
+    "explanation": "Çift, Çalıkuşu dizisinde başrolü paylaşmıştı.",
+    "id": "magazin-104",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "Kenan İmirzalıoğlu hangi yıl Dünyanın En İyi Mankeni seçildi?",
+    "options": [
+      "1995",
+      "1999",
+      "2001",
+      "1997"
+    ],
+    "answerIndex": 3,
+    "explanation": "Yarışmadan önce Best Model of Turkey'de de birinci seçilmişti.",
+    "id": "magazin-105",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_%C4%B0mirzal%C4%B1o%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Kenan İmirzalıoğlu oyunculuktan önce hangi meslekle tanındı?",
+    "options": [
+      "Mankenlik",
+      "Futbolculuk",
+      "Barmenlik",
+      "Garsonluk"
+    ],
+    "answerIndex": 0,
+    "explanation": "Mankenliğe üniversite yıllarında başladı.",
+    "id": "magazin-106",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_%C4%B0mirzal%C4%B1o%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit oyunculuğa başlamadan önce hangi işi yapıyordu?",
+    "options": [
+      "Şarkıcılık",
+      "Basketbolculuk",
+      "Radyoculuk",
+      "Mankenlik"
+    ],
+    "answerIndex": 3,
+    "explanation": "Marmara Üniversitesi'nde fotoğraf bölümünde eğitim gördü.",
+    "id": "magazin-107",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "Halit Ergenç, Leman Sam'ın yanı sıra hangi şarkıcıya vokalistlik yaptı?",
+    "options": [
+      "Sezen Aksu",
+      "Sertab Erener",
+      "Ajda Pekkan",
+      "Nilüfer"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ergenç, lise döneminde şarkı söylemeye başladı.",
+    "id": "magazin-108",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
+  },
+  {
+    "type": "mcq",
+    "question": "Kıvanç Tatlıtuğ mankenlik döneminde 1,5 yıl hangi şehirde yaşadı?",
+    "options": [
+      "Milano",
+      "Londra",
+      "New York",
+      "Paris"
+    ],
+    "answerIndex": 3,
+    "explanation": "Success adlı mankenlik ajansından gelen teklifle oraya taşındı.",
+    "id": "magazin-109",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
+  },
+  {
+    "type": "mcq",
+    "question": "Fahriye Evcen oyuncu olmadan önce Düsseldorf'ta hangi bölümde okuyordu?",
+    "options": [
+      "Psikoloji",
+      "Sosyoloji",
+      "İşletme",
+      "Hukuk"
+    ],
+    "answerIndex": 1,
+    "id": "magazin-110",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Fahriye_Evcen"
+  },
+  {
+    "type": "mcq",
+    "question": "Neslihan Atagül ile Kadir Doğulu'nun 2025'te doğan oğlunun adı nedir?",
+    "options": [
+      "Ali",
+      "Kerem",
+      "Han",
+      "Aziz"
+    ],
+    "answerIndex": 3,
+    "explanation": "Çift, 8 Temmuz 2016 tarihinde evlenmişti.",
+    "id": "magazin-111",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Neslihan_Atag%C3%BCl"
+  },
+  {
+    "type": "mcq",
+    "question": "Bergüzar Korel, Tanju Korel ve hangi ismin oluşturduğu çiftin kızıdır?",
+    "options": [
+      "Türkan Şoray",
+      "Hülya Darcan",
+      "Filiz Akın",
+      "Hülya Koçyiğit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Korel, Mimar Sinan Konservatuvarı tiyatro bölümünden mezun oldu.",
+    "id": "magazin-112",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Berg%C3%BCzar_Korel"
+  },
+  {
+    "type": "mcq",
+    "question": "Bergüzar Korel oyunculuktan önce öğrenciyken hangi sporu oynadı?",
+    "options": [
+      "Basketbol",
+      "Tenis",
+      "Voleybol",
+      "Hentbol"
+    ],
+    "answerIndex": 2,
+    "explanation": "Korel, orta öğrenimini Yıldız Kolejinde yaptı.",
+    "id": "magazin-113",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Berg%C3%BCzar_Korel"
+  },
+  {
+    "type": "mcq",
+    "question": "Kenan İmirzalıoğlu 2016'da hangi oyuncuyla evlendi?",
+    "options": [
+      "Fahriye Evcen",
+      "Sinem Kobal",
+      "Neslihan Atagül",
+      "Afra Saraçoğlu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Çiftin 2020'de Lalin, 2022'de Leyla adlı kızları doğdu.",
+    "id": "magazin-114",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kenan_%C4%B0mirzal%C4%B1o%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit 2017'de hangi oyuncuyla evlendi?",
+    "options": [
+      "Sinem Kobal",
+      "Neslihan Atagül",
+      "Gülben Ergen",
+      "Fahriye Evcen"
+    ],
+    "answerIndex": 3,
+    "explanation": "Çiftin 2019'da Karan, 2023'te Kerem adlı oğulları doğdu.",
+    "id": "magazin-115",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "Sinem Kobal, Kenan İmirzalıoğlu ile hangi yıl evlendi?",
+    "options": [
+      "2014",
+      "2015",
+      "2016",
+      "2017"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sinem Kobal, Selena dizisindeki rolüyle geniş kitlelerce tanındı.",
+    "id": "magazin-116",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Sinem_Kobal"
+  },
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit ile Fahriye Evcen hangi yıl evlendi?",
+    "options": [
+      "2015",
+      "2017",
+      "2016",
+      "2019"
+    ],
+    "answerIndex": 1,
+    "explanation": "Burak Özçivit ile Fahriye Evcen'in ilişkisi 2015'te başladı.",
+    "id": "magazin-117",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "Halit Ergenç 2009'da hangi oyuncuyla evlendi?",
+    "options": [
+      "Beren Saat",
+      "Bergüzar Korel",
+      "Tuba Büyüküstün",
+      "Songül Öden"
+    ],
+    "answerIndex": 1,
+    "explanation": "Çiftin Ali, Han ve Leyla adında üç çocuğu oldu.",
+    "id": "magazin-118",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
+  },
+  {
+    "type": "mcq",
+    "question": "Halit Ergenç ile Bergüzar Korel hangi yıl evlendi?",
+    "options": [
+      "2007",
+      "2010",
+      "2011",
+      "2009"
+    ],
+    "answerIndex": 3,
+    "explanation": "İkili, Binbir Gece dizisinde rol arkadaşıydı.",
+    "id": "magazin-119",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
+  },
+  {
+    "type": "mcq",
+    "question": "Halit Ergenç Haziran 2007'de hangi oyuncuyla evlendi?",
+    "options": [
+      "Gizem Soysaldı",
+      "Beren Saat",
+      "Farah Zeynep Abdullah",
+      "Songül Öden"
+    ],
+    "answerIndex": 0,
+    "id": "magazin-120",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Halit_Ergen%C3%A7"
+  },
+  {
+    "type": "mcq",
+    "question": "Kıvanç Tatlıtuğ mankenlikten önce hangi sporla uğraşıyordu?",
+    "options": [
+      "Futbol",
+      "Basketbol",
+      "Masa tenisi",
+      "Voleybol"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ülkerspor, Beşiktaş ve Fenerbahçe'de forma giydi.",
+    "id": "magazin-121",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
+  },
+  {
+    "type": "mcq",
+    "question": "Kıvanç Tatlıtuğ hangi yıl Best Model of the World seçildi?",
+    "options": [
+      "2000",
+      "2004",
+      "2005",
+      "2002"
+    ],
+    "answerIndex": 3,
+    "explanation": "Aynı yıl Best Model of Turkey yarışmasında da birinci oldu.",
+    "id": "magazin-122",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1van%C3%A7_Tatl%C4%B1tu%C4%9F"
+  },
+  {
+    "type": "mcq",
+    "question": "Fahriye Evcen ile Burak Özçivit'in 2019'da doğan oğullarının adı nedir?",
+    "options": [
+      "Kerem",
+      "Kaan",
+      "Karan",
+      "Kerim"
+    ],
+    "answerIndex": 2,
+    "explanation": "Çiftin ikinci oğulları 18 Ocak 2023'te dünyaya geldi.",
+    "id": "magazin-123",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Fahriye_Evcen"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Özdemir oyunculuktan önce hangi şarkıcının dansçı ekibindeydi?",
+    "options": [
+      "Hande Yener",
+      "Demet Akalın",
+      "Hadise",
+      "Bengü"
+    ],
+    "answerIndex": 3,
+    "id": "magazin-124",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Demet_%C3%96zdemir"
+  },
+  {
+    "type": "mcq",
+    "question": "Neslihan Atagül 2016'da hangi oyuncuyla evlendi?",
+    "options": [
+      "Çağatay Ulusoy",
+      "Kadir Doğulu",
+      "Kerem Bürsin",
+      "Burak Deniz"
+    ],
+    "answerIndex": 1,
+    "explanation": "Neslihan Atagül, Kara Sevda dizisindeki rolüyle de tanınır.",
+    "id": "magazin-125",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Neslihan_Atag%C3%BCl"
+  }
+]

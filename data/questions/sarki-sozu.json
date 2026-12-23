@@ -1,0 +1,406 @@
+[
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "O kara gözlere yıkılan yıkılana\n\"Al beni\" der gibi bakmasana, dağılıyorum",
+    "options": [
+      "Aşkın Olayım",
+      "Yankı",
+      "Esmer Yangın",
+      "Üzülmedin mi?"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-101",
+    "category": "sarki-sozu",
+    "difficulty": "hard",
+    "source": "https://lyricstranslate.com/tr/simge-esmer-yangin-lyrics"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Keşkelerin olmadığı bi' yerde yaşamak isterdim\nYalanların aktığı bi' yerde susamak isterdim",
+    "options": [
+      "Bodrum",
+      "Kırmızı",
+      "Mor",
+      "Romeo"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sayfada parçanın albümü Handeye Neler Oluyor olarak verilmiş.",
+    "id": "sarki-sozu-102",
+    "category": "sarki-sozu",
+    "difficulty": "hard",
+    "source": "https://lyricstranslate.com/en/Hande-Yener-Bodrum-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Hevesinin bi' sıkımlık canı var\nHep kenarında başka biri var",
+    "options": [
+      "Tatlı",
+      "Karma",
+      "Sahici",
+      "Hodri Meydan"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-103",
+    "category": "sarki-sozu",
+    "difficulty": "hard",
+    "source": "https://lyricstranslate.com/tr/bengu-karma-lyrics"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Kimseyi sevmeden yaşayamazsın\nYalnızken hayata katlanamazsın",
+    "options": [
+      "Yaralı",
+      "Tek Başına",
+      "Saygımdan",
+      "Sahici"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-104",
+    "category": "sarki-sozu",
+    "difficulty": "hard",
+    "source": "https://lyricstranslate.com/tr/bengu-tek-basina-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Hasreti ben seçtim, kader diyemem\nYaraları ben deştim, iyileşmeyi bekleyemem",
+    "options": [
+      "Prens & Prenses",
+      "Üzülmedin mi?",
+      "Mutlu Bir Son",
+      "Miş Miş"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-105",
+    "category": "sarki-sozu",
+    "difficulty": "hard",
+    "source": "https://lyricstranslate.com/tr/simge-mutlu-bir-son-lyrics"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Bir rüzgara kapıldım gidiyorum\nSonu hayır mı, şer mi bilemiyorum",
+    "options": [
+      "Yoruldum",
+      "Boş Yere",
+      "Kötü Kötü",
+      "Oluruna Bırak"
+    ],
+    "answerIndex": 0,
+    "id": "sarki-sozu-106",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/en/Sila-Yoruldum-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Zamanın eli değdi bize\nÇoktan değişti her şey",
+    "options": [
+      "İstanbul'da Sonbahar",
+      "Nilüfer",
+      "Gönülçelen",
+      "Paramparça"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-107",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/teoman-nilufer-lyrics"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Gezegenin adı Aleyna\nOlurum ara sıra hem gerçek hem rüya",
+    "options": [
+      "Yalnız Çiçek",
+      "Bu Benim Masalım",
+      "Sen Olsan Bari",
+      "Başıma Belasın"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-108",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/aleyna-tilki-bu-benim-masal%C4%B1m-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Canıma yetti belalı bekarlık\nYanmalı hangisine?",
+    "options": [
+      "Maya",
+      "Perperişan",
+      "A Canım",
+      "Fırtınadayım"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-109",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/mabel-matiz-perperisan-lyrics"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Sızım sızım sızlar içim\nGözümde akmayan yaşlar",
+    "options": [
+      "Seni Yerler",
+      "Sızı",
+      "Hata",
+      "Ah İstanbul"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-110",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/sezen-aksu-s%C4%B1z%C4%B1-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Dışardan gördüğün gibi değil\nbir kez olsun buradan bakmadın",
+    "options": [
+      "Adını Bilen Yazsın",
+      "Özledim",
+      "Uçurum",
+      "A Be Kaynana"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-111",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/murat-boz-%C3%B6zledim-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Yaz gelir içimi sarar aynı telaşlar\nkim bilir belki de bir aşk başlar",
+    "options": [
+      "Geri Dönüş Olsa",
+      "Özledim",
+      "Hayat Sana Güzel",
+      "Yana Döne"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-112",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/murat-boz-%C3%B6zledim-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "It hasn't been long since you left\nThat day isn't forgotten yet",
+    "options": [
+      "Yana Döne",
+      "Özledim",
+      "Adın Orada",
+      "Kolay Değil"
+    ],
+    "answerIndex": 0,
+    "id": "sarki-sozu-113",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/yana-d%C3%B6ne-again-and-again.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Bir teselli ararsın,bak o zaman resmime\nBenden sana son kalan,bir küçük resim şimdi",
+    "options": [
+      "Gönülçelen",
+      "Resimdeki Gözyaşları",
+      "İki Yabancı",
+      "Uçurtmalar"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-114",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/Teoman-Resimdeki-Goezyaslari-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "En sevdiği renk mor olan kadın\nEn sevdiği kelime 'asi",
+    "options": [
+      "İstanbul'da Sonbahar",
+      "Gönülçelen",
+      "uçurtmalar",
+      "Renkli Rüyalar Oteli"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-115",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/Teoman-ucurtmalar-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Rüzgarda savruk, başına buyruk\nSenle ben",
+    "options": [
+      "Mektup",
+      "Sürpriz",
+      "uçurtmalar",
+      "Sevişirdik Bazen"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-116",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/tr/Teoman-ucurtmalar-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Eğdirmem başımı kimselere ama sana yerle bir oldum\nGiderim, uzaklaşırım her zaman, ilk kez dönüp durdum",
+    "options": [
+      "Yaralı",
+      "Saygımdan",
+      "Haberin Olsun",
+      "Sahici"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-117",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/en/beng%C3%BC-sayg%C4%B1mdan-beng%C3%BC-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Hava kapalı, ama akalım\nArabaya bindim, yürü bakalım",
+    "options": [
+      "Kim Ne",
+      "Demet Akalın",
+      "3 2 1",
+      "Biladerim İçin"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sayfada şarkının sözleri Ben Fero adına listeleniyor.",
+    "id": "sarki-sozu-118",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://paroles2chansons.lemonde.fr/paroles-ben-fero/paroles-demet-akalrn.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Ağladım, içime attım her şeyi, biriktirdim\nGecikmeli coştum taştım, bu yüzden de duruldum",
+    "options": [
+      "Aşkım",
+      "Saygımdan",
+      "Sığamıyorum",
+      "Kuzum"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-119",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/en/beng%C3%BC-sayg%C4%B1mdan-beng%C3%BC-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Baba çal bizi çal (çal), bizi de bi' çal\n\"Orman Kanunları\" dedik DJ kardeş seçip al",
+    "options": [
+      "3 2 1",
+      "Demet Akalın",
+      "Kim Ne",
+      "Biladerim İçin"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-120",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://paroles2chansons.lemonde.fr/paroles-ben-fero/paroles-demet-akalrn.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Dinlettin boynu bükük şarkılar\nSes etmem, susarım anıların hat'rına",
+    "options": [
+      "Çok Çok",
+      "Martılar",
+      "Sor",
+      "Yalancı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sayfada sanatçı EDIS olarak belirtiliyor.",
+    "id": "sarki-sozu-121",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://www.lyricdown.com/lrc/edis-edis-mart-lar-official-video-9906741"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "İstersen dağlar, dağlar\nYerinden oynar, oynar",
+    "options": [
+      "Araba",
+      "Aya Benzer",
+      "İsyankar",
+      "Jest Oldu"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-122",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://karnaval.com/sarkilar/isyankar-165067"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Ayna, ayna hadi söyle benden daha gamsızı var mı?\nAyna, ayna hadi söyle benden daha arsızı var mı?",
+    "options": [
+      "We Could Be the Same",
+      "Bir Kadın Çizeceksin",
+      "Dünyanın Sonuna Doğmuşum",
+      "Cevapsız Sorular"
+    ],
+    "answerIndex": 2,
+    "id": "sarki-sozu-123",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://lyricstranslate.com/en/manga-d%C3%BCnyan%C4%B1n-sonuna-do%C4%9Fmu%C5%9Fum-lyrics.html"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Aynı yerden üst üste vuruldum\nAma sustum",
+    "options": [
+      "Miş Miş",
+      "Üzülmedin Mi?",
+      "Yankı",
+      "Aşkın Olayım"
+    ],
+    "answerIndex": 1,
+    "id": "sarki-sozu-124",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://karnaval.com/sarkilar/uzulmedin-mi-94539"
+  },
+  {
+    "type": "lyric",
+    "question": "Bu sözler hangi şarkıya ait?",
+    "lyric": "Yine kalıyor aynı noktada\nSuratın da asılıyor",
+    "options": [
+      "Lades",
+      "Kulüp",
+      "Türkan",
+      "Afedersin"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sayfada eserin Demet Akalın tarafından seslendirildiği belirtiliyor.",
+    "id": "sarki-sozu-125",
+    "category": "sarki-sozu",
+    "difficulty": "medium",
+    "source": "https://www.paroles-musique.com/eng/Demet-Akalin-Kulup-lyrics,p937150"
+  }
+]

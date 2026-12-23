@@ -605,5 +605,29 @@
     "difficulty": "medium",
     "explanation": "Bowie bu karakteri 1972 tarihli konsept albümünde canlandırdı.",
     "source": "https://tr.wikipedia.org/wiki/David_Bowie"
+  },
+  {
+    "type": "number",
+    "question": "Bohemian Rhapsody ilk yayımında UK Singles Chart'ta kaç hafta zirvede kaldı?",
+    "answer": 9,
+    "kind": "quantity",
+    "unit": "hafta",
+    "explanation": "Şarkı 1991'deki yeniden yayımında da 1 numaraya ulaştı.",
+    "id": "yabanci-muzik-145",
+    "category": "yabanci-muzik",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Bohemian_Rhapsody"
+  },
+  {
+    "type": "number",
+    "question": "Michael Jackson 1988'de Wembley'de verdiği 7 konserde kaç seyirciye ulaştı?",
+    "answer": 504000,
+    "kind": "quantity",
+    "unit": "seyirci",
+    "explanation": "Bu konserler Bad World Tour kapsamında verildi.",
+    "id": "yabanci-muzik-146",
+    "category": "yabanci-muzik",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Wembley_Stadyumu"
   }
 ]

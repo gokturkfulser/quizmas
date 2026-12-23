@@ -524,5 +524,64 @@
     ],
     "answerIndex": 3,
     "difficulty": "medium"
+  },
+  {
+    "type": "number",
+    "question": "Ayla filmine konu olan Kore Savaşı hangi yıl başladı?",
+    "answer": 1950,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Ayla, Türkiye ve Güney Kore ortak yapımı bir savaş dramıdır.",
+    "id": "dunya-tarihi-136",
+    "category": "dunya-tarihi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ayla_(film)"
+  },
+  {
+    "type": "number",
+    "question": "İtalya'daki Pisa Kulesi'nin inşasına hangi yıl başlandı?",
+    "answer": 1173,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Kulenin mimarı kesin bilinmiyor; Bonanno Pisano ve Diotisalvi'ye atfedilir.",
+    "id": "dunya-tarihi-137",
+    "category": "dunya-tarihi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Pisa_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "Empire State Binası'na B-25 bombardıman uçağı hangi yıl çarptı?",
+    "answer": 1945,
+    "kind": "year",
+    "unit": "yıl",
+    "id": "dunya-tarihi-138",
+    "category": "dunya-tarihi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Empire_State_Binas%C4%B1"
+  },
+  {
+    "type": "number",
+    "question": "Eyfel Kulesi hangi yılın Paris fuarının (Expo) giriş kapısı olarak inşa edildi?",
+    "answer": 1889,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Kulenin asıl tasarımcısı Stephen Sauvestre'dir.",
+    "id": "dunya-tarihi-139",
+    "category": "dunya-tarihi",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "RMS Titanic toplamda kaç filika ile donatılmıştı?",
+    "answer": 20,
+    "kind": "quantity",
+    "unit": "filika",
+    "explanation": "Geminin mataforaları toplam 48 bot indirebilecek kapasitedeydi.",
+    "id": "dunya-tarihi-140",
+    "category": "dunya-tarihi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/RMS_Titanic"
   }
 ]

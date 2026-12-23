@@ -630,5 +630,53 @@
     "answerIndex": 2,
     "difficulty": "easy",
     "source": "https://en.wikipedia.org/wiki/Springfield_(The_Simpsons)"
+  },
+  {
+    "type": "number",
+    "question": "2003'te başlayan ilk Kurtlar Vadisi dizisi toplam kaç sezondan oluşur?",
+    "answer": 4,
+    "kind": "quantity",
+    "unit": "sezon",
+    "explanation": "Dizi Show TV'de başladı, son sezonunda Kanal D'ye geçti.",
+    "id": "diziler-189",
+    "category": "diziler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "type": "number",
+    "question": "Kurtlar Vadisi Terör, RTÜK kararıyla kaldırılmadan önce kaç bölüm yayınlandı?",
+    "answer": 2,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "explanation": "Kurtlar Vadisi Terör, 18 Şubat 2007'de yayına girmişti.",
+    "id": "diziler-190",
+    "category": "diziler",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
+  },
+  {
+    "type": "number",
+    "question": "Avrupa Yakası dizisi kaçıncı bölümüyle final yaptı?",
+    "answer": 190,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "explanation": "Avrupa Yakası atv'de toplam 6 sezon boyunca yayımlandı.",
+    "id": "diziler-191",
+    "category": "diziler",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Avrupa_Yakas%C4%B1_(dizi)"
+  },
+  {
+    "type": "number",
+    "question": "Kurtlar Vadisi Pusu dizisi toplam kaç bölüm boyunca seyirci karşısına çıktı?",
+    "answer": 300,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "explanation": "Dizi 16 Haziran 2016'da yayınlanan bölümüyle son kez ekrana geldi.",
+    "id": "diziler-192",
+    "category": "diziler",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi"
   }
 ]

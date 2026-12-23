@@ -535,5 +535,161 @@
     "difficulty": "medium",
     "explanation": "Dudu, Betüş'ün annesi olan bir peridir.",
     "source": "https://tr.wikipedia.org/wiki/Nevra_Serezli"
+  },
+  {
+    "type": "mcq",
+    "question": "Nokia 3330 modeline eklenen langırt oyununun adı neydi?",
+    "options": [
+      "Snake II",
+      "Space Impact",
+      "Bantumi",
+      "Bumper"
+    ],
+    "answerIndex": 3,
+    "id": "2000ler-cocuklugu-101",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  },
+  {
+    "type": "mcq",
+    "question": "Çocuklar Duymasın, 2002'de ilk olarak hangi kanalda yayına başladı?",
+    "options": [
+      "Kanal 7",
+      "TGRT",
+      "Show TV",
+      "Star TV"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dizinin senaristliğini Birol Güven yapmıştır.",
+    "id": "2000ler-cocuklugu-102",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%87ocuklar_Duymas%C4%B1n"
+  },
+  {
+    "type": "mcq",
+    "question": "Nokia 3310 hangi modelin yenilenmiş hâli olarak duyuruldu?",
+    "options": [
+      "Nokia 5110",
+      "Nokia 3210",
+      "Nokia 8210",
+      "Nokia 6110"
+    ],
+    "answerIndex": 1,
+    "id": "2000ler-cocuklugu-103",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  },
+  {
+    "type": "mcq",
+    "question": "Nokia 3310'un 2017'deki yeni sürümünü hangi şirket çıkardı?",
+    "options": [
+      "Microsoft",
+      "HMD Global",
+      "Foxconn",
+      "BlackBerry"
+    ],
+    "answerIndex": 1,
+    "explanation": "Yeni sürüm 2017'de Barselona'daki Mobil Dünya Kongresi'nde duyuruldu.",
+    "id": "2000ler-cocuklugu-104",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  },
+  {
+    "type": "mcq",
+    "question": "2000'de duyurulan Nokia 3310'un ağırlığı kaç gramdı?",
+    "options": [
+      "98 gram",
+      "115 gram",
+      "150 gram",
+      "133 gram"
+    ],
+    "answerIndex": 3,
+    "id": "2000ler-cocuklugu-105",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  },
+  {
+    "type": "mcq",
+    "question": "MSN Messenger 6.0 sürümü hangi yıl yayımlandı?",
+    "options": [
+      "2001",
+      "2003",
+      "2005",
+      "2007"
+    ],
+    "answerIndex": 1,
+    "explanation": "MSN Messenger 6.2 sürümü 22 Nisan 2004'te yayımlandı.",
+    "id": "2000ler-cocuklugu-106",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/MSN_Messenger"
+  },
+  {
+    "type": "mcq",
+    "question": "Nokia 3310'u üreten Nokia hangi ülkenin şirketidir?",
+    "options": [
+      "Finlandiya",
+      "İsveç",
+      "Japonya",
+      "Güney Kore"
+    ],
+    "answerIndex": 0,
+    "explanation": "Telefon 1 Eylül 2000 tarihinde duyuruldu.",
+    "id": "2000ler-cocuklugu-107",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Nokia_3310"
+  },
+  {
+    "type": "mcq",
+    "question": "Pepee çizgi dizisinin müziklerini hangi Anadolu rock şarkıcısı besteledi?",
+    "options": [
+      "Haluk Levent",
+      "Kıraç",
+      "Teoman",
+      "Cem Karaca"
+    ],
+    "answerIndex": 1,
+    "id": "2000ler-cocuklugu-108",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapımına 2008'de başlanan Pepee hangi kanalda yayınlandı?",
+    "options": [
+      "Cartoon Network",
+      "Minika Çocuk",
+      "Yumurcak TV",
+      "TRT Çocuk"
+    ],
+    "answerIndex": 3,
+    "explanation": "Pepee, 3-6 yaş grubunu hedefleyen bir yapımdır.",
+    "id": "2000ler-cocuklugu-109",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
+  },
+  {
+    "type": "mcq",
+    "question": "Pepee çizgi dizisinde Pepee'nin kız kardeşinin adı nedir?",
+    "options": [
+      "Şila",
+      "Zulu",
+      "Bebe",
+      "Maymuş"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dizide Pepee'nin Şila adında bir kuzeni de vardır.",
+    "id": "2000ler-cocuklugu-110",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
   }
 ]

@@ -116,8 +116,9 @@ describe('soru bankası kalitesi (scripts/validate-questions.ts)', () => {
     for (const c of r.categories.filter((x) => x.parent)) expect(parents.some((p) => p.id === c.parent)).toBe(true);
   });
 
-  it(`gerçek bankada ${MIN_PLAYABLE}+ sorulu alt kategoriler seçilebilir, diğerleri "yakında"`, () => {
-    for (const c of r.categories.filter((x) => x.parent && !x.test)) expect(c.playable, c.name).toBe(c.count >= MIN_PLAYABLE);
+  it(`gerçek bankada ${MIN_PLAYABLE}+ sorulu alt kategoriler seçilebilir, diğerleri "yakında" (final: 1+ soru)`, () => {
+    const finalParents = new Set(r.categories.filter((x) => !x.parent && x.id.startsWith('final')).map((x) => x.id));
+    for (const c of r.categories.filter((x) => x.parent && !x.test)) expect(c.playable, c.name).toBe(finalParents.has(c.parent!) ? c.count > 0 : c.count >= MIN_PLAYABLE);
   });
 
   it('test bankası: 10 mcq, 5 tf, 5 flag, 5 emoji, 6 number; eğlence: image, lyric; final: 10 kategori × 2', () => {

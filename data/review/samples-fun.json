@@ -1,0 +1,573 @@
+[
+  {
+    "type": "mcq",
+    "question": "Ömer Sercan İpekçioğlu hangi rapçinin gerçek adıdır?",
+    "options": [
+      "Ceza",
+      "Lvbel C5",
+      "Ezhel",
+      "Killa Hakan"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sanatçı 1991'de Ankara'nın Cebeci semtinde doğdu.",
+    "id": "turkce-rap-106",
+    "category": "turkce-rap",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ezhel"
+  },
+  {
+    "type": "mcq",
+    "question": "Ezhel, 2019'daki Lights Out albümünü hangi rapçiyle ortak yayımladı?",
+    "options": [
+      "Murda",
+      "Killa Hakan",
+      "Eko Fresh",
+      "Ufo361"
+    ],
+    "answerIndex": 3,
+    "explanation": "Albümün hit şarkısı Wir Sind Kral YouTube'da 75 milyon izlendi.",
+    "id": "turkce-rap-108",
+    "category": "turkce-rap",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Ezhel"
+  },
+  {
+    "type": "mcq",
+    "question": "Uzi'nin 2022'de yayımladığı albüm hangisidir?",
+    "options": [
+      "Youngsta",
+      "Mortal Kombat",
+      "Kan",
+      "El Chavo"
+    ],
+    "answerIndex": 3,
+    "explanation": "Uzi, 2023'teki YOUNGSTA albümünde Baby Gang ve Dardan ile düet yaptı.",
+    "id": "turkce-rap-114",
+    "category": "turkce-rap",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Uzi_(rap%C3%A7i)"
+  },
+  {
+    "type": "mcq",
+    "question": "Murat Boz'un \"Sallana Sallana\" şarkısının düzenlemesini kim yaptı?",
+    "options": [
+      "Erhan Bayrak",
+      "Suat Aydoğan",
+      "Ersay Üner",
+      "Soner Sarıkabadayı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, Türkiye resmi listelerinde 4 numaraya kadar yükseldi.",
+    "id": "turk-pop-102",
+    "category": "turk-pop",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sallana_Sallana"
+  },
+  {
+    "type": "mcq",
+    "question": "Sertab Erener'in 90'lar hitini tamamlayın: \"Aldırma Deli ___\"",
+    "options": [
+      "Gönlüm",
+      "Yüreğim",
+      "Sevdam",
+      "Kadın"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sanatçı 90'larda Sezen Aksu destekli albümlerle adını duyurdu.",
+    "id": "turk-pop-108",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Sertab_Erener"
+  },
+  {
+    "type": "mcq",
+    "question": "Hande Yener'in listelerde yükselen şarkısını tamamlayın: \"Bakıcaz ___\"",
+    "options": [
+      "Sonra",
+      "Artık",
+      "Yarına",
+      "Bize"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı, sanatçının ikinci pop döneminde listelerde yükselen işlerindendir.",
+    "id": "turk-pop-110",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hande_Yener"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🧑‍💼🧑‍💼🤝",
+    "options": [
+      "İki Medeni İnsan",
+      "Kalamam Arkadaş",
+      "Geri Dönüş Olsa",
+      "Buralardan Giderim"
+    ],
+    "answerIndex": 0,
+    "explanation": "Düet, 2011 Kral Müzik Ödülleri'nde En İyi Düet dalında aday oldu.",
+    "id": "emojiyle-sarki-107",
+    "category": "emojiyle-sarki",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Murat_Boz"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "🌀😵‍💫👁️",
+    "options": [
+      "Pinokyo",
+      "Uçan Halı",
+      "Hipnoz",
+      "Zorba Aşk"
+    ],
+    "answerIndex": 2,
+    "explanation": "Klibi Kemal Doğulu yönetmenliğinde çekilmiştir.",
+    "id": "emojiyle-sarki-104",
+    "category": "emojiyle-sarki",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hipnoz_(%C5%9Fark%C4%B1)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "emoji": "👂🎧",
+    "options": [
+      "Dinle",
+      "Sakin Ol!",
+      "Coş Dalgalan",
+      "Beşinci Mevsim"
+    ],
+    "answerIndex": 0,
+    "explanation": "Şarkı 1997 Eurovision'da 121 puanla 25 ülke arasında 3. oldu.",
+    "id": "emojiyle-sarki-121",
+    "category": "emojiyle-sarki",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Dinle"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da trafik kazasında ölen Leyla'nın kalbini alan karakter kim?",
+    "options": [
+      "Sedef",
+      "Şirin",
+      "Nurten",
+      "Pakize"
+    ],
+    "answerIndex": 1,
+    "id": "dizi-karakteri-124",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "mcq",
+    "question": "Muhteşem Yüzyıl'da Mahidevran Sultan'ın oğlu olan şehzade kim?",
+    "options": [
+      "Süleyman",
+      "İbrahim",
+      "Mustafa",
+      "Selim"
+    ],
+    "answerIndex": 2,
+    "explanation": "Annesi, Hürrem'in iktidar oyununa en büyük engellerden biridir.",
+    "id": "dizi-karakteri-121",
+    "category": "dizi-karakteri",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+  },
+  {
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'un gerçekleşmeyen final planında Mecnun'un taksici babası kim?",
+    "options": [
+      "Erdal Bakkal",
+      "Ömer",
+      "İskender",
+      "Kaan"
+    ],
+    "answerIndex": 2,
+    "id": "dizi-karakteri-108",
+    "category": "dizi-karakteri",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🫵🔦🌃",
+    "options": [
+      "Kelebeğin Rüyası",
+      "Sen Aydınlatırsın Geceyi",
+      "Hababam Sınıfı Sınıfta Kaldı",
+      "Bir Zamanlar Anadolu'da"
+    ],
+    "answerIndex": 1,
+    "explanation": "Film Manisa'nın Akhisar ilçesinde çekilmiştir.",
+    "id": "emoji-film-dizi-101",
+    "category": "emoji-film-dizi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sen_Ayd%C4%B1nlat%C4%B1rs%C4%B1n_Geceyi"
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "🧳👨🚀🌌",
+    "options": [
+      "Hababam Sınıfı Sınıfta Kaldı",
+      "Turist Ömer Uzay Yolunda",
+      "Şakayla Karışık",
+      "Recep İvedik"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bazı analizlere göre G.O.R.A.'nın ilham kaynağı olan bir filmdir.",
+    "id": "emoji-film-dizi-102",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+  },
+  {
+    "type": "emoji",
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "emoji": "⛏️🪨⛰️👷",
+    "options": [
+      "Maden",
+      "Vizontele",
+      "Fetih 1453",
+      "Vizontele Tuuba"
+    ],
+    "answerIndex": 0,
+    "explanation": "15. Altın Portakal'da Selvi Boylum Al Yazmalım'ın önünde yer aldı.",
+    "id": "emoji-film-dizi-104",
+    "category": "emoji-film-dizi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Selvi_Boylum_Al_Yazmal%C4%B1m"
+  },
+  {
+    "type": "mcq",
+    "question": "Neslihan Atagül ile Kadir Doğulu'nun 2025'te doğan oğlunun adı nedir?",
+    "options": [
+      "Ali",
+      "Kerem",
+      "Han",
+      "Aziz"
+    ],
+    "answerIndex": 3,
+    "explanation": "Çift, 8 Temmuz 2016 tarihinde evlenmişti.",
+    "id": "magazin-111",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Neslihan_Atag%C3%BCl"
+  },
+  {
+    "type": "mcq",
+    "question": "Demet Özdemir oyunculuktan önce hangi şarkıcının dansçı ekibindeydi?",
+    "options": [
+      "Hande Yener",
+      "Demet Akalın",
+      "Hadise",
+      "Bengü"
+    ],
+    "answerIndex": 3,
+    "id": "magazin-124",
+    "category": "magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Demet_%C3%96zdemir"
+  },
+  {
+    "type": "mcq",
+    "question": "Burak Özçivit 2017'de hangi oyuncuyla evlendi?",
+    "options": [
+      "Sinem Kobal",
+      "Neslihan Atagül",
+      "Gülben Ergen",
+      "Fahriye Evcen"
+    ],
+    "answerIndex": 3,
+    "explanation": "Çiftin 2019'da Karan, 2023'te Kerem adlı oğulları doğdu.",
+    "id": "magazin-115",
+    "category": "magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Burak_%C3%96z%C3%A7ivit"
+  },
+  {
+    "type": "mcq",
+    "question": "MasterChef Türkiye'de 2019'da Hazer Amani'nin yerini hangi şef aldı?",
+    "options": [
+      "Danilo Zanna",
+      "Batuhan Piatti",
+      "Murat Bozok",
+      "Erol Kaynar"
+    ],
+    "answerIndex": 0,
+    "explanation": "2018 jürisi Yalçınkaya, Amani ve Sivrioğlu'ndan oluşuyordu.",
+    "id": "yarisma-programlari-110",
+    "category": "yarisma-programlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2019'da Türkiye şampiyonu kim oldu?",
+    "options": [
+      "Seda Ocak",
+      "Okay Köksal",
+      "Yusuf Karakaya",
+      "Atakan Işıktutan"
+    ],
+    "answerIndex": 2,
+    "explanation": "Survivor 2019, Survivor: Türkiye-Yunanistan formatında düzenlendi.",
+    "id": "yarisma-programlari-120",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
+  },
+  {
+    "type": "mcq",
+    "question": "MasterChef Türkiye 1 Eylül 2018'de hangi kanalda yayımlanmaya başladı?",
+    "options": [
+      "Show TV",
+      "Kanal D",
+      "TV8",
+      "Star TV"
+    ],
+    "answerIndex": 2,
+    "id": "yarisma-programlari-123",
+    "category": "yarisma-programlari",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
+  },
+  {
+    "type": "mcq",
+    "question": "Reynmen lakaplı şarkıcı ve YouTuber'ın doğum adı nedir?",
+    "options": [
+      "Berkcan Güven",
+      "Yusuf Aktaş",
+      "Oğulcan Nihat",
+      "Burak Koşar"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scorp ve YouTube'da paylaştığı videolarla tanınmıştır.",
+    "id": "yayincilar-117",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Reynmen"
+  },
+  {
+    "type": "mcq",
+    "question": "Yayıncı Jahrein'in gerçek adı nedir?",
+    "options": [
+      "Turgut Uç",
+      "Ahmet Sonuç",
+      "Berkcan Güven",
+      "Batu Bozkan"
+    ],
+    "answerIndex": 1,
+    "explanation": "İnternet yayıncılığına 2011'de Justin.tv'de başladı.",
+    "id": "yayincilar-119",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Jahrein"
+  },
+  {
+    "type": "mcq",
+    "question": "Pqueen, 2017'de yayıncılık kariyerine hangi platformda başladı?",
+    "options": [
+      "YouTube",
+      "Facebook Gaming",
+      "Twitch",
+      "Kick"
+    ],
+    "answerIndex": 2,
+    "explanation": "Genellikle hikâye tabanlı ve simülasyon oyunları oynar.",
+    "id": "yayincilar-114",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Pqueen"
+  },
+  {
+    "type": "mcq",
+    "question": "2010'lu yılların başında internete düşen yayınlarıyla fenomen olan kimdi?",
+    "options": [
+      "Camfrog Sönmez",
+      "ÖSS Nazif",
+      "Taksim Dayı",
+      "Bingöllü çoban"
+    ],
+    "answerIndex": 0,
+    "id": "internet-kulturu-121",
+    "category": "internet-kulturu",
+    "difficulty": "medium",
+    "source": "https://onedio.com/haber/nostalji-turu-yillar-once-internetin-dehlizlerinde-viral-olan-videolari-ve-olaylari-yeniden-hatirliyoruz-905185"
+  },
+  {
+    "type": "mcq",
+    "question": "2013'te Türkiye'deki şirketlerin de katıldığı viral akım hangisiydi?",
+    "options": [
+      "Harlem Shake",
+      "Gangnam Style",
+      "Ice Bucket Challenge",
+      "Mannequin Challenge"
+    ],
+    "answerIndex": 0,
+    "id": "internet-kulturu-115",
+    "category": "internet-kulturu",
+    "difficulty": "medium",
+    "source": "https://webrazzi.com/2013/02/15/turk-internet-ekosistemi-harlem-shake/"
+  },
+  {
+    "type": "mcq",
+    "question": "2017'de viral olan tost reklamında hangi ürün öne çıkıyordu?",
+    "options": [
+      "Bazlama tostu",
+      "Kumru sandviç",
+      "Sucuklu pide",
+      "Kaşarlı gözleme"
+    ],
+    "answerIndex": 0,
+    "id": "internet-kulturu-101",
+    "category": "internet-kulturu",
+    "difficulty": "hard",
+    "source": "https://www.haberturk.com/video/burasi-turkiye/izle/tost-reklami-fenomen-oldu/300054"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapımına 2008'de başlanan Pepee hangi kanalda yayınlandı?",
+    "options": [
+      "Cartoon Network",
+      "Minika Çocuk",
+      "Yumurcak TV",
+      "TRT Çocuk"
+    ],
+    "answerIndex": 3,
+    "explanation": "Pepee, 3-6 yaş grubunu hedefleyen bir yapımdır.",
+    "id": "2000ler-cocuklugu-109",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
+  },
+  {
+    "type": "mcq",
+    "question": "Pepee çizgi dizisinin müziklerini hangi Anadolu rock şarkıcısı besteledi?",
+    "options": [
+      "Haluk Levent",
+      "Kıraç",
+      "Teoman",
+      "Cem Karaca"
+    ],
+    "answerIndex": 1,
+    "id": "2000ler-cocuklugu-108",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
+  },
+  {
+    "type": "mcq",
+    "question": "Pepee çizgi dizisinde Pepee'nin kız kardeşinin adı nedir?",
+    "options": [
+      "Şila",
+      "Zulu",
+      "Bebe",
+      "Maymuş"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dizide Pepee'nin Şila adında bir kuzeni de vardır.",
+    "id": "2000ler-cocuklugu-110",
+    "category": "2000ler-cocuklugu",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Pepee"
+  },
+  {
+    "type": "mcq",
+    "question": "“Pınar yaparsa en güzelini yapar” sloganı hangi peynir ürününün kampanyasında kullanıldı?",
+    "options": [
+      "Sütaş Süzme",
+      "Pınar Süzme Peynir",
+      "İçim Labne",
+      "Torku Beyaz"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-106",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.marketingturkiye.com.tr/kampanyalar/pinar-yaparsa-en-guzelini-yapar-pinar-suzme-peynir/"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapı Kredi reklamlarında Robot Gary’ye hayat veren oyunculardan biri kimdi?",
+    "options": [
+      "Cem Yılmaz",
+      "Ahmet Kural",
+      "Şahan Gökbakar",
+      "Ata Demirer"
+    ],
+    "answerIndex": 1,
+    "id": "reklamlar-markalar-115",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri"
+  },
+  {
+    "type": "mcq",
+    "question": "2024’te “Her günün en güzel anı” sloganlı reklamda hangi oyuncu rol aldı?",
+    "options": [
+      "Afra Saraçoğlu",
+      "Demet Özdemir",
+      "Hande Erçel",
+      "Beren Saat"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-114",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.dha.com.tr/kurumsal/ulker-cikolatanin-yeni-reklam-yuzu-afra-saracoglu-oldu-2393281"
+  },
+  {
+    "type": "mcq",
+    "question": "\"Taçsız Kral\" lakabıyla anılan futbolcu kimdir?",
+    "options": [
+      "Tanju Çolak",
+      "Hakan Şükür",
+      "Metin Oktay",
+      "Fatih Terim"
+    ],
+    "answerIndex": 2,
+    "explanation": "Metin Oktay futbola 1952'de İzmir'de Damlacıkspor'da başladı.",
+    "id": "futbol-magazin-120",
+    "category": "futbol-magazin",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+  },
+  {
+    "type": "mcq",
+    "question": "Fatih Terim 1974'te Adana Demirspor'dan hangi kulübe transfer oldu?",
+    "options": [
+      "Fenerbahçe",
+      "Göztepe",
+      "Galatasaray",
+      "MKE Ankaragücü"
+    ],
+    "answerIndex": 2,
+    "explanation": "Terim, 1985'te futbolu bırakana dek takım kaptanlığını da üstlendi.",
+    "id": "futbol-magazin-110",
+    "category": "futbol-magazin",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
+  },
+  {
+    "type": "mcq",
+    "question": "Hangi kulübün FIFA şikâyeti Çalhanoğlu'na 2017'de 4 ay men cezası getirdi?",
+    "options": [
+      "Galatasaray",
+      "Fenerbahçe",
+      "Beşiktaş",
+      "Trabzonspor"
+    ],
+    "answerIndex": 3,
+    "explanation": "CAS, FIFA'nın 2016'daki kararını 3 Şubat 2017'de onadı.",
+    "id": "futbol-magazin-102",
+    "category": "futbol-magazin",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
+  }
+]

@@ -561,5 +561,77 @@
     "difficulty": "medium",
     "explanation": "Yozgat Çamlığı Millî Parkı, karaçam ormanlarıyla bilinir.",
     "source": "https://tr.wikipedia.org/wiki/Yozgat_%C3%87aml%C4%B1%C4%9F%C4%B1_Mill%C3%AE_Park%C4%B1"
+  },
+  {
+    "type": "number",
+    "question": "İzmit Körfezi'ndeki Osmangazi Köprüsü hangi yıl trafiğe açıldı?",
+    "answer": 2016,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Köprü, Dilovası Dil Burnu ile Altınova Hersek Burnu arasındadır.",
+    "id": "turkiye-136",
+    "category": "turkiye",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Osmangazi_K%C3%B6pr%C3%BCs%C3%BC"
+  },
+  {
+    "type": "number",
+    "question": "Galata Kulesi hangi yıl müze ve sergi mekânı olarak düzenlendi?",
+    "answer": 2020,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Kulenin mülkiyeti 2019'da Vakıflar Genel Müdürlüğüne geçti.",
+    "id": "turkiye-137",
+    "category": "turkiye",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Galata_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "Kız Kulesi, 2021'de başlayan restorasyonun ardından hangi yıl yeniden açıldı?",
+    "answer": 2023,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Kulenin 1/25 ölçekli maketi Miniatürk'te sergilenmektedir.",
+    "id": "turkiye-138",
+    "category": "turkiye",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1z_Kulesi"
+  },
+  {
+    "type": "number",
+    "question": "Ankara'daki Atakule hangi yıl açıldı?",
+    "answer": 1989,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Atakule'nin açılışını 8. Cumhurbaşkanı Turgut Özal yaptı.",
+    "id": "turkiye-139",
+    "category": "turkiye",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Atakule"
+  },
+  {
+    "type": "number",
+    "question": "Atakule'nin kule bölümü kaç metre yükseklikte inşa edildi?",
+    "answer": 125,
+    "kind": "quantity",
+    "unit": "metre",
+    "explanation": "Kulenin üst kısmında döner platformlu bir restoran katı bulunur.",
+    "id": "turkiye-140",
+    "category": "turkiye",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Atakule"
+  },
+  {
+    "type": "number",
+    "question": "1915 Çanakkale Köprüsü'nün orta açıklığı kaç metredir?",
+    "answer": 2023,
+    "kind": "quantity",
+    "unit": "metre",
+    "explanation": "Köprü, Japonya'daki Akashi Kaikyō Köprüsü'nü geride bıraktı.",
+    "id": "turkiye-141",
+    "category": "turkiye",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/1915_%C3%87anakkale_K%C3%B6pr%C3%BCs%C3%BC"
   }
 ]

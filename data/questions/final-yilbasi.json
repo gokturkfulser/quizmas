@@ -1,0 +1,80 @@
+[
+  {
+    "type": "final",
+    "question": "Halk arasında gevele, purç ve çekem adlarıyla da bilinen asalak bitki hangisi?",
+    "answer": "Ökse otu",
+    "aliases": [
+      "Ökseotu"
+    ],
+    "explanation": "Özellikle elma ağacının dalları üzerinde yarı asalak olarak yaşar.",
+    "id": "final-yilbasi-101",
+    "category": "final-yilbasi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%96kse_otu"
+  },
+  {
+    "type": "final",
+    "question": "Çaykovski'nin 1891'de bestelediği son balesi hangisidir?",
+    "answer": "Fındıkkıran",
+    "aliases": [
+      "Fındık Kıran",
+      "Fındıkkıran Balesi"
+    ],
+    "explanation": "İlk kez 1892'de Sankt-Peterburg'da Mariinski Tiyatrosu'nda sahnelendi.",
+    "id": "final-yilbasi-102",
+    "category": "final-yilbasi",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/F%C4%B1nd%C4%B1kk%C4%B1ran_(bale)"
+  },
+  {
+    "type": "final",
+    "question": "İngilizlerin 1752'ye dek 25 Mart'ta, sonra 1 Ocak'ta kutladığı gün hangisi?",
+    "answer": "Yılbaşı",
+    "aliases": [
+      "Yeni Yıl"
+    ],
+    "explanation": "Papa XIII. Gregorius 1582'de takvim hatasını 10 günlük silmeyle düzeltti.",
+    "id": "final-yilbasi-103",
+    "category": "final-yilbasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Y%C4%B1lba%C5%9F%C4%B1"
+  },
+  {
+    "type": "final",
+    "question": "Dickens'ın borçlarını kapatmak için altı haftada yazdığı 1843 tarihli eser hangisi?",
+    "answer": "Bir Noel Şarkısı",
+    "aliases": [
+      "A Christmas Carol",
+      "Noel Şarkısı"
+    ],
+    "explanation": "Kitap yayımlandıktan sonra bir hafta içinde altı bin kopya satmıştır.",
+    "id": "final-yilbasi-104",
+    "category": "final-yilbasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Bir_Noel_%C5%9Eark%C4%B1s%C4%B1"
+  },
+  {
+    "type": "final",
+    "question": "Kömür ve 'black bun' kekiyle kutlanan İskoç yeni yıl geleneğinin adı nedir?",
+    "answer": "Hogmanay",
+    "aliases": [],
+    "explanation": "Gece yarısı dansın sonunda Auld Lang Syne şarkısı söylenir.",
+    "id": "final-yilbasi-105",
+    "category": "final-yilbasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Hogmanay"
+  },
+  {
+    "type": "final",
+    "question": "Milano kökenli, kubbe şeklindeki İtalyan Noel keki hangisidir?",
+    "answer": "Panettone",
+    "aliases": [
+      "Paneton"
+    ],
+    "explanation": "Hamurun mayalanma süreci tek başına birkaç gün sürer.",
+    "id": "final-yilbasi-106",
+    "category": "final-yilbasi",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Panettone"
+  }
+]

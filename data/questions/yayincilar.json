@@ -1,0 +1,394 @@
+[
+  {
+    "type": "mcq",
+    "question": "Enes Batur'un gerçek soyadı nedir?",
+    "options": [
+      "Karahan",
+      "Sungurtekin",
+      "Aslanalp",
+      "Karaosmanoğlu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Enes Batur, 9 Nisan 1998'de Ankara'da doğdu.",
+    "id": "yayincilar-101",
+    "category": "yayincilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Enes_Batur"
+  },
+  {
+    "type": "mcq",
+    "question": "Ruhi Çenet, yazılım mühendisliği eğitimini hangi ülkede tamamladı?",
+    "options": [
+      "Almanya",
+      "Hindistan",
+      "Japonya",
+      "Güney Kore"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ruhi Çenet, YouTube kanalını 19 Eylül 2012'de açtı.",
+    "id": "yayincilar-102",
+    "category": "yayincilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Ruhi_%C3%87enet"
+  },
+  {
+    "type": "mcq",
+    "question": "Pqueen, iktisat bölümünden hangi üniversitede mezun oldu?",
+    "options": [
+      "Hacettepe Üniversitesi",
+      "Dumlupınar Üniversitesi",
+      "Afyon Kocatepe Üniversitesi",
+      "Pamukkale Üniversitesi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Aynı üniversitede pedagojik formasyon eğitimini de tamamladı.",
+    "id": "yayincilar-103",
+    "category": "yayincilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Pqueen"
+  },
+  {
+    "type": "mcq",
+    "question": "Kerimcan Durmaz 2015'te Snapchat'in yanı sıra hangi platformda ün kazandı?",
+    "options": [
+      "Vine",
+      "Periscope",
+      "Tumblr",
+      "Musical.ly"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-104",
+    "category": "yayincilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kerimcan_Durmaz"
+  },
+  {
+    "type": "mcq",
+    "question": "Berkcan Güven, anneannesi adına açtığı bağış yayınıyla hangi kuruma bağış yaptı?",
+    "options": [
+      "LÖSEV",
+      "Darülaceze",
+      "Türk Kızılay",
+      "TEMA Vakfı"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bu yayında milli futbolcu Yusuf Yazıcı da bağışta bulundu.",
+    "id": "yayincilar-105",
+    "category": "yayincilar",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Berkcan_G%C3%BCven"
+  },
+  {
+    "type": "mcq",
+    "question": "Enes Batur'a 2017'de verilip sonradan geri alınan ödül hangisidir?",
+    "options": [
+      "Altın Kelebek",
+      "Altın Portakal",
+      "Altın Palmiye",
+      "Altın Koza"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ödül, o yıl ilk kez dağıtılan En İyi YouTuber kategorisindeydi.",
+    "id": "yayincilar-106",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Enes_Batur"
+  },
+  {
+    "type": "mcq",
+    "question": "Danla Bilic 2015'te futbolculara hangi ifadeyi içeren mesajlar attı?",
+    "options": [
+      "Follow me back please",
+      "Send me number",
+      "Call me maybe",
+      "Nice to meet you"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-107",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Danla_Bilic"
+  },
+  {
+    "type": "mcq",
+    "question": "Danla Bilic, lakabını hangi kulübün eski hocasına hayranlıkla seçti?",
+    "options": [
+      "Galatasaray",
+      "Fenerbahçe",
+      "Trabzonspor",
+      "Beşiktaş"
+    ],
+    "answerIndex": 3,
+    "explanation": "Danla kısmı, adını sürekli yanlış yazmasından geliyor.",
+    "id": "yayincilar-108",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Danla_Bilic"
+  },
+  {
+    "type": "mcq",
+    "question": "2019'da Reynmen'i YouTube sistemini manipüle etmekle kim suçladı?",
+    "options": [
+      "Zeynep Bastık",
+      "Bilal Sonses",
+      "Işın Karaca",
+      "Semicenk"
+    ],
+    "answerIndex": 2,
+    "explanation": "Demet Akalın da sahtekârlık iddia eden bir paylaşımı beğendi.",
+    "id": "yayincilar-109",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Reynmen"
+  },
+  {
+    "type": "mcq",
+    "question": "Orkun Işıtmak, YouTube'daki 'Kirli Çamaşırlar' konseptini hangi platforma taşıdı?",
+    "options": [
+      "Netflix",
+      "Twitch",
+      "Nimo TV",
+      "Exxen"
+    ],
+    "answerIndex": 3,
+    "explanation": "Orkun, 2020'de Netflix'te Exatlon Challenge Türkiye'yi sundu.",
+    "id": "yayincilar-110",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Orkun_I%C5%9F%C4%B1tmak"
+  },
+  {
+    "type": "mcq",
+    "question": "Orkun Işıtmak kaçıncı Altın Kelebek Ödülleri'nde En İyi YouTuber ödülünü aldı?",
+    "options": [
+      "43.",
+      "44.",
+      "45.",
+      "46."
+    ],
+    "answerIndex": 2,
+    "explanation": "Orkun Işıtmak, 2018'de İyi Oyun filminde rol aldı.",
+    "id": "yayincilar-111",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Orkun_I%C5%9F%C4%B1tmak"
+  },
+  {
+    "type": "mcq",
+    "question": "Jahrein Eylül 2024'te hangi suç gerekçesiyle tutuklandı?",
+    "options": [
+      "Kara para aklama",
+      "Müstehcenlik",
+      "Yasa dışı çekiliş",
+      "Hakaret"
+    ],
+    "answerIndex": 1,
+    "explanation": "14 Ekim 2024'te tahliye edildi, 6 Kasım 2024'te beraat etti.",
+    "id": "yayincilar-112",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Jahrein"
+  },
+  {
+    "type": "mcq",
+    "question": "Pqueen lakaplı yayıncı Büşra Pelin'in soyadı nedir?",
+    "options": [
+      "Kalaycıoğlu",
+      "Baynazoğlu",
+      "Karaosmanoğlu",
+      "Yılmazoğlu"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-113",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Pqueen"
+  },
+  {
+    "type": "mcq",
+    "question": "Pqueen, 2017'de yayıncılık kariyerine hangi platformda başladı?",
+    "options": [
+      "YouTube",
+      "Facebook Gaming",
+      "Twitch",
+      "Kick"
+    ],
+    "answerIndex": 2,
+    "explanation": "Genellikle hikâye tabanlı ve simülasyon oyunları oynar.",
+    "id": "yayincilar-114",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Pqueen"
+  },
+  {
+    "type": "mcq",
+    "question": "Pqueen, Mart 2021'de hangi belediye başkanıyla Twitch'te ortak yayın yaptı?",
+    "options": [
+      "Ekrem İmamoğlu",
+      "Melih Gökçek",
+      "Tunç Soyer",
+      "Mansur Yavaş"
+    ],
+    "answerIndex": 3,
+    "id": "yayincilar-115",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Pqueen"
+  },
+  {
+    "type": "mcq",
+    "question": "Enes Batur'un 2018'de vizyona giren ilk filmi hangisidir?",
+    "options": [
+      "Gerçek Kahraman",
+      "Ayla: The Daughter of War",
+      "Hayal mi Gerçek mi?",
+      "Kardeşim Benim"
+    ],
+    "answerIndex": 2,
+    "explanation": "İkinci filmi Gerçek Kahraman 31 Mayıs 2019'da vizyona girdi.",
+    "id": "yayincilar-116",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Enes_Batur"
+  },
+  {
+    "type": "mcq",
+    "question": "Reynmen lakaplı şarkıcı ve YouTuber'ın doğum adı nedir?",
+    "options": [
+      "Berkcan Güven",
+      "Yusuf Aktaş",
+      "Oğulcan Nihat",
+      "Burak Koşar"
+    ],
+    "answerIndex": 1,
+    "explanation": "Scorp ve YouTube'da paylaştığı videolarla tanınmıştır.",
+    "id": "yayincilar-117",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Reynmen"
+  },
+  {
+    "type": "mcq",
+    "question": "Reynmen, Emire Cansu Kurtaran ile 2024'te hangi ülkede evlendi?",
+    "options": [
+      "İtalya",
+      "Fransa",
+      "Yunanistan",
+      "İspanya"
+    ],
+    "answerIndex": 0,
+    "id": "yayincilar-118",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Reynmen"
+  },
+  {
+    "type": "mcq",
+    "question": "Yayıncı Jahrein'in gerçek adı nedir?",
+    "options": [
+      "Turgut Uç",
+      "Ahmet Sonuç",
+      "Berkcan Güven",
+      "Batu Bozkan"
+    ],
+    "answerIndex": 1,
+    "explanation": "İnternet yayıncılığına 2011'de Justin.tv'de başladı.",
+    "id": "yayincilar-119",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Jahrein"
+  },
+  {
+    "type": "mcq",
+    "question": "Kafalar YouTube kanalı hangi video konseptiyle tanındı?",
+    "options": [
+      "Kamera Şakası",
+      "Kışkırtma",
+      "Sokak Röportajı",
+      "Kirli Çamaşırlar"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-120",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kafalar"
+  },
+  {
+    "type": "mcq",
+    "question": "Alper Rende'nin Kaçış'ı yayımladığı Exxen platformunu kim kurdu?",
+    "options": [
+      "Yılmaz Erdoğan",
+      "Acun Ilıcalı",
+      "Cem Yılmaz",
+      "Ömer Vargı"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-121",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Alper_Rende"
+  },
+  {
+    "type": "mcq",
+    "question": "Kafalar'da Atakan Özyurt ve Fatih Yasin'in yanındaki üçüncü isim kimdir?",
+    "options": [
+      "Bilal Hancı",
+      "Alper Rende",
+      "Enes Batur",
+      "Cem Yılmaz"
+    ],
+    "answerIndex": 0,
+    "explanation": "Kanal 2017 yılında popülerleşmeye başladı.",
+    "id": "yayincilar-122",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kafalar"
+  },
+  {
+    "type": "mcq",
+    "question": "Alper Rende, 2019'da kimin Gerçek Kahraman filminde rol aldı?",
+    "options": [
+      "Cem Yılmaz",
+      "Yılmaz Erdoğan",
+      "Ömer Vargı",
+      "Enes Batur"
+    ],
+    "answerIndex": 3,
+    "explanation": "Rende, 2017'de Oha Diyorum ve Çılgın Kolej filmlerinde oynadı.",
+    "id": "yayincilar-123",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Alper_Rende"
+  },
+  {
+    "type": "mcq",
+    "question": "Ruhi Çenet YouTube'da hangi tür videolarla öne çıkmıştır?",
+    "options": [
+      "Belgesel",
+      "Makyaj",
+      "Oyun yayını",
+      "Kışkırtma"
+    ],
+    "answerIndex": 0,
+    "id": "yayincilar-124",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ruhi_%C3%87enet"
+  },
+  {
+    "type": "mcq",
+    "question": "Ruhi Çenet'in YouTube kanalının başına 2024'te ne geldi?",
+    "options": [
+      "Kanalı çalındı",
+      "Kalıcı kapatıldı",
+      "Satışa çıkarıldı",
+      "Adı değiştirildi"
+    ],
+    "answerIndex": 0,
+    "explanation": "Çenet, bu süreçteki maddi kaybının 1 milyon TL'ye yakın olduğunu açıkladı.",
+    "id": "yayincilar-125",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Ruhi_%C3%87enet"
+  }
+]

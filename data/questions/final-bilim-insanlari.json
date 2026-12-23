@@ -1,0 +1,83 @@
+[
+  {
+    "type": "final",
+    "question": "1424-1429 arasında Semerkant'ta ünlü rasathaneyi inşa ettiren Timurlu sultan kim?",
+    "answer": "Uluğ Bey",
+    "aliases": [
+      "Ulug Beg",
+      "Ulugh Beg",
+      "Ulugbek"
+    ],
+    "explanation": "Semerkant ve Buhara'da medreseler yaptırıp bu şehirleri ilim merkezi yaptı.",
+    "id": "final-bilim-insanlari-101",
+    "category": "final-bilim-insanlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Ulu%C4%9F_Bey"
+  },
+  {
+    "type": "final",
+    "question": "Fatih'in davetiyle İstanbul'a gelip Ayasofya Medresesi'nde müderris olan astronom kim?",
+    "answer": "Ali Kuşçu",
+    "aliases": [
+      "Kuşçu"
+    ],
+    "explanation": "Mezarı İstanbul'da Eyüp Sultan Türbesi çevresindeki hazirededir.",
+    "id": "final-bilim-insanlari-102",
+    "category": "final-bilim-insanlari",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Ali_Ku%C5%9F%C3%A7u"
+  },
+  {
+    "type": "final",
+    "question": "1914'te Paris Üniversitesi'nde kurulan Radyum Enstitüsü'nün ilk müdürü kimdir?",
+    "answer": "Curie",
+    "aliases": [
+      "Marie Curie"
+    ],
+    "explanation": "I. Dünya Savaşı sırasında taşınabilir röntgen cihazları yapmıştır.",
+    "id": "final-bilim-insanlari-103",
+    "category": "final-bilim-insanlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "type": "final",
+    "question": "Ev hapsindeyken İki Yeni Bilim adlı eserini yazan bilim insanı kimdir?",
+    "answer": "Galileo",
+    "aliases": [
+      "Galilei",
+      "Galileo Galilei"
+    ],
+    "explanation": "Floransa'daki Santa Croce Bazilikası'na gömülmüştür.",
+    "id": "final-bilim-insanlari-104",
+    "category": "final-bilim-insanlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "type": "final",
+    "question": "Büyükbabası 1794'te Zoonomia adlı eseri yazan doğa bilimci kimdir?",
+    "answer": "Darwin",
+    "aliases": [
+      "Charles Darwin"
+    ],
+    "explanation": "Edinburgh'da tıp okudu ama dersleri sıkıcı bulup eğitimini ihmal etti.",
+    "id": "final-bilim-insanlari-105",
+    "category": "final-bilim-insanlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Charles_Darwin"
+  },
+  {
+    "type": "final",
+    "question": "1999 milenyum oylamasında tüm zamanların en iyi fizikçisi seçilen isim kim?",
+    "answer": "Einstein",
+    "aliases": [
+      "Albert Einstein"
+    ],
+    "explanation": "Kütle-enerji denkliği formülü dünyanın en ünlü denklemi olarak anıldı.",
+    "id": "final-bilim-insanlari-106",
+    "category": "final-bilim-insanlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Albert_Einstein"
+  }
+]

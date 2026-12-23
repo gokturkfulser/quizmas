@@ -538,5 +538,17 @@
     "difficulty": "hard",
     "explanation": "Konsol, daha sonra Atari 2600 adını aldı.",
     "source": "https://tr.wikipedia.org/wiki/Atari_2600"
+  },
+  {
+    "type": "number",
+    "question": "Burc Halife'nin adının geçtiği Spec Ops: The Line oyunu hangi yıl piyasaya çıktı?",
+    "answer": 2012,
+    "kind": "year",
+    "unit": "yıl",
+    "explanation": "Bina, Mission: Impossible – Ghost Protocol filminde de yer aldı.",
+    "id": "video-oyunlari-152",
+    "category": "video-oyunlari",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Burc_Halife"
   }
 ]
