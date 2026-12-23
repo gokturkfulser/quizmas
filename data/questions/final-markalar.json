@@ -12,40 +12,6 @@
   },
   {
     "type": "final",
-    "question": "Hüseyin Çağlayan'ın ilk kez bir Türk markası için tasarım yaptığı denim firması?",
-    "answer": "Mavi",
-    "aliases": [
-      "Mavi Jeans"
-    ],
-    "explanation": "Firma 1991'de İstanbul'da kuruldu, 1996'da yurt dışına açıldı.",
-    "id": "final-markalar-102",
-    "category": "final-markalar",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Mavi_(%C5%9Firket)"
-  },
-  {
-    "type": "final",
-    "question": "2011'de Güney Afrikalı Defy'ı satın almak için anlaşan Türk beyaz eşya şirketi hangisi?",
-    "answer": "Arçelik",
-    "aliases": [],
-    "id": "final-markalar-103",
-    "category": "final-markalar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik"
-  },
-  {
-    "type": "final",
-    "question": "Adı bir yıldız kümesiyle aynı olan İstanbul merkezli Türk gıda şirketi hangisidir?",
-    "answer": "Ülker",
-    "aliases": [],
-    "explanation": "Aynı adlı yıldız kümesi Dünya'ya yaklaşık 444 ışık yılı uzaklıktadır.",
-    "id": "final-markalar-104",
-    "category": "final-markalar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/%C3%9Clker"
-  },
-  {
-    "type": "final",
     "question": "Yerli mobil tabanlı arama motoru Yaani'yi geliştiren Türk iletişim şirketi hangisidir?",
     "answer": "Turkcell",
     "aliases": [],
@@ -65,5 +31,38 @@
     "category": "final-markalar",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Koton"
+  },
+  {
+    "type": "final",
+    "question": "1955'te Vehbi Koç ve Lütfi Doruk'un Sütlüce'de kurduğu beyaz eşya şirketi hangisidir?",
+    "answer": "Arçelik",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Türkiye'de ilk çamaşır makinesini 1959'da üretmiştir.",
+    "category": "final-markalar",
+    "source": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik",
+    "id": "final-markalar-107"
+  },
+  {
+    "type": "final",
+    "question": "Üç şeritli logosunu Finlandiyalı Karhu Sports'tan iki şişe viskiyle alan marka hangisi?",
+    "answer": "Adidas",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Trefoil logosu 1972 Münih Yaz Olimpiyatları için piyasaya sürüldü.",
+    "category": "final-markalar",
+    "source": "https://tr.wikipedia.org/wiki/Adidas",
+    "id": "final-markalar-108"
+  },
+  {
+    "type": "final",
+    "question": "Adını Moby Dick romanındaki bir karakterden alan Amerikan kahve zinciri hangisi?",
+    "answer": "Starbucks",
+    "aliases": [],
+    "difficulty": "easy",
+    "explanation": "Türkiye'deki ilk şubesi 2003'te İstanbul Bağdat Caddesi'nde açıldı.",
+    "category": "final-markalar",
+    "source": "https://tr.wikipedia.org/wiki/Starbucks",
+    "id": "final-markalar-109"
   }
 ]

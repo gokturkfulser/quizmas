@@ -635,14 +635,14 @@
   },
   {
     "type": "number",
-    "question": "Gülşen'in Bangır Bangır albümü toplam kaç şarkıdan oluşur?",
-    "answer": 10,
-    "kind": "quantity",
-    "unit": "şarkı",
-    "explanation": "Albümün kapanış şarkısı Can Yeleğim'dir.",
-    "id": "turk-muzigi-141",
+    "question": "Tarkan'ın Dudu adlı EP'si hangi yıl yayımlandı?",
+    "answer": 2003,
+    "kind": "year",
+    "unit": "yıl",
     "category": "turk-muzigi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Bang%C4%B1r_Bang%C4%B1r"
+    "difficulty": "easy",
+    "explanation": "Dudu şarkısının sözleri Nazan Öncel'e aittir.",
+    "source": "https://tr.wikipedia.org/wiki/Dudu_(%C5%9Fark%C4%B1)",
+    "id": "turk-muzigi-142"
   }
 ]

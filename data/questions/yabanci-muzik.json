@@ -608,26 +608,38 @@
   },
   {
     "type": "number",
-    "question": "Bohemian Rhapsody ilk yayımında UK Singles Chart'ta kaç hafta zirvede kaldı?",
-    "answer": 9,
-    "kind": "quantity",
-    "unit": "hafta",
-    "explanation": "Şarkı 1991'deki yeniden yayımında da 1 numaraya ulaştı.",
-    "id": "yabanci-muzik-145",
+    "question": "Psy'nin Gangnam Style şarkısı hangi yıl yayınlandı?",
+    "answer": 2012,
+    "kind": "year",
+    "unit": "yıl",
     "category": "yabanci-muzik",
     "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Bohemian_Rhapsody"
+    "explanation": "Klip, YouTube'da 1 milyar izlenmeyi geçen ilk video oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Gangnam_Style",
+    "id": "yabanci-muzik-147"
   },
   {
     "type": "number",
-    "question": "Michael Jackson 1988'de Wembley'de verdiği 7 konserde kaç seyirciye ulaştı?",
-    "answer": 504000,
-    "kind": "quantity",
-    "unit": "seyirci",
-    "explanation": "Bu konserler Bad World Tour kapsamında verildi.",
-    "id": "yabanci-muzik-146",
+    "question": "Luis Fonsi ve Daddy Yankee'nin Despacito şarkısı hangi yıl yayımlandı?",
+    "answer": 2017,
+    "kind": "year",
+    "unit": "yıl",
     "category": "yabanci-muzik",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Wembley_Stadyumu"
+    "difficulty": "easy",
+    "explanation": "Despacito; yavaşça, sakince ve nazikçe gibi anlamlara gelir.",
+    "source": "https://tr.wikipedia.org/wiki/Despacito",
+    "id": "yabanci-muzik-148"
+  },
+  {
+    "type": "number",
+    "question": "Bohemian Rhapsody'yi içeren A Night at the Opera albümü hangi yılın albümüdür?",
+    "answer": 1975,
+    "kind": "year",
+    "unit": "yıl",
+    "category": "yabanci-muzik",
+    "difficulty": "easy",
+    "explanation": "Şarkıyı Queen'in solisti Freddie Mercury yazmıştır.",
+    "source": "https://tr.wikipedia.org/wiki/Bohemian_Rhapsody",
+    "id": "yabanci-muzik-149"
   }
 ]

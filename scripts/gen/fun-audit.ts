@@ -314,7 +314,7 @@ async function dups() {
 ${batch.map(([i, j], n) => `${n + 1}. A: ${show(feat[i]!)}\n   B: ${show(feat[j]!)}`).join('\n')}
 Çıktı: [{"n":1,"same":true}] biçiminde JSON dizisi.`;
     try {
-      const arr = extractJson<{ n: number; same: boolean }[]>(await llm('opus', prompt, { effort: 'low', timeoutMs: 10 * 60_000 }));
+      const arr = extractJson<{ n: number; same: boolean }[]>(await llm('codex', prompt, { effort: 'low', timeoutMs: 10 * 60_000 }));
       batch.forEach(([i, j], n) => (decided[pk(i, j)] = (Array.isArray(arr) ? arr : []).find((a) => Number(a.n) === n + 1)?.same === true));
     } catch (e) {
       if (e instanceof LimitError) throw e;

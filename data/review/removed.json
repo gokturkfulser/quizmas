@@ -7117,5 +7117,1841 @@
     ],
     "question": "Burundi'nin başkenti neresidir?",
     "answer": "Gitega"
+  },
+  {
+    "id": "2000ler-cocuklugu-103",
+    "subcategory": "2000ler-cocuklugu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kısmi sızıntı (nokia)"
+    ],
+    "question": "Nokia 3310 hangi modelin yenilenmiş hâli olarak duyuruldu?",
+    "answer": "Nokia 3210"
+  },
+  {
+    "id": "2000ler-cocuklugu-104",
+    "subcategory": "2000ler-cocuklugu",
+    "stage": "fun-audit",
+    "reasons": [
+      "konu/dönem uyumsuz"
+    ],
+    "question": "Nokia 3310'un 2017'deki yeni sürümünü hangi şirket çıkardı?",
+    "answer": "HMD Global"
+  },
+  {
+    "id": "2000ler-cocuklugu-108",
+    "subcategory": "2000ler-cocuklugu",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: dönem/okul öncesi"
+    ],
+    "question": "Pepee çizgi dizisinin müziklerini hangi Anadolu rock şarkıcısı besteledi?",
+    "answer": "Kıraç"
+  },
+  {
+    "id": "2000ler-cocuklugu-109",
+    "subcategory": "2000ler-cocuklugu",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: dönem/okul öncesi"
+    ],
+    "question": "Yapımına 2008'de başlanan Pepee hangi kanalda yayınlandı?",
+    "answer": "TRT Çocuk"
+  },
+  {
+    "id": "2000ler-cocuklugu-110",
+    "subcategory": "2000ler-cocuklugu",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: dönem/okul öncesi"
+    ],
+    "question": "Pepee çizgi dizisinde Pepee'nin kız kardeşinin adı nedir?",
+    "answer": "Bebe"
+  },
+  {
+    "id": "dizi-karakteri-101",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Gülümse Yeter dizisinde Pamir Pekin'in canlandırdığı karakter kim?",
+    "answer": "Kemal Kaleli"
+  },
+  {
+    "id": "dizi-karakteri-102",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Dark dizisinde 2019'da Helge Doppler'e bakan hemşire kim?",
+    "answer": "Clara Schrage"
+  },
+  {
+    "id": "dizi-karakteri-103",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Dark dizisinde 2019'da patolog olarak görev yapan karakter kim?",
+    "answer": "Edda Heimann"
+  },
+  {
+    "id": "dizi-karakteri-105",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Dexter'da evlatlık ebeveynlerinin yakın arkadaşı olan kayıt bürosu çalışanı kim?",
+    "answer": "Camilla Figg"
+  },
+  {
+    "id": "dizi-karakteri-108",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: aşırı detay/belirsiz"
+    ],
+    "question": "Leyla ile Mecnun'un gerçekleşmeyen final planında Mecnun'un taksici babası kim?",
+    "answer": "İskender"
+  },
+  {
+    "id": "dizi-karakteri-110",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Leyla ile Mecnun'da Mecnun'un çocukluk arkadaşı olan, hiç büyümeyen karakter kim?",
+    "answer": "Kaan"
+  },
+  {
+    "id": "dizi-karakteri-125",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Kıdem tenzilleri yüzünden başkomiser kalan, Ankara'da cinayet çözen polis kim?",
+    "answer": "Behzat Ç."
+  },
+  {
+    "id": "diziler-189",
+    "subcategory": "diziler",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "2003'te başlayan ilk Kurtlar Vadisi dizisi toplam kaç sezondan oluşur?",
+    "answer": "4"
+  },
+  {
+    "id": "diziler-190",
+    "subcategory": "diziler",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "Kurtlar Vadisi Terör, RTÜK kararıyla kaldırılmadan önce kaç bölüm yayınlandı?",
+    "answer": "2"
+  },
+  {
+    "id": "dunya-cografyasi-146",
+    "subcategory": "dunya-cografyasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Eyfel Kulesi her 7 yılda bir yapılan boyamada kaç ton boyayla boyanır?",
+    "answer": "60"
+  },
+  {
+    "id": "emoji-film-dizi-101",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Sen Aydınlatırsın Geceyi"
+  },
+  {
+    "id": "emoji-film-dizi-102",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Turist Ömer Uzay Yolunda"
+  },
+  {
+    "id": "emoji-film-dizi-103",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Kurtlar Vadisi Irak"
+  },
+  {
+    "id": "emoji-film-dizi-104",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Maden"
+  },
+  {
+    "id": "emoji-film-dizi-105",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Kahpe Bizans"
+  },
+  {
+    "id": "emoji-film-dizi-109",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Babam ve Oğlum"
+  },
+  {
+    "id": "emoji-film-dizi-112",
+    "subcategory": "emoji-film-dizi",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi filmi anlatıyor?",
+    "answer": "Bizim Aile"
+  },
+  {
+    "id": "emojiyle-sarki-101",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Hüp"
+  },
+  {
+    "id": "emojiyle-sarki-103",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "İhanetten Geri Kalan"
+  },
+  {
+    "id": "emojiyle-sarki-106",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Her Yerde Kar Var"
+  },
+  {
+    "id": "emojiyle-sarki-113",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Olmamış mı?"
+  },
+  {
+    "id": "emojiyle-sarki-114",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Bir Oluruz Yolunda"
+  },
+  {
+    "id": "emojiyle-sarki-120",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Gece"
+  },
+  {
+    "id": "emojiyle-sarki-122",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Ay"
+  },
+  {
+    "id": "emojiyle-sarki-123",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Kıl Oldum"
+  },
+  {
+    "id": "emojiyle-sarki-124",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "Gülümse"
+  },
+  {
+    "id": "emojiyle-sarki-125",
+    "subcategory": "emojiyle-sarki",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Bu emojiler hangi şarkıyı anlatıyor?",
+    "answer": "El Gibi"
+  },
+  {
+    "id": "final-90lar-2000ler-103",
+    "subcategory": "final-90lar-2000ler",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Pocket, Light ve Advance SP modelleri olan, ilk üç yılda 32 milyon satan cihaz?",
+    "answer": "Game Boy"
+  },
+  {
+    "id": "final-90lar-2000ler-104",
+    "subcategory": "final-90lar-2000ler",
+    "stage": "fun-audit",
+    "reasons": [
+      "konu/dönem uyumsuz"
+    ],
+    "question": "Boş olanlarının seri üretimi 1964'te Hannover'de başlayan manyetik ses kayıt ortamı?",
+    "answer": "Kaset"
+  },
+  {
+    "id": "final-90lar-2000ler-106",
+    "subcategory": "final-90lar-2000ler",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: dönem yanlış (80'ler)"
+    ],
+    "question": "Ideal Toys'un \"Gordiyon düğümü\" ve \"İnka altını\" adlarını düşünüp vazgeçtiği oyuncak?",
+    "answer": "Rubik Küpü"
+  },
+  {
+    "id": "final-futbol-efsaneleri-103",
+    "subcategory": "final-futbol-efsaneleri",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Avrupa kupalarında gol atan ilk Türk futbolcu kimdir?",
+    "answer": "Metin Oktay"
+  },
+  {
+    "id": "final-markalar-102",
+    "subcategory": "final-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Hüseyin Çağlayan'ın ilk kez bir Türk markası için tasarım yaptığı denim firması?",
+    "answer": "Mavi"
+  },
+  {
+    "id": "final-markalar-103",
+    "subcategory": "final-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "2011'de Güney Afrikalı Defy'ı satın almak için anlaşan Türk beyaz eşya şirketi hangisi?",
+    "answer": "Arçelik"
+  },
+  {
+    "id": "final-markalar-104",
+    "subcategory": "final-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Adı bir yıldız kümesiyle aynı olan İstanbul merkezli Türk gıda şirketi hangisidir?",
+    "answer": "Ülker"
+  },
+  {
+    "id": "final-romanlar-101",
+    "subcategory": "final-romanlar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "1958 Yunus Nadi Roman Ödülü'nde ikinci olan, Güler ve Ayşe'nin geçtiği roman hangisidir?",
+    "answer": "Aylak Adam"
+  },
+  {
+    "id": "final-romanlar-102",
+    "subcategory": "final-romanlar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Sabahattin Ali'nin önce 'Lüzumsuz Adam' adını vermeyi düşündüğü romanı hangisidir?",
+    "answer": "Kürk Mantolu Madonna"
+  },
+  {
+    "id": "final-romanlar-103",
+    "subcategory": "final-romanlar",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Oğuz Atay'ın Selim Işık'ın intiharıyla başlayan ilk romanı hangisidir?",
+    "answer": "Tutunamayanlar"
+  },
+  {
+    "id": "final-romanlar-104",
+    "subcategory": "final-romanlar",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (sanat-edebiyat-011 ile aynı bilgi)"
+    ],
+    "question": "Yaşar Kemal'in 1947'de başlayıp 1953-54'te bitirdiği ilk romanı hangisidir?",
+    "answer": "İnce Memed"
+  },
+  {
+    "id": "final-romanlar-105",
+    "subcategory": "final-romanlar",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (sanat-edebiyat-002 ile aynı bilgi)"
+    ],
+    "question": "Dostoyevski'nin Kumarbaz'la aynı dönemde yetiştirmeye çalıştığı roman hangisidir?",
+    "answer": "Suç ve Ceza"
+  },
+  {
+    "id": "final-sehirler-101",
+    "subcategory": "final-sehirler",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "801'de Dindar Louis'nin Endülüs'ten aldığı, sonradan Katalan başkenti olan şehir?",
+    "answer": "Barselona"
+  },
+  {
+    "id": "final-turk-sinemasi-101",
+    "subcategory": "final-turk-sinemasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Yol filmini yazıp Şerif Gören'le yöneten, 1982'de Altın Palmiye alan sinemacı kim?",
+    "answer": "Yılmaz Güney"
+  },
+  {
+    "id": "final-turk-sinemasi-102",
+    "subcategory": "final-turk-sinemasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2014'te Kış Uykusu ile Cannes'da Altın Palmiye kazanan Türk yönetmen kimdir?",
+    "answer": "Nuri Bilge Ceylan"
+  },
+  {
+    "id": "final-turk-sinemasi-104",
+    "subcategory": "final-turk-sinemasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "konu/dönem uyumsuz"
+    ],
+    "question": "Rıfat Ilgaz'ın 1957'de Dolmuş Dergisi'nde tefrika ettiği gençlik romanı hangisi?",
+    "answer": "Hababam Sınıfı"
+  },
+  {
+    "id": "final-turk-sinemasi-105",
+    "subcategory": "final-turk-sinemasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Bayram iznine çıkan beş mahkûmu anlatan, Altın Küre'ye aday 1981 filmi hangisi?",
+    "answer": "Yol"
+  },
+  {
+    "id": "final-unlu-yapilar-101",
+    "subcategory": "final-unlu-yapilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Mübadeleyle göçen Rumların Veria'da adını yeni kiliseye verdiği Maçka'daki yapı?",
+    "answer": "Sümela Manastırı"
+  },
+  {
+    "id": "final-unlu-yapilar-102",
+    "subcategory": "final-unlu-yapilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: olay yaşanmadı"
+    ],
+    "question": "Asansörleri bozulunca Hitler'in yürüyerek çıkmak zorunda kaldığı Paris yapısı?",
+    "answer": "Eyfel Kulesi"
+  },
+  {
+    "id": "final-yemekler-102",
+    "subcategory": "final-yemekler",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Adını pişirildiği geniş, sığ tavadan alan Valensiya pirinç yemeği hangisi?",
+    "answer": "Paella"
+  },
+  {
+    "id": "final-yemekler-103",
+    "subcategory": "final-yemekler",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Tarsus'ta 'fındık' adlı küçük ve 'kuş gözü' adlı daha küçük türleri yapılan yemek hangisi?",
+    "answer": "Lahmacun"
+  },
+  {
+    "id": "final-yemekler-105",
+    "subcategory": "final-yemekler",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Orta Anadolu'nun bazı kesimlerinde patatese verilen ad, hangi yemeğin de adıdır?",
+    "answer": "Kumpir"
+  },
+  {
+    "id": "final-yilbasi-101",
+    "subcategory": "final-yilbasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Halk arasında gevele, purç ve çekem adlarıyla da bilinen asalak bitki hangisi?",
+    "answer": "Ökse otu"
+  },
+  {
+    "id": "final-yilbasi-102",
+    "subcategory": "final-yilbasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (yilbasi-107 ile aynı bilgi)"
+    ],
+    "question": "Çaykovski'nin 1891'de bestelediği son balesi hangisidir?",
+    "answer": "Fındıkkıran"
+  },
+  {
+    "id": "final-yilbasi-103",
+    "subcategory": "final-yilbasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "cevap final kategori adıyla aynı (tahtada görünüyor)"
+    ],
+    "question": "İngilizlerin 1752'ye dek 25 Mart'ta, sonra 1 Ocak'ta kutladığı gün hangisi?",
+    "answer": "Yılbaşı"
+  },
+  {
+    "id": "final-yilbasi-104",
+    "subcategory": "final-yilbasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (yilbasi-132 ile aynı bilgi)"
+    ],
+    "question": "Dickens'ın borçlarını kapatmak için altı haftada yazdığı 1843 tarihli eser hangisi?",
+    "answer": "Bir Noel Şarkısı"
+  },
+  {
+    "id": "final-yilbasi-105",
+    "subcategory": "final-yilbasi",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: obskür, yazımı zor"
+    ],
+    "question": "Kömür ve 'black bun' kekiyle kutlanan İskoç yeni yıl geleneğinin adı nedir?",
+    "answer": "Hogmanay"
+  },
+  {
+    "id": "futbol-magazin-102",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Hangi kulübün FIFA şikâyeti Çalhanoğlu'na 2017'de 4 ay men cezası getirdi?",
+    "answer": "Trabzonspor"
+  },
+  {
+    "id": "futbol-magazin-111",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (futbol-117 ile aynı bilgi)"
+    ],
+    "question": "Metin Oktay 1961'de hangi Serie A ekibiyle sözleşme imzaladı?",
+    "answer": "Palermo"
+  },
+  {
+    "id": "futbol-magazin-114",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Rüştü Reçber, 2002 Dünya Kupası performansının ardından hangi kulübe gitti?",
+    "answer": "Barcelona"
+  },
+  {
+    "id": "futbol-magazin-118",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Beşiktaş'ın 100. yılında şampiyonluğu getiren golü atan futbolcu kimdir?",
+    "answer": "Sergen Yalçın"
+  },
+  {
+    "id": "futbol-magazin-120",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: futbol-102 ile aynı"
+    ],
+    "question": "\"Taçsız Kral\" lakabıyla anılan futbolcu kimdir?",
+    "answer": "Metin Oktay"
+  },
+  {
+    "id": "futbol-137",
+    "subcategory": "futbol",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Galatasaray, Arsenal'i penaltılarda yenerek UEFA Kupası'nı hangi yıl kazandı?",
+    "answer": "2000"
+  },
+  {
+    "id": "futbol-139",
+    "subcategory": "futbol",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "2002 Dünya Kupası üçüncülük maçında Hakan Şükür kaçıncı saniyede gol attı?",
+    "answer": "11"
+  },
+  {
+    "id": "futbol-140",
+    "subcategory": "futbol",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: cevap çok küçük sayı",
+      "miktar < 20"
+    ],
+    "question": "İtalya, Bernabéu'daki 1982 Dünya Kupası finalinde Batı Almanya'ya kaç gol attı?",
+    "answer": "3"
+  },
+  {
+    "id": "internet-kulturu-101",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: aşırı detay/belirsiz"
+    ],
+    "question": "2017'de viral olan tost reklamında hangi ürün öne çıkıyordu?",
+    "answer": "Bazlama tostu"
+  },
+  {
+    "id": "internet-kulturu-102",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "2012’de yüklenen fıkra videosunda fıkrayı kim paylaşıyordu?",
+    "answer": "Hasan Mezarcı"
+  },
+  {
+    "id": "internet-kulturu-103",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kısmi sızıntı (mustafa)"
+    ],
+    "question": "Seda Sayan’ın canlı yayındaki “Naber lan Mustafa?” sözü kime yönelmişti?",
+    "answer": "Mustafa Sarıgül’e"
+  },
+  {
+    "id": "internet-kulturu-104",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Seda Sayan’ın “Naber lan Mustafa?” diye seslendiği yayın hangi tür programdaydı?",
+    "answer": "Sabah programında"
+  },
+  {
+    "id": "internet-kulturu-105",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "2012’de yüklenen fıkra videosunda Hasan Mezarcı fıkrayı kimden duymuştu?",
+    "answer": "Bir arkadaşından"
+  },
+  {
+    "id": "internet-kulturu-110",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "olay/bilgi doğru değil",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "BKM'nin sokak röportajında simitçinin yanıtı hangi kelime olarak yayıldı?",
+    "answer": "Jamiryu"
+  },
+  {
+    "id": "internet-kulturu-111",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "kaynak açıkça söylemiyor",
+      "konu/dönem uyumsuz"
+    ],
+    "question": "2014’te sosyal medyada yayılan “Çizmelerimi çıkarayım” sözü hangi olayla anıldı?",
+    "answer": "Soma maden faciası"
+  },
+  {
+    "id": "internet-kulturu-112",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "konu/dönem uyumsuz"
+    ],
+    "question": "2014’te viral olan “Çizmelerimi çıkarayım” sözünü kim söyledi?",
+    "answer": "Bir işçi"
+  },
+  {
+    "id": "internet-kulturu-113",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2018’de YouTube’a yüklenen Bilal Göregen videosu hangi yıl meme’e dönüştü?",
+    "answer": "2020"
+  },
+  {
+    "id": "internet-kulturu-115",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2013'te Türkiye'deki şirketlerin de katıldığı viral akım hangisiydi?",
+    "answer": "Harlem Shake"
+  },
+  {
+    "id": "internet-kulturu-116",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "konu/dönem uyumsuz"
+    ],
+    "question": "2017'de viral olan röportajın yapıldığı Bakırköy hangi şehirdeydi?",
+    "answer": "İstanbul"
+  },
+  {
+    "id": "internet-kulturu-117",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2013'te Türkiye'deki şirketlerin de katıldığı viral akımın adı neydi?",
+    "answer": "Harlem Shake"
+  },
+  {
+    "id": "internet-kulturu-118",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kısmi sızıntı (taksim)"
+    ],
+    "question": "Taksim Dayı videosunda muhabir İngilizce hangi yönü sormuştu?",
+    "answer": "Taksim'e gidişi"
+  },
+  {
+    "id": "internet-kulturu-119",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (yabanci-muzik-120 ile aynı bilgi)"
+    ],
+    "question": "2012'de viral olan Gangnam Style akımını başlatan şarkıcı kimdi?",
+    "answer": "PSY"
+  },
+  {
+    "id": "internet-kulturu-121",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: aşırı detay/belirsiz"
+    ],
+    "question": "2010'lu yılların başında internete düşen yayınlarıyla fenomen olan kimdi?",
+    "answer": "Camfrog Sönmez"
+  },
+  {
+    "id": "internet-kulturu-122",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2016'da insanların donarak poz verdiği viral akım hangisiydi?",
+    "answer": "Mannequin Challenge"
+  },
+  {
+    "id": "internet-kulturu-123",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz",
+      "olay/bilgi doğru değil",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2018'de 'Kimin kocası bu?' şarkılı videolar hangi sosyal platformda meme oldu?",
+    "answer": "TikTok"
+  },
+  {
+    "id": "internet-kulturu-124",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "2024'te viral olan teyze yanlışlıkla hangi kamerayı açmıştı?",
+    "answer": "Ön kamerayı"
+  },
+  {
+    "id": "internet-kulturu-125",
+    "subcategory": "internet-kulturu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "2024'te viral olan teyzenin yanlışlıkla çektiği video hangi platformda paylaşıldı?",
+    "answer": "TikTok"
+  },
+  {
+    "id": "magazin-102",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Kadir Doğulu oyunculuk nedeniyle hangi bölümdeki kaydını dondurdu?",
+    "answer": "Gastronomi"
+  },
+  {
+    "id": "magazin-116",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (magazin-114 ile aynı bilgi)"
+    ],
+    "question": "Sinem Kobal, Kenan İmirzalıoğlu ile hangi yıl evlendi?",
+    "answer": "2016"
+  },
+  {
+    "id": "magazin-117",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (magazin-115 ile aynı bilgi)"
+    ],
+    "question": "Burak Özçivit ile Fahriye Evcen hangi yıl evlendi?",
+    "answer": "2017"
+  },
+  {
+    "id": "magazin-119",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (magazin-118 ile aynı bilgi)"
+    ],
+    "question": "Halit Ergenç ile Bergüzar Korel hangi yıl evlendi?",
+    "answer": "2009"
+  },
+  {
+    "id": "magazin-120",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Halit Ergenç Haziran 2007'de hangi oyuncuyla evlendi?",
+    "answer": "Gizem Soysaldı"
+  },
+  {
+    "id": "magazin-123",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Fahriye Evcen ile Burak Özçivit'in 2019'da doğan oğullarının adı nedir?",
+    "answer": "Karan"
+  },
+  {
+    "id": "reklamlar-markalar-102",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "2019’da yayımlanan, Coca-Cola Türkiye’nin 55. yılına özel reklam filminin dış sesi kimdi?",
+    "answer": "Mehmet Aslantuğ"
+  },
+  {
+    "id": "reklamlar-markalar-103",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Coca-Cola Türkiye'nin 2017 reklam filminde hangi milli futbolcu yer aldı?",
+    "answer": "Cenk Tosun"
+  },
+  {
+    "id": "reklamlar-markalar-104",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Algida’nın 2014’teki projesi hangi sloganı taşıyordu?",
+    "answer": "Gökten Dondurma Yağsa"
+  },
+  {
+    "id": "reklamlar-markalar-105",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Algida’nın 2016 yaz reklamı hangi sloganı kullandı?",
+    "answer": "Başlayalım Bu Yaza"
+  },
+  {
+    "id": "reklamlar-markalar-106",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: marka adı soruda",
+      "kısmi sızıntı (pinar)"
+    ],
+    "question": "“Pınar yaparsa en güzelini yapar” sloganı hangi peynir ürününün kampanyasında kullanıldı?",
+    "answer": "Pınar Süzme Peynir"
+  },
+  {
+    "id": "reklamlar-markalar-112",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "P&G'nin 2012'deki nostalji köşesinde Zeki Müren hangi markanın reklamıyla anıldı?",
+    "answer": "Alo"
+  },
+  {
+    "id": "reklamlar-markalar-115",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Yapı Kredi reklamlarında Robot Gary’ye hayat veren oyunculardan biri kimdi?",
+    "answer": "Ahmet Kural"
+  },
+  {
+    "id": "reklamlar-markalar-117",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2023’te Turkcell reklam serisinde hangi dijital müzik platformu yer aldı?",
+    "answer": "fizy"
+  },
+  {
+    "id": "reklamlar-markalar-118",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz",
+      "olay/bilgi doğru değil",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "“Mutluluk Denince Akla” jingle'ı hangi markayla özdeşleşmişti?",
+    "answer": "Eti"
+  },
+  {
+    "id": "reklamlar-markalar-121",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Eti Cin hangi sembolün etkisini işaret diliyle anlatan 2022 kampanyası yaptı?",
+    "answer": "Gülümseme"
+  },
+  {
+    "id": "reklamlar-markalar-122",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "2016’da Cinojilerle tüketiciler arasında bağ kurmayı amaçlayan kampanya hangi markanındı?",
+    "answer": "Eti Cin"
+  },
+  {
+    "id": "reklamlar-markalar-123",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "2016’da Eti Cin’in maskotu olarak anılan karakter topluluğunun adı neydi?",
+    "answer": "Cinojiler"
+  },
+  {
+    "id": "reklamlar-markalar-124",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2024’te Turkcell’in teknoloji odaklı dönüşümünü temsil eden karakterin adı neydi?",
+    "answer": "Teknocan"
+  },
+  {
+    "id": "reklamlar-markalar-125",
+    "subcategory": "reklamlar-markalar",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Yapay zekâ destekli sanal asistan Maxi hangi bankanın maskotu olarak tanıtıldı?",
+    "answer": "İş Bankası"
+  },
+  {
+    "id": "sanat-127",
+    "subcategory": "sanat",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Sultanahmet Camii'nin merkezi kubbesi kaç metre yüksekliğindedir?",
+    "answer": "43"
+  },
+  {
+    "id": "sanat-128",
+    "subcategory": "sanat",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: cevap çok küçük sayı",
+      "miktar < 20"
+    ],
+    "question": "Felsefe Taşı'nda Neville cesareti için Gryffindor'a kaç puan kazandırır?",
+    "answer": "10"
+  },
+  {
+    "id": "sarki-sozu-107",
+    "subcategory": "sarki-sozu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Bu sözler hangi şarkıya ait?",
+    "answer": "Nilüfer"
+  },
+  {
+    "id": "sarki-sozu-110",
+    "subcategory": "sarki-sozu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Bu sözler hangi şarkıya ait?",
+    "answer": "Sızı"
+  },
+  {
+    "id": "sarki-sozu-112",
+    "subcategory": "sarki-sozu",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "olay/bilgi doğru değil"
+    ],
+    "question": "Bu sözler hangi şarkıya ait?",
+    "answer": "Özledim"
+  },
+  {
+    "id": "sarki-sozu-113",
+    "subcategory": "sarki-sozu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "konu/dönem uyumsuz"
+    ],
+    "question": "Bu sözler hangi şarkıya ait?",
+    "answer": "Yana Döne"
+  },
+  {
+    "id": "sarki-sozu-115",
+    "subcategory": "sarki-sozu",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Bu sözler hangi şarkıya ait?",
+    "answer": "uçurtmalar"
+  },
+  {
+    "id": "sinema-120",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (eglence-033 ile aynı bilgi)"
+    ],
+    "question": "Çağan Irmak'ın Babam ve Oğlum filmi hangi yılın yapımıdır?",
+    "answer": "2005"
+  },
+  {
+    "id": "sinema-125",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (eglence-001 ile aynı bilgi)"
+    ],
+    "question": "James Cameron'ın yönettiği Titanik filmi hangi yılın yapımıdır?",
+    "answer": "1997"
+  },
+  {
+    "id": "sinema-127",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Recep İvedik 5 Türkiye'de sinemada kaç kişi tarafından izlendi?",
+    "answer": "7437050"
+  },
+  {
+    "id": "sinema-128",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Recep İvedik 4 Türkiye'de sinemada toplam kaç seyirciye ulaştı?",
+    "answer": "7369098"
+  },
+  {
+    "id": "sinema-129",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Arif V 216 vizyondaki ilk üç gününde kaç kişi tarafından izlendi?",
+    "answer": "1331691"
+  },
+  {
+    "id": "sinema-130",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Organize İşler filmi kaç farklı mekânda çekildi?",
+    "answer": "26"
+  },
+  {
+    "id": "sinema-131",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "Ayla filminde Süleyman Astsubay'ın bulduğu kız kaç yaşındadır?",
+    "answer": "5"
+  },
+  {
+    "id": "sinema-132",
+    "subcategory": "sinema",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "G.O.R.A.'da Ozan Güven'in canlandırdığı robotun numarası kaçtır?",
+    "answer": "216"
+  },
+  {
+    "id": "teknoloji-159",
+    "subcategory": "teknoloji",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Orijinal Nokia 3310 kaç gram ağırlığındadır?",
+    "answer": "133"
+  },
+  {
+    "id": "teknoloji-161",
+    "subcategory": "teknoloji",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "Google, YouTube'u 2006'da kaç milyar dolara satın aldı?",
+    "answer": "1.65"
+  },
+  {
+    "id": "teknoloji-162",
+    "subcategory": "teknoloji",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "İlk nesil iPhone'un arka kamerası kaç megapiksel çözünürlüğe sahipti?",
+    "answer": "2"
+  },
+  {
+    "id": "turk-muzigi-141",
+    "subcategory": "turk-muzigi",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "Gülşen'in Bangır Bangır albümü toplam kaç şarkıdan oluşur?",
+    "answer": "10"
+  },
+  {
+    "id": "turk-pop-102",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "elle: aşırı detay/belirsiz"
+    ],
+    "question": "Murat Boz'un \"Sallana Sallana\" şarkısının düzenlemesini kim yaptı?",
+    "answer": "Suat Aydoğan"
+  },
+  {
+    "id": "turk-pop-103",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Demet Akalın'ın \"Dans Et\" şarkısının düzenlemesi kime ait?",
+    "answer": "Erhan Bayrak"
+  },
+  {
+    "id": "turk-pop-104",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Demet Akalın'ın 2009'da yayımlanan \"Dans Et\" klibini kim yönetti?",
+    "answer": "Teoman Topçu"
+  },
+  {
+    "id": "turk-pop-105",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Soner Sarıkabadayı, Pas albümünde hangi şarkıyı yeniden yorumladı?",
+    "answer": "Sallana Sallana"
+  },
+  {
+    "id": "turk-pop-116",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (eglence-009 ile aynı bilgi)"
+    ],
+    "question": "\"Şımarık\" şarkısını hangi sanatçı seslendirdi?",
+    "answer": "Tarkan"
+  },
+  {
+    "id": "turk-pop-122",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "2006'da yayımlanan İngilizce \"Bounce\" single'ı kime ait?",
+    "answer": "Tarkan"
+  },
+  {
+    "id": "turk-pop-125",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (eglence-013 ile aynı bilgi)"
+    ],
+    "question": "2003 Eurovision'da birinci olan \"Everyway That I Can\" kimin şarkısı?",
+    "answer": "Sertab Erener"
+  },
+  {
+    "id": "turk-tarihi-116",
+    "subcategory": "turk-tarihi",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Anıtkabir'in proje yarışmasına toplam kaç proje gönderildi?",
+    "answer": "49"
+  },
+  {
+    "id": "turkce-rap-113",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "tekrar (turk-muzigi-124 ile aynı bilgi)"
+    ],
+    "question": "Sagopa Kajmer, 2004'te Hammer Müzik etiketiyle hangi albümü çıkardı?",
+    "answer": "Bir Pesimistin Gözyaşları"
+  },
+  {
+    "id": "turkce-rap-122",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz",
+      "kaynak açıkça söylemiyor"
+    ],
+    "question": "Norm Ender'in 2019'da Ezhel ve Ben Fero'ya diss attığı parça hangisidir?",
+    "answer": "Mekanın Sahibi"
+  },
+  {
+    "id": "turkiye-137",
+    "subcategory": "turkiye",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)"
+    ],
+    "question": "Galata Kulesi hangi yıl müze ve sergi mekânı olarak düzenlendi?",
+    "answer": "2020"
+  },
+  {
+    "id": "turkiye-140",
+    "subcategory": "turkiye",
+    "stage": "fun-audit",
+    "reasons": [
+      "partide tepki yok (detay)",
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Atakule'nin kule bölümü kaç metre yükseklikte inşa edildi?",
+    "answer": "125"
+  },
+  {
+    "id": "yabanci-muzik-145",
+    "subcategory": "yabanci-muzik",
+    "stage": "fun-audit",
+    "reasons": [
+      "miktar < 20"
+    ],
+    "question": "Bohemian Rhapsody ilk yayımında UK Singles Chart'ta kaç hafta zirvede kaldı?",
+    "answer": "9"
+  },
+  {
+    "id": "yabanci-muzik-146",
+    "subcategory": "yabanci-muzik",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Michael Jackson 1988'de Wembley'de verdiği 7 konserde kaç seyirciye ulaştı?",
+    "answer": "504000"
+  },
+  {
+    "id": "yarisma-programlari-111",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "O Ses Türkiye'nin 2011-2012 ilk sezonunda şampiyon jüri kim oldu?",
+    "answer": "Murat Boz"
+  },
+  {
+    "id": "yayincilar-125",
+    "subcategory": "yayincilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "başka cevap savunulabilir/belirsiz"
+    ],
+    "question": "Ruhi Çenet'in YouTube kanalının başına 2024'te ne geldi?",
+    "answer": "Kanalı çalındı"
+  },
+  {
+    "id": "dizi-karakteri-116",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezel)"
+    ],
+    "question": "Ezel'de Ömer'in tamirhanede ağabeyi saydığı, Kerpeten lakaplı karakter kim?",
+    "answer": "Ali"
+  },
+  {
+    "id": "dizi-karakteri-117",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezel)"
+    ],
+    "question": "Ezel'de Yiğit Özşener'in oynadığı, Ömer'in çocukluk arkadaşı olan karakter kim?",
+    "answer": "Cengiz"
+  },
+  {
+    "id": "dizi-karakteri-118",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezel)"
+    ],
+    "question": "Ezel'de marangoz olan ve dürüstlüğü ilke edinmiş, Ömer'in babası kim?",
+    "answer": "Mümtaz"
+  },
+  {
+    "id": "dizi-karakteri-119",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezel)"
+    ],
+    "question": "Ezel'de ihanete uğrayıp cezaevine giren Ömer'in orada tanıştığı \"Dayı\" kim?",
+    "answer": "Ramiz"
+  },
+  {
+    "id": "dizi-karakteri-120",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezel)"
+    ],
+    "question": "Ezel'in 1. sezonunda İsmail Filiz'in oynadığı, tamirhanede çırak olan kim?",
+    "answer": "Ömer"
+  },
+  {
+    "id": "dizi-karakteri-124",
+    "subcategory": "dizi-karakteri",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Leyla ile Mecnun)"
+    ],
+    "question": "Leyla ile Mecnun'da trafik kazasında ölen Leyla'nın kalbini alan karakter kim?",
+    "answer": "Şirin"
+  },
+  {
+    "id": "futbol-magazin-104",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Hakan Şükür)"
+    ],
+    "question": "Hakan Şükür 1990'da Sakaryaspor'dan hangi kulübe transfer oldu?",
+    "answer": "Bursaspor"
+  },
+  {
+    "id": "futbol-magazin-113",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Hakan Şükür)"
+    ],
+    "question": "2002 Dünya Kupası'nda 10,8 saniyede gol atan Türk futbolcu kimdir?",
+    "answer": "Hakan Şükür"
+  },
+  {
+    "id": "futbol-magazin-121",
+    "subcategory": "futbol-magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Fatih Terim)"
+    ],
+    "question": "Fatih Terim 26 Aralık 2023'te hangi kulüple anlaştı?",
+    "answer": "Panathinaikos"
+  },
+  {
+    "id": "magazin-107",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Burak Özçivit)"
+    ],
+    "question": "Burak Özçivit oyunculuğa başlamadan önce hangi işi yapıyordu?",
+    "answer": "Mankenlik"
+  },
+  {
+    "id": "magazin-114",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Kenan İmirzalıoğlu)"
+    ],
+    "question": "Kenan İmirzalıoğlu 2016'da hangi oyuncuyla evlendi?",
+    "answer": "Sinem Kobal"
+  },
+  {
+    "id": "magazin-115",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Burak Özçivit)"
+    ],
+    "question": "Burak Özçivit 2017'de hangi oyuncuyla evlendi?",
+    "answer": "Fahriye Evcen"
+  },
+  {
+    "id": "magazin-122",
+    "subcategory": "magazin",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Kıvanç Tatlıtuğ)"
+    ],
+    "question": "Kıvanç Tatlıtuğ hangi yıl Best Model of the World seçildi?",
+    "answer": "2002"
+  },
+  {
+    "id": "turk-pop-112",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Sertab Erener)"
+    ],
+    "question": "Sertab Erener'in Rengârenk albümündeki şarkı: \"Koparılan ___\"",
+    "answer": "Çiçekler"
+  },
+  {
+    "id": "turk-pop-119",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Tarkan)"
+    ],
+    "question": "Tarkan'ın Aacayipsin albümündeki şarkı: \"Gül Döktüm ___\"",
+    "answer": "Yollarına"
+  },
+  {
+    "id": "turk-pop-120",
+    "subcategory": "turk-pop",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Tarkan)"
+    ],
+    "question": "Tarkan'ın 1992'de çıkış yaptığı şarkı: \"Kıl ___\"",
+    "answer": "Oldum"
+  },
+  {
+    "id": "turkce-rap-108",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezhel)"
+    ],
+    "question": "Ezhel, 2019'daki Lights Out albümünü hangi rapçiyle ortak yayımladı?",
+    "answer": "Ufo361"
+  },
+  {
+    "id": "turkce-rap-110",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ceza)"
+    ],
+    "question": "Ceza, 2011'de hangi rapçinin All 6's and 7's albümünde düet yaptı?",
+    "answer": "Tech N9ne"
+  },
+  {
+    "id": "turkce-rap-116",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezhel)"
+    ],
+    "question": "Ezhel'in 2017'de yayımlanan ilk stüdyo albümü hangisidir?",
+    "answer": "Müptezhel"
+  },
+  {
+    "id": "turkce-rap-117",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Ezhel)"
+    ],
+    "question": "Ezhel'in 2019'da Murda ile çıkardığı şarkı hangisidir?",
+    "answer": "Aya"
+  },
+  {
+    "id": "turkce-rap-118",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Uzi)"
+    ],
+    "question": "Utku Cihan Yalçınkaya hangi rapçinin gerçek adıdır?",
+    "answer": "Uzi"
+  },
+  {
+    "id": "turkce-rap-125",
+    "subcategory": "turkce-rap",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Sagopa Kajmer)"
+    ],
+    "question": "Sagopa Kajmer, 2002'de Ceza'nın hangi albümünün yapımcılığını yaptı?",
+    "answer": "Med Cezir"
+  },
+  {
+    "id": "yarisma-programlari-113",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Survivor 2019)"
+    ],
+    "question": "Survivor 2019'u Acun Ilıcalı ile birlikte kim sundu?",
+    "answer": "Murat Ceylan"
+  },
+  {
+    "id": "yarisma-programlari-119",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Survivor 2018)"
+    ],
+    "question": "Survivor 2018'in şampiyonu kim oldu?",
+    "answer": "Adem Kılıçcı"
+  },
+  {
+    "id": "yarisma-programlari-120",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Survivor 2019)"
+    ],
+    "question": "Survivor 2019'da Türkiye şampiyonu kim oldu?",
+    "answer": "Yusuf Karakaya"
+  },
+  {
+    "id": "yarisma-programlari-122",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Survivor 2021)"
+    ],
+    "question": "Survivor 2021 hangi kanalda yayımlandı?",
+    "answer": "TV8"
+  },
+  {
+    "id": "yarisma-programlari-123",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (MasterChef Türkiye)"
+    ],
+    "question": "MasterChef Türkiye 1 Eylül 2018'de hangi kanalda yayımlanmaya başladı?",
+    "answer": "TV8"
+  },
+  {
+    "id": "yarisma-programlari-124",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (MasterChef Türkiye)"
+    ],
+    "question": "2019'da MasterChef Türkiye jürisine katılan Danilo Zanna hangi uyruklu bir şeftir?",
+    "answer": "İtalyan"
+  },
+  {
+    "id": "yarisma-programlari-125",
+    "subcategory": "yarisma-programlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Survivor 2021)"
+    ],
+    "question": "Survivor 2021'de üçüncü olan yarışmacı kimdi?",
+    "answer": "Ayşe Yüksel"
+  },
+  {
+    "id": "yayincilar-114",
+    "subcategory": "yayincilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Pqueen)"
+    ],
+    "question": "Pqueen, 2017'de yayıncılık kariyerine hangi platformda başladı?",
+    "answer": "Twitch"
+  },
+  {
+    "id": "yayincilar-115",
+    "subcategory": "yayincilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Pqueen)"
+    ],
+    "question": "Pqueen, Mart 2021'de hangi belediye başkanıyla Twitch'te ortak yayın yaptı?",
+    "answer": "Mansur Yavaş"
+  },
+  {
+    "id": "yayincilar-116",
+    "subcategory": "yayincilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Enes Batur)"
+    ],
+    "question": "Enes Batur'un 2018'de vizyona giren ilk filmi hangisidir?",
+    "answer": "Hayal mi Gerçek mi?"
+  },
+  {
+    "id": "yayincilar-118",
+    "subcategory": "yayincilar",
+    "stage": "fun-audit",
+    "reasons": [
+      "yoğunluk: aynı varlık 3+ (Reynmen)"
+    ],
+    "question": "Reynmen, Emire Cansu Kurtaran ile 2024'te hangi ülkede evlendi?",
+    "answer": "İtalya"
+  },
+  {
+    "id": "final-sehirler-106",
+    "subcategory": "final-sehirler",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "1602'de kurulan, dünyanın en eski modern menkul kıymetler borsası hangi şehirdedir?",
+    "answer": "Amsterdam"
+  },
+  {
+    "id": "final-futbol-efsaneleri-105",
+    "subcategory": "final-futbol-efsaneleri",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "Sepp Maier ve Gerd Müller ile Bayern'in efsanevi üçlüsünü oluşturan libero kimdir?",
+    "answer": "Beckenbauer"
+  },
+  {
+    "id": "final-futbol-efsaneleri-106",
+    "subcategory": "final-futbol-efsaneleri",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "Şampiyonlar Ligi'ni teknik direktör olarak üst üste üç kez kazanan ilk isim kimdir?",
+    "answer": "Zidane"
+  },
+  {
+    "id": "final-bilim-insanlari-104",
+    "subcategory": "final-bilim-insanlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "Ev hapsindeyken İki Yeni Bilim adlı eserini yazan bilim insanı kimdir?",
+    "answer": "Galileo"
+  },
+  {
+    "id": "final-bilim-insanlari-105",
+    "subcategory": "final-bilim-insanlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "Büyükbabası 1794'te Zoonomia adlı eseri yazan doğa bilimci kimdir?",
+    "answer": "Darwin"
+  },
+  {
+    "id": "final-bilim-insanlari-106",
+    "subcategory": "final-bilim-insanlari",
+    "stage": "fun-audit",
+    "reasons": [
+      "final dengesi: yarısı geri alınan gruptan"
+    ],
+    "question": "1999 milenyum oylamasında tüm zamanların en iyi fizikçisi seçilen isim kim?",
+    "answer": "Einstein"
   }
 ]

@@ -544,29 +544,5 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium"
-  },
-  {
-    "type": "number",
-    "question": "Sultanahmet Camii'nin merkezi kubbesi kaç metre yüksekliğindedir?",
-    "answer": 43,
-    "kind": "quantity",
-    "unit": "metre",
-    "explanation": "Merkezi kubbenin çapı 23,5 metredir.",
-    "id": "sanat-127",
-    "category": "sanat",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Sultanahmet_Camii"
-  },
-  {
-    "type": "number",
-    "question": "Felsefe Taşı'nda Neville cesareti için Gryffindor'a kaç puan kazandırır?",
-    "answer": 10,
-    "kind": "quantity",
-    "unit": "puan",
-    "explanation": "Kazanılan puanlar sayesinde Gryffindor okul kupasını kazanır.",
-    "id": "sanat-128",
-    "category": "sanat",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Harry_Potter_ve_Felsefe_Ta%C5%9F%C4%B1"
   }
 ]

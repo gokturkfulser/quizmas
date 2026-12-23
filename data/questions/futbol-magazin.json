@@ -17,22 +17,6 @@
   },
   {
     "type": "mcq",
-    "question": "Hangi kulübün FIFA şikâyeti Çalhanoğlu'na 2017'de 4 ay men cezası getirdi?",
-    "options": [
-      "Galatasaray",
-      "Fenerbahçe",
-      "Beşiktaş",
-      "Trabzonspor"
-    ],
-    "answerIndex": 3,
-    "explanation": "CAS, FIFA'nın 2016'daki kararını 3 Şubat 2017'de onadı.",
-    "id": "futbol-magazin-102",
-    "category": "futbol-magazin",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
-  },
-  {
-    "type": "mcq",
     "question": "Hakan Şükür 2002 yazında hangi kulübe transfer oldu?",
     "options": [
       "Blackburn Rovers",
@@ -42,22 +26,6 @@
     ],
     "answerIndex": 0,
     "id": "futbol-magazin-103",
-    "category": "futbol-magazin",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
-  },
-  {
-    "type": "mcq",
-    "question": "Hakan Şükür 1990'da Sakaryaspor'dan hangi kulübe transfer oldu?",
-    "options": [
-      "Bursaspor",
-      "Eskişehirspor",
-      "Zonguldakspor",
-      "Denizlispor"
-    ],
-    "answerIndex": 0,
-    "explanation": "Yeni kulübündeki ilk lig maçına Sarıyer karşısında çıktı.",
-    "id": "futbol-magazin-104",
     "category": "futbol-magazin",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
@@ -159,22 +127,6 @@
   },
   {
     "type": "mcq",
-    "question": "Metin Oktay 1961'de hangi Serie A ekibiyle sözleşme imzaladı?",
-    "options": [
-      "Palermo",
-      "Fiorentina",
-      "Milan",
-      "Torino"
-    ],
-    "answerIndex": 0,
-    "explanation": "Oktay, bir sezona yakın oynadıktan sonra Galatasaray'a döndü.",
-    "id": "futbol-magazin-111",
-    "category": "futbol-magazin",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
-  },
-  {
-    "type": "mcq",
     "question": "Lefter 1951'de Fenerbahçe'den hangi İtalyan kulübüne transfer oldu?",
     "options": [
       "Juventus",
@@ -188,36 +140,6 @@
     "category": "futbol-magazin",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Lefter_K%C3%BC%C3%A7%C3%BCkandonyadis"
-  },
-  {
-    "type": "mcq",
-    "question": "2002 Dünya Kupası'nda 10,8 saniyede gol atan Türk futbolcu kimdir?",
-    "options": [
-      "Hakan Şükür",
-      "Tugay Kerimoğlu",
-      "Bülent Korkmaz",
-      "Suat Kaya"
-    ],
-    "answerIndex": 0,
-    "id": "futbol-magazin-113",
-    "category": "futbol-magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
-  },
-  {
-    "type": "mcq",
-    "question": "Rüştü Reçber, 2002 Dünya Kupası performansının ardından hangi kulübe gitti?",
-    "options": [
-      "Barcelona",
-      "Atlético Madrid",
-      "Espanyol",
-      "Osasuna"
-    ],
-    "answerIndex": 0,
-    "id": "futbol-magazin-114",
-    "category": "futbol-magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/R%C3%BC%C5%9Ft%C3%BC_Re%C3%A7ber"
   },
   {
     "type": "mcq",
@@ -269,22 +191,6 @@
   },
   {
     "type": "mcq",
-    "question": "Beşiktaş'ın 100. yılında şampiyonluğu getiren golü atan futbolcu kimdir?",
-    "options": [
-      "İlhan Mansız",
-      "Sergen Yalçın",
-      "Mehmet Özdilek",
-      "Pascal Nouma"
-    ],
-    "answerIndex": 1,
-    "explanation": "Golün sahibi, 2002'de Beşiktaş'a geri dönmüştü.",
-    "id": "futbol-magazin-118",
-    "category": "futbol-magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Sergen_Yal%C3%A7%C4%B1n"
-  },
-  {
-    "type": "mcq",
     "question": "\"İmparator\" lakabıyla bilinen teknik direktör kimdir?",
     "options": [
       "Sepp Piontek",
@@ -295,38 +201,6 @@
     "answerIndex": 1,
     "explanation": "Terim, İtalya'da Fiorentina ve Milan'ı çalıştırdı.",
     "id": "futbol-magazin-119",
-    "category": "futbol-magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
-  },
-  {
-    "type": "mcq",
-    "question": "\"Taçsız Kral\" lakabıyla anılan futbolcu kimdir?",
-    "options": [
-      "Tanju Çolak",
-      "Hakan Şükür",
-      "Metin Oktay",
-      "Fatih Terim"
-    ],
-    "answerIndex": 2,
-    "explanation": "Metin Oktay futbola 1952'de İzmir'de Damlacıkspor'da başladı.",
-    "id": "futbol-magazin-120",
-    "category": "futbol-magazin",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Metin_Oktay"
-  },
-  {
-    "type": "mcq",
-    "question": "Fatih Terim 26 Aralık 2023'te hangi kulüple anlaştı?",
-    "options": [
-      "Fiorentina",
-      "MKE Ankaragücü",
-      "Milan",
-      "Panathinaikos"
-    ],
-    "answerIndex": 3,
-    "explanation": "Terim, 17 Mayıs 2024'te bu kulüpten ayrıldı.",
-    "id": "futbol-magazin-121",
     "category": "futbol-magazin",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Fatih_Terim"
@@ -393,5 +267,52 @@
     "category": "futbol-magazin",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Emre_Bel%C3%B6zo%C4%9Flu"
+  },
+  {
+    "type": "mcq",
+    "question": "Arda Güler Temmuz 2023'te hangi kulübe transfer oldu?",
+    "options": [
+      "Barcelona",
+      "Real Madrid",
+      "Milan",
+      "Bayern Münih"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Transferin toplam bedeli 30 milyon euro olarak açıklandı.",
+    "category": "futbol-magazin",
+    "source": "https://tr.wikipedia.org/wiki/Arda_G%C3%BCler",
+    "id": "futbol-magazin-126"
+  },
+  {
+    "type": "mcq",
+    "question": "Kerem Aktürkoğlu 2 Eylül 2020'de bedelsiz olarak hangi kulübe geçti?",
+    "options": [
+      "Kasımpaşa",
+      "Beşiktaş",
+      "Galatasaray",
+      "Çaykur Rizespor"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kulüple dört yıllık sözleşme imzalayıp 18 numaralı formayı aldı.",
+    "category": "futbol-magazin",
+    "source": "https://tr.wikipedia.org/wiki/Kerem_Akt%C3%BCrko%C4%9Flu",
+    "id": "futbol-magazin-127"
+  },
+  {
+    "type": "mcq",
+    "question": "Kerem Aktürkoğlu 3 Eylül 2024'te hangi kulübe transfer oldu?",
+    "options": [
+      "Porto",
+      "Sporting",
+      "Benfica",
+      "Braga"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "category": "futbol-magazin",
+    "source": "https://tr.wikipedia.org/wiki/Kerem_Akt%C3%BCrko%C4%9Flu",
+    "id": "futbol-magazin-128"
   }
 ]

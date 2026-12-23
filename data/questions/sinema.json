@@ -622,18 +622,6 @@
   },
   {
     "type": "number",
-    "question": "Çağan Irmak'ın Babam ve Oğlum filmi hangi yılın yapımıdır?",
-    "answer": 2005,
-    "kind": "year",
-    "unit": "yıl",
-    "explanation": "Filmin çekimleri Seferihisar, Ayvalık ve İstanbul'da yapıldı.",
-    "id": "sinema-120",
-    "category": "sinema",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Babam_ve_O%C4%9Flum"
-  },
-  {
-    "type": "number",
     "question": "Cem Yılmaz'ın Arif V 216 filmi Türkiye'de hangi yıl vizyona girdi?",
     "answer": 2018,
     "kind": "year",
@@ -682,17 +670,6 @@
   },
   {
     "type": "number",
-    "question": "James Cameron'ın yönettiği Titanik filmi hangi yılın yapımıdır?",
-    "answer": 1997,
-    "kind": "year",
-    "unit": "yıl",
-    "id": "sinema-125",
-    "category": "sinema",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Titanik_(anlam_ayr%C4%B1m%C4%B1)"
-  },
-  {
-    "type": "number",
     "question": "Avengers: Endgame ABD'de hangi yıl vizyona girdi?",
     "answer": 2019,
     "kind": "year",
@@ -705,74 +682,13 @@
   },
   {
     "type": "number",
-    "question": "Recep İvedik 5 Türkiye'de sinemada kaç kişi tarafından izlendi?",
-    "answer": 7437050,
+    "question": "Aile Arasında filmi vizyondaki ilk üç gününde kaç kişi tarafından izlendi?",
+    "answer": 504024,
     "kind": "quantity",
     "unit": "kişi",
-    "explanation": "Filmin biletleri 8 Şubat 2017'de ön satışa çıktı.",
-    "id": "sinema-127",
     "category": "sinema",
     "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_5"
-  },
-  {
-    "type": "number",
-    "question": "Recep İvedik 4 Türkiye'de sinemada toplam kaç seyirciye ulaştı?",
-    "answer": 7369098,
-    "kind": "quantity",
-    "unit": "seyirci",
-    "explanation": "Filmin senaryosunu Şahan Gökbakar kaleme aldı.",
-    "id": "sinema-128",
-    "category": "sinema",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Recep_%C4%B0vedik_4"
-  },
-  {
-    "type": "number",
-    "question": "Arif V 216 vizyondaki ilk üç gününde kaç kişi tarafından izlendi?",
-    "answer": 1331691,
-    "kind": "quantity",
-    "unit": "kişi",
-    "explanation": "Film, ilk haftasında 27,2 milyon lira hasılat elde etti.",
-    "id": "sinema-129",
-    "category": "sinema",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Arif_V_216"
-  },
-  {
-    "type": "number",
-    "question": "Organize İşler filmi kaç farklı mekânda çekildi?",
-    "answer": 26,
-    "kind": "quantity",
-    "unit": "mekân",
-    "explanation": "Asım Noyan'ın evi, bir otopark dönüştürülerek oluşturuldu.",
-    "id": "sinema-130",
-    "category": "sinema",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Organize_%C4%B0%C5%9Fler"
-  },
-  {
-    "type": "number",
-    "question": "Ayla filminde Süleyman Astsubay'ın bulduğu kız kaç yaşındadır?",
-    "answer": 5,
-    "kind": "quantity",
-    "unit": "yaş",
-    "explanation": "Süleyman Astsubay, Ayla'nın bakımını 15 ay boyunca üstlendi.",
-    "id": "sinema-131",
-    "category": "sinema",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Ayla_(film)"
-  },
-  {
-    "type": "number",
-    "question": "G.O.R.A.'da Ozan Güven'in canlandırdığı robotun numarası kaçtır?",
-    "answer": 216,
-    "kind": "quantity",
-    "unit": "numara",
-    "explanation": "Bu robot, Prenses Ceku'nun yakın bir sırdaşıdır.",
-    "id": "sinema-132",
-    "category": "sinema",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/G.O.R.A."
+    "source": "https://tr.wikipedia.org/wiki/Aile_Aras%C4%B1nda",
+    "id": "sinema-133"
   }
 ]

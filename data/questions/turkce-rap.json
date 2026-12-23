@@ -113,22 +113,6 @@
   },
   {
     "type": "mcq",
-    "question": "Ezhel, 2019'daki Lights Out albümünü hangi rapçiyle ortak yayımladı?",
-    "options": [
-      "Murda",
-      "Killa Hakan",
-      "Eko Fresh",
-      "Ufo361"
-    ],
-    "answerIndex": 3,
-    "explanation": "Albümün hit şarkısı Wir Sind Kral YouTube'da 75 milyon izlendi.",
-    "id": "turkce-rap-108",
-    "category": "turkce-rap",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Ezhel"
-  },
-  {
-    "type": "mcq",
     "question": "Ceza, \"Gelsin Hayat Bildiği Gibi\" şarkısında hangi isimle düet yaptı?",
     "options": [
       "Burcu Güneş",
@@ -139,22 +123,6 @@
     "answerIndex": 1,
     "explanation": "İkili ayrıca Şinanay şarkısında da düet yaptı.",
     "id": "turkce-rap-109",
-    "category": "turkce-rap",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Ceza_(m%C3%BCzisyen)"
-  },
-  {
-    "type": "mcq",
-    "question": "Ceza, 2011'de hangi rapçinin All 6's and 7's albümünde düet yaptı?",
-    "options": [
-      "Tech N9ne",
-      "Ufo361",
-      "Eko Fresh",
-      "Summer Cem"
-    ],
-    "answerIndex": 0,
-    "explanation": "Ceza, MTV EMA'da ödül alan ilk Türk sanatçı oldu.",
-    "id": "turkce-rap-110",
     "category": "turkce-rap",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Ceza_(m%C3%BCzisyen)"
@@ -193,22 +161,6 @@
   },
   {
     "type": "mcq",
-    "question": "Sagopa Kajmer, 2004'te Hammer Müzik etiketiyle hangi albümü çıkardı?",
-    "options": [
-      "Romantizma",
-      "Kötü İnsanları Tanıma Senesi",
-      "Bir Pesimistin Gözyaşları",
-      "Şarkı Koleksiyoncusu"
-    ],
-    "answerIndex": 2,
-    "explanation": "Sagopa aynı yıl Silahsız Kuvvet mahlasını bıraktığını açıkladı.",
-    "id": "turkce-rap-113",
-    "category": "turkce-rap",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Sagopa_Kajmer"
-  },
-  {
-    "type": "mcq",
     "question": "Uzi'nin 2022'de yayımladığı albüm hangisidir?",
     "options": [
       "Youngsta",
@@ -237,54 +189,6 @@
     "category": "turkce-rap",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Blok3"
-  },
-  {
-    "type": "mcq",
-    "question": "Ezhel'in 2017'de yayımlanan ilk stüdyo albümü hangisidir?",
-    "options": [
-      "Müptezhel",
-      "Lights Out",
-      "Made in Turkey",
-      "Yerli Plaka"
-    ],
-    "answerIndex": 0,
-    "explanation": "12 şarkılık albüm Bugy'nin prodüktörlüğünde üretildi.",
-    "id": "turkce-rap-116",
-    "category": "turkce-rap",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Ezhel"
-  },
-  {
-    "type": "mcq",
-    "question": "Ezhel'in 2019'da Murda ile çıkardığı şarkı hangisidir?",
-    "options": [
-      "Wir Sind Kral",
-      "Aya",
-      "Rastafaray",
-      "Gerçek Sandım"
-    ],
-    "answerIndex": 1,
-    "explanation": "İkili 2020'de Made in Turkey adlı ortak bir albüm çıkardı.",
-    "id": "turkce-rap-117",
-    "category": "turkce-rap",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Ezhel"
-  },
-  {
-    "type": "mcq",
-    "question": "Utku Cihan Yalçınkaya hangi rapçinin gerçek adıdır?",
-    "options": [
-      "Blok3",
-      "Uzi",
-      "Motive",
-      "Patron"
-    ],
-    "answerIndex": 1,
-    "explanation": "Bu rapçi 30 Ağustos 1998'de İstanbul'da doğdu.",
-    "id": "turkce-rap-118",
-    "category": "turkce-rap",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Uzi_(rap%C3%A7i)"
   },
   {
     "type": "mcq",
@@ -334,22 +238,6 @@
   },
   {
     "type": "mcq",
-    "question": "Norm Ender'in 2019'da Ezhel ve Ben Fero'ya diss attığı parça hangisidir?",
-    "options": [
-      "Konu Kilit",
-      "Konuşun Konuşun",
-      "Mekanın Sahibi",
-      "Sadece Öpücem"
-    ],
-    "answerIndex": 2,
-    "explanation": "Şarkı YouTube'da 200 milyondan fazla izlenme elde etti.",
-    "id": "turkce-rap-122",
-    "category": "turkce-rap",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Norm_Ender"
-  },
-  {
-    "type": "mcq",
     "question": "Hamza Gül hangi rapçinin gerçek adıdır?",
     "options": [
       "Gazapizm",
@@ -382,17 +270,49 @@
   },
   {
     "type": "mcq",
-    "question": "Sagopa Kajmer, 2002'de Ceza'nın hangi albümünün yapımcılığını yaptı?",
+    "question": "Ben Fero'nun 2019'da çıkan ilk stüdyo albümü hangisidir?",
     "options": [
-      "Huzur N Darem",
-      "İhtiyar Heyeti",
-      "Romantizma",
-      "Med Cezir"
+      "Orman Kanunları",
+      "Yabani",
+      "Müptezhel",
+      "Bir Pesimistin Gözyaşları"
     ],
-    "answerIndex": 3,
-    "id": "turkce-rap-125",
-    "category": "turkce-rap",
+    "answerIndex": 0,
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Sagopa_Kajmer"
+    "category": "turkce-rap",
+    "source": "https://tr.wikipedia.org/wiki/Ben_Fero",
+    "id": "turkce-rap-126"
+  },
+  {
+    "type": "mcq",
+    "question": "Killa Hakan, 2008'de Bomba Plak albümünü hangi rapçiyle yayımladı?",
+    "options": [
+      "Eko Fresh",
+      "Ceza",
+      "Fuat Ergin",
+      "Contra"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Killa Hakan, 36 Boys adlı grubun kurucu üyelerindendir.",
+    "category": "turkce-rap",
+    "source": "https://tr.wikipedia.org/wiki/Killa_Hakan",
+    "id": "turkce-rap-127"
+  },
+  {
+    "type": "mcq",
+    "question": "Killa Hakan, 1997'de Islamic Force grubuyla hangi albümü yayımladı?",
+    "options": [
+      "Çakallar",
+      "Mesaj",
+      "Kreuzberg City",
+      "Semt Semt Sokak"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Killa Hakan'ın 2007'deki Kreuzberg City albümü Avrupa'da ilgi gördü.",
+    "category": "turkce-rap",
+    "source": "https://tr.wikipedia.org/wiki/Killa_Hakan",
+    "id": "turkce-rap-128"
   }
 ]

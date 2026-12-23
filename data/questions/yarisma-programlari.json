@@ -158,22 +158,6 @@
   },
   {
     "type": "mcq",
-    "question": "O Ses Türkiye'nin 2011-2012 ilk sezonunda şampiyon jüri kim oldu?",
-    "options": [
-      "Mustafa Sandal",
-      "Hülya Avşar",
-      "Hadise Açıkgöz",
-      "Murat Boz"
-    ],
-    "answerIndex": 3,
-    "explanation": "İlk sezonun büyük finali 19 Şubat 2012'de yapıldı.",
-    "id": "yarisma-programlari-111",
-    "category": "yarisma-programlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/O_Ses_T%C3%BCrkiye"
-  },
-  {
-    "type": "mcq",
     "question": "Survivor 2018'de ikinci olan yarışmacı kimdi?",
     "options": [
       "Hilmi Cem İntepe",
@@ -187,22 +171,6 @@
     "category": "yarisma-programlari",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
-  },
-  {
-    "type": "mcq",
-    "question": "Survivor 2019'u Acun Ilıcalı ile birlikte kim sundu?",
-    "options": [
-      "Alp Kırşan",
-      "Murat Ceylan",
-      "Adem Kılıçcı",
-      "Hakan Hatipoğlu"
-    ],
-    "answerIndex": 1,
-    "explanation": "Survivor 2019 TV8'de yayınlandı ve Dominik Cumhuriyeti'nde düzenlendi.",
-    "id": "yarisma-programlari-113",
-    "category": "yarisma-programlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
   },
   {
     "type": "mcq",
@@ -285,38 +253,6 @@
   },
   {
     "type": "mcq",
-    "question": "Survivor 2018'in şampiyonu kim oldu?",
-    "options": [
-      "Nagihan Karadere",
-      "Adem Kılıçcı",
-      "Hilmi Cem İntepe",
-      "Anıl Berk Baki"
-    ],
-    "answerIndex": 1,
-    "explanation": "Survivor 2018 TV8'de yayınlandı ve Dominik Cumhuriyeti'nde düzenlendi.",
-    "id": "yarisma-programlari-119",
-    "category": "yarisma-programlari",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Survivor_2018"
-  },
-  {
-    "type": "mcq",
-    "question": "Survivor 2019'da Türkiye şampiyonu kim oldu?",
-    "options": [
-      "Seda Ocak",
-      "Okay Köksal",
-      "Yusuf Karakaya",
-      "Atakan Işıktutan"
-    ],
-    "answerIndex": 2,
-    "explanation": "Survivor 2019, Survivor: Türkiye-Yunanistan formatında düzenlendi.",
-    "id": "yarisma-programlari-120",
-    "category": "yarisma-programlari",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Survivor_2019"
-  },
-  {
-    "type": "mcq",
     "question": "Survivor 2020'nin şampiyonu kim oldu?",
     "options": [
       "Barış Murat Yağcı",
@@ -330,66 +266,5 @@
     "category": "yarisma-programlari",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Survivor_2020"
-  },
-  {
-    "type": "mcq",
-    "question": "Survivor 2021 hangi kanalda yayımlandı?",
-    "options": [
-      "Kanal D",
-      "TV8",
-      "Show TV",
-      "ATV"
-    ],
-    "answerIndex": 1,
-    "id": "yarisma-programlari-122",
-    "category": "yarisma-programlari",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Survivor_2021"
-  },
-  {
-    "type": "mcq",
-    "question": "MasterChef Türkiye 1 Eylül 2018'de hangi kanalda yayımlanmaya başladı?",
-    "options": [
-      "Show TV",
-      "Kanal D",
-      "TV8",
-      "Star TV"
-    ],
-    "answerIndex": 2,
-    "id": "yarisma-programlari-123",
-    "category": "yarisma-programlari",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
-  },
-  {
-    "type": "mcq",
-    "question": "2019'da MasterChef Türkiye jürisine katılan Danilo Zanna hangi uyruklu bir şeftir?",
-    "options": [
-      "Fransız",
-      "İtalyan",
-      "İspanyol",
-      "Yunan"
-    ],
-    "answerIndex": 1,
-    "explanation": "Zanna, 2019 sezonundan itibaren Hazer Amani'nin yerini aldı.",
-    "id": "yarisma-programlari-124",
-    "category": "yarisma-programlari",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye"
-  },
-  {
-    "type": "mcq",
-    "question": "Survivor 2021'de üçüncü olan yarışmacı kimdi?",
-    "options": [
-      "Ayşe Yüksel",
-      "Aleyna Kalaycıoğlu",
-      "Merve Aydın",
-      "Sergen Bayar"
-    ],
-    "answerIndex": 0,
-    "id": "yarisma-programlari-125",
-    "category": "yarisma-programlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Survivor_2021"
   }
 ]

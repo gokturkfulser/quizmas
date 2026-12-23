@@ -99,22 +99,6 @@
   {
     "type": "lyric",
     "question": "Bu sözler hangi şarkıya ait?",
-    "lyric": "Zamanın eli değdi bize\nÇoktan değişti her şey",
-    "options": [
-      "İstanbul'da Sonbahar",
-      "Nilüfer",
-      "Gönülçelen",
-      "Paramparça"
-    ],
-    "answerIndex": 1,
-    "id": "sarki-sozu-107",
-    "category": "sarki-sozu",
-    "difficulty": "medium",
-    "source": "https://lyricstranslate.com/tr/teoman-nilufer-lyrics"
-  },
-  {
-    "type": "lyric",
-    "question": "Bu sözler hangi şarkıya ait?",
     "lyric": "Gezegenin adı Aleyna\nOlurum ara sıra hem gerçek hem rüya",
     "options": [
       "Yalnız Çiçek",
@@ -147,22 +131,6 @@
   {
     "type": "lyric",
     "question": "Bu sözler hangi şarkıya ait?",
-    "lyric": "Sızım sızım sızlar içim\nGözümde akmayan yaşlar",
-    "options": [
-      "Seni Yerler",
-      "Sızı",
-      "Hata",
-      "Ah İstanbul"
-    ],
-    "answerIndex": 1,
-    "id": "sarki-sozu-110",
-    "category": "sarki-sozu",
-    "difficulty": "medium",
-    "source": "https://lyricstranslate.com/tr/sezen-aksu-s%C4%B1z%C4%B1-lyrics.html"
-  },
-  {
-    "type": "lyric",
-    "question": "Bu sözler hangi şarkıya ait?",
     "lyric": "Dışardan gördüğün gibi değil\nbir kez olsun buradan bakmadın",
     "options": [
       "Adını Bilen Yazsın",
@@ -179,38 +147,6 @@
   {
     "type": "lyric",
     "question": "Bu sözler hangi şarkıya ait?",
-    "lyric": "Yaz gelir içimi sarar aynı telaşlar\nkim bilir belki de bir aşk başlar",
-    "options": [
-      "Geri Dönüş Olsa",
-      "Özledim",
-      "Hayat Sana Güzel",
-      "Yana Döne"
-    ],
-    "answerIndex": 1,
-    "id": "sarki-sozu-112",
-    "category": "sarki-sozu",
-    "difficulty": "medium",
-    "source": "https://lyricstranslate.com/tr/murat-boz-%C3%B6zledim-lyrics.html"
-  },
-  {
-    "type": "lyric",
-    "question": "Bu sözler hangi şarkıya ait?",
-    "lyric": "It hasn't been long since you left\nThat day isn't forgotten yet",
-    "options": [
-      "Yana Döne",
-      "Özledim",
-      "Adın Orada",
-      "Kolay Değil"
-    ],
-    "answerIndex": 0,
-    "id": "sarki-sozu-113",
-    "category": "sarki-sozu",
-    "difficulty": "medium",
-    "source": "https://lyricstranslate.com/tr/yana-d%C3%B6ne-again-and-again.html"
-  },
-  {
-    "type": "lyric",
-    "question": "Bu sözler hangi şarkıya ait?",
     "lyric": "Bir teselli ararsın,bak o zaman resmime\nBenden sana son kalan,bir küçük resim şimdi",
     "options": [
       "Gönülçelen",
@@ -223,22 +159,6 @@
     "category": "sarki-sozu",
     "difficulty": "medium",
     "source": "https://lyricstranslate.com/tr/Teoman-Resimdeki-Goezyaslari-lyrics.html"
-  },
-  {
-    "type": "lyric",
-    "question": "Bu sözler hangi şarkıya ait?",
-    "lyric": "En sevdiği renk mor olan kadın\nEn sevdiği kelime 'asi",
-    "options": [
-      "İstanbul'da Sonbahar",
-      "Gönülçelen",
-      "uçurtmalar",
-      "Renkli Rüyalar Oteli"
-    ],
-    "answerIndex": 2,
-    "id": "sarki-sozu-115",
-    "category": "sarki-sozu",
-    "difficulty": "medium",
-    "source": "https://lyricstranslate.com/tr/Teoman-ucurtmalar-lyrics.html"
   },
   {
     "type": "lyric",

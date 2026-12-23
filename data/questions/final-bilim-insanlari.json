@@ -42,42 +42,41 @@
   },
   {
     "type": "final",
-    "question": "Ev hapsindeyken İki Yeni Bilim adlı eserini yazan bilim insanı kimdir?",
-    "answer": "Galileo",
+    "question": "Manyetik akı yoğunluğunun SI birimine adı verilen Sırp-Amerikalı mucit kimdir?",
+    "answer": "Tesla",
     "aliases": [
-      "Galilei",
-      "Galileo Galilei"
+      "Nikola Tesla"
     ],
-    "explanation": "Floransa'daki Santa Croce Bazilikası'na gömülmüştür.",
-    "id": "final-bilim-insanlari-104",
+    "difficulty": "easy",
+    "explanation": "1884 yılında Amerika Birleşik Devletleri'ne göç etmiştir.",
     "category": "final-bilim-insanlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Galileo_Galilei"
+    "source": "https://tr.wikipedia.org/wiki/Nikola_Tesla",
+    "id": "final-bilim-insanlari-107"
   },
   {
     "type": "final",
-    "question": "Büyükbabası 1794'te Zoonomia adlı eseri yazan doğa bilimci kimdir?",
-    "answer": "Darwin",
+    "question": "İlk yansıtmalı teleskobu geliştiren İngiliz bilim insanı kimdir?",
+    "answer": "Newton",
     "aliases": [
-      "Charles Darwin"
+      "Isaac Newton"
     ],
-    "explanation": "Edinburgh'da tıp okudu ama dersleri sıkıcı bulup eğitimini ihmal etti.",
-    "id": "final-bilim-insanlari-105",
+    "difficulty": "easy",
+    "explanation": "1672 yılında Royal Society'nin üyesi olmuştur.",
     "category": "final-bilim-insanlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Charles_Darwin"
+    "source": "https://tr.wikipedia.org/wiki/Isaac_Newton",
+    "id": "final-bilim-insanlari-108"
   },
   {
     "type": "final",
-    "question": "1999 milenyum oylamasında tüm zamanların en iyi fizikçisi seçilen isim kim?",
-    "answer": "Einstein",
+    "question": "Ağız aftı, genital yara ve göz iltihabını tek hastalık olarak tanımlayan hekim kimdir?",
+    "answer": "Behçet",
     "aliases": [
-      "Albert Einstein"
+      "Hulusi Behçet"
     ],
-    "explanation": "Kütle-enerji denkliği formülü dünyanın en ünlü denklemi olarak anıldı.",
-    "id": "final-bilim-insanlari-106",
+    "difficulty": "easy",
+    "explanation": "1939'da ordinaryüs profesör unvanı aldı.",
     "category": "final-bilim-insanlari",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Albert_Einstein"
+    "source": "https://tr.wikipedia.org/wiki/Hulusi_Beh%C3%A7et",
+    "id": "final-bilim-insanlari-109"
   }
 ]

@@ -508,17 +508,5 @@
     "category": "turk-tarihi",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
-  },
-  {
-    "type": "number",
-    "question": "Anıtkabir'in proje yarışmasına toplam kaç proje gönderildi?",
-    "answer": 49,
-    "kind": "quantity",
-    "unit": "proje",
-    "explanation": "Yarışmaya en çok proje 25 adetle Türkiye'den gönderildi.",
-    "id": "turk-tarihi-116",
-    "category": "turk-tarihi",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
   }
 ]

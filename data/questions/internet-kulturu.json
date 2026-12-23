@@ -1,82 +1,6 @@
 [
   {
     "type": "mcq",
-    "question": "2017'de viral olan tost reklamında hangi ürün öne çıkıyordu?",
-    "options": [
-      "Bazlama tostu",
-      "Kumru sandviç",
-      "Sucuklu pide",
-      "Kaşarlı gözleme"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-101",
-    "category": "internet-kulturu",
-    "difficulty": "hard",
-    "source": "https://www.haberturk.com/video/burasi-turkiye/izle/tost-reklami-fenomen-oldu/300054"
-  },
-  {
-    "type": "mcq",
-    "question": "2012’de yüklenen fıkra videosunda fıkrayı kim paylaşıyordu?",
-    "options": [
-      "Hasan Mezarcı",
-      "Ajdar",
-      "Volkan Öğe",
-      "Babür Sağlam"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-102",
-    "category": "internet-kulturu",
-    "difficulty": "hard",
-    "source": "https://haber.nahrimed.com/meger-neler-izlemisiz-youtube-turkiyede-viral-olan-ilk-videolar-h33537"
-  },
-  {
-    "type": "mcq",
-    "question": "Seda Sayan’ın canlı yayındaki “Naber lan Mustafa?” sözü kime yönelmişti?",
-    "options": [
-      "Mustafa Sarıgül’e",
-      "Mustafa Sandal’a",
-      "Mustafa Topaloğlu’na",
-      "Mustafa Keser’e"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-103",
-    "category": "internet-kulturu",
-    "difficulty": "hard",
-    "source": "https://www.medyafaresi.com/haber/seda-sayandan-canli-yayinda-buyuk-pot-naber-lan-mustafa/15736"
-  },
-  {
-    "type": "mcq",
-    "question": "Seda Sayan’ın “Naber lan Mustafa?” diye seslendiği yayın hangi tür programdaydı?",
-    "options": [
-      "Sabah programında",
-      "Yemek yarışmasında",
-      "Müzik yarışmasında",
-      "Gece haberlerinde"
-    ],
-    "answerIndex": 0,
-    "explanation": "Yayında bir telefon bağlantısı gerçekleşmişti.",
-    "id": "internet-kulturu-104",
-    "category": "internet-kulturu",
-    "difficulty": "hard",
-    "source": "https://www.medyafaresi.com/haber/seda-sayandan-canli-yayinda-buyuk-pot-naber-lan-mustafa/15736"
-  },
-  {
-    "type": "mcq",
-    "question": "2012’de yüklenen fıkra videosunda Hasan Mezarcı fıkrayı kimden duymuştu?",
-    "options": [
-      "Bir arkadaşından",
-      "Bir komşusundan",
-      "Bir öğretmeninden",
-      "Bir akrabasından"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-105",
-    "category": "internet-kulturu",
-    "difficulty": "hard",
-    "source": "https://haber.nahrimed.com/meger-neler-izlemisiz-youtube-turkiyede-viral-olan-ilk-videolar-h33537"
-  },
-  {
-    "type": "mcq",
     "question": "2006’da Erdoğan’la yaşadığı diyalogla tanınan çiftçi hangi ildeki mitingde konuştu?",
     "options": [
       "Mersin",
@@ -139,66 +63,6 @@
   },
   {
     "type": "mcq",
-    "question": "BKM'nin sokak röportajında simitçinin yanıtı hangi kelime olarak yayıldı?",
-    "options": [
-      "Jamiryu",
-      "Ameno",
-      "Edecas",
-      "Lopus"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-110",
-    "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.webtekno.com/youtube-turkiyenin-ilk-viral-videolari-h105935.html"
-  },
-  {
-    "type": "mcq",
-    "question": "2014’te sosyal medyada yayılan “Çizmelerimi çıkarayım” sözü hangi olayla anıldı?",
-    "options": [
-      "Soma maden faciası",
-      "Fethiye yangını",
-      "Gezi Parkı protestoları",
-      "Erzurum soğuk hava"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-111",
-    "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.yenisafak.com/video/haber/yenisafakcomtrde-2014un-en-cok-izlenen-5-videosu-2002869"
-  },
-  {
-    "type": "mcq",
-    "question": "2014’te viral olan “Çizmelerimi çıkarayım” sözünü kim söyledi?",
-    "options": [
-      "Bir işçi",
-      "Bir muhabir",
-      "Bir madenci yakını",
-      "Bir itfaiyeci"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-112",
-    "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.yenisafak.com/video/haber/yenisafakcomtrde-2014un-en-cok-izlenen-5-videosu-2002869"
-  },
-  {
-    "type": "mcq",
-    "question": "2018’de YouTube’a yüklenen Bilal Göregen videosu hangi yıl meme’e dönüştü?",
-    "options": [
-      "2020",
-      "2018",
-      "2019",
-      "2021"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-113",
-    "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.haberyildizi.com/bugun-youtubeun-resmi-hesabindan-paylasilan-bilal-goregen-videosu-nasil-viral-oldu"
-  },
-  {
-    "type": "mcq",
     "question": "2013’te viral olan kuş sesi taklitçisi hangi adla anılıyordu?",
     "options": [
       "Sabri",
@@ -211,83 +75,6 @@
     "category": "internet-kulturu",
     "difficulty": "medium",
     "source": "https://m.haber7.com/amphtml/neler-oluyor-hayatta/haber/1111448-2013-yilinin-tik-rekoru-kiran-videolari"
-  },
-  {
-    "type": "mcq",
-    "question": "2013'te Türkiye'deki şirketlerin de katıldığı viral akım hangisiydi?",
-    "options": [
-      "Harlem Shake",
-      "Gangnam Style",
-      "Ice Bucket Challenge",
-      "Mannequin Challenge"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-115",
-    "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://webrazzi.com/2013/02/15/turk-internet-ekosistemi-harlem-shake/"
-  },
-  {
-    "type": "mcq",
-    "question": "2017'de viral olan röportajın yapıldığı Bakırköy hangi şehirdeydi?",
-    "options": [
-      "İstanbul",
-      "Ankara",
-      "İzmir",
-      "Bursa"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-116",
-    "category": "internet-kulturu",
-    "difficulty": "easy",
-    "source": "https://haber.sol.org.tr/toplum/video-sosyal-medyada-gundem-olan-baskanlik-roportaji-184950"
-  },
-  {
-    "type": "mcq",
-    "question": "2013'te Türkiye'deki şirketlerin de katıldığı viral akımın adı neydi?",
-    "options": [
-      "Harlem Shake",
-      "Cat Vibing",
-      "Gangnam Style",
-      "Mannequin Challenge"
-    ],
-    "answerIndex": 0,
-    "explanation": "Akımın başlangıcında 30 saniyelik bir video vardı.",
-    "id": "internet-kulturu-117",
-    "category": "internet-kulturu",
-    "difficulty": "easy",
-    "source": "https://webrazzi.com/2013/02/15/turk-internet-ekosistemi-harlem-shake/"
-  },
-  {
-    "type": "mcq",
-    "question": "Taksim Dayı videosunda muhabir İngilizce hangi yönü sormuştu?",
-    "options": [
-      "Taksim'e gidişi",
-      "Kadıköy'e gidişi",
-      "Otogara gidişi",
-      "Havalimanına gidişi"
-    ],
-    "answerIndex": 0,
-    "id": "internet-kulturu-118",
-    "category": "internet-kulturu",
-    "difficulty": "easy",
-    "source": "https://www.webtekno.com/youtube-turkiyenin-viral-videolari-h114738.html"
-  },
-  {
-    "type": "mcq",
-    "question": "2012'de viral olan Gangnam Style akımını başlatan şarkıcı kimdi?",
-    "options": [
-      "Baauer",
-      "Shiggy",
-      "PSY",
-      "Drake"
-    ],
-    "answerIndex": 2,
-    "explanation": "Şarkıyla dans videoları paylaşmak yaygınlaşmıştı.",
-    "id": "internet-kulturu-119",
-    "category": "internet-kulturu",
-    "difficulty": "easy",
-    "source": "https://www.webtekno.com/internetin-unutulmaz-viral-akimlari-h137119.html"
   },
   {
     "type": "mcq",
@@ -306,78 +93,141 @@
   },
   {
     "type": "mcq",
-    "question": "2010'lu yılların başında internete düşen yayınlarıyla fenomen olan kimdi?",
+    "question": "2017'de Habertürk'ün yazısında Nusret hangi hareketiyle taklit edildi?",
     "options": [
-      "Camfrog Sönmez",
-      "ÖSS Nazif",
-      "Taksim Dayı",
-      "Bingöllü çoban"
+      "Tuz dökme metodu",
+      "Kaşıkla yoğurt yeme",
+      "Bıçakla ekmek kesme",
+      "Kahve köpürtme"
     ],
     "answerIndex": 0,
-    "id": "internet-kulturu-121",
+    "difficulty": "easy",
+    "explanation": "Nusret'in paylaşımı kısa sürede yayıldı.",
     "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://onedio.com/haber/nostalji-turu-yillar-once-internetin-dehlizlerinde-viral-olan-videolari-ve-olaylari-yeniden-hatirliyoruz-905185"
+    "source": "https://www.haberturk.com/magazin/fiskos/haber/1346692-nusret-gokce-internet-fenomeni-oldu",
+    "id": "internet-kulturu-126"
   },
   {
     "type": "mcq",
-    "question": "2016'da insanların donarak poz verdiği viral akım hangisiydi?",
+    "question": "BKM'nin resmi YouTube kanalındaki “Siz Fenerlisiniz Dimi” videosu hangi programdandı?",
     "options": [
-      "Harlem Shake",
-      "Mannequin Challenge",
-      "Kiki Challenge",
-      "Ice Bucket Challenge"
+      "Çok Güzel Hareketler Bunlar",
+      "Güldür Güldür Show",
+      "Arkadaşım Hoşgeldin",
+      "Yalan Dünya"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "category": "internet-kulturu",
+    "source": "https://www.youtube.com/watch?v=Yt4zEqzT-88",
+    "id": "internet-kulturu-127"
+  },
+  {
+    "type": "mcq",
+    "question": "2015’te YouTube’da viral olan “Bangır Bangır” klibi nerede çekildi?",
+    "options": [
+      "Kaliforniya",
+      "Havana",
+      "Palu",
+      "Fethiye"
     ],
     "answerIndex": 1,
-    "explanation": "Videolarda arka planda Black Beatles çalıyordu.",
-    "id": "internet-kulturu-122",
+    "difficulty": "hard",
     "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.webtekno.com/internetin-unutulmaz-viral-akimlari-h137119.html"
+    "source": "https://en.wikipedia.org/wiki/Bang%C4%B1r_Bang%C4%B1r",
+    "id": "internet-kulturu-128"
   },
   {
     "type": "mcq",
-    "question": "2018'de 'Kimin kocası bu?' şarkılı videolar hangi sosyal platformda meme oldu?",
+    "question": "Bir viral videoda arkadaşını duşta şarkı söylerken izliyoruz; şarkı kimin?",
     "options": [
-      "Instagram",
-      "Vine",
-      "TikTok",
-      "YouTube"
+      "Gülben Ergen",
+      "Seda Sayan",
+      "Demet Akalın",
+      "Sertab Erener"
     ],
-    "answerIndex": 2,
-    "id": "internet-kulturu-123",
+    "answerIndex": 0,
+    "difficulty": "hard",
     "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://www.webtekno.com/internetin-unutulmaz-viral-akimlari-h137119.html"
+    "source": "https://www.webtekno.com/youtube-turkiyenin-ilk-viral-videolari-h105935.html",
+    "id": "internet-kulturu-129"
   },
   {
     "type": "mcq",
-    "question": "2024'te viral olan teyze yanlışlıkla hangi kamerayı açmıştı?",
+    "question": "2020'de Bilal Göregen'in videosuna eklenen meme hangisiydi?",
     "options": [
-      "Arka kamerayı",
-      "Ön kamerayı",
-      "Güvenlik kamerasını",
-      "Bilgisayar kamerasını"
+      "Vibing Cat",
+      "Dancing Baby",
+      "Grumpy Cat",
+      "Keyboard Cat"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "category": "internet-kulturu",
+    "source": "https://webrazzi.com/2020/12/03/youtube-un-resmi-hesabindan-paylasilan-bilal-goregen-videosu-nasil-viral-oldu",
+    "id": "internet-kulturu-130"
+  },
+  {
+    "type": "mcq",
+    "question": "“Tuvaletimizi nereye yapacağız” sözüyle tanınan esnaf hangi şehirdeydi?",
+    "options": [
+      "Sivas",
+      "Tokat",
+      "Yozgat",
+      "Kayseri"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "category": "internet-kulturu",
+    "source": "https://www.haber7.com/neler-oluyor-hayatta/haber/966425-internette-fenomen-olan-esnaf-duruma-tepkili",
+    "id": "internet-kulturu-131"
+  },
+  {
+    "type": "mcq",
+    "question": "2022'den beri onay isteyenlerin kullandığı meme hangi TikTokçudandı?",
+    "options": [
+      "Özgür Balakar",
+      "Fevzi Ayran",
+      "Bilal Göregen",
+      "Kerimcan Durmaz"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "TikTok'ta “uzunmakarna” adıyla biliniyordu.",
+    "category": "internet-kulturu",
+    "source": "https://memesyarismasi.com/blog/tiktok-ve-canli-yayin-memeleri",
+    "id": "internet-kulturu-132"
+  },
+  {
+    "type": "mcq",
+    "question": "2018'de Drake'in 'In My Feelings' şarkısıyla yayılan akımı kim başlattı?",
+    "options": [
+      "Baauer",
+      "Shiggy",
+      "PSY",
+      "Gupse Özay"
     ],
     "answerIndex": 1,
-    "id": "internet-kulturu-124",
+    "difficulty": "hard",
+    "explanation": "Akım #DoTheShiggy etiketiyle paylaşıldı.",
     "category": "internet-kulturu",
-    "difficulty": "medium",
-    "source": "https://onedio.com/haber/yeni-bir-fenomen-doguyor-yanlislikla-kendisini-kaydedip-tiktok-ta-paylasan-teyze-viral-oldu-1210391"
+    "source": "https://www.webtekno.com/internetin-unutulmaz-viral-akimlari-h137119.html",
+    "id": "internet-kulturu-133"
   },
   {
     "type": "mcq",
-    "question": "2024'te viral olan teyzenin yanlışlıkla çektiği video hangi platformda paylaşıldı?",
+    "question": "Habertürk'ün 2017 başında dünya gündemine girdiğini yazdığı etiket neydi?",
     "options": [
-      "Instagram",
-      "TikTok",
-      "YouTube",
-      "Facebook"
+      "#saltbae",
+      "#MannequinChallenge",
+      "#HarlemShake",
+      "#InMyFeelings"
     ],
-    "answerIndex": 1,
-    "id": "internet-kulturu-125",
-    "category": "internet-kulturu",
+    "answerIndex": 0,
     "difficulty": "medium",
-    "source": "https://onedio.com/haber/yeni-bir-fenomen-doguyor-yanlislikla-kendisini-kaydedip-tiktok-ta-paylasan-teyze-viral-oldu-1210391"
+    "explanation": "Nusret'in tuz dökme yöntemi defalarca taklit edildi.",
+    "category": "internet-kulturu",
+    "source": "https://www.haberturk.com/magazin/fiskos/haber/1346692-nusret-gokce-internet-fenomeni-oldu",
+    "id": "internet-kulturu-134"
   }
 ]

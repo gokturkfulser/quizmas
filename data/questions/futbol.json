@@ -613,18 +613,6 @@
   },
   {
     "type": "number",
-    "question": "Galatasaray, Arsenal'i penaltılarda yenerek UEFA Kupası'nı hangi yıl kazandı?",
-    "answer": 2000,
-    "kind": "year",
-    "unit": "yıl",
-    "explanation": "Final, Kopenhag'daki Parken Stadyumu'nda oynandı.",
-    "id": "futbol-137",
-    "category": "futbol",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/2000_UEFA_Kupas%C4%B1_finali"
-  },
-  {
-    "type": "number",
     "question": "2002 Dünya Kupası'nın ev sahibi ülkeleri FIFA tarafından hangi yıl seçildi?",
     "answer": 1996,
     "kind": "year",
@@ -637,30 +625,6 @@
   },
   {
     "type": "number",
-    "question": "2002 Dünya Kupası üçüncülük maçında Hakan Şükür kaçıncı saniyede gol attı?",
-    "answer": 11,
-    "kind": "quantity",
-    "unit": "saniye",
-    "explanation": "Türkiye bu maçta Güney Kore'yi 3-2 yenerek dünya üçüncüsü oldu.",
-    "id": "futbol-139",
-    "category": "futbol",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/2002_FIFA_D%C3%BCnya_Kupas%C4%B1"
-  },
-  {
-    "type": "number",
-    "question": "İtalya, Bernabéu'daki 1982 Dünya Kupası finalinde Batı Almanya'ya kaç gol attı?",
-    "answer": 3,
-    "kind": "quantity",
-    "unit": "gol",
-    "explanation": "Bernabéu, 2010 Şampiyonlar Ligi finaline de ev sahipliği yaptı.",
-    "id": "futbol-140",
-    "category": "futbol",
-    "difficulty": "easy",
-    "source": "https://tr.wikipedia.org/wiki/Bernab%C3%A9u_Stadyumu"
-  },
-  {
-    "type": "number",
     "question": "23 Eylül 2013'teki Beşiktaş-Galatasaray maçını Olimpiyat Stadı'nda kaç seyirci izledi?",
     "answer": 76127,
     "kind": "quantity",
@@ -670,5 +634,16 @@
     "category": "futbol",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Atat%C3%BCrk_Olimpiyat_Stadyumu"
+  },
+  {
+    "type": "number",
+    "question": "20 Nisan 2017'deki Beşiktaş-Lyon maçını Beşiktaş Park'ta kaç kişi izledi?",
+    "answer": 39623,
+    "kind": "quantity",
+    "unit": "kişi",
+    "category": "futbol",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_Park",
+    "id": "futbol-142"
   }
 ]

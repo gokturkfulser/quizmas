@@ -1,19 +1,6 @@
 [
   {
     "type": "final",
-    "question": "801'de Dindar Louis'nin Endülüs'ten aldığı, sonradan Katalan başkenti olan şehir?",
-    "answer": "Barselona",
-    "aliases": [
-      "Barcelona"
-    ],
-    "explanation": "Kentin adı eski İberce Barkeno sözcüğünden gelmektedir.",
-    "id": "final-sehirler-101",
-    "category": "final-sehirler",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Barselona"
-  },
-  {
-    "type": "final",
     "question": "1618'deki \"Pencereden Atılmaları\" olayıyla Otuz Yıl Savaşları'nın başladığı şehir?",
     "answer": "Prag",
     "aliases": [
@@ -65,13 +52,29 @@
   },
   {
     "type": "final",
-    "question": "1602'de kurulan, dünyanın en eski modern menkul kıymetler borsası hangi şehirdedir?",
-    "answer": "Amsterdam",
-    "aliases": [],
-    "explanation": "Ülkenin ana hükûmet kurumları ve yabancı elçilikler Lahey'dedir.",
-    "id": "final-sehirler-106",
+    "question": "\"La Serenissima\" ve \"Adriyatik Kraliçesi\" lakaplarıyla bilinen İtalyan şehri hangisidir?",
+    "answer": "Venedik",
+    "aliases": [
+      "Venezia",
+      "Venice"
+    ],
+    "difficulty": "easy",
+    "explanation": "Lagün ve şehir 1987'de UNESCO Dünya Mirası olarak tescil edildi.",
     "category": "final-sehirler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Amsterdam"
+    "source": "https://tr.wikipedia.org/wiki/Venedik",
+    "id": "final-sehirler-107"
+  },
+  {
+    "type": "final",
+    "question": "Napolyon'un istilası üzerine Portekiz kraliyet ailesinin Lizbon'dan kaçtığı şehir?",
+    "answer": "Rio de Janeiro",
+    "aliases": [
+      "Rio"
+    ],
+    "difficulty": "easy",
+    "explanation": "Şehir 1 Mart 1565'te Aziz Sebastian'a ithafen kuruldu.",
+    "category": "final-sehirler",
+    "source": "https://tr.wikipedia.org/wiki/Rio_de_Janeiro",
+    "id": "final-sehirler-108"
   }
 ]
