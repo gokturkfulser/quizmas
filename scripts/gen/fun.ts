@@ -458,7 +458,7 @@ ${items.map((x) => x.line).join('\n')}
       c.knowPct = pct;
       if (d === 'obscure') reasons.push(`çok obskür (%${pct})`);
       else c.difficulty = d;
-      if (c.q.type === 'final' && d === 'easy') reasons.push(`final için fazla kolay (%${pct})`);
+      if (c.q.type === 'final' && pct > 75) reasons.push(`final için fazla kolay (%${pct})`);
     }
     if (reasons.length) {
       c.status = 'flagged';
