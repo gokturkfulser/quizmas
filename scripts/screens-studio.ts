@@ -20,7 +20,8 @@ const theme = parseUiTheme(process.env.UI_THEME ?? 'studio');
 const out = resolve(process.argv[2] ?? join(root, 'artifacts', `screens-${theme}`));
 mkdirSync(out, { recursive: true });
 const VIDEO = process.env.VIDEO === '1';
-const ONLY_MAIN = process.env.ONLY_MAIN === '1';
+const PERF = process.env.PERF === '1';
+const THROTTLE = Number(process.env.CPU_THROTTLE ?? 4);
 const INVITE = 'davet-' + Math.random().toString(36).slice(2);
 const tmp = mkdtempSync(join(tmpdir(), 'qm-shots-'));
 
@@ -52,10 +53,11 @@ console.log(`sunucu ${url} · tema ${theme}`);
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? 'msedge' });
 const desk = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, ...(VIDEO ? { recordVideo: { dir: join(out, 'video'), size: { width: 1920, height: 1080 } } } : {}) });
-const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, ...(VIDEO ? { recordVideo: { dir: join(out, 'video-phone'), size: { width: 390, height: 844 } } } : {}) });
 const specCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const host = await desk.newPage();
 const phone = await phoneCtx.newPage();
+if (PERF) await (await phoneCtx.newCDPSession(phone)).send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
 const spectator = await specCtx.newPage();
 const errors: string[] = [];
 for (const [p, label] of [[host, 'host'], [phone, 'telefon'], [spectator, 'seyirci']] as const) {
@@ -63,8 +65,28 @@ for (const [p, label] of [[host, 'host'], [phone, 'telefon'], [spectator, 'seyir
   p.on('console', (m) => m.type() === 'error' && !/WebSocket|ERR_INTERNET|Failed to load resource/.test(m.text()) && errors.push(`${label} console: ${m.text()}`));
 }
 const shots: string[] = [];
+// PERF=1: kare yerine, ekranın animasyon penceresinde (wait süresi) rAF kare süreleri ölçülür
+const FRAMES_SRC = `(dur) => new Promise((resolve) => {
+  const d = []; let last = performance.now(); const t0 = last;
+  const step = (now) => { d.push(now - last); last = now;
+    if (now - t0 < dur) requestAnimationFrame(step);
+    else { const s = [...d].sort((a, b) => a - b); resolve({ fps: Math.round((d.length / (now - t0)) * 1000), p95: Math.round(s[Math.floor(s.length * 0.95)] * 10) / 10, over33: d.filter((x) => x > 33.4).length, n: d.length }); } };
+  requestAnimationFrame(step);
+})`;
+const perfRows: string[] = [];
+const t0 = Date.now();
+const marks: { name: string; t: number }[] = [];
 const shot = async (p: Page, name: string, wait = 900) => {
-  if (VIDEO) return;
+  if (VIDEO) {
+    marks.push({ name, t: (Date.now() - t0) / 1000 });
+    await sleep(wait);
+    return;
+  }
+  if (PERF) {
+    const r = (await p.evaluate(`(${FRAMES_SRC})(${Math.max(1200, wait)})`)) as { fps: number; p95: number; over33: number; n: number };
+    perfRows.push(`${name.padEnd(42)} fps ${String(r.fps).padStart(3)} · p95 ${String(r.p95).padStart(5)} ms · >33ms ${r.over33}/${r.n}`);
+    return;
+  }
   await sleep(wait);
   await p.evaluate('document.fonts.ready');
   await p.screenshot({ path: join(out, `${name}.png`) });
@@ -100,7 +122,7 @@ const minFont = async (p: Page, label: string) => {
       const r = el.getBoundingClientRect();
       if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
       const fs = parseFloat(getComputedStyle(el).fontSize);
-      if (fs < 23.5) out.push(Math.round(fs) + 'px ' + t.slice(0, 24));
+      if (fs > 0 && fs < 23.5) out.push(Math.round(fs) + 'px ' + t.slice(0, 24));
     }
     return [...new Set(out)].slice(0, 10);
   })()`)) as string[];
@@ -406,10 +428,13 @@ if (VIDEO) await sleep(4000);
 ctl.disconnect();
 bots.forEach((b) => b.s.disconnect());
 await desk.close();
+await phoneCtx.close();
+if (VIDEO) (await import('node:fs')).writeFileSync(join(out, 'video-marks.json'), JSON.stringify(marks, null, 1));
 await browser.close();
 await server.close();
 rmSync(tmp, { recursive: true, force: true });
 if (errors.length) problems.push(...errors.map((e) => `tarayıcı hatası: ${e}`));
+if (PERF) console.log(`PERF (telefon CPU ×${THROTTLE} yavaş, host normal):\n${perfRows.join('\n')}`);
 console.log(`✓ ${shots.length} kare · ${out}`);
 if (problems.length) console.log(`SORUNLAR (${problems.length}):\n- ${[...new Set(problems)].join('\n- ')}`);
 else console.log('✓ taşma / 24px / tarayıcı hatası yok');

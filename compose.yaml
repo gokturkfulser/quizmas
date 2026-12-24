@@ -13,6 +13,8 @@ services:
       HOST_PASSWORD_FILE: /run/secrets/host_password
       # Test kategorisi (yalnızca deneme): TEST_MODE=true docker compose up -d
       TEST_MODE: ${TEST_MODE:-false}
+      # Arayüz teması (yalnızca görünüm): classic | studio
+      UI_THEME: ${UI_THEME:-classic}
       STATS_FILE: /data/stats.jsonl
     secrets:
       - host_password

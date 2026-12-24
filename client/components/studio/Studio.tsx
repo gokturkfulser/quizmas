@@ -308,7 +308,7 @@ export function FlapBoard({ rows, nameLen = 12, compact = false, title, right }:
 const STEP: { h: string; hc: string; block: string; dark: string }[] = [
   { h: 'h-[min(17vh,11rem)]', hc: 'h-32', block: '#f0c856', dark: '#a97532' },
   { h: 'h-[min(11vh,7rem)]', hc: 'h-24', block: '#e98957', dark: '#a84c31' },
-  { h: 'h-[min(7vh,4.6rem)]', hc: 'h-16', block: '#79c2b4', dark: '#427c71' },
+  { h: 'h-[min(8.5vh,5.4rem)]', hc: 'h-16', block: '#79c2b4', dark: '#427c71' },
 ];
 const ORDER = [1, 0, 2];
 const DELAY = [1000, 500, 0];
@@ -359,7 +359,7 @@ export function StudioPodium({ ranking, compact = false }: { ranking: RankRow[];
                 className={`st-step anim-slide-up grid w-full place-items-center ${compact ? st.hc : st.h}`}
                 style={{ '--block': st.block, '--blockdark': st.dark, animationDelay: `${DELAY[pos]}ms`, animationDuration: '560ms' } as CSSProperties}
               >
-                <b className={`font-display font-black ${compact ? 'text-4xl' : tier === 0 ? 'text-[5rem]' : 'text-[3.6rem]'}`}>{r.rank}</b>
+                <b className={`font-display font-black ${compact ? 'text-4xl' : tier === 0 ? 'text-[5rem]' : tier === 1 ? 'text-[3.6rem]' : 'text-[3rem]'}`}>{r.rank}</b>
               </div>
             </div>
           </div>
