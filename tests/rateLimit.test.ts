@@ -67,10 +67,18 @@ describe('POST /api/host/login rate limit', () => {
     expect((await login('6835')).status).toBe(429);
   });
 
-  it('farklı IP ve yazımlardan aynı host adı sınırı paylaşır', async () => {
+  it('başkası farklı IP\'lerden yanlış PIN denese de sahibinin girişi kilitlenmez; ad başına 50 hatada kilit', async () => {
     await start();
     for (let i = 0; i < LOGIN_RATE_LIMIT.attempts; i++) expect((await login('6094', `203.0.113.${i + 1}`)).status).toBe(401);
-    expect((await login('6835', '198.51.100.6', {}, 'HOST HESABI')).status).toBe(429);
+    expect((await login('6835', '198.51.100.6', {}, 'HOST HESABI')).status).toBe(200);
+    for (let i = 0; i < 50; i++) await login('6094', `192.0.2.${i + 1}`);
+    expect((await login('6835', '198.51.100.7', {}, 'HOST HESABI')).status).toBe(429);
+  });
+
+  it('aynı IP\'den 5 yanlış PIN: o IP için katlanan kilit', async () => {
+    await start();
+    for (let i = 0; i < 5; i++) expect((await login('6094', '203.0.113.9')).status).toBe(401);
+    expect((await login('6835', '203.0.113.9')).status).toBe(429);
   });
 
   it('kayıt denemeleri hem IP hem normalize host adı ile sınırlı', async () => {

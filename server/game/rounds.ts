@@ -91,9 +91,10 @@ const RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 /** Sayı tahmini soruları: taze sorular önce, zorluklar dengeli, kolaydan zora sıralı. */
 export function pickNumbers(pool: readonly Question[], count: number, avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): Question[] {
   if (seen?.size) {
-    const fresh = pickNumbers(pool.filter((q) => !seen.has(q.id)), count, avoid, rng);
-    return [...fresh, ...shuffle(pool.filter((q) => seen.has(q.id)), rng)
-      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || seen.get(a.id)!.localeCompare(seen.get(b.id)!))
+    const fresh = pickNumbers(pool.filter((q) => !seen.has(q.id) && !avoid.has(q.id)), count, new Set(), rng);
+    const taken = new Set(fresh.map((q) => q.id));
+    return [...fresh, ...shuffle(pool.filter((q) => !taken.has(q.id)), rng)
+      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || (seen.get(a.id) ?? '').localeCompare(seen.get(b.id) ?? ''))
       .slice(0, count - fresh.length)];
   }
   const fresh = shuffle(pool.filter((q) => !avoid.has(q.id)), rng);

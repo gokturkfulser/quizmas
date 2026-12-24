@@ -82,7 +82,7 @@ export function useHost() {
     sock.current = socket;
     void refreshCategories();
 
-    socket.on('connect', async () => {
+    const onConnect = async (): Promise<void> => {
       patch({ connected: true });
       const saved = store.get<string>(HOST_ROOM_KEY);
       if (saved) {
@@ -96,14 +96,21 @@ export function useHost() {
           patch({ auth: 'out', booting: false });
           return;
         }
+        if (r.error !== 'room_not_found') {
+          // Geçici hata (zaman aşımı vb.): odayı silme, yeni oda açma; kısa süre sonra yeniden dene
+          patch({ error: 'Bağlantı yavaş, odaya yeniden bağlanılıyor…' });
+          setTimeout(() => { if (socket.connected) void onConnect(); }, 2000);
+          return;
+        }
         store.del(HOST_ROOM_KEY);
-        patch({ code: null, view: null, error: r.error === 'room_not_found' ? 'Önceki oda kapanmış.' : r.message });
+        patch({ code: null, view: null, error: 'Önceki oda kapanmış.' });
       }
       const created = await call<{ code: string; state: HostView }>(socket, 'host:create');
       if (created.ok) { store.set(HOST_ROOM_KEY, created.code); applyView(created.state); }
       else patch({ error: created.message, ...(created.error === 'unauthorized' ? { auth: 'out' as const } : {}) });
       patch({ booting: false });
-    });
+    };
+    socket.on('connect', () => void onConnect());
     socket.on('disconnect', () => patch({ connected: false }));
     socket.on('state', (v) => {
       if (v.phase === 'lobby') void refreshCategories();

@@ -12,7 +12,7 @@ import {
   type ErrorCode,
   type ServerToClientEvents,
 } from '../shared/protocol.js';
-import { LoginLimiter, safeEqual } from './auth.js';
+import { FailureLock, LoginLimiter, safeEqual } from './auth.js';
 import { HostProfiles, hostKey, validPin } from './hostProfiles.js';
 import {
   GAME_TIMINGS,
@@ -141,6 +141,9 @@ export function createServer(opts: ServerOptions): QuizServer {
   const profileFor = (req: express.Request) => profiles.authenticate(req.headers.cookie);
   const limiter = new LoginLimiter(LOGIN_RATE_LIMIT.attempts, LOGIN_RATE_LIMIT.windowMs, opts.now);
   const nameLimiter = new LoginLimiter(LOGIN_RATE_LIMIT.attempts, LOGIN_RATE_LIMIT.windowMs, opts.now);
+  // PIN kaba kuvvetine karşı: ad+IP başına 5 hatada katlanan kilit; ad başına (tüm IP'ler) 50 hatada katlanan kilit
+  const pinLock = new FailureLock(5, 15 * 60_000, opts.now);
+  const pinLockGlobal = new FailureLock(50, 60 * 60_000, opts.now);
   const clientIp = (req: express.Request): string => {
     const h = config.clientIpHeader ? req.get(config.clientIpHeader) : undefined;
     return (h?.split(',')[0]?.trim() || req.ip || 'unknown').slice(0, 64);
@@ -152,8 +155,10 @@ export function createServer(opts: ServerOptions): QuizServer {
 
   const checkRate = (req: express.Request, res: express.Response, action: string, key: string) => {
     const ip = limiter.attempt(`${action}:${clientIp(req)}`);
-    const name = ip.allowed && key ? nameLimiter.attempt(`${action}:${key}`) : ip;
-    const wait = !ip.allowed ? ip.retryAfterMs : !name.allowed ? name.retryAfterMs : 0;
+    // Ad sınırı IP ile birlikte tutulur: başkası yanlış denemelerle sahibinin girişini kilitleyemez
+    const name = ip.allowed && key ? nameLimiter.attempt(action === 'login' ? `${action}:${key}:${clientIp(req)}` : `${action}:${key}`) : ip;
+    const lock = action === 'login' && key ? Math.max(pinLock.locked(`${key}:${clientIp(req)}`), pinLockGlobal.locked(key)) : 0;
+    const wait = !ip.allowed ? ip.retryAfterMs : !name.allowed ? name.retryAfterMs : lock;
     if (wait > 0) {
       const sec = Math.ceil(wait / 1000);
       res.status(429).set('Retry-After', String(sec)).json({ ok: false, message: `Çok fazla deneme. ${sec} sn sonra tekrar dene.` });
@@ -192,7 +197,15 @@ export function createServer(opts: ServerOptions): QuizServer {
   app.post('/api/host/login', (req, res) => {
     const key = hostKey(req.body?.name);
     if (!checkRate(req, res, 'login', key)) return;
-    if (!profiles.verify(key, req.body?.pin)) { badCredentials(res); return; }
+    if (!profiles.verify(key, req.body?.pin)) {
+      if (key) {
+        pinLock.fail(`${key}:${clientIp(req)}`);
+        pinLockGlobal.fail(key);
+      }
+      badCredentials(res);
+      return;
+    }
+    pinLock.success(`${key}:${clientIp(req)}`);
     session(req, res, key);
   });
 
