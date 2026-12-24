@@ -312,12 +312,14 @@ export function pickQuestions(
   bank = { ...bank, byCategory: allowedByCat };
   if (opts.seen?.size) {
     const seen = opts.seen;
-    const fresh = new Map([...allowedByCat].map(([id, qs]) => [id, qs.filter((q) => !seen.has(q.id))]));
-    const picked = pickQuestions({ ...bank, byCategory: fresh }, categories, count, avoid, rng, { ...opts, seen: undefined });
+    // Öncelik: görülmemiş ve bu oyunda sorulmamış → görülmüş (en eski önce) ve sorulmamış → bu oyunda sorulmuşlar (en son)
+    const fresh = new Map([...allowedByCat].map(([id, qs]) => [id, qs.filter((q) => !seen.has(q.id) && !avoid.has(q.id))]));
+    const picked = pickQuestions({ ...bank, byCategory: fresh }, categories, count, new Set(), rng, { ...opts, seen: undefined });
     if (picked.questions.length >= count) return picked;
-    // Önce diğer seçili kategorilerdeki görülmemişler, ancak onlar da biterse en eski çıkanlar.
-    const fallback = shuffle([...new Set(categories)].flatMap((id) => allowedByCat.get(id) ?? []).filter((q) => seen.has(q.id)), rng)
-      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || seen.get(a.id)!.localeCompare(seen.get(b.id)!))
+    const taken = new Set(picked.questions.map((q) => q.id));
+    const rest = [...new Set(categories)].flatMap((id) => allowedByCat.get(id) ?? []).filter((q) => !taken.has(q.id));
+    const fallback = shuffle(rest, rng)
+      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || (seen.get(a.id) ?? '').localeCompare(seen.get(b.id) ?? ''))
       .slice(0, count - picked.questions.length);
     const questions = curve([...picked.questions, ...fallback], rng);
     const golden = !!opts.golden && questions.some((q) => q.difficulty !== 'easy');

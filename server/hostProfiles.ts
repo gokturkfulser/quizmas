@@ -1,5 +1,5 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, statSync, writeSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseCookie } from 'cookie';
 import { HOST_COOKIE, HOST_COOKIE_MAX_AGE_S } from './config.js';
@@ -33,27 +33,69 @@ const dummyHash = randomBytes(32);
 export class HostProfiles {
   private data: Store = { profiles: [], sessions: {} };
   constructor(private file?: string, private now: () => number = Date.now) {
-    if (file) {
-      try { this.data = JSON.parse(readFileSync(file, 'utf8')) as Store; }
-      catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
+    if (file) this.load();
+  }
+
+  /** Dosyayı oku; bozuksa yedekten (.bak) dön. Okunan mtime saklanır (başka süreç yazarsa yeniden okunur). */
+  private load(): void {
+    const file = this.file!;
+    for (const f of [file, `${file}.bak`]) {
+      try {
+        this.data = JSON.parse(readFileSync(f, 'utf8')) as Store;
+        this.mtime = statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+        if (f !== file) console.warn('[quizmas] hosts.json bozuktu, yedekten yüklendi');
+        return;
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code === 'ENOENT' && f === file) {
+          // Dosya yoksa yedeğe bak; o da yoksa boş başla
+          continue;
+        }
+        if (f === file) continue;
+      }
+    }
+    if (statSync(file, { throwIfNoEntry: false })) throw new Error(`Host profilleri okunamadı: ${file} bozuk ve yedek yok`);
+  }
+
+  private mtime = 0;
+  /** Başka bir süreç (ör. PIN sıfırlama aracı) dosyayı değiştirdiyse belleği tazele. */
+  private sync(): void {
+    if (!this.file) return;
+    const m = statSync(this.file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+    if (m && m !== this.mtime) {
+      try {
+        this.load();
+      } catch (e) {
+        // Okunamıyorsa bellekteki son iyi durumla devam et (oyun durmasın)
+        console.warn('[quizmas] hosts.json yeniden okunamadı:', (e as Error).message);
+        this.mtime = m;
+      }
     }
   }
 
   private update(fn: (next: Store) => void): void {
+    this.sync();
     const next = structuredClone(this.data);
     fn(next);
     if (this.file) {
       const tmp = `${this.file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
       mkdirSync(dirname(this.file), { recursive: true });
       try {
-        writeFileSync(tmp, JSON.stringify(next), { mode: 0o600, flag: 'wx' });
+        const fd = openSync(tmp, 'wx', 0o600);
+        try {
+          writeSync(fd, JSON.stringify(next));
+          fsyncSync(fd);
+        } finally {
+          closeSync(fd);
+        }
+        if (statSync(this.file, { throwIfNoEntry: false })) copyFileSync(this.file, `${this.file}.bak`);
         renameSync(tmp, this.file);
+        this.mtime = statSync(this.file).mtimeMs;
       } finally { rmSync(tmp, { force: true }); }
     }
     this.data = next;
   }
 
-  profile(key: string) { return this.data.profiles.find((p) => p.key === key); }
+  profile(key: string) { this.sync(); return this.data.profiles.find((p) => p.key === key); }
 
   register(rawName: unknown, pin: unknown, repeat: unknown): 'valid' | 'name' | 'pin' | 'taken' {
     const key = hostKey(rawName);
@@ -103,6 +145,7 @@ export class HostProfiles {
   }
 
   authenticate(cookie?: string) {
+    this.sync();
     const id = this.sessionId(cookie);
     const s = id ? this.data.sessions[id] : undefined;
     return s && s.expires > this.now() ? this.profile(s.key) : undefined;

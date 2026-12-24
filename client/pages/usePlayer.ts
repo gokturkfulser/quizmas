@@ -153,7 +153,12 @@ export function usePlayer() {
     lockedIndex.current = index;
     patch({ myChoice: choice }); // optimistic
     void call(sock.current!, 'player:answer', { index, choice }).then((r) => {
-      if (r.ok || r.error === 'already_answered') return;
+      if (r.ok) return;
+      if (r.error === 'already_answered') {
+        // Ack kaybolup ikinci kez basıldıysa sunucudaki ilk cevap geçerli: ekranda onu göster
+        patch((p) => (p.question?.index === index && typeof p.view?.me?.answered === 'number' ? { myChoice: p.view.me.answered } : {}));
+        return;
+      }
       if (r.error === 'too_late' || r.error === 'wrong_phase') {
         patch((p) => (p.question?.index === index ? { notice: 'Cevaplar kapandı, cevabın sayılmadı.' } : {}));
         return;
