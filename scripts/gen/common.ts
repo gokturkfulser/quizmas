@@ -376,7 +376,7 @@ export async function llm(model: Model, prompt: string, opts: { images?: string[
       if (model === 'codex') {
         const out = join(dir, 'out.txt');
         const args = [...(opts.web ? ['--search'] : []), 'exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-c', `model_reasoning_effort="${opts.effort ?? 'medium'}"`, ...(opts.images ?? []).map((i) => `--image=${i}`), '-o', out, '-'];
-        const r = await run(CODEX_BIN, args, `${SYS}\n\n${prompt}`, dir, timeoutMs);
+        const r = await run(process.env.CODEX_BIN ?? (existsSync(CODEX_BIN) ? CODEX_BIN : findCodex()), args, `${SYS}\n\n${prompt}`, dir, timeoutMs);
         usage.codexCalls++;
         const m = /tokens used\s+([\d.,]+)/i.exec(r.stderr);
         if (m) usage.codexTokens += Number(m[1]!.replace(/[.,]/g, ''));

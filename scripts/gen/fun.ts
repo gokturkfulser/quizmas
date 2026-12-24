@@ -653,10 +653,22 @@ interface Person {
   qid: string;
   name: string;
   occ: string;
+  /** Wikidata'daki tüm (eşlenen) meslekler */
+  occs?: string[];
   gender: string;
   sl: number;
   image?: string;
   trwiki?: string;
+}
+
+/** Ünlüyü bil şıkları: aynı asıl meslek + cinsiyet; oyuncu/şarkıcı karışmasın (kişinin ikinci mesleği şık türünü bozmasın). */
+export function peersFor(p: Person, pool: Person[], exclude: Set<string>): Person[] {
+  const clash: Record<string, string> = { oyuncu: 'şarkıcı', şarkıcı: 'oyuncu' };
+  const bad = clash[p.occ];
+  return pool
+    .filter((x) => x.qid !== p.qid && x.occ === p.occ && x.gender === p.gender && !exclude.has(normalize(x.name)) && !(bad && (x.occs ?? []).includes(bad)))
+    .sort((a, b) => Math.abs(a.sl - p.sl) - Math.abs(b.sl - p.sl))
+    .slice(0, 8);
 }
 
 async function celebPool(): Promise<{ withImg: Person[]; missing: number }> {
@@ -682,7 +694,11 @@ async function celebPool(): Promise<{ withImg: Person[]; missing: number }> {
       const g = e.claims?.P21?.[0]?.mainsnak?.datavalue?.value?.id;
       const img = e.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
       const b = base.get(qid)!;
-      by.set(qid, { qid, name, occ: b.occ, gender: g === 'Q6581072' ? 'k' : 'e', sl: b.sl, trwiki: `https://tr.wikipedia.org/wiki/${encodeURIComponent(tw.replace(/ /g, '_'))}`, ...(img ? { image: `http://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img)}` } : {}) });
+      // Asıl meslek: tercih edilen (preferred) ya da ilk P106 kaydı; OCC'de karşılığı olan ilk meslek
+      const p106 = ((e.claims?.P106 ?? []) as any[]).slice().sort((x, y) => (y.rank === 'preferred' ? 1 : 0) - (x.rank === 'preferred' ? 1 : 0));
+      const mapped = p106.map((c) => OCC[c.mainsnak?.datavalue?.value?.id]).filter(Boolean) as string[];
+      const primary = mapped[0] ?? b.occ;
+      by.set(qid, { qid, name, occ: primary, occs: [...new Set(mapped)], gender: g === 'Q6581072' ? 'k' : 'e', sl: b.sl, trwiki: `https://tr.wikipedia.org/wiki/${encodeURIComponent(tw.replace(/ /g, '_'))}`, ...(img ? { image: `http://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img)}` } : {}) });
     }
   }
   // Ünlü havuzu: her meslek grubundan sitelink sırasıyla ilk 40 (sporcular sitelink'te baskın, karışık olsun)
@@ -723,13 +739,8 @@ async function runCelebs(spec: Spec, st: State, dedupe: Dedupe): Promise<State> 
       const ext = /\.png$/i.test(info.thumb) ? 'png' : 'jpg';
       const rel = `unlu/${slug}-${createHash('sha1').update(buf).digest('hex').slice(0, 6)}.${ext}`;
       writeFileSync(join(DATA, 'images', rel), buf);
-      // Şıklar: aynı meslek ve cinsiyetten, ünlülüğü yakın 3 kişi
-      const peers = withImg
-        .concat()
-        .filter((x) => x.qid !== p.qid && x.occ === p.occ && x.gender === p.gender && !bankNames.has(normalize(x.name)))
-        .sort((a, b) => Math.abs(a.sl - p.sl) - Math.abs(b.sl - p.sl))
-        .slice(0, 8);
-      const distract = shuffled(peers).slice(0, 3).map((x) => x.name);
+      // Şıklar: aynı ASIL meslek ve cinsiyetten, ünlülüğü yakın 3 kişi (oyuncuya şarkıcı şık verilmez)
+      const distract = shuffled(peersFor(p, withImg, bankNames)).slice(0, 3).map((x) => x.name);
       if (distract.length < 3) continue;
       const options = shuffled([p.name, ...distract]);
       batch.push({
@@ -854,6 +865,60 @@ function select(ids: string[]) {
 
 // ------------------------------------------------------------------ main
 
+/** Bankadaki Ünlüyü bil sorularının şıklarını asıl meslek kuralına göre denetle; uymayanları yenile ve fotoğrafla yeniden doğrulat. */
+async function reoptionCelebs() {
+  const { withImg } = await celebPool();
+  const byName = new Map(withImg.map((p) => [normalize(p.name), p]));
+  const list = readSub('unluyu-bil');
+  const answers = new Set(list.map((q) => normalize(q.options![q.answerIndex!]!)));
+  let changed = 0;
+  let dropped = 0;
+  const out: Question[] = [];
+  for (const q of list) {
+    const p = byName.get(normalize(q.options![q.answerIndex!]!));
+    if (!p) {
+      out.push(q);
+      continue;
+    }
+    const valid = new Set(peersFor(p, withImg, new Set()).map((x) => normalize(x.name)));
+    const okAll = q.options!.every((o, i) => i === q.answerIndex || (valid.has(normalize(o)) || (() => {
+      const x = byName.get(normalize(o));
+      const clash: Record<string, string> = { oyuncu: 'şarkıcı', şarkıcı: 'oyuncu' };
+      return !!x && x.occ === p.occ && x.gender === p.gender && !(clash[p.occ] && (x.occs ?? []).includes(clash[p.occ]!));
+    })()));
+    if (okAll) {
+      out.push(q);
+      continue;
+    }
+    const distract = shuffled(peersFor(p, withImg, answers)).slice(0, 3).map((x) => x.name);
+    if (distract.length < 3) {
+      out.push(q);
+      continue;
+    }
+    const options = shuffled([p.name, ...distract]);
+    const nq = { ...q, options, answerIndex: options.indexOf(p.name) };
+    const opts = shuffled(options);
+    try {
+      const v = extractJson<{ answer: string; confidence: number }>(
+        await llm('codex', `Fotoğrafa bak. Bu kişi şıklardan hangisi? Şıklar: ${opts.map((o) => JSON.stringify(o)).join(' | ')} (web'de arayıp karşılaştırabilirsin). Çıktı: {"answer":"…","confidence":5}`, { images: [join(DATA, 'images', q.image!)], web: true, effort: 'medium', timeoutMs: 10 * 60_000 }),
+      );
+      if (normalize(String(v.answer)) === normalize(p.name) && Number(v.confidence) >= 4) {
+        out.push(nq);
+        changed++;
+      } else {
+        dropped++;
+        log(`unluyu-bil ${q.id}: yeni şıklarla doğrulanamadı, eski şıklar korunuyor`);
+        out.push(q);
+      }
+    } catch (e) {
+      if (e instanceof LimitError) throw e;
+      out.push(q);
+    }
+  }
+  writeSub('unluyu-bil', out);
+  log(`unluyu-bil şık düzeltme: ${changed} soru yenilendi, ${dropped} doğrulanamadı (eski kaldı)`);
+}
+
 /** Rapor örnekleri: HEAD'de olmayan (yeni eklenen) sorulardan rastgele. */
 function samples() {
   const headIds = new Set<string>();
@@ -881,6 +946,7 @@ async function main() {
   const [cmd, ...ids] = process.argv.slice(2);
   if (cmd === 'select') return select(ids);
   if (cmd === 'samples') return samples();
+  if (cmd === 'reoption') return reoptionCelebs();
   if (cmd !== 'run') return console.log('kullanım: fun.ts <run|select> [id…]');
   const dedupe = bankDedupe();
   const keys = new Set<string>(allQuestions().filter((q) => q.type === 'final').map((q) => `final:${normalizeAnswer(String(q.answer))}`));
