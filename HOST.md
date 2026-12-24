@@ -7,50 +7,41 @@ Yılbaşı gecesi quizmas'ı yönetmek için kısa kılavuz.
 - **Host ekranı:** https://quizmas.gokturkfulser.com/host (laptop / TV, yatay ekran)
 - **Oyuncular:** https://quizmas.gokturkfulser.com (telefon)
 
-## 2. Host şifresi
+## 2. Host hesabı ve davet şifresi
 
-Şifre sunucuda `/opt/quizmas/secrets/host_password.txt` dosyasında. Bu bilgisayarda SSH anahtarın kurulu olduğu için Windows'ta PowerShell ya da Terminal'den tek komutla görebilirsin:
+- İlk seferde `/host` → **Host hesabı oluştur**: davet şifresi, host adı, 4–6 rakamlı PIN ve PIN tekrar. Davet şifresi tek başına odayı açmaz. Ad benzersizdir (`Göktürk`, `gokturk` ve `GÖK TÜRK` aynı hesaptır); tekrarlı ve ardışık PIN'ler kabul edilmez.
+- Sonraki cihazda `/host` → **Giriş yap**: host adı ve PIN. Giriş 90 gün hatırlanır. Lobide **Çıkış yap** ya da eski PIN'le **PIN değiştir** kullanılabilir. PIN değişimi bu cihaz dışında hesabın oturumlarını kapatır.
+- Hesaplar, oturumlar ve geçmiş kalıcı `/data/hosts.json` dosyasındadır (geliştirmede `.data/hosts.json`). `/data` volume'ünü koru. Ayrı host hesapları farklı odalar açabilir.
+- Davet şifresi mevcut `HOST_PASSWORD_FILE` secret'ıdır (ör. `secrets/host_password.txt`); dosyayı güvenli kanaldan güncelle, yeni dosyayı okumak için konteyneri yeniden oluştur. Davet değişikliği hesapları ve girişleri etkilemez; yeniden oluşturma açık **oyun odalarını** kapatır. Oyunda yapma.
+- Hesap açma ve giriş işlemlerinde IP ve host adı başına dakikada en fazla 5 deneme yapılabilir.
 
-```powershell
-ssh deploy@77.216.226.196 cat /opt/quizmas/secrets/host_password.txt
-```
-
-Bunu bir kez yapıp şifreyi parola yöneticine kaydetmen en pratik yol.
-
-**Kendi şifreni belirlemek için:**
-
-```powershell
-ssh deploy@77.216.226.196
-```
-
-Sunucuya bağlanınca:
+**PIN unutulduysa:** kullanıcı `PIN’imi unuttum` üzerinden Göktürk'e yazar. Operatör, oyun yokken uygulamayı durdurup aynı Compose servisi/volume ile sıfırlar. Mevcut Compose ek dosyalarını da normalde kullandığın gibi ekle:
 
 ```bash
-read -rs -p "Yeni host şifresi: " P && printf '%s' "$P" > /opt/quizmas/secrets/host_password.txt && unset P; echo
-cd /opt/quizmas && docker compose -f compose.yaml -f compose.vps.yaml restart
-exit
+docker compose stop quizmas
+read -rs -p 'Yeni PIN: ' QM_PIN; printf '\n'
+printf '%s\n' "$QM_PIN" | docker compose run --rm -T quizmas node dist/node/server/admin/reset-pin.js 'Host adı'
+unset QM_PIN
+docker compose start quizmas
 ```
 
-- `read -rs` şifreyi ekrana ve komut geçmişine yazmadan alır.
-- Uygulama şifreyi açılışta okur, bu yüzden `restart` şart. Restart **açık odaları kapatır**: şifreyi oyundan önce değiştir.
-- Şifre değişince eski host girişleri geçersiz olur, `/host`'ta yeniden giriş yaparsın.
-- Giriş IP başına dakikada en fazla 5 deneme. Aşarsan 1 dakika beklemen gerekir.
+Yeni PIN komut argümanı değildir ve terminale yazılmaz. Sıfırlama bu hesabın tüm oturumlarını kapatır, geçmişi silmez. Sunucu açıkken çalıştırma.
 
 ## 3. Oda açma
 
-1. `/host`'a git, şifreyle giriş yap.
-2. Oda **otomatik açılmaz**: "Oda aç" butonuna bas. 4 haneli kod ve QR kod oluşur.
-3. **Kategoriler** üst kategori grupları hâlinde durur. Üst kategoriye (ör. "Spor") tıklamak altındaki tüm alt kategorileri seçer ya da kaldırır; yalnız bir kısmı seçiliyse kutuda "–" görünür. Alt kategoriyi tek tek de seçebilirsin, yanında soru sayısı yazar. 15'ten az sorusu olan alt kategoriler **"yakında"** satırında görünür, seçilemez. Varsayılan: seçilebilen tüm alt kategoriler.
-4. **Zorluk:** Rahat (%60 kolay / %30 orta / %10 zor), **Dengeli** (%40/40/20, varsayılan) ya da Zorlu (%20/40/40). Sorular oyun içinde kolaydan zora doğru ilerler.
-5. **Soru sayısı** (10 · 15 · 20), **soru başına süre** (15 · 20 · 30 sn; zor sorulara otomatik +5 sn) ve **Altın soru** anahtarı (varsayılan açık: son soru ×3 puan).
+1. `/host`'a git, hesap oluştur ya da host adı ve PIN ile giriş yap.
+2. Lobi açılır; 4 haneli oda kodu ve QR kod oluşur.
+3. **Kategoriler** üst kategori grupları hâlinde durur. Üst kategoriye (ör. "Spor") tıklamak altındaki tüm alt kategorileri seçer ya da kaldırır; yalnız bir kısmı seçiliyse kutuda "–" görünür. Alt kategoriyi tek tek de seçebilirsin, yanında görülmemiş / toplam soru sayısı yazar. 15'ten az sorusu olan alt kategoriler **"yakında"** satırında görünür, seçilemez. Varsayılan: seçilebilen tüm alt kategoriler.
+4. **Zorluk:** Rahat (%60 kolay / %30 orta / %10 zor), **Dengeli** (%40/40/20, varsayılan) Zorlu (%20/40/40) ya da **Orta + Zor** (%0/60/40). Son preset kolay soru almaz; havuz yetmezse lobide mevcut sayı yazılır. Sorular oyun içinde kolaydan zora doğru ilerler.
+5. **Soru sayısı** (10 · 15 · 20), **soru başına süre** (15 · 20 · 30 sn veya ∞; süreli zor sorulara +5 sn) ve **Altın soru** anahtarı (varsayılan açık: son soru ×3 puan).
 6. Oyuncular katıldıkça listede görünür. "Başlat" en az 1 oyuncu ve en az 1 kategori ister.
 
 **Oda kodu ne zaman değişir?**
 
-- Aynı tarayıcıda sayfayı yenilersen, sekmeyi kapatıp açarsan ya da yeniden giriş yaparsan **aynı odaya** dönersin; kod, oyuncular ve devam eden oyun korunur. Oyun sunucuda akmaya devam eder, host ekranı kaldığı yerden gelir.
-- Kod yalnızca yeni bir oda açınca değişir. Bu da ancak oda kapanmışsa olur: 3 saat hiç etkinlik olmazsa ya da sunucu yeniden başlatılırsa.
+- Aynı tarayıcıda sayfayı yenilersen, sekmeyi kapatıp açarsan ve oturumun açıksa **aynı odaya** dönersin; kod, oyuncular ve devam eden oyun korunur. Oyun sunucuda akmaya devam eder, host ekranı kaldığı yerden gelir.
+- Kod yalnızca yeni bir oda açınca değişir. Bu da ancak oda kapanmışsa olur: sıralama dışında 3 saat hiç etkinlik olmazsa ya da sunucu yeniden başlatılırsa.
 - Oda bilgisi tarayıcıda tutulur: gece boyunca **aynı bilgisayar ve aynı tarayıcıyı** kullan. Başka cihazdan girersen o cihaz yeni bir oda açar; eski odaya oradan geçilemez.
-- Host girişi 12 saat geçerli. Süre dolarsa yeniden giriş yapınca aynı odaya dönersin.
+- Başka cihazda aynı PIN ile giriş, geçmişini geri getirir; oda bağlantısı cihazda saklanır.
 
 ## 4. Oyuncular nasıl katılır?
 
@@ -62,18 +53,17 @@ exit
 
 ## 5. Oyun sırasında
 
-Yalnızca cevaplama aşaması kendiliğinden biter: süre dolunca ya da bağlı herkes cevabını verince sonuç ekranı açılır. Diğer ekranlar (geri sayım, okuma, sonuç, sıralama ve tur girişleri dahil) host'un **Devam →** komutunu bekler. Host ekranında **Boşluk** veya **Sağ ok** da aynı işi yapar; soru açıksa **Süreyi bitir** komutu gönderir.
+Geri sayım bitince soru ve şıklar birlikte açılır. Süre dolunca veya bağlı oyuncuların tamamı yanıtlayınca doğru cevap gösterilir; yaklaşık 5 saniye sonra sıralama kendiliğinden açılır ve orada bekler. Üst şeritte soru ve doğru cevap kalır. Tek **Devam →** yeni sorunun geri sayımını başlatır. Tur girişleri ve final adımları ayrı onay ister. **Boşluk** veya **Sağ ok**, **Devam** görünen ekranda aynı işi yapar.
 
-- Geri sayım ekranında **Devam →** ile soru metni açılır; okuma ekranında **Devam →** ile şıklar veya sayı tuşları açılır ve süre başlar.
-- **Süreyi bitir** o ana kadar verilen cevapları değerlendirir; cevap vermeyenler 0 alır.
+- **∞ (süresiz):** Klasik, Eğlenceli ve Sayı tahmini turlarında soru çubuğu yoktur. Bağlı herkes yanıtlayınca veya host **Cevapları kapat** deyince sonuç açılır. Bağlantısı kopuk oyuncular beklenmez.
 - **Oyunu bitir** üst barda onay ister. Onaylarsan kalan sorular atlanır ve podyum açılır.
 - **Ses** üst bardan açılıp kapatılabilir.
 
-**Telefonu kumanda yapma:** Lobide oyuncu adına tıkla ve **Kumandayı ver** de. Oyun sırasında üst bardaki kumanda menüsüyle de verebilir, başka bir oyuncuya aktarabilir veya geri alabilirsin. Yetki aynı anda bir oyuncudadır ve yeniden bağlanınca korunur. Kumanda sahibi oynamaya devam eder; telefonunun altındaki çubuktan **Devam →** veya **Süreyi bitir** komutunu verebilir. Finalde kumanda sahibi finalistse **Kabul et / Reddet** yalnızca TV'deki host ekranında çalışır.
+**Telefonu kumanda yapma:** Lobide oyuncu adına tıkla ve **Kumandayı ver** de. Oyun sırasında üst bardaki kumanda menüsüyle de verebilir, başka bir oyuncuya aktarabilir veya geri alabilirsin. Yetki aynı anda bir oyuncudadır ve yeniden bağlanınca korunur. Kumanda sahibi oynamaya devam eder; telefonunun altındaki çubuktan **Devam →** komutunu verebilir. Finalde kumanda sahibi finalistse **Kabul et / Reddet** yalnızca TV'deki host ekranında çalışır.
 
-**Puan:** süre şıklar açıldığı anda başlar. Doğru cevap anında 1.000, süre bitiminde 650 (arası doğrusal), sonra zorluk çarpanı uygulanır: kolay ×1 (⭐), orta ×1,5 (⭐⭐), zor ×2 (⭐⭐⭐). Altın soruda zorluk çarpanı yerine sabit ×3 (orta da zor da; anında doğru = 3.000). Doğru/Yanlış sorularında bunun üstüne ×0,75. Yanlış ya da cevapsız 0. Üst üste doğrularda seri bonusu (çarpansız): 3'lüde +100, 4'lüde +200 … en fazla +500. Telefonda reveal ekranında puanın altında küçük bir döküm satırı görünür (ör. "Hız 912 × ⭐⭐ 1,5 + Seri 200").
+**Puan:** doğru cevap 1.000 × zorluk (kolay ×1, orta ×1,5, zor ×2). Altın soru zorluk yerine ×3, Doğru/Yanlış bunun üstüne ×0,75. Yanlış veya cevapsız = 0. Seri bonusu üçüncü doğrudan başlayarak +100, +200 … en fazla +500; çarpan uygulanmaz.
 
-**Beraberlik:** puanı eşit olanlardan önce daha çok doğru yapan, o da eşitse toplam cevap süresi daha kısa olan önde (cevaplanmayan soru tam süre sayılır).
+**Beraberlik:** puanı eşit olanlar önce doğru sayısı, sonra zor doğru sayısı ile sıralanır. Üç ölçüt de aynıysa sıra paylaşılır. Final çizgisini kesen eşitlikte yalnızca eşit gruba tek sayı sorusu gelir; doğru sayıya en yakın olanlar, puanları değişmeden boş finalist yerlerini alır. Aynı uzaklıkta ya da tahmin gelmezse odaya katılma sırası kullanılır.
 
 **Soru tipleri:** klasik 4 şıklı, Doğru/Yanlış (2 büyük buton), bayrak (bayrak büyük gösterilir) ve emoji (emojilerle anlatılan şeyi bul). Host reveal ekranında bazı soruların altında tek satırlık açıklama çıkar.
 
@@ -91,13 +81,12 @@ Yalnızca cevaplama aşaması kendiliğinden biter: süre dolunca ya da bağlı 
 - Gizli sekmede oynayan biri sekmeyi kapatırsa oturumu kaybolur; yeni bir isimle yeniden katılması gerekir.
 - Oyun bitip "Tekrar oyna / Lobiye dön" basıldığında bağlı değilse listeden düşer (bkz. 6).
 
-## 8. Sorular tekrar eder mi?
+## 8. Soru geçmişi
 
-- Bir oyun içinde aynı soru iki kez gelmez.
-- Aynı odada oynanan turlar arasında sunucu sorulmuş soruları hatırlar ve önce **hiç sorulmamış** sorulardan seçer. Bir kategorideki sorular bitince eskilere döner.
-- Bankada 252 soru var, ama şu an yalnızca 15+ sorulu 7 alt kategori seçilebiliyor: **153 soru**. Hepsi seçiliyken 20'şer soruluk yaklaşık 7 tur tekrarsız oynanır. Az kategori seçersen tekrar daha erken başlar. Yeni sorular eklendikçe "yakında" kategoriler açılır.
-- Şıkların sırası her oyunda yeniden karıştırılır.
-- Bu hafıza odaya bağlıdır: yeni oda açılırsa ya da sunucu yeniden başlatılırsa sıfırlanır.
+- **Çıkmışları hariç tut** varsayılandır: önce seçili kategorilerdeki görülmemiş sorular kullanılır. Bir kategori yetmezse diğer seçili kategorilerden, hepsi yetmezse en eski gösterilenlerden tamamlanır; lobi kaç sorunun kullanılabilir olduğunu gösterir.
+- **Hepsi dahil** geçmiş filtresini kapatır. **Geçmişi sıfırla** iki adımlı onayla yalnız kendi hesabının geçmişini siler.
+- Gösterim, soru kimliği ve son görülme tarihiyle hesaba yazılır. Aynı tarayıcıda host oturumun açıkken başka bir odada oyuncu olarak gördüklerin de hesaba yazılır. Geçmiş yeni cihazda, yeni odada ve sunucu yeniden başlatıldığında kalır; test soruları kaydedilmez.
+- Otomasyon için oda ayarında `recordGame: false` gönderildiğinde ne geçmiş ne istatistik yazılır.
 
 ## 9. Test modu (deneme için)
 
@@ -124,15 +113,15 @@ docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv TEST_MO
 
 ## 10. Turlu oyun ve final
 
-- Lobide üstte **Turlu oyun / Tek tur** seçimi var. Turlu oyunda **Tur akışı** listesinden tur ekle (+ Klasik, + Eğlenceli, + Sayı tahmini, + Final), sırala (↑ ↓), kaldır (×) ve her turun soru sayısını seç. Bir tura tıklayınca altında o turun kategorileri, sağda zorluk preseti ve altın soru anahtarı açılır (altın soru yalnızca son Klasik/Eğlenceli turun son sorusunda geçerli). Şıklı soruların süresi tüm turlar için ortaktır.
+- Lobide üstte **Turlu oyun / Tek tur** seçimi var. Turlu oyunda **Tur akışı** listesinden tur ekle (+ Klasik, + Eğlenceli, + Sayı tahmini, + Final), sırala (↑ ↓), kaldır (×) ve her turun soru sayısını seç. Bir tura tıklayınca altında o turun kategorileri, sağda zorluk preseti ve altın soru anahtarı açılır (altın soru yalnızca son Klasik/Eğlenceli turun son sorusunda geçerli). Her Klasik, Eğlenceli ve Sayı tahmini turunda süre ayrı seçilebilir.
 - Her tur bir giriş ekranıyla başlar; **Devam →** ile geç. Tur sonu genel sıralamadan da **Devam →** ile ilerlenir.
 - **Sayı tahmini:** oyuncular telefondaki tuş takımıyla sayıyı yazıp onaylar. Herkes onaylayınca ya da süre bitince tahminler sayı doğrusunda isimleriyle belirir, doğru cevap çizgisi düşer, en yakın(lar) puanı alır; tam isabette "TAM İSABET! ×2".
 - **Final:** ilk iki kişi finale kalır. Sırası gelen finalist telefonundan kategori seçer (telefonu yoksa host ekranında kategoriye tıkla). Ekranda "🎤 İsim, cevabını SÖYLE!" çıkınca finalist cevabı yüksek sesle söyler, sonra telefonuna yazar. Yazılan cevap harf harf açılır, yeşil (doğru) ya da kırmızı (yanlış) olur. **Kabul et / Reddet** ile kararı değiştirebilirsin; yazma beklenirken **Kabul et** sözlü cevabı doğru sayar, **Reddet** o denemeyi yanlış sayar. Her yanlışta sıra rakibe geçer, harf kutuları ve ipucu harfleri açılır, puan 100 düşer. Kategori seçimi ve yazma beklenirken süre yoktur.
-- Final sonunda puanlar eşitse "BERABERE!" ekranı gelir, iki finalist de 1. olur.
+- Final sonunda sıralama ölçütleri eşitse "BERABERE!" ekranı gelir, iki finalist de 1. olur.
 
 ## Gece öncesi kontrol listesi
 
-- [ ] Şifreyi gör ya da değiştir (2. bölüm), parola yöneticine kaydet.
+- [ ] Host hesabını oluştur; PIN’i parola yöneticine kaydet.
 - [ ] https://quizmas.gokturkfulser.com/host açılıyor, giriş yapılıyor.
 - [ ] Bir telefonla deneme odasına katıl, bir soru oyna (istersen test modunda, 9. bölüm).
 - [ ] Test modu **kapalı** (lobide "🧪 Test" görünmüyor).

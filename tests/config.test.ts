@@ -20,11 +20,9 @@ describe('loadConfig', () => {
   });
 });
 
-describe('GAME_TIMINGS (yalnızca soru fazı zamanlı)', () => {
-  it('otomatik ilerleme süreleri kaldırıldı; yalnızca cevap toleransı kalır', () => {
-    expect(GAME_TIMINGS).toEqual({ answerGraceMs: 400 });
-    const removed = ['countdownMs', 'revealMs', 'leaderboardMs', 'goldenIntroMs', 'roundIntroMs', 'numberRevealMs', 'finalJudgeMs', 'finalRevealMs', 'finalTieMs'];
-    for (const k of removed) expect(k in GAME_TIMINGS, k).toBe(false);
-    expect(GAME_TIMINGS.readScale).toBeUndefined();
+describe('GAME_TIMINGS', () => {
+  it('geri sayım ve reveal zamanlı, sıralama ve final adımları elle ilerler', () => {
+    expect(GAME_TIMINGS).toEqual({ answerGraceMs: 400, countdownMs: 3000, goldenMs: 2000, revealMs: 5000 });
   });
 });
+

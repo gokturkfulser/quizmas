@@ -1,3 +1,4 @@
+import type { AuthFields } from '../components/HostAccount';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CategoryInfo, HostView, PlayerPublic, QuestionPublic, Settings } from '../../shared/protocol';
 import { call, createSocket, type QSocket } from '../lib/socket';
@@ -8,6 +9,7 @@ export type HostAuth = 'checking' | 'out' | 'in';
 
 export interface HostState {
   auth: HostAuth;
+  name: string;
   connected: boolean;
   code: string | null;
   view: HostView | null;
@@ -23,6 +25,7 @@ export interface HostState {
 
 const initial: HostState = {
   auth: 'checking',
+  name: '',
   connected: false,
   code: null,
   view: null,
@@ -49,21 +52,26 @@ export function useHost() {
         next.roster = v.roster;
         next.question = null;
       }
-      if (v.phase === 'reading' || v.phase === 'question') {
+      if (v.phase === 'question') {
         next.question = v.question;
-        next.answered = { count: v.phase === 'question' ? v.answered : 0, total: v.players };
+        next.answered = { count: v.answered, total: v.eligible };
       }
       if (v.phase === 'reveal' && v.question) next.question = v.question;
-      next.deadline = v.phase === 'question' ? deadlineFrom(v.remainingMs) : null;
+      next.deadline = v.phase === 'question' && v.question.durationMs > 0 ? deadlineFrom(v.remainingMs) : null;
       return next;
     });
+  }, []);
+
+  const refreshCategories = useCallback(async () => {
+    const r = await fetch('/api/categories', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => null);
+    if (r?.ok) patch({ categories: r.categories });
   }, []);
 
   // Giriş durumu
   useEffect(() => {
     fetch('/api/host/me', { credentials: 'same-origin' })
       .then((r) => r.json())
-      .then((r: { ok: boolean; joinOrigin?: string }) => patch({ auth: r.ok ? 'in' : 'out', ...(r.joinOrigin ? { joinOrigin: r.joinOrigin } : {}) }))
+      .then((r: { ok: boolean; name?: string; joinOrigin?: string }) => patch({ auth: r.ok ? 'in' : 'out', name: r.name ?? '', ...(r.joinOrigin ? { joinOrigin: r.joinOrigin } : {}) }))
       .catch(() => patch({ auth: 'out', error: 'Sunucuya ulaşılamadı.' }));
   }, []);
 
@@ -72,10 +80,7 @@ export function useHost() {
     if (s.auth !== 'in') return;
     const socket = createSocket();
     sock.current = socket;
-    fetch('/api/categories', { credentials: 'same-origin' })
-      .then((r) => r.json())
-      .then((r: { ok: boolean; categories?: CategoryInfo[] }) => r.ok && patch({ categories: r.categories ?? [] }))
-      .catch(() => {});
+    void refreshCategories();
 
     socket.on('connect', async () => {
       patch({ connected: true });
@@ -94,10 +99,16 @@ export function useHost() {
         store.del(HOST_ROOM_KEY);
         patch({ code: null, view: null, error: r.error === 'room_not_found' ? 'Önceki oda kapanmış.' : r.message });
       }
+      const created = await call<{ code: string; state: HostView }>(socket, 'host:create');
+      if (created.ok) { store.set(HOST_ROOM_KEY, created.code); applyView(created.state); }
+      else patch({ error: created.message, ...(created.error === 'unauthorized' ? { auth: 'out' as const } : {}) });
       patch({ booting: false });
     });
     socket.on('disconnect', () => patch({ connected: false }));
-    socket.on('state', (v) => applyView(v as HostView));
+    socket.on('state', (v) => {
+      if (v.phase === 'lobby') void refreshCategories();
+      applyView(v as HostView);
+    });
     socket.on('roster', (roster) => patch({ roster }));
     socket.on('answered', (answered) => patch({ answered }));
     socket.on('closed', () => {
@@ -107,22 +118,22 @@ export function useHost() {
     return () => {
       socket.disconnect();
     };
-  }, [s.auth, applyView]);
+  }, [s.auth, applyView, refreshCategories]);
 
-  const login = useCallback(async (password: string) => {
-    const res = await fetch('/api/host/login', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      credentials: 'same-origin',
-      body: JSON.stringify({ password }),
+  const submitHost = useCallback(async (route: string, fields: object) => {
+    const res = await fetch(`/api/host/${route}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(fields),
     }).catch(() => null);
-    if (!res) return 'Sunucuya ulaşılamadı.';
-    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
-    if (!body.ok) return body.message ?? 'Giriş başarısız.';
-    const me = (await fetch('/api/host/me', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => ({}))) as { joinOrigin?: string };
-    patch({ auth: 'in', error: null, ...(me.joinOrigin ? { joinOrigin: me.joinOrigin } : {}) });
-    return null;
+    if (!res) return { ok: false, message: 'Sunucuya ulaşılamadı.' };
+    return (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; name?: string; joinOrigin?: string };
   }, []);
+
+  const authenticate = useCallback(async (route: 'login' | 'register', fields: AuthFields) => {
+    const body = await submitHost(route, fields);
+    if (!body.ok) return body.message ?? 'Giriş başarısız.';
+    patch({ auth: 'in', booting: true, error: null, name: body.name ?? '', joinOrigin: body.joinOrigin ?? location.origin });
+    return null;
+  }, [submitHost]);
 
   const logout = useCallback(async () => {
     await fetch('/api/host/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
@@ -155,12 +166,22 @@ export function useHost() {
 
   return {
     s,
-    login,
+    authenticate,
+    changePin: async (fields: { oldPin: string; pin: string; pinRepeat: string }) => {
+      const r = await submitHost('pin', fields);
+      return r.ok ? null : r.message ?? 'PIN değiştirilemedi.';
+    },
+    resetHistory: async () => {
+      const r = await submitHost('history/reset', {});
+      if (!r.ok) patch({ error: r.message ?? 'Geçmiş sıfırlanamadı.' });
+      else await refreshCategories();
+    },
     logout,
     createRoom,
     updateSettings,
     start: () => act('host:start'),
     next: (stepId: number) => act('host:next', { stepId }),
+    closeAnswers: (stepId: number) => act('host:close-answers', { stepId }),
     end: () => act('host:end'),
     again: (restart: boolean) => act('host:again', { restart }),
     kick: (playerId: string) => act('host:kick', { playerId }),

@@ -8,7 +8,7 @@ export const TF_CHOICE_COUNT = 2;
 /** Bir alt kategorinin lobide seçilebilmesi için gereken en az soru. Altındakiler "yakında". */
 export const MIN_PLAYABLE = 15;
 export const QUESTION_COUNTS = [10, 15, 20] as const;
-export const DURATIONS_SEC = [15, 20, 30] as const;
+export const DURATIONS_SEC = [15, 20, 30, 0] as const;
 export const NICKNAME_MAX = 16;
 export const ROOM_CODE_LENGTH = 4;
 
@@ -36,9 +36,9 @@ export const MAX_ROUNDS = 6;
 export const FINAL_TURNS = 4;
 export const FINAL_ATTEMPTS = 4;
 export const ROUND_META: Record<RoundKind, { name: string; rule: string }> = {
-  classic: { name: 'Klasik', rule: 'Bilgi kategorileri. Hızlı ve doğru cevap daha çok puan, seri bonusu sende.' },
+  classic: { name: 'Klasik', rule: 'Bilgi kategorileri. Doğru cevap puan getirir, art arda doğrular seri bonusu kazandırır.' },
   fun: { name: 'Eğlenceli', rule: 'Müzik, dizi, ünlüler, internet ve nostalji. Fotoğraf, şarkı sözü ve emoji soruları.' },
-  number: { name: 'Sayı tahmini', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2. Hız puanı yok.' },
+  number: { name: 'Sayı tahmini', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2.' },
   final: { name: 'Final', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır, puan azalır.' },
 };
 
@@ -51,6 +51,8 @@ export interface RoundSetting {
   preset: Preset;
   /** Yalnızca son normal (Klasik/Eğlenceli) turda geçerli: son soru altın soru. */
   golden: boolean;
+  /** 0 = süresiz; belirtilmezse oyun süresi kullanılır. */
+  durationSec?: DurationSec;
 }
 
 /** Tur etiketi: soru/sıralama görünümlerinde "2. tur · Soru 3 / 10". */
@@ -76,7 +78,7 @@ export interface RoundIntro {
   finalists?: { id: string; nickname: string; score: number }[];
 }
 
-/** Puan çarpanı (hız puanından sonra uygulanır; seri bonusu çarpandan bağımsız). */
+/** Puan çarpanı (taban puana uygulanır; seri bonusu çarpandan bağımsız). */
 export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { easy: 1, medium: 1.5, hard: 2 };
 /** Altın soru (son soru) çarpanı: zorluk çarpanının YERİNE sabit ×3 (orta da zor da ×3). */
 export const GOLDEN_MULTIPLIER = 3;
@@ -84,20 +86,14 @@ export const GOLDEN_MULTIPLIER = 3;
 export const HARD_EXTRA_MS = 5000;
 /** Doğru/Yanlış soruları: zorluk (ya da altın) çarpanından sonra ×0,75 (yazı-tura şansı %50). */
 export const TF_MULTIPLIER = 0.75;
-/** Okuma kilidi: soru önce şıksız görünür; şıklar ve süre readMs sonra açılır. */
-export const READ_MIN_MS = 1500;
-export const READ_MAX_MS = 4000;
-export const READ_PER_CHAR_MS = 35;
-/** Bayrak ve emoji sorularında sabit okuma süresi. */
-export const READ_VISUAL_MS = 2000;
-
-export type Preset = 'relaxed' | 'balanced' | 'hard';
-export const PRESETS: readonly Preset[] = ['relaxed', 'balanced', 'hard'];
+export type Preset = 'relaxed' | 'balanced' | 'hard' | 'medium-hard';
+export const PRESETS: readonly Preset[] = ['relaxed', 'balanced', 'hard', 'medium-hard'];
 /** Kolay / orta / zor payları. */
 export const PRESET_SHARES: Record<Preset, Record<Difficulty, number>> = {
   relaxed: { easy: 0.6, medium: 0.3, hard: 0.1 },
   balanced: { easy: 0.4, medium: 0.4, hard: 0.2 },
   hard: { easy: 0.2, medium: 0.4, hard: 0.4 },
+  'medium-hard': { easy: 0, medium: 0.6, hard: 0.4 },
 };
 
 export type Phase =
@@ -105,7 +101,6 @@ export type Phase =
   | 'round'
   | 'golden'
   | 'countdown'
-  | 'reading'
   | 'question'
   | 'reveal'
   | 'leaderboard'
@@ -129,6 +124,9 @@ export interface Settings {
   preset: Preset;
   /** Son soru altın soru (sabit ×3) olsun mu. */
   golden: boolean;
+  historyMode?: 'unseen' | 'all';
+  /** Otomasyon denemesinde soru geçmişi ve istatistik yazılmaz. */
+  recordGame?: boolean;
 }
 
 export interface CategoryInfo {
@@ -139,6 +137,10 @@ export interface CategoryInfo {
   parent: string | null;
   /** Alt kategoride soru sayısı; üst kategoride alt kategorilerin toplamı. */
   count: number;
+  unseen?: number;
+  mediumHard?: number;
+  unseenMediumHard?: number;
+  numberUnseen?: number;
   /** Alt kategori seçilebilir mi (count ≥ MIN_PLAYABLE). Üst kategoride: en az bir alt kategori seçilebilir. */
   playable: boolean;
   /** Yalnızca TEST_MODE'da görünen test kategorisi (gerçek kategorilerle birlikte seçilemez). */
@@ -168,7 +170,7 @@ export interface QuestionPublic {
   text: string;
   /** mcq/flag/emoji: 4 şık · tf: 2 şık (Doğru/Yanlış). */
   options: string[];
-  /** Zor sorularda +5 sn dahil. */
+  /** 0 = süresiz; diğerlerinde zor sorularda +5 sn dahil. */
   durationMs: number;
   /** type=flag: ISO 3166-1 alpha-2 (küçük harf). */
   flag?: string;
@@ -183,12 +185,15 @@ export interface QuestionPublic {
   /** type=number: birim (örn. "metre") ve tür. Şık yoktur (options boş). */
   unit?: string;
   kind?: NumberKind;
+  /** Final elemesi: yalnızca verilen oyuncular tahmin yapabilir. */
+  tiebreak?: string[];
   /** Turlu oyunda tur etiketi. */
   round?: RoundTag;
 }
 
 /** Sayı tahmini reveal'i: tüm tahminler aynı anda açılır. */
 export interface NumberReveal {
+  tiebreak?: boolean;
   answer: number;
   unit?: string;
   kind: NumberKind;
@@ -239,9 +244,9 @@ export interface RankRow {
   id: string;
   nickname: string;
   score: number;
-  /** Beraberlik bozma: doğru cevap sayısı, sonra toplam cevap süresi (ms, az olan önde). */
+  /** Beraberlik bozma: doğru cevap sayısı, sonra zor doğru sayısı. */
   correct: number;
-  timeMs: number;
+  hardCorrect: number;
   rank: number;
   prevRank: number | null;
   gained: number;
@@ -251,9 +256,7 @@ export interface RankRow {
 export interface LastResult {
   choice: number | null;
   correct: boolean;
-  /** Çarpansız hız puanı (650–1000; yanlış/cevapsız 0). */
-  speed: number;
-  points: number; // round(speed × multiplier)
+  points: number; // round(1000 × multiplier)
   bonus: number; // seri bonusu (çarpandan bağımsız)
   gained: number; // points + bonus
   multiplier: number; // uygulanan toplam çarpan: (altın ? 3 : zorluk) × (D/Y ? 0,75 : 1)
@@ -300,15 +303,7 @@ export type RoomView =
       /** Sıradaki sorunun önden yüklenecek görseli (bayrak/fotoğraf). Cevapla ilgisi yoktur. */
       preload?: { flag?: string; image?: string };
     })
-  | (Base & {
-      phase: 'reading';
-      /** Okuma kilidi: soru metni (ve bayrak/emoji) görünür; şıklar BOŞ dizgeler (yalnızca sayısı belli). */
-      question: QuestionPublic;
-      /** Şıkların açılmasına kalan süre. */
-      remainingMs: number;
-      readMs: number;
-    })
-  | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number })
+  | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number; eligible: number })
   | (Base & {
       phase: 'reveal';
       index: number;
@@ -328,6 +323,8 @@ export type RoomView =
       index: number;
       total: number;
       top: RankRow[];
+      recap: { text: string; answer: string; flag?: string; image?: string; emoji?: string; lyric?: string };
+      next: 'question' | 'round' | 'podium' | 'tiebreak';
       remainingMs: number;
       round?: RoundTag;
       /** Turun son sorusundan sonraki genel sıralama. */
@@ -362,7 +359,6 @@ export type ErrorCode =
   | 'no_categories'
   | 'room_full'
   | 'test_exclusive'
-  | 'question_locked'
   | 'round_unavailable'
   | 'not_your_turn';
 
@@ -402,6 +398,7 @@ export interface ClientToServerEvents {
   'host:settings': (p: Partial<Settings>, ack: (r: Ack<{ settings: Settings }>) => void) => void;
   'host:start': (ack: (r: Ack) => void) => void;
   'host:next': (p: { stepId: number }, ack: (r: Ack) => void) => void;
+  'host:close-answers': (p: { stepId: number }, ack: (r: Ack) => void) => void;
   'host:end': (ack: (r: Ack) => void) => void;
   'host:again': (p: { restart?: boolean }, ack: (r: Ack) => void) => void;
   'host:kick': (p: { playerId: string }, ack: (r: Ack) => void) => void;
@@ -421,7 +418,6 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   no_categories: 'En az bir kategori seç.',
   room_full: 'Oda dolu.',
   test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
-  question_locked: 'Şıklar henüz açılmadı.',
   round_unavailable: 'Bu tur için yeterli soru yok.',
   not_your_turn: 'Sıra sende değil.',
 };

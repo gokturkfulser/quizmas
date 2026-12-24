@@ -279,6 +279,7 @@ export interface PickOptions {
   preset?: Preset;
   /** Son soru altın soru: orta veya zor olmalı. */
   golden?: boolean;
+  seen?: ReadonlyMap<string, string>;
 }
 
 export interface Picked {
@@ -306,6 +307,26 @@ export function pickQuestions(
   opts: PickOptions = {},
 ): Picked {
   const preset = opts.preset ?? 'balanced';
+  const allowed = (q: Question) => preset !== 'medium-hard' || q.difficulty !== 'easy';
+  const allowedByCat = new Map([...bank.byCategory].map(([id, qs]) => [id, qs.filter(allowed)]));
+  bank = { ...bank, byCategory: allowedByCat };
+  if (opts.seen?.size) {
+    const seen = opts.seen;
+    const fresh = new Map([...allowedByCat].map(([id, qs]) => [id, qs.filter((q) => !seen.has(q.id))]));
+    const picked = pickQuestions({ ...bank, byCategory: fresh }, categories, count, avoid, rng, { ...opts, seen: undefined });
+    if (picked.questions.length >= count) return picked;
+    // Önce diğer seçili kategorilerdeki görülmemişler, ancak onlar da biterse en eski çıkanlar.
+    const fallback = shuffle([...new Set(categories)].flatMap((id) => allowedByCat.get(id) ?? []).filter((q) => seen.has(q.id)), rng)
+      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || seen.get(a.id)!.localeCompare(seen.get(b.id)!))
+      .slice(0, count - picked.questions.length);
+    const questions = curve([...picked.questions, ...fallback], rng);
+    const golden = !!opts.golden && questions.some((q) => q.difficulty !== 'easy');
+    if (golden) {
+      const g = questions.reduce((best, q, i) => RANK[q.difficulty] >= RANK[questions[best]!.difficulty] ? i : best, 0);
+      questions.push(questions.splice(g, 1)[0]!);
+    }
+    return { questions, golden };
+  }
   const cats = shuffle([...new Set(categories)].filter((c) => (bank.byCategory.get(c)?.length ?? 0) > 0), rng);
   if (!cats.length) return { questions: [], golden: false };
 
@@ -346,6 +367,7 @@ export function pickQuestions(
 
   // 2) zorluk dağılımı: her slotta en büyük açığı olan zorluk; yoksa komşusu
   const want = presetTargets(preset, target);
+  const levels = preset === 'medium-hard' ? DIFFICULTIES.filter((d) => d !== 'easy') : DIFFICULTIES;
   const got: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
   const slots = shuffle(cats.flatMap((c) => new Array<string>(quota.get(c)!).fill(c)), rng);
   const buckets = new Map<string, Question[]>(cats.map((c) => [c, []]));
@@ -354,7 +376,7 @@ export function pickQuestions(
     const hasFresh = DIFFICULTIES.filter((d) => rec[d].fresh.length > 0);
     const avail = hasFresh.length ? hasFresh : DIFFICULTIES.filter((d) => rec[d].used.length > 0);
     if (!avail.length) continue;
-    const desired = [...DIFFICULTIES].sort((a, b) => want[b] - got[b] - (want[a] - got[a]) || rng() - 0.5)[0]!;
+    const desired = [...levels].sort((a, b) => want[b] - got[b] - (want[a] - got[a]) || rng() - 0.5)[0]!;
     let d = desired;
     if (!avail.includes(desired)) {
       d = [...avail].sort((a, b) => Math.abs(RANK[a] - RANK[desired]) - Math.abs(RANK[b] - RANK[desired]) || want[b] - got[b] - (want[a] - got[a]))[0]!;

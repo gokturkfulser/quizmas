@@ -1,5 +1,5 @@
 // Tur yapısı: havuzlar, varsayılan akış, ayar doğrulama ve sayı tahmini sorusu seçimi.
-import { DIFFICULTIES, FINAL_TURNS, MAX_ROUNDS, PRESETS, ROUND_COUNTS, ROUND_KINDS, type CategoryInfo, type CategoryPool, type Difficulty, type RoundKind, type RoundSetting } from '../../shared/protocol.js';
+import { DIFFICULTIES, DURATIONS_SEC, FINAL_TURNS, MAX_ROUNDS, PRESETS, ROUND_COUNTS, ROUND_KINDS, type CategoryInfo, type CategoryPool, type Difficulty, type RoundKind, type RoundSetting } from '../../shared/protocol.js';
 import { FINAL_BOARD_SIZE } from '../config.js';
 import { numberPool, shuffle, type Question, type QuestionBank, type Rng } from './questionBank.js';
 
@@ -70,7 +70,8 @@ export function sanitizeRounds(bank: QuestionBank, raw: unknown): RoundSetting[]
       const known = new Set(bank.categories.filter((c) => c.parent && c.playable && catPool(c) === kind).map((c) => c.id));
       categories = [...new Set((o.categories ?? []).filter((c) => typeof c === 'string' && known.has(c)))];
     }
-    out.push({ kind, count: o.count as number, categories, preset, golden: !!o.golden });
+    if (o.durationSec !== undefined && (kind === 'final' || !DURATIONS_SEC.includes(o.durationSec))) return 'bad_request';
+    out.push({ kind, count: o.count as number, categories, preset, golden: !!o.golden, ...(o.durationSec !== undefined ? { durationSec: o.durationSec } : {}) });
   }
   // Test ve gerçek kategoriler tüm turlar boyunca birbirini dışlar
   const all = out.flatMap((r) => r.categories);
@@ -88,7 +89,13 @@ export function roundsAreTest(bank: QuestionBank, rounds: readonly RoundSetting[
 const RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 
 /** Sayı tahmini soruları: taze sorular önce, zorluklar dengeli, kolaydan zora sıralı. */
-export function pickNumbers(pool: readonly Question[], count: number, avoid: ReadonlySet<string>, rng: Rng): Question[] {
+export function pickNumbers(pool: readonly Question[], count: number, avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): Question[] {
+  if (seen?.size) {
+    const fresh = pickNumbers(pool.filter((q) => !seen.has(q.id)), count, avoid, rng);
+    return [...fresh, ...shuffle(pool.filter((q) => seen.has(q.id)), rng)
+      .sort((a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || seen.get(a.id)!.localeCompare(seen.get(b.id)!))
+      .slice(0, count - fresh.length)];
+  }
   const fresh = shuffle(pool.filter((q) => !avoid.has(q.id)), rng);
   const used = shuffle(pool.filter((q) => avoid.has(q.id)), rng);
   const byDiff = (list: Question[]) => DIFFICULTIES.map((d) => list.filter((q) => q.difficulty === d));

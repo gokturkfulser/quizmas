@@ -14,7 +14,11 @@ export function Logo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
     <div className={`flex items-center gap-2.5 font-display font-bold tracking-[-0.04em] ${cls}`}>
       <Snowflake className={`${flake} text-gold-300`} />
       <span>
-        <span className="text-silver-200">Quiz</span>
+        <span className="text-silver-200"><span className="relative inline-block">Q<svg viewBox="0 0 28 23" className="pointer-events-none absolute -top-[0.23em] -left-[0.19em] h-[0.58em] w-[0.71em] -rotate-[19deg] drop-shadow-sm" aria-hidden="true" data-santa-hat>
+          <path d="M5 18C5.8 10.8 8 4 14.2 3c4.2-.7 7 1.9 9 7-4.8-2-7 .5-5.3 7.3Z" fill="#ef4556" stroke="#981e39" strokeWidth="1.3" />
+          <circle cx="23.3" cy="9.7" r="3.2" fill="#fff2e4" />
+          <rect x="3.2" y="15.3" width="17.5" height="5.9" rx="2.7" fill="#fff2e4" />
+        </svg></span>uiz</span>
         <span className="gold-text">mas</span>
       </span>
     </div>

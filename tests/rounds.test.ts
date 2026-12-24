@@ -13,11 +13,10 @@ import { Room, RoomError } from '../server/game/room.js';
 import { defaultRounds, sanitizeRounds } from '../server/game/rounds.js';
 import { migrateRounds } from '../scripts/migrate-rounds.js';
 import { checkQuestionBank } from '../scripts/validate-questions.js';
-import { FakeClock, RecordingSink, findKeyDeep, makeRoundsBank, seeded, type RoundsBankSpec } from './helpers.js';
+import { step, FakeClock, RecordingSink, findKeyDeep, makeRoundsBank, seeded, type RoundsBankSpec } from './helpers.js';
 
 const T: GameTimings = {
   answerGraceMs: 400,
-  readScale: 0,
 };
 
 const R = (kind: RoundSetting['kind'], count: number, categories: string[] = [], golden = false): RoundSetting => ({ kind, count, categories, preset: 'balanced', golden });
@@ -48,9 +47,9 @@ function expectError(fn: () => void, code: string) {
   throw new Error(`hata bekleniyordu: ${code}`);
 }
 
-/** Bir sonraki soru fazına kadar "devam" (tur girişi, altın, geri sayım, okuma). */
+/** Bir sonraki soru fazına kadar "devam" (tur girişi, altın, geri sayım). */
 function toQuestion(ctx: Ctx) {
-  for (let i = 0; i < 6 && ctx.room.phase !== 'question'; i++) ctx.room.skip();
+  for (let i = 0; i < 6 && ctx.room.phase !== 'question'; i++) step(ctx);
   expect(ctx.room.phase).toBe('question');
 }
 
@@ -59,11 +58,12 @@ function answerAll(ctx: Ctx, guesses?: (number | null)[]) {
   const q = live(ctx);
   ctx.players.forEach((p, i) => {
     if (q.number) {
+      if (q.public.tiebreak && !q.public.tiebreak.includes(p.id)) return;
       const g = guesses?.[i];
       if (g !== null && g !== undefined) ctx.room.guess(p.id, q.public.index, g);
     } else ctx.room.answer(p.id, q.public.index, q.answerIndex);
   });
-  if (ctx.room.phase === 'question') ctx.room.skip();
+  if (ctx.room.phase === 'question') step(ctx);
   expect(ctx.room.phase).toBe('reveal');
 }
 
@@ -72,7 +72,7 @@ function playToFinal(ctx: Ctx, phases: string[] = []) {
   for (let guard = 0; guard < 400 && !['final-board', 'podium'].includes(ctx.room.phase); guard++) {
     phases.push(ctx.room.phase);
     if (ctx.room.phase === 'question') answerAll(ctx, live(ctx).number ? [1, 2, 3, 4] : undefined);
-    else ctx.room.skip();
+    else step(ctx);
   }
   return phases;
 }
@@ -104,7 +104,7 @@ describe('tur yapısı', () => {
     ctx.clock.advance(3_600_000);
     expect(ctx.room.phase).toBe('round');
     expect(ctx.clock.pending).toBe(0);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('countdown');
     expect(ctx.sink.lastState('host').round).toMatchObject({ no: 1, qNo: 1, qOf: 5 });
 
@@ -116,8 +116,8 @@ describe('tur yapısı', () => {
       if (ctx.room.phase === 'question') answerAll(ctx, live(ctx).number ? [1, 2, 3] : undefined);
       else if (ctx.room.phase === 'reveal') {
         scores.push(ctx.room.playerView(ctx.players[0]!.id).me.score);
-        ctx.room.skip();
-      } else ctx.room.skip();
+        step(ctx);
+      } else step(ctx);
     }
     expect(ctx.room.phase).toBe('final-board');
     // Tur girişleri sırayla
@@ -129,7 +129,7 @@ describe('tur yapısı', () => {
     // Her turun sonunda bir genel sıralama (roundEnd), tur içi sıralamalar roundEnd değil
     const lbs = seen.filter((s) => s.phase === 'leaderboard');
     expect(lbs.filter((s) => s.roundEnd)).toHaveLength(3);
-    expect(lbs.filter((s) => !s.roundEnd)).toHaveLength(4 + 4 + 2);
+    expect(lbs.filter((s) => !s.roundEnd && s.round)).toHaveLength(4 + 4 + 2);
     // Puanlar turlar boyunca birikir (hiç düşmez)
     expect(scores.every((s, i) => i === 0 || s >= scores[i - 1]!)).toBe(true);
     // Altın soru yalnızca son normal turun (Eğlenceli) son sorusunda
@@ -157,14 +157,14 @@ describe('tur yapısı', () => {
           if (q.number) ctx.room.guess(p.id, q.public.index, Math.round(q.number.answer * (1 + i * 0.07)));
           else ctx.room.answer(p.id, q.public.index, (q.public.index + i) % 3 === 0 ? (q.answerIndex + 1) % q.public.options.length : q.answerIndex);
         });
-        if (ctx.room.phase === 'question') ctx.room.skip();
+        if (ctx.room.phase === 'question') step(ctx);
         continue;
       }
       if (ph === 'leaderboard' && ctx.sink.lastState('host').roundEnd) {
         lastRoundEnd = ctx.sink.lastState('host');
         if (lastRoundEnd.round.kind === 'number') afterNumber = Object.fromEntries(ids.map((id) => [id, score(id)]));
       }
-      ctx.room.skip();
+      step(ctx);
     }
     expect(ctx.room.phase).toBe('final-board');
     expect(afterNumber).not.toBeNull();
@@ -191,15 +191,15 @@ describe('tur yapısı', () => {
         const right = (t === 0 && a === 0) || (t === 2 && a === 1);
         ctx.room.finalAnswer(by, right ? answerOf(ctx) : 'yanlış');
         if (right) gains[by]! += finalPoints(a);
-        ctx.room.skip();
+        step(ctx);
       }
       // seyirci telefonları finalde kendi gerçek toplamını görür
       for (const id of ids.filter((id) => !finalists.includes(id))) expect(ctx.sink.lastState(`p:${id}`).me.score).toBe(afterNumber![id]);
-      ctx.room.skip();
+      step(ctx);
     }
     // Podyumdan önceki faz: son turun final-reveal'i; eşitlikte arada final-tie
     const beforePodium = ctx.room.phase === 'final-tie' ? 'final-tie' : 'final-reveal';
-    if (ctx.room.phase === 'final-tie') ctx.room.skip();
+    if (ctx.room.phase === 'final-tie') step(ctx);
     expect(['final-reveal', 'final-tie']).toContain(beforePodium);
     expect(ctx.room.phase).toBe('podium');
     const pod = ctx.sink.lastState('host').ranking;
@@ -211,24 +211,24 @@ describe('tur yapısı', () => {
   });
 
   it('finalden önceki genel sıralama finalistleri bildirir', () => {
-    const ctx = setup({ rounds: [R('classic', 5, ['k1']), R('final', 4)] });
+    const ctx = setup({ n: 2, rounds: [R('classic', 5, ['k1']), R('final', 4)] });
     ctx.room.start();
     let lb: any;
     for (let g = 0; g < 100 && ctx.room.phase !== 'final-board'; g++) {
       if (ctx.room.phase === 'leaderboard' && ctx.sink.lastState('host').roundEnd) lb = ctx.sink.lastState('host');
       if (ctx.room.phase === 'question') answerAll(ctx);
-      else ctx.room.skip();
+      else step(ctx);
     }
     expect(lb.finalists).toHaveLength(2);
     expect(lb.finalists).toEqual(lb.top.slice(0, 2).map((r: any) => r.id));
   });
 
-  it('son tur normal turdaysa son sorudan sonra doğrudan podyum (podyumdan önceki faz reveal)', () => {
+  it('son tur normal turdaysa son sıralamadan sonra podyum', () => {
     const ctx = setup({ rounds: [R('number', 3), R('classic', 5, ['k1'], true)] });
     ctx.room.start();
     const phases = playToFinal(ctx);
     expect(ctx.room.phase).toBe('podium');
-    expect(phases.at(-1)).toBe('reveal');
+    expect(phases.at(-1)).toBe('leaderboard');
     expect(I(ctx).questions.at(-1).public.golden).toBe(true);
   });
 
@@ -270,7 +270,7 @@ describe('tur yapısı', () => {
     const ctx = setup({ rounds: [R('classic', 5, ['k1']), R('final', 4)] });
     ctx.room.start();
     playToFinal(ctx);
-    expectError(() => ctx.room.skip(), 'wrong_phase');
+    expectError(() => step(ctx), 'wrong_phase');
   });
 });
 
@@ -327,7 +327,7 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     ctx.room.guess(a!.id, q.public.index, ans + 3);
     ctx.clock.advance(5000);
     ctx.room.guess(b!.id, q.public.index, ans + 3); // aynı fark, geç cevap: yine eşit puan (hız yok)
-    ctx.room.skip(); // c cevap vermedi
+    step(ctx); // c cevap vermedi
     const lastA = ctx.room.playerView(a!.id).me.last!;
     const lastB = ctx.room.playerView(b!.id).me.last!;
     const lastC = ctx.room.playerView(c!.id).me.last!;
@@ -367,21 +367,17 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     expectError(() => ctx.room.guess(id, q.public.index, 13), 'already_answered');
   });
 
-  it('okuma kilidinde tahmin reddedilir (question_locked); kilit uzun beklemede kendiliğinden açılmaz', () => {
-    const ctx = setup({ rounds: [R('number', 3)] });
-    I(ctx).timings = { ...T, readScale: 1 };
+  it('süresiz sayı turunda tahminler bağlı oyuncularla tamamlanır', () => {
+    const ctx = setup({ rounds: [{ ...R('number', 3), durationSec: 0 }] });
     ctx.room.start();
-    ctx.room.skip(); // giriş
-    expect(ctx.room.phase).toBe('countdown');
-    ctx.room.skip(); // geri sayım
-    expect(ctx.room.phase).toBe('reading');
-    expect(ctx.clock.pending).toBe(0);
+    toQuestion(ctx);
     const q = live(ctx);
-    ctx.clock.advance(q.readMs + 3_600_000); // okuma süresi + uzun bekleme: yine reading
-    expect(ctx.room.phase).toBe('reading');
-    expectError(() => ctx.room.guess(ctx.players[0]!.id, q.public.index, 5), 'question_locked');
-    ctx.room.skip(); // host kilidi açar
-    expect(ctx.room.phase).toBe('question');
+    expect(q.public.durationMs).toBe(0);
+    ctx.clock.advance(60_000);
+    ctx.room.setConnected(ctx.players[2]!.id, false);
+    ctx.room.guess(ctx.players[0]!.id, q.public.index, 5);
+    ctx.room.guess(ctx.players[1]!.id, q.public.index, 15);
+    expect(ctx.room.phase).toBe('reveal');
   });
 });
 
@@ -448,14 +444,14 @@ describe('final', () => {
     // Klasik turu herkes aynı puanla bitirir; ardından puanlar elle ayarlanır (finalist sırası belli olsun)
     for (let g = 0; g < 100 && !(ctx.room.phase === 'leaderboard' && ctx.sink.lastState('host').roundEnd); g++) {
       if (ctx.room.phase === 'question') answerAll(ctx);
-      else ctx.room.skip();
+      else step(ctx);
     }
     const scores = opts.scores ?? [5000, 3000, 1000];
     ctx.players.forEach((p, i) => (I(ctx).players.get(p.id).score = scores[i] ?? 0));
-    ctx.room.skip(); // → final girişi
+    step(ctx); // → final girişi
     expect(ctx.room.phase).toBe('round');
     expect(ctx.sink.lastState('host').round.finalists.map((f: any) => f.id)).toEqual([ctx.players[0]!.id, ctx.players[1]!.id]);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('final-board');
     const [L, S, X] = ctx.players;
     return { ctx, L: L!, S: S!, X };
@@ -483,23 +479,23 @@ describe('final', () => {
     ctx.room.finalAnswer(L.id, 'yanlış');
     expect(ctx.room.phase).toBe('final-judge');
     expect(fv(ctx).verdict).toBe(false);
-    ctx.room.skip();
+    step(ctx);
     // 2) rakip yanlış
     order.push(fv(ctx).attempter);
     expect(fv(ctx).points).toBe(900);
     ctx.room.finalAnswer(S.id, 'yine yanlış');
-    ctx.room.skip();
+    step(ctx);
     // 3) seçen doğru
     order.push(fv(ctx).attempter);
     const before = I(ctx).players.get(L.id).score;
     ctx.room.finalAnswer(L.id, `  ${answerOf(ctx).toUpperCase()} `);
     expect(fv(ctx).verdict).toBe(true);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('final-reveal');
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 800, answer: answerOf(ctx) });
     expect(I(ctx).players.get(L.id).score).toBe(before + 800);
     expect(order).toEqual([L.id, S.id, L.id]);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('final-board');
     expect(fv(ctx).picker).toBe(S.id);
   });
@@ -512,7 +508,7 @@ describe('final', () => {
       by.push(fv(ctx).attempter);
       ctx.room.finalAnswer(fv(ctx).attempter, 'bilmiyorum');
       expect(ctx.room.phase).toBe('final-judge');
-      ctx.room.skip();
+      step(ctx);
     }
     expect(by).toEqual([L.id, S.id, L.id, S.id]);
     expect(ctx.room.phase).toBe('final-reveal');
@@ -528,25 +524,25 @@ describe('final', () => {
     expect(fv(ctx)).toMatchObject({ verdict: false, overridden: false });
     ctx.room.finalOverride(true);
     expect(fv(ctx)).toMatchObject({ verdict: true, overridden: true, typed: 'Galata Kulsi' });
-    ctx.room.skip();
+    step(ctx);
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 1000 });
-    ctx.room.skip();
+    step(ctx);
     // 2. tur: S seçer; doğru yazar ama host reddeder → sıra L'ye geçer
     ctx.room.finalPick(S.id, 'f1');
     ctx.room.finalAnswer(S.id, answerOf(ctx));
     expect(fv(ctx).verdict).toBe(true);
     ctx.room.finalOverride(false);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('final-say');
     expect(fv(ctx).attempter).toBe(L.id);
     // yazmadan, söylediği cevabı host kabul eder (telefon kapalı vb.)
     ctx.room.finalOverride(true);
     expect(ctx.room.phase).toBe('final-judge');
     expect(fv(ctx).typed).toBeUndefined();
-    ctx.room.skip();
+    step(ctx);
     expect(fv(ctx)).toMatchObject({ winner: L.id, gained: 900 });
     expectError(() => ctx.room.finalOverride('evet' as any), 'bad_request');
-    ctx.room.skip();
+    step(ctx);
     expectError(() => ctx.room.finalOverride(true), 'wrong_phase');
   });
 
@@ -559,7 +555,7 @@ describe('final', () => {
     ctx.room.finalOverride(false);
     expect(fv(ctx)).toMatchObject({ verdict: false, overridden: true });
     expect(fv(ctx).typed).toBeUndefined();
-    ctx.room.skip();
+    step(ctx);
     expect(fv(ctx).attempter).toBe(S.id);
     expect(fv(ctx).tries).toEqual([{ by: L.id, typed: null, correct: false }]);
     // rakip telefondan yazar: typed gelir, tek dokunuşla override edilebilir
@@ -574,15 +570,15 @@ describe('final', () => {
       ctx.room.finalPick(fv(ctx).picker, fv(ctx).board.find((c: any) => !c.taken).id);
       // her turda seçen ilk denemede bilir: iki kişi de 2 × 1000
       ctx.room.finalAnswer(fv(ctx).attempter, answerOf(ctx));
-      ctx.room.skip();
-      ctx.room.skip();
+      step(ctx);
+      step(ctx);
     }
     expect(ctx.room.phase).toBe('final-tie');
     expect(fv(ctx).tie).toBe(true);
     ctx.clock.advance(3_600_000);
     expect(ctx.room.phase).toBe('final-tie'); // beraberlik ekranı da elle geçer
     expect(ctx.clock.pending).toBe(0);
-    ctx.room.skip();
+    step(ctx);
     expect(ctx.room.phase).toBe('podium');
     const v = ctx.sink.lastState('host');
     expect(v.finalTie).toBe(true);
@@ -598,27 +594,27 @@ describe('final', () => {
     for (let t = 0; t < 4; t++) {
       ctx.room.finalPick(fv(ctx).picker, fv(ctx).board.find((c: any) => !c.taken).id);
       ctx.room.finalAnswer(fv(ctx).attempter, answerOf(ctx));
-      ctx.room.skip(); // final-judge → final-reveal
+      step(ctx); // final-judge → final-reveal
       expect(ctx.room.phase).toBe('final-reveal');
-      ctx.room.skip(); // final-reveal → sonraki tahta; son turda podyum
+      step(ctx); // final-reveal → sonraki tahta; son turda podyum
     }
     expect(ctx.room.phase).toBe('podium');
     expect(ctx.sink.lastState('host').ranking[0].id).toBe(L.id);
     expect(ctx.sink.lastState('host').finalTie).toBeUndefined();
   });
 
-  it('2. sırada eşitlik: sıralama kuralı (doğru sayısı, sonra süre) bozar', () => {
+  it('2. sırada eşitlik: sıralama kuralı (doğru sayısı, sonra zor doğru) bozar', () => {
     const ctx = setup({ n: 3, rounds: [R('classic', 5, ['k1']), R('final', 4)] });
     ctx.room.start();
     for (let g = 0; g < 100 && !(ctx.room.phase === 'leaderboard' && ctx.sink.lastState('host').roundEnd); g++) {
       if (ctx.room.phase === 'question') answerAll(ctx);
-      else ctx.room.skip();
+      else step(ctx);
     }
     const [A, B, C] = ctx.players.map((p) => I(ctx).players.get(p.id));
-    Object.assign(A, { score: 9000, correct: 5, timeMs: 1000 });
-    Object.assign(B, { score: 4000, correct: 3, timeMs: 5000 });
-    Object.assign(C, { score: 4000, correct: 3, timeMs: 2000 }); // B ile eşit puan, daha hızlı
-    ctx.room.skip();
+    Object.assign(A, { score: 9000, correct: 5, hardCorrect: 1 });
+    Object.assign(B, { score: 4000, correct: 3, hardCorrect: 1 });
+    Object.assign(C, { score: 4000, correct: 3, hardCorrect: 2 }); // B ile eşit puan, daha çok zor doğru
+    step(ctx);
     expect(ctx.sink.lastState('host').round.finalists.map((f: any) => f.id)).toEqual([A.id, C.id]);
   });
 
@@ -633,8 +629,8 @@ describe('final', () => {
     const { ctx } = toFinal();
     ctx.room.finalPick('host', 'f2');
     ctx.room.finalOverride(true);
-    ctx.room.skip();
-    ctx.room.skip();
+    step(ctx);
+    step(ctx);
     expectError(() => ctx.room.finalPick('host', 'f2'), 'bad_request');
     expectError(() => ctx.room.finalPick('host', 'yok'), 'bad_request');
   });
@@ -643,26 +639,25 @@ describe('final', () => {
 // ====================================================================== sızıntı
 
 describe('cevap sızıntısı yok (image, lyric, number, final)', () => {
-  it('image ve lyric: reveal öncesi answerIndex yok, görsel adresi dosya adını içermez, okuma kilidinde şıklar boş', () => {
+  it('image ve lyric: reveal öncesi answerIndex yok, görsel adresi dosya adını içermez', () => {
     const ctx = setup({ rounds: [R('fun', 10, ['e1'])] });
-    I(ctx).timings = { ...T, readScale: 1 };
     ctx.room.start();
     const seenTypes = new Set<string>();
     for (let g = 0; g < 200 && ctx.room.phase !== 'podium'; g++) {
       const phase = ctx.room.phase;
-      if (phase === 'reading' || phase === 'question' || phase === 'countdown') {
+      if (phase === 'question' || phase === 'countdown') {
         for (const s of ctx.sink.sent.filter((x) => x.event === 'state')) {
           const p = s.payload as any;
-          if (!['reading', 'question', 'countdown'].includes(p.phase)) continue;
+          if (!['question', 'countdown'].includes(p.phase)) continue;
           expect(findKeyDeep(p, 'answerIndex')).toEqual([]);
           expect(JSON.stringify(p)).not.toContain('gizli-cevap-adi');
-          if (p.phase === 'reading') expect(p.question.options.every((o: string) => o === '')).toBe(true);
+          if (p.phase === 'question') expect(p.question.options.every(Boolean)).toBe(true);
           if (p.question) seenTypes.add(p.question.type);
         }
       }
       ctx.sink.clear();
       if (phase === 'question') answerAll(ctx);
-      else ctx.room.skip();
+      else step(ctx);
     }
     expect(seenTypes).toEqual(new Set(['image', 'lyric', 'mcq']));
     // image/lyric alanları gerçekten gidiyor
@@ -679,14 +674,13 @@ describe('cevap sızıntısı yok (image, lyric, number, final)', () => {
     for (let g = 0; g < 200 && ctx.room.phase !== 'podium'; g++) {
       if (ctx.room.phase === 'countdown' && live(ctx).public.type === 'image') preload ||= ctx.sink.lastState('host').preload?.image === live(ctx).public.image;
       if (ctx.room.phase === 'question') answerAll(ctx);
-      else ctx.room.skip();
+      else step(ctx);
     }
     expect(preload).toBe(true);
   });
 
   it('number: reveal öncesi hiçbir payload doğru cevabı ya da başkalarının tahminini taşımaz', () => {
     const ctx = setup({ spec: { numbers: [{ answer: 48151, kind: 'quantity' }, { answer: 31337, kind: 'quantity' }, { answer: 27182, kind: 'quantity' }] }, rounds: [R('number', 3)] });
-    I(ctx).timings = { ...T, readScale: 1 };
     ctx.room.start();
     for (let g = 0; g < 100 && ctx.room.phase !== 'podium'; g++) {
       const phase = ctx.room.phase;
@@ -701,8 +695,8 @@ describe('cevap sızıntısı yok (image, lyric, number, final)', () => {
       ctx.sink.clear();
       if (phase === 'question') {
         ctx.room.guess(ctx.players[0]!.id, live(ctx).public.index, 99999);
-        ctx.room.skip();
-      } else ctx.room.skip();
+        step(ctx);
+      } else step(ctx);
     }
   });
 
@@ -736,7 +730,7 @@ describe('cevap sızıntısı yok (image, lyric, number, final)', () => {
     for (let a = 0; a < 4; a++) {
       ctx.room.finalAnswer(f().attempter, 'yanlış');
       check();
-      ctx.room.skip();
+      step(ctx);
       check();
     }
     expect(ctx.room.phase).toBe('final-reveal');

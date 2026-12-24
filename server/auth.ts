@@ -1,22 +1,9 @@
-// Basit host girişi: tek şifre (HOST_PASSWORD) → HMAC imzalı httpOnly cookie.
-import { createHmac, timingSafeEqual } from 'node:crypto';
-import { parseCookie } from 'cookie';
-import { HOST_COOKIE } from './config.js';
-
-export function hostToken(password: string): string {
-  return createHmac('sha256', password).update('quizmas-host-v1').digest('base64url');
-}
+import { timingSafeEqual } from 'node:crypto';
 
 export function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a);
   const bb = Buffer.from(b);
   return ab.length === bb.length && timingSafeEqual(ab, bb);
-}
-
-export function isHostCookie(cookieHeader: string | undefined, password: string): boolean {
-  if (!cookieHeader) return false;
-  const value = parseCookie(cookieHeader)[HOST_COOKIE];
-  return !!value && safeEqual(value, hostToken(password));
 }
 
 /**

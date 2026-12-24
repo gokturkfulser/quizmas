@@ -1,16 +1,7 @@
 // 8 sahte oyuncuyla 4 turlu uçtan uca simülasyon (elle ilerleme): Klasik 10 → Eğlenceli 10 → Sayı tahmini 5 → Final.
 // Kullanım: npm run simulate · PORT=3100 (varsayılan; doluysa rastgele porta düşer) · SIM_SPEED=0.3 (bot gecikmelerini kısaltır)
-// Akış elle ilerler: yalnızca soru fazı zamanlıdır (süre + tolerans ya da bağlı herkesin cevabı); geri sayım, okuma kilidi,
-// sonuç, sıralama ve tur girişleri "devam" komutunu bekler. Simülasyonda kumanda (remote) bir bota verilir ve adımlar
-// kumanda sahibinin player:remote-next'iyle ilerletilir; host:next yalnızca iki kontrolde kullanılır (tur girişinde host
-// yolu, kumanda geri alınınca). Beklenen herkes cevaplayınca soru sunucu kendiliğinden kapatır; kapanmazsa sürücü kapatır.
-// Doğrulananlar: tur girişleri ve tur sonu genel sıralamaları, şıklı sorularda sunucu ölçümlü hız puanı + seri bonusu
-// (sayı tahmini seriyi bozmaz/artırmaz), sayı tahmini puanı (kazanan hepsini alır, tam isabet ×2), altın soru yalnızca
-// son normal turun son sorusunda, final: ilk iki kişi, seçim sırası, deneme sırası, deneme puanı (1000/900/800/700),
-// host override, kumanda override (finalist olmayan), ipucu kuralı, puanlar turlar boyunca birikir, reveal öncesi hiçbir
-// payload'da cevap (answerIndex, sayı cevabı, final cevabı) yok, reconnect, okuma kilidi (question_locked),
-// kumanda: yalnız host verir/geri alır, kumandasız oyuncu devam edemez, bayat adım numarası faz ilerletmez.
-import { appendFileSync } from 'node:fs';
+// Geri sayım ve sonuç otomatik; sıralama, tur girişleri ve final kararları kumanda onayı bekler.
+// Test ve gerçek banka koşuları geçmişe/istatistiğe yazılmaz; gerçek soru/cevap metinleri loglanmaz.
 import type { AddressInfo } from 'node:net';
 import { io as connect, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, PlayerView, ServerToClientEvents } from '../shared/protocol.js';
@@ -47,8 +38,7 @@ const server = createServer({
   config: { port: PORT, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot(), testMode: true, statsFile: null },
   stats: { record: (e: StatEntry) => statRows.push(e) },
   serveClient: false,
-  // Elle ilerleme: soru dışındaki fazlar zamanlayıcısızdır. Okuma kilidi var (readScale > 0) ama süreyle değil "devam"la açılır.
-  timings: { answerGraceMs: GRACE, readScale: 0.25 },
+  timings: { answerGraceMs: GRACE, countdownMs: 180, goldenMs: 180, revealMs: 200 },
 });
 const listen = (port: number) =>
   new Promise<number>((res, rej) => {
@@ -86,7 +76,7 @@ const check = (ok: boolean, msg: string) => {
 };
 
 // ------------------------------------------------------------------ host
-const login = await fetch(`${url}/api/host/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: PASSWORD }) });
+const login = await fetch(`${url}/api/host/register`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ invite: PASSWORD, name: 'Sim Host', pin: '6835', pinRepeat: '6835' }) });
 const cookie = login.headers.get('set-cookie')!.split(';')[0]!;
 const host = await sock(cookie);
 const { code } = await emit(host, 'host:create');
@@ -96,7 +86,7 @@ const rounds = [
   { kind: 'number', count: 5, categories: [], preset: 'balanced', golden: false },
   { kind: 'final', count: 4, categories: [], preset: 'balanced', golden: false },
 ];
-const set = await emit(host, 'host:settings', { mode: 'rounds', rounds, durationSec: DURATION });
+const set = await emit(host, 'host:settings', { mode: 'rounds', rounds, durationSec: DURATION, recordGame: false });
 if (!set.ok) throw new Error(set.message);
 console.log(`oda ${code} · ${url} · ${rounds.map((r) => `${r.kind}${r.kind === 'final' ? '' : ` ${r.count}`}`).join(' → ')}`);
 const room = () => server.manager.get(code) as any;
@@ -139,34 +129,18 @@ const finalSecrets = () => [...room().bank.byCategory.entries()].filter(([c]: [s
 function leakCheck(bot: Bot, v: any) {
   // stepId/remote yeni alanlar: taramaya dahil edilmez (sayı cevabıyla yanlış eşleşme olmasın)
   const json = JSON.stringify({ ...v, stepId: undefined, remote: undefined });
-  if (['question', 'countdown', 'reading', 'round', 'golden'].includes(v.phase)) {
+  if (['question', 'countdown', 'round', 'golden'].includes(v.phase)) {
     if (json.includes('answerIndex')) bot.leaks.push(`${v.phase}: answerIndex`);
-    if (v.question?.type === 'number' && v.phase !== 'reveal') for (const a of secret()) if (new RegExp(`\\b${a}\\b`).test(JSON.stringify(v.question))) bot.leaks.push(`${v.phase}: sayı cevabı ${a}`);
-    if (v.phase === 'reading' && v.question.options.some((o: string) => o !== '')) bot.leaks.push('reading: şık metni');
+    if (v.question?.type === 'number' && v.phase !== 'reveal') for (const a of secret()) if (new RegExp(`\\b${a}\\b`).test(JSON.stringify(v.question))) bot.leaks.push(`${v.phase}: sayı cevabı`);
   }
   if (v.final && v.phase !== 'final-reveal') {
     if (v.final.answer !== undefined) bot.leaks.push(`${v.phase}: final answer alanı`);
     // Oyuncunun yazdığı metin (typed/tries) kendi cevabıdır; sızıntı taraması dışında
     const scan = JSON.stringify({ ...v, stepId: undefined, remote: undefined, final: { ...v.final, typed: undefined, tries: undefined } });
-    for (const a of finalSecrets())
-      if (scan.includes(a)) {
-        bot.leaks.push(`${v.phase}: final cevabı ${REAL ? '(gizli)' : `"${a}"`}`);
-        // Gerçek modda ayrıntı yalnız yerel dosyaya (Telegram/log'a soru metni gitmez)
-        if (REAL && process.env.SIM_DEBUG_FILE) appendFileSync(process.env.SIM_DEBUG_FILE, `${v.phase} ${a} :: ${scan.slice(Math.max(0, scan.indexOf(a) - 80), scan.indexOf(a) + 40)}\n`);
-      }
+    for (const a of finalSecrets()) if (scan.includes(a)) bot.leaks.push(`${v.phase}: final cevabı`);
     if (v.final.question && v.final.attempt === 0 && v.final.hint) bot.leaks.push(`${v.phase}: 1. denemede harf uzunluğu`);
     if (v.final.hint && v.final.hint.filter((c: any) => c.box && c.ch).length !== Math.max(0, v.final.attempt - 1)) bot.leaks.push(`${v.phase}: açılan harf sayısı ${v.final.attempt}. denemede yanlış`);
   }
-}
-
-// Soru fazı: beklenen cevap sayısı (kopan bot 4. soruda cevaplamaz). Herkes cevaplayınca soru kapanmalı.
-const expected = new Map<number, number>();
-const got = new Map<number, number>();
-const expectAnswer = (idx: number) => expected.set(idx, (expected.get(idx) ?? 0) + 1);
-function answered(idx: number) {
-  const n = (got.get(idx) ?? 0) + 1;
-  got.set(idx, n);
-  if (n >= (expected.get(idx) ?? 0)) void closeQuestionIfOpen(idx);
 }
 
 function wire(bot: Bot) {
@@ -182,17 +156,18 @@ function wire(bot: Bot) {
 async function play(bot: Bot, v: any) {
   const idx: number = v.question.index;
   const live = room().questions[idx];
+  if (v.question.tiebreak && !v.question.tiebreak.includes(bot.id)) return;
   if (live.number) {
     // Sayı tahmini: bilgin tam isabet, şanssız çok uzak, diğerleri cevabın %2–40 uzağı
     const ans: number = live.number.answer;
     const off = bot.style === 'bilgin' ? 0 : bot.style === 'şanssız' ? 2 : (Math.random() < 0.5 ? -1 : 1) * (0.02 + Math.random() * 0.38);
     const value = Math.max(0, live.number.kind === 'year' ? Math.round(ans + off * 60) : Math.round(ans * (1 + off)));
     bot.guesses.set(idx, value);
-    expectAnswer(idx);
+
     await sleep((100 + Math.random() * 800) * SPEED);
     const r = await emit(bot.s, 'player:guess', { index: idx, value });
     if (!r.ok) bot.guesses.delete(idx);
-    answered(idx);
+
     return;
   }
   const answerIndex: number = live.answerIndex;
@@ -206,7 +181,7 @@ async function play(bot: Bot, v: any) {
   if (bot.style === 'geç' && idx === 2) delay = dur + 200;
   if (bot.style === 'kopan' && idx === 4) return;
   bot.answers.set(idx, { choice, delay, accepted: false });
-  expectAnswer(idx);
+
   await sleep(delay);
   const r = await emit(bot.s, 'player:answer', { index: idx, choice });
   bot.answers.get(idx)!.accepted = r.ok;
@@ -214,7 +189,7 @@ async function play(bot: Bot, v: any) {
     const r2 = await emit(bot.s, 'player:answer', { index: idx, choice: (choice + 1) % n });
     check(!r2.ok && r2.error === 'already_answered', `${bot.name}: çift tık reddedilmedi`);
   }
-  answered(idx);
+
 }
 
 const bots: Bot[] = [];
@@ -234,7 +209,6 @@ let remoteId: string | null = null;
 let lastStep = -1;
 let remoteAdvances = 0;
 let hostAdvances = 0;
-let lockChecked = false;
 let queue: Promise<unknown> = Promise.resolve();
 let lastStateAt = Date.now();
 const holders = new Set<string>();
@@ -251,13 +225,6 @@ async function advance(v: View) {
   const r = await emit(host, 'host:next', { stepId: v.stepId });
   check(r.ok, `host devam reddedildi (${v.phase}): ${r.message}`);
   hostAdvances++;
-}
-
-/** Beklenen herkes cevapladı: sunucu kendiliğinden kapatmadıysa soruyu "süreyi bitir" ile kapat. */
-async function closeQuestionIfOpen(idx: number) {
-  const v = cur;
-  if (!v || v.phase !== 'question' || room().index !== idx) return;
-  await advance(v);
 }
 
 async function hostPathChecks(v: View) {
@@ -287,17 +254,6 @@ async function revokeAndRegrant(v: View) {
   hostAdvances++;
   const r3 = await emit(host, 'host:remote', { playerId: h.id });
   check(r3.ok && hostView().remote?.id === h.id, 'kumanda yeniden verilemedi');
-}
-
-async function readingStep(v: View) {
-  // Okuma kilidi elle açılır; kilit açıkken gelen cevap reddedilir (cevap hakkı yanmaz)
-  if (!lockChecked) {
-    lockChecked = true;
-    const quick = bots.find((b) => b.style === 'hızlı')!;
-    const r = await emit(quick.s, 'player:answer', { index: v.question.index, choice: 0 });
-    check(!r.ok && r.error === 'question_locked', 'okuma kilidi sırasında cevap kabul edildi');
-  }
-  return advance(v);
 }
 
 async function handRemoteToSpectator() {
@@ -419,11 +375,10 @@ async function drive(v: View) {
     case 'golden':
     case 'countdown':
     case 'reveal':
+      return;
     case 'final-reveal':
     case 'final-tie':
       return advance(v);
-    case 'reading':
-      return readingStep(v);
     case 'leaderboard':
       return v.index === 0 ? revokeAndRegrant(v) : advance(v);
     case 'final-board':
@@ -481,21 +436,22 @@ const qs: any[] = room().questions;
 const total = qs.length;
 check(roundIntros.map((r) => r.kind).join() === 'classic,fun,number,final', `tur girişleri: ${roundIntros.map((r) => r.kind)}`);
 check(roundEnds.length === 3, `tur sonu genel sıralama sayısı ${roundEnds.length} (3 olmalı)`);
-check(roundEnds.at(-1)?.finalists?.length === 2, 'finalden önceki genel sıralama finalistleri bildirmedi');
+check(roundEnds.at(-1)?.finalists?.length === 2 || roundEnds.at(-1)?.next === 'tiebreak', 'finalden önceki genel sıralama finalistleri veya elemeyi bildirmedi');
+check(roundEnds.every((v) => v.recap?.text && v.recap?.answer), 'sıralamada soru özeti yok');
 check(qs.filter((q) => q.round === 0).length === 10 && qs.filter((q) => q.round === 1).length === 10 && qs.filter((q) => q.round === 2).length === 5, 'tur soru sayıları yanlış');
 check(qs.filter((q) => q.round === 2).every((q) => q.number), 'sayı turunda şıklı soru var');
-check(qs.filter((q) => q.round !== 2).every((q) => !q.number), 'normal turda sayı sorusu var');
-check(qs.filter((q) => q.public.golden).length === 1 && qs.at(-6)?.public.golden, 'altın soru yalnızca Eğlenceli turunun son sorusunda olmalı');
+check(qs.filter((q) => q.round !== 2 && !q.public.tiebreak).every((q) => !q.number), 'normal turda sayı sorusu var');
+check(qs.filter((q) => q.public.golden).length === 1 && qs.filter((q) => q.round === 1).at(-1)?.public.golden, 'altın soru yalnızca Eğlenceli turunun son sorusunda olmalı');
 check(REAL ? qs.every((q) => !q.id.startsWith('test-')) : qs.every((q) => q.id.startsWith('test-')), REAL ? 'gerçek oyunda test sorusu seçildi' : 'test dışı soru seçildi');
-if (!REAL) check(statRows.length === 0, `test oyunu istatistiğe yazıldı (${statRows.length})`);
+check(statRows.length === 0, `simülasyon istatistiğe yazıldı (${statRows.length})`);
 // Elle ilerleme: kumanda her adımı attı, host yalnızca iki kontrolde; okuma kilidi sınandı
 check(remoteAdvances > 0 && hostAdvances === 2, `ilerleme sayısı: kumanda ${remoteAdvances}, host ${hostAdvances} (host 2 olmalı: tur girişi ve geri alma kontrolü)`);
-check(lockChecked && phases.includes('reading'), 'okuma kilidi fazı akışta yok / sınanmadı');
+check(!phases.includes('reading') && phases.includes('countdown') && phases.includes('reveal'), 'otomatik soru akışı yanlış');
 for (const id of holders) check(bots.find((b) => b.id === id)?.sawRemote === true, `${bots.find((b) => b.id === id)?.name}: kumanda sahibi kendi telefonunda görünmedi`);
 
 // Finalistler: final öncesi sıralamanın ilk ikisi
 const pre = [...preFinalRanking].sort((a, b) => compareStandings(a, b));
-check(finalStart.join() === pre.slice(0, 2).map((r) => r.id).join(), `finalistler ilk iki kişi değil: ${finalStart} vs ${pre.slice(0, 2).map((r) => r.nickname)}`);
+check(qs.some((q) => q.public.tiebreak) || finalStart.join() === pre.slice(0, 2).map((r) => r.id).join(), `finalistler ilk iki kişi değil: ${finalStart} vs ${pre.slice(0, 2).map((r) => r.nickname)}`);
 
 const finalGain = new Map<string, number>();
 for (const bot of bots) {
@@ -509,6 +465,7 @@ for (const bot of bots) {
       if (!q.number) streak = 0;
       continue;
     }
+    if (q.public.tiebreak) { check(rv.number?.points === 0, 'eleme sorusu puan ekledi'); continue; }
     const last = rv.me.last!;
     if (q.number) {
       // Sayı tahmini: reveal'deki tüm tahminlerle bağımsız yeniden hesap
@@ -528,8 +485,8 @@ for (const bot of bots) {
     const mult = multiplierFor(q.difficulty, q.public.golden, q.public.type);
     check(last.multiplier === mult, `${bot.name}/${i}: çarpan ${last.multiplier}, beklenen ${mult}`);
     if (correct) {
-      const expected = questionPoints(true, a!.delay, q.public.durationMs, q.difficulty, q.public.golden, q.public.type);
-      check(Math.abs(last.points - expected) <= 25 * mult, `${bot.name}/${i}: puan ${last.points}, beklenen ≈${expected}`);
+      const expected = questionPoints(true, q.difficulty, q.public.golden, q.public.type);
+      check(last.points === expected, `${bot.name}/${i}: puan ${last.points}, beklenen ${expected}`);
     } else check(last.points === 0, `${bot.name}/${i}: yanlış ama puan ${last.points}`);
     sum += last.gained;
   }
@@ -555,8 +512,8 @@ finalLog.forEach((f, t) => {
 check(finalLog[2]?.overridden === true && finalLog[2]?.winner === finalLog[2]?.picker, 'host override (sözlü kabul) uygulanmadı');
 const rt = finalLog[REMOTE_TURN];
 check(rt?.overridden === true && rt.attempts.length >= 2, 'kumanda override (doğru cevabın reddi) uygulanmadı');
-const [fa, fb] = finalStart.map((id) => podium.ranking.find((r: any) => r.id === id).score);
-check(!!podium.finalTie === (fa === fb), 'final beraberlik bayrağı tutarsız');
+const [fa, fb] = finalStart.map((id) => podium.ranking.find((r: any) => r.id === id));
+check(!!podium.finalTie === (compareStandings(fa, fb) === 0), 'final beraberlik bayrağı tutarsız');
 for (const id of finalStart) check(podium.ranking.find((r: any) => r.id === id).score === finalStartScores[id]! + finalGain.get(id)!, 'final puanları taşınmadı');
 const ranking: any[] = podium.ranking;
 if (!podium.finalTie) check(ranking.every((r, i) => i === 0 || compareStandings(ranking[i - 1], r) <= 0), 'sıralama kuralı bozuk');

@@ -1,6 +1,6 @@
 // 8 sahte oyuncuyla uçtan uca oyun simülasyonu.
-// Kullanım: npm run simulate   (sunucuyu süreç içinde, kısa geçiş süreleriyle başlatır)
-// Doğrulananlar: sunucu ölçümlü hız puanı, seri bonusu, sıralama, çift cevap, tolerans penceresi,
+// Kullanım: npm run simulate:single   (sunucuyu süreç içinde, kısa geçiş süreleriyle başlatır)
+// Doğrulananlar: sabit doğru cevap puanı, seri bonusu, sıralama, çift cevap, tolerans penceresi,
 // oyun ortası reconnect (puan/seri korunur), reveal öncesi cevap sızıntısı yok.
 import type { AddressInfo } from 'node:net';
 import { io as connect, type Socket } from 'socket.io-client';
@@ -22,7 +22,7 @@ const server = createServer({
   config: { port: 0, hostPassword: PASSWORD, publicUrl: null, transports: ['websocket'], production: false, root: findRoot(), testMode: true, statsFile: null },
   stats: { record: (e: StatEntry) => statRows.push(e) },
   serveClient: false,
-  timings: { answerGraceMs: GRACE, readScale: 0.25 },
+  timings: { answerGraceMs: GRACE, countdownMs: 150, goldenMs: 150, revealMs: 650 },
 });
 await new Promise<void>((r) => server.http.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
@@ -42,15 +42,15 @@ const check = (ok: boolean, msg: string) => {
 };
 
 // ------------------------------------------------------------------ host
-const login = await fetch(`${url}/api/host/login`, {
+const login = await fetch(`${url}/api/host/register`, {
   method: 'POST',
   headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ password: PASSWORD }),
+  body: JSON.stringify({ invite: PASSWORD, name: 'Sim Host', pin: '6835', pinRepeat: '6835' }),
 });
 const cookie = login.headers.get('set-cookie')!.split(';')[0]!;
 const host = await sock(cookie);
 const { code } = await emit(host, 'host:create');
-const set = await emit(host, 'host:settings', { categories: ['test-sorulari'], questionCount: QUESTIONS, durationSec: DURATION, preset: 'balanced', golden: true });
+const set = await emit(host, 'host:settings', { categories: ['test-sorulari'], questionCount: QUESTIONS, durationSec: DURATION, preset: 'balanced', golden: true, recordGame: false });
 if (!set.ok) throw new Error(set.message);
 console.log(`oda ${code} · ${url}`);
 
@@ -81,17 +81,13 @@ const styles: [string, Style, number][] = [
 ];
 
 let truth = new Map<number, number>(); // indeks → doğru şık (yalnızca sim doğrulaması için, sunucu iç state'inden)
-const lockTried = new Set<number>();
-let lockRejected = 0;
 const room = () => server.manager.get(code) as any;
 
 function wire(bot: Bot) {
   bot.s.on('state', (v: any) => {
-    if (v.phase === 'question' || v.phase === 'countdown' || v.phase === 'reading') {
+    if (v.phase === 'question' || v.phase === 'countdown') {
       if (JSON.stringify(v).includes('answerIndex')) bot.sawAnswerEarly = true;
     }
-    // Okuma kilidi: şık metni gelmemeli; kilitteyken basmaya çalışan "hızlı" bot reddedilmeli
-    if (v.phase === 'reading' && v.question.options.some((o: string) => o !== '')) bot.sawAnswerEarly = true;
     if (v.phase === 'question' && v.me.answered === null && !bot.answers.has(v.question.index)) void play(bot, v);
     if (v.phase === 'reveal') bot.reveals.set(v.index, v);
   });
@@ -109,7 +105,7 @@ async function play(bot: Bot, v: any) {
   let delay = 200 + Math.random() * 2500;
   if (bot.style === 'hızlı') delay = 150 + Math.random() * 400;
   if (bot.style === 'yavaş') delay = 4000 + Math.random() * 3000;
-  if (bot.style === 'geç' && idx === 2) delay = dur + 200; // tolerans içinde → kabul, 500 × çarpan
+  if (bot.style === 'geç' && idx === 2) delay = dur + 200; // tolerans içinde → kabul, 1000 × çarpan
   if (bot.style === 'geç' && idx === 3) delay = dur + GRACE + 300; // tolerans dışı → red (zor soruda süre +5 sn)
   if (bot.style === 'kopan' && idx === 4) return; // bu soruda koparak hiç cevap vermeyecek
   bot.answers.set(idx, { choice, delay, accepted: false });
@@ -160,15 +156,6 @@ const finished = new Promise<any>((resolve, reject) => {
       check(w.ok && w.state.phase === 'question' && w.state.question.index === 6, 'host yenilemesi sonrası state korunmadı');
       console.log('↺ host yeniledi, oyun devam ediyor');
     }
-    if (v.phase === 'reading') {
-      const idx = v.question.index;
-      const fast = bots.find((b) => b.style === 'hızlı')!;
-      lockTried.add(idx);
-      const r = await emit(fast.s, 'player:answer', { index: idx, choice: 0 });
-      if (!r.ok && r.error === 'question_locked') lockRejected++;
-      else problems.push(`kilit sırasında cevap kabul edildi (soru ${idx + 1})`);
-      await next(h, v);
-    }
     if (v.phase === 'leaderboard' && v.index === 4 && kopan.s.disconnected) {
       kopan.s = await sock();
       wire(kopan);
@@ -183,7 +170,7 @@ const finished = new Promise<any>((resolve, reject) => {
       // Tolerans dışı deneme, bu sorunun reveal'i sırasında sunucuya ulaşsın.
       await sleep(500);
     }
-    if (['golden', 'countdown', 'reveal', 'leaderboard'].includes(v.phase)) await next(h, v);
+    if (v.phase === 'leaderboard') await next(h, v);
     if (v.phase === 'podium') resolve(v);
   };
   attach(host);
@@ -218,13 +205,7 @@ for (const bot of bots) {
     const mult = multiplierFor(q.difficulty, q.public.golden, q.public.type);
     check(last.multiplier === mult, `${bot.name}/${i}: çarpan ${last.multiplier}, beklenen ${mult}`);
     if (correct) {
-      // İstemci gecikmesine göre beklenen puan (sunucu ölçer; yerel ağda ±25×çarpan sapma kabul)
-      const expected = questionPoints(true, a!.delay, q.public.durationMs, q.difficulty, q.public.golden, q.public.type);
-      check(
-        Math.abs(last.points - expected) <= 25 * mult && last.points <= Math.round(1000 * mult) && last.points >= Math.round(650 * mult),
-        `${bot.name}/${i}: puan ${last.points}, beklenen ≈${expected}`,
-      );
-      check(last.speed >= 650 && last.speed <= 1000 && last.points === Math.round(last.speed * mult), `${bot.name}/${i}: döküm tutarsız (hız ${last.speed} × ${mult} ≠ ${last.points})`);
+      check(last.points === questionPoints(true, q.difficulty, q.public.golden, q.public.type), `${bot.name}/${i}: yanlış doğru cevap puanı`);
     } else check(last.points === 0, `${bot.name}/${i}: yanlış/cevapsız ama puan ${last.points}`);
     total += last.gained;
   }
@@ -237,13 +218,12 @@ check(deniz.doubleRejected === QUESTIONS, `çift tık: ${deniz.doubleRejected}/$
 const gec = bots.find((b) => b.style === 'geç')!;
 const q2 = room().questions[2];
 check(
-  gec.answers.get(2)!.accepted && gec.reveals.get(2)!.me.last!.points === Math.round(650 * multiplierFor(q2.difficulty, q2.public.golden, q2.public.type)),
-  `tolerans içi geç cevap kabul edilmedi ya da 650×çarpan değil (${gec.reveals.get(2)?.me.last?.points})`,
+  gec.answers.get(2)!.accepted && gec.reveals.get(2)!.me.last!.points === Math.round(1000 * multiplierFor(q2.difficulty, q2.public.golden, q2.public.type)),
+  `tolerans içi geç cevap kabul edilmedi ya da 1000×çarpan değil (${gec.reveals.get(2)?.me.last?.points})`,
 );
 check(!gec.answers.get(3)!.accepted && gec.lateRejected === 1, 'tolerans dışı geç cevap reddedilmedi');
-check(lockRejected > 0 && lockRejected === lockTried.size, `okuma kilidi: ${lockRejected}/${lockTried.size} erken cevap reddedildi`);
 const ranking: any[] = podium.ranking;
-check(ranking.every((r, i) => i === 0 || compareStandings(ranking[i - 1], r) <= 0), 'sıralama puan → doğru → süre kuralına uymuyor');
+check(ranking.every((r, i) => i === 0 || compareStandings(ranking[i - 1], r) <= 0), 'sıralama puan → doğru → zor doğru kuralına uymuyor');
 check(ranking.every((r, i) => r.rank === (i > 0 && compareStandings(ranking[i - 1], r) === 0 ? ranking[i - 1].rank : i + 1)), 'rank hatalı');
 const hakan = podium.ranking.find((r: any) => r.nickname === 'Hakan');
 check(hakan.score === 0, 'hep yanlış yapan botun puanı 0 değil');

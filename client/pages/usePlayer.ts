@@ -49,22 +49,14 @@ export function usePlayer() {
 
   const applyView = useCallback((v: PlayerView) => {
     setS((prev) => {
-      const next: PlayerState = { ...prev, view: v, status: 'in', deadline: v.phase === 'question' ? deadlineFrom(v.remainingMs) : null };
-      if (v.phase === 'reading' || v.phase === 'question') {
-        const isNew = prev.question?.index !== v.question.index || (prev.view?.phase !== 'question' && prev.view?.phase !== 'reading');
+      const next: PlayerState = { ...prev, view: v, status: 'in', deadline: v.phase === 'question' && v.question.durationMs > 0 ? deadlineFrom(v.remainingMs) : null };
+      if (v.phase === 'question') {
+        const isNew = prev.question?.index !== v.question.index || prev.view?.phase !== 'question';
         next.question = v.question;
-        if (v.phase === 'reading') {
-          // Kilit: cevap verilemez; sıradaki "question" görünümü şıkları ve süreyi getirir
-          next.myChoice = null;
-          next.myGuess = null;
-          next.notice = null;
-          next.answered = { count: 0, total: v.players };
-        } else {
-          next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
-          next.myGuess = v.me.guess ?? (isNew ? null : prev.myGuess);
-          next.answered = { count: v.answered, total: v.players };
-          next.notice = isNew ? null : prev.notice;
-        }
+        next.myChoice = v.me.answered ?? (isNew ? null : prev.myChoice);
+        next.myGuess = v.me.guess ?? (isNew ? null : prev.myGuess);
+        next.answered = { count: v.answered, total: v.eligible };
+        next.notice = isNew ? null : prev.notice;
       } else if (v.phase === 'reveal') {
         if (v.question) next.question = v.question;
       } else if (v.phase === 'golden') {
@@ -162,14 +154,8 @@ export function usePlayer() {
     patch({ myChoice: choice }); // optimistic
     void call(sock.current!, 'player:answer', { index, choice }).then((r) => {
       if (r.ok || r.error === 'already_answered') return;
-      if (r.error === 'question_locked') {
-        // Kilit sırasında basılamaz (UI zaten engeller); yarış durumunda kilidi aç, tekrar basabilsin
-        lockedIndex.current = null;
-        patch((p) => (p.question?.index === index ? { myChoice: null } : {}));
-        return;
-      }
       if (r.error === 'too_late' || r.error === 'wrong_phase') {
-        patch((p) => (p.question?.index === index ? { notice: 'Süre doldu, cevabın sayılmadı.' } : {}));
+        patch((p) => (p.question?.index === index ? { notice: 'Cevaplar kapandı, cevabın sayılmadı.' } : {}));
         return;
       }
       // Ağ hatası: kilidi aç, tekrar basabilsin
@@ -190,7 +176,7 @@ export function usePlayer() {
     void call(sock.current!, 'player:guess', { index, value }).then((r) => {
       if (r.ok || r.error === 'already_answered') return;
       if (r.error === 'too_late' || r.error === 'wrong_phase') {
-        patch((p) => (p.question?.index === index ? { notice: 'Süre doldu, tahminin sayılmadı.' } : {}));
+        patch((p) => (p.question?.index === index ? { notice: 'Cevaplar kapandı, tahminin sayılmadı.' } : {}));
         return;
       }
       lockedIndex.current = null;

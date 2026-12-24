@@ -6,6 +6,7 @@ import { formatScore } from '../lib/format';
 import { breakdown } from '../lib/breakdown';
 import { Ring } from '../components/Ring';
 import { Leaderboard } from '../components/Leaderboard';
+import { DiscussionStrip } from '../components/DiscussionStrip';
 import { Logo, Snowflake } from '../components/Logo';
 import { PODIUM_FIRST_MS, Podium } from '../components/Podium';
 import { ANSWERS, Shape } from '../components/Shapes';
@@ -70,10 +71,10 @@ export default function Play() {
 function phaseKey(s: PlayerState): string {
   const v = s.view!;
   // Okuma kilidi ve soru aynı ekran: kilit açılınca ekran yeniden animasyonla gelmesin
-  const phase = v.phase === 'reading' ? 'question' : v.phase === 'final-judge' || v.phase === 'final-reveal' ? 'final-say' : v.phase;
+  const phase = v.phase === 'final-judge' || v.phase === 'final-reveal' ? 'final-say' : v.phase;
   if ('final' in v) return `${phase}:${v.final.turn}:${v.phase === 'final-say' ? v.final.attempt : ''}`;
   if (v.phase === 'round') return `round:${v.round.no}`;
-  const idx = 'index' in v ? v.index : v.phase === 'question' || v.phase === 'reading' ? v.question.index : '';
+  const idx = 'index' in v ? v.index : v.phase === 'question' ? v.question.index : '';
   return `${phase}:${idx}:${v.phase === 'question' && (s.myChoice !== null || s.myGuess !== null) ? 'a' : ''}`;
 }
 
@@ -187,8 +188,6 @@ function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerVie
       );
     case 'countdown':
       return <Countdown view={view} />;
-    case 'reading':
-      return view.question.type === 'number' ? <NumberScreen s={s} onGuess={actions.onGuess} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'question':
       if (view.question.type === 'number') return s.myGuess !== null ? <Guessed s={s} /> : <NumberScreen s={s} onGuess={actions.onGuess} />;
       return s.myChoice !== null ? <Answered s={s} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
@@ -267,8 +266,10 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
   );
 }
 
-/** Geri sayım ekranı: otomatik zamanlayıcı yok; host/kumanda "Devam" deyince okuma ya da soru gelir. */
+/** Geri sayım sonunda soru otomatik açılır. */
 function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }> }) {
+  const [deadline] = useState(() => performance.now() + view.remainingMs);
+  const left = useSecondsLeft(deadline);
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
@@ -283,33 +284,22 @@ function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }>
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
           <Snowflake className="anim-spin relative size-20 text-gold-300 [animation-duration:14s]" />
         </div>
-        <p className="mt-10 text-ink-300">Hazır ol…</p>
+        <p className="mt-10 text-ink-300">Hazır ol · {Math.max(1, left)}</p>
       </div>
     </div>
   );
 }
 
 function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number) => void }) {
-  const view = s.view as Extract<PlayerView, { phase: 'question' | 'reading' }>;
+  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const q = view.question;
-  // Okuma kilidi: soru görünür, butonlar soluk ve basılamaz; süre çubuğu dolu bekler
-  const locked = view.phase === 'reading';
   const tf = q.type === 'tf';
   const visual = q.type === 'flag' || q.type === 'emoji' || q.type === 'image' || q.type === 'lyric';
   return (
     <div className="flex flex-1 flex-col">
       <Header
         view={view}
-        right={
-          locked ? (
-            <span className="flex items-center gap-2 rounded-full bg-white/6 px-3 py-1 text-xs font-bold tracking-[0.18em] text-silver-200 uppercase">
-              <span className="anim-pulse size-1.5 rounded-full bg-silver-200" />
-              Oku
-            </span>
-          ) : (
-            <Clock deadline={s.deadline} durationMs={q.durationMs} />
-          )
-        }
+        right={q.durationMs > 0 && <Clock deadline={s.deadline} durationMs={q.durationMs} />}
       />
       <div className="anim-fade mt-2">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
@@ -317,7 +307,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
           <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
           <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
         </div>
-        <TimerBar deadline={locked ? null : s.deadline} durationMs={q.durationMs} paused={locked} full={locked} />
+        {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>
       {/* Soru (ve varsa bayrak/emoji), süre çubuğu ile şıklar arasındaki alanın tam ortasında */}
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 py-3">
@@ -338,7 +328,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
       </div>
       <div className={`grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
         {q.options.map((opt, i) => (
-          <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} state={locked ? 'locked' : 'idle'} onPress={locked ? undefined : () => onAnswer(i)} />
+          <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} onPress={() => onAnswer(i)} />
         ))}
       </div>
       {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
@@ -347,27 +337,24 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
 }
 
 /** `i` renk/şekil indeksidir (D/Y'de visualIndex ile eşlenir); basılınca onPress gerçek şık indeksini yollar. */
-function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim' | 'locked'; big?: boolean }) {
+function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: number; label: string; onPress?: () => void; state?: 'idle' | 'picked' | 'dim'; big?: boolean }) {
   const a = ANSWERS[i]!;
-  const locked = state === 'locked';
   return (
     <button
       type="button"
-      disabled={locked}
-      aria-disabled={locked}
       onPointerDown={(e) => {
         // pointerdown: dokunur dokunmaz kayıt (click gecikmesi yok)
         if (e.pointerType !== 'mouse' || e.button === 0) onPress?.();
       }}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
-      aria-label={locked ? `${a.name}: şıklar birazdan açılacak` : `${a.name}: ${label}`}
-      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 ${locked ? 'cursor-not-allowed' : 'active:scale-[0.96]'} ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
+      aria-label={`${a.name}: ${label}`}
+      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
       style={{
         background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
         color: a.ink,
-        boxShadow: locked ? 'none' : `inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18), 0 14px 30px -14px ${a.color}`,
+        boxShadow: `inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18), 0 14px 30px -14px ${a.color}`,
         transition: 'transform 120ms var(--ease-out-expo), opacity 260ms ease',
-        opacity: state === 'dim' ? 0.35 : locked ? 0.28 : 1,
+        opacity: state === 'dim' ? 0.35 : 1,
       }}
     >
       <Shape i={i} className={`drop-shadow-sm ${big ? 'size-11' : 'size-8'}`} />
@@ -382,7 +369,7 @@ function Answered({ s }: { s: PlayerState }) {
   const a = ANSWERS[vi]!;
   return (
     <div className="flex flex-1 flex-col">
-      <Header view={view} right={<Clock deadline={s.deadline} durationMs={view.question.durationMs} />} />
+      <Header view={view} right={view.question.durationMs > 0 && <Clock deadline={s.deadline} durationMs={view.question.durationMs} />} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div className="anim-pop relative grid size-36 place-items-center rounded-[2.25rem]" style={{ background: a.color, color: a.ink, boxShadow: `0 24px 60px -20px ${a.color}` }}>
           <Shape i={vi} className="size-16" />
@@ -479,6 +466,7 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
+      <DiscussionStrip recap={view.recap} />
       <div className="anim-rise mt-6 text-center">
         <p className="eyebrow">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti · genel sıralama` : `Soru ${questionLabel(view)} sonrası`}</p>
         <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">
@@ -547,24 +535,14 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
 // ------------------------------------------------------------------ sayı tahmini
 
 function NumberScreen({ s, onGuess }: { s: PlayerState; onGuess: (v: number) => void }) {
-  const view = s.view as Extract<PlayerView, { phase: 'question' | 'reading' }>;
+  const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const q = view.question;
-  const locked = view.phase === 'reading';
   const [value, setValue] = useState('');
   return (
     <div className="flex flex-1 flex-col">
       <Header
         view={view}
-        right={
-          locked ? (
-            <span className="flex items-center gap-2 rounded-full bg-white/6 px-3 py-1 text-xs font-bold tracking-[0.18em] text-silver-200 uppercase">
-              <span className="anim-pulse size-1.5 rounded-full bg-silver-200" />
-              Oku
-            </span>
-          ) : (
-            <Clock deadline={s.deadline} durationMs={q.durationMs} />
-          )
-        }
+        right={q.durationMs > 0 && <Clock deadline={s.deadline} durationMs={q.durationMs} />}
       />
       <div className="anim-fade mt-2">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
@@ -572,16 +550,16 @@ function NumberScreen({ s, onGuess }: { s: PlayerState; onGuess: (v: number) => 
           <span className="min-w-0 truncate text-gold-300">Sayı tahmini</span>
           <DifficultyBadge difficulty={q.difficulty} size="sm" />
         </div>
-        <TimerBar deadline={locked ? null : s.deadline} durationMs={q.durationMs} paused={locked} full={locked} />
+        {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center py-3">
         <h1 key={q.index} className="anim-rise line-clamp-5 w-full text-center font-display text-[clamp(1.3rem,6vw,1.65rem)] leading-[1.18] font-semibold tracking-tight text-balance">
           {q.text}
         </h1>
       </div>
-      <div className={locked ? 'pointer-events-none opacity-40' : ''} style={{ transition: 'opacity 260ms' }}>
-        <Keypad value={value} onChange={setValue} onSubmit={() => onGuess(Number(value))} kind={q.kind ?? 'quantity'} unit={q.unit} disabled={locked} />
-      </div>
+      {q.tiebreak && !q.tiebreak.includes(view.me.id) ? <p className="my-8 text-center text-ink-300">Final elemesi · Sadece eşit sıradaki oyuncular tahmin ediyor.</p> :
+        <Keypad value={value} onChange={setValue} onSubmit={() => onGuess(Number(value))} kind={q.kind ?? 'quantity'} unit={q.unit} />}
+
       {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
     </div>
   );
@@ -592,7 +570,7 @@ function Guessed({ s }: { s: PlayerState }) {
   const q = view.question;
   return (
     <div className="flex flex-1 flex-col">
-      <Header view={view} right={<Clock deadline={s.deadline} durationMs={q.durationMs} />} />
+      <Header view={view} right={q.durationMs > 0 && <Clock deadline={s.deadline} durationMs={q.durationMs} />} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <span className="emoji-font anim-pop text-6xl">🔢</span>
         <p className="eyebrow mt-6">Tahminin alındı</p>
@@ -604,7 +582,7 @@ function Guessed({ s }: { s: PlayerState }) {
           <span className="anim-pulse size-2 rounded-full bg-gold-300" />
           {s.answered.count} / {s.answered.total} kişi tahmin etti
         </div>
-        <p className="mt-4 max-w-xs text-sm text-ink-400">Tüm tahminler süre bitince ya da herkes onaylayınca aynı anda açılır.</p>
+        <p className="mt-4 max-w-xs text-sm text-ink-400">{q.durationMs ? 'Tahminler süre bitince ya da herkes onaylayınca açılır.' : 'Tahminler herkes onaylayınca veya host cevapları kapatınca açılır.'}</p>
         {s.notice && <p className="mt-4 text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
       </div>
     </div>
@@ -613,6 +591,15 @@ function Guessed({ s }: { s: PlayerState }) {
 
 function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'reveal' }> }) {
   const r = view.number!;
+  if (r.tiebreak) return <div className="flex flex-1 flex-col">
+    <Header view={view} />
+    <div className="my-auto grid gap-4 text-center">
+      <h1 className="font-display text-3xl font-bold">Final elemesi</h1>
+      <p>Doğru cevap: <strong className="text-gold-200">{withUnit(r.answer, r.kind, r.unit)}</strong></p>
+      {r.guesses.find((g) => g.id === view.me.id) && <p>Tahminin: {withUnit(r.guesses.find((g) => g.id === view.me.id)!.value, r.kind, r.unit)}</p>}
+      <p className="text-ink-300">Puanlar değişmedi.</p>
+    </div>
+  </div>;
   const mine = view.me.last?.number;
   const won = !!mine?.winner;
   const none = !mine || mine.guess === null;

@@ -189,3 +189,12 @@ export function makeRoundsBank(spec: RoundsBankSpec = {}): QuestionBank {
   }
   return { categories, byCategory, numbers, byId };
 }
+
+/** Fazın gerçek sürücüsü: geçiş saati veya host onayı. */
+export function step({ room, clock }: { room: import('../server/game/room.js').Room; clock: FakeClock }): void {
+  const view = room.hostView();
+  if (view.phase === 'countdown' || view.phase === 'reveal' || view.phase === 'golden') clock.advance(view.remainingMs);
+  else if (view.phase === 'question') room.closeAnswers(view.stepId);
+  else room.advance(view.stepId);
+}
+

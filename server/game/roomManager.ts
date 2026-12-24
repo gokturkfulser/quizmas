@@ -16,9 +16,10 @@ export class RoomManager {
     private rng: Rng = Math.random,
     private onDispose: (code: string) => void = () => {},
     private stats: StatsSink = nullStats,
+    private history: (host: string) => ReadonlyMap<string, string> = () => new Map(),
   ) {}
 
-  create(): Room {
+  create(hostKey?: string): Room {
     let code = '';
     for (let i = 0; i < 1000; i++) {
       const c = String(1000 + Math.floor(this.rng() * 9000));
@@ -28,7 +29,7 @@ export class RoomManager {
       }
     }
     if (!code) throw new Error('Boş oda kodu bulunamadı');
-    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng, this.stats);
+    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng, this.stats, hostKey, () => hostKey ? this.history(hostKey) : new Map());
     this.rooms.set(code, room);
     return room;
   }
@@ -47,7 +48,7 @@ export class RoomManager {
     const now = this.clock.now();
     const closed: string[] = [];
     for (const [code, room] of this.rooms) {
-      if (now - room.lastActivity > ttlMs) {
+      if (room.phase !== 'leaderboard' && now - room.lastActivity > ttlMs) {
         room.dispose();
         this.rooms.delete(code);
         this.onDispose(code);

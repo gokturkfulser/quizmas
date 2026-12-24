@@ -29,7 +29,7 @@ export function Segmented<T extends string | number>({ value, items, onChange, l
           onClick={() => onChange(o.value)}
           className={`relative flex flex-col items-center justify-center rounded-xl font-display font-semibold ${tall ? 'h-13' : 'h-11 text-lg'} ${o.value === value ? 'text-night-950' : 'text-ink-300'}`}
         >
-          <span className={tall ? 'text-[15px] leading-tight' : ''}>{o.label}</span>
+          <span className={tall ? 'whitespace-nowrap text-[14px] leading-tight' : ''}>{o.label}</span>
           {o.sub && <span className="font-sans text-[10.5px] leading-tight font-bold opacity-70 tabular-nums">{o.sub}</span>}
         </button>
       ))}
@@ -37,7 +37,7 @@ export function Segmented<T extends string | number>({ value, items, onChange, l
   );
 }
 
-export const PRESET_LABEL: Record<Preset, string> = { relaxed: 'Rahat', balanced: 'Dengeli', hard: 'Zorlu' };
+export const PRESET_LABEL: Record<Preset, string> = { relaxed: 'Rahat', balanced: 'Dengeli', hard: 'Zorlu', 'medium-hard': 'Orta + Zor' };
 export const presetSub = (p: Preset) => {
   const s = PRESET_SHARES[p];
   return `${s.easy * 100}/${s.medium * 100}/${s.hard * 100}`;

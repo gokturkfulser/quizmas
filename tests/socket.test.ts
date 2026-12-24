@@ -5,7 +5,7 @@ import { io as connect, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, ServerToClientEvents } from '../shared/protocol.js';
 import { createServer, type QuizServer } from '../server/app.js';
 import { findRoot, parseTransports, type AppConfig } from '../server/config.js';
-import { findKeyDeep, makeBank, makeRoundsBank } from './helpers.js';
+import { FakeClock, findKeyDeep, makeBank, makeRoundsBank } from './helpers.js';
 
 type C = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -13,6 +13,7 @@ const PORT = Number(process.env.PORT ?? 0);
 const PASSWORD = 'test-sifre';
 let server: QuizServer;
 let url: string;
+let clock: FakeClock;
 const sockets: C[] = [];
 
 function config(extra: Partial<AppConfig> = {}): AppConfig {
@@ -20,21 +21,23 @@ function config(extra: Partial<AppConfig> = {}): AppConfig {
 }
 
 async function start(extra: Partial<AppConfig> = {}, bank = makeBank()) {
+  clock = new FakeClock();
   server = createServer({
+    clock,
     config: config(extra),
     bank,
     serveClient: false,
-    timings: { answerGraceMs: 400, readScale: 0.02 },
+    timings: { answerGraceMs: 400 },
   });
   await new Promise<void>((r) => server.http.listen(PORT, '127.0.0.1', r));
   url = `http://127.0.0.1:${(server.http.address() as AddressInfo).port}`;
 }
 
-async function login(password = PASSWORD) {
-  const res = await fetch(`${url}/api/host/login`, {
+async function register(invite = PASSWORD) {
+  const res = await fetch(`${url}/api/host/register`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', connection: 'close' },
-    body: JSON.stringify({ password }),
+    body: JSON.stringify({ invite, name: 'Host test', pin: '6835', pinRepeat: '6835' }),
   });
   return { status: res.status, cookie: res.headers.get('set-cookie')?.split(';')[0] ?? '' };
 }
@@ -82,15 +85,20 @@ const emit = <T = any>(s: C, event: string, ...args: unknown[]): Promise<T> =>
 
 const viewAt = (code: string) => server.manager.get(code)!.hostView();
 const nextAt = (host: C, code: string) => emit(host, 'host:next', { stepId: viewAt(code).stepId });
+const closeAnswers = (host: C, code: string) => emit(host, 'host:close-answers', { stepId: viewAt(code).stepId });
+async function advancePhase(host: C, code: string) {
+  const v = viewAt(code);
+  if (v.phase === 'countdown' || v.phase === 'reveal' || v.phase === 'golden') clock.advance(v.remainingMs);
+  else if (v.phase === 'question') expect((await closeAnswers(host, code)).ok).toBe(true);
+  else expect((await nextAt(host, code)).ok).toBe(true);
+}
 async function driveTo(host: C, code: string, phase: string) {
-  for (let i = 0; i < 8 && viewAt(code).phase !== phase; i++) {
-    expect(await nextAt(host, code)).toMatchObject({ ok: true });
-  }
+  for (let i = 0; i < 100 && viewAt(code).phase !== phase; i++) await advancePhase(host, code);
   expect(viewAt(code).phase).toBe(phase);
 }
 
 async function hostWithRoom() {
-  const { cookie } = await login();
+  const { cookie } = await register();
   const host = await client(cookie);
   const created = await emit(host, 'host:create');
   expect(created.ok).toBe(true);
@@ -105,9 +113,9 @@ afterEach(async () => {
 });
 
 describe('host girişi', () => {
-  it('yanlış şifre 401, doğru şifre httpOnly cookie verir', async () => {
-    expect((await login('yanlis')).status).toBe(401);
-    const ok = await login();
+  it('yanlış davet 401, geçerli kayıt httpOnly cookie verir', async () => {
+    expect((await register('yanlis')).status).toBe(401);
+    const ok = await register();
     expect(ok.status).toBe(200);
     expect(ok.cookie).toMatch(/^qm_host=/);
   });
@@ -122,7 +130,7 @@ describe('host girişi', () => {
 describe('join adresi', () => {
   it('PUBLIC_URL tanımlıysa QR/join adresi oradan gelir, yoksa isteğin adresinden', async () => {
     const me = async () => {
-      const { cookie } = await login();
+      const { cookie } = await register();
       return (await fetch(`${url}/api/host/me`, { headers: { cookie, connection: 'close' } })).json();
     };
     expect((await me()).joinOrigin).toBe(url);
@@ -130,7 +138,7 @@ describe('join adresi', () => {
     await start({ publicUrl: 'https://quizmas.ornek.com' });
     expect((await me()).joinOrigin).toBe('https://quizmas.ornek.com');
     // https PUBLIC_URL'de host cookie'si Secure işaretlenir
-    const res = await fetch(`${url}/api/host/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: PASSWORD }) });
+    const res = await fetch(`${url}/api/host/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Host test', pin: '6835' }) });
     expect(res.headers.get('set-cookie')).toMatch(/;\s*Secure/i);
   });
 });
@@ -171,6 +179,7 @@ describe('kumanda', () => {
     const back = await client();
     expect((await emit(back, 'player:resume', { code, token: ja.token })).state.remote?.id).toBe(ja.playerId);
     await emit(host, 'host:start');
+    await driveTo(host, code, 'leaderboard');
     expect((await emit(back, 'player:remote-next', { stepId: state().stepId })).ok).toBe(true);
     expect((await grant(jb.playerId)).ok).toBe(true);
     expect(await emit(back, 'player:remote-next', { stepId: state().stepId })).toMatchObject({ ok: false, error: 'unauthorized' });
@@ -188,7 +197,7 @@ describe('kumanda', () => {
     const setting = { count: 5, categories: ['k1'], preset: 'balanced', golden: false };
     expect((await emit(host, 'host:settings', { mode: 'rounds', rounds: [{ ...setting, kind: 'classic' }, { ...setting, count: 4, categories: [], kind: 'final' }] })).ok).toBe(true);
     expect((await emit(host, 'host:start')).ok).toBe(true);
-    for (let i = 0; i < 40 && viewAt(code).phase !== 'final-board'; i++) expect((await nextAt(host, code)).ok).toBe(true);
+    await driveTo(host, code, 'final-board');
     const board = viewAt(code);
     if (board.phase !== 'final-board') throw new Error('Final tahtası bekleniyordu');
     const finalist = joins.findIndex((p) => p.playerId === board.final.picker);
@@ -212,12 +221,12 @@ describe('kumanda', () => {
     expect((await emit(host, 'host:remote', { playerId: joined.playerId })).ok).toBe(true);
     await emit(host, 'host:start');
     const state = () => server.manager.get(code)!.hostView();
-    expect(state().phase).toBe('countdown');
+    await driveTo(host, code, 'leaderboard');
     const stepId = state().stepId;
     expect(await emit(host, 'host:next', {})).toMatchObject({ ok: false, error: 'bad_request' });
     const results = await Promise.all([emit(host, 'host:next', { stepId }), emit(a, 'player:remote-next', { stepId })]);
     expect(results.every((r) => r.ok)).toBe(true);
-    expect(state()).toMatchObject({ phase: 'reading', stepId: stepId + 1 });
+    expect(state()).toMatchObject({ phase: 'countdown', stepId: stepId + 1 });
   });
 });
 
@@ -286,7 +295,7 @@ describe('tel üzerinden oyun', () => {
 
     // Yenilenen host akışı yönetmeye devam eder
     const reveal = waitFor(host2, (v) => v.phase === 'reveal');
-    expect((await nextAt(host2, code)).ok).toBe(true);
+    expect((await closeAnswers(host2, code)).ok).toBe(true);
     expect((await reveal).phase).toBe('reveal');
   });
 
@@ -339,7 +348,7 @@ describe('tel üzerinden oyun', () => {
     }
     const last = (server.manager.get(code) as any).playerView(ja.playerId).me;
     expect(last.streak).toBe(3);
-    expect(last.score).toBeGreaterThanOrEqual(3 * 500 + 100);
+    expect(last.score).toBe(3 * 1000 + 100);
   });
 
   it('podyumdan "tekrar oyna" aynı ayarlarla yeni oyunu başlatır, "lobiye dön" lobiye götürür', async () => {
