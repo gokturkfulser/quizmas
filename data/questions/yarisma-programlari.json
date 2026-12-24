@@ -266,5 +266,116 @@
     "category": "yarisma-programlari",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Survivor_2020"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2017'nin şampiyonu kim oldu?",
+    "options": [
+      "Adem Kılıçcı",
+      "Ogeday Girişken",
+      "Turabi Çamkıran",
+      "Çağan Atakan Arslan"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "2017 finalinde Adem Kılıçcı ikinci oldu.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
+    "id": "yarisma-programlari-126"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2024: All Star'ın şampiyonu kim oldu?",
+    "options": [
+      "Nefise Karatay",
+      "Batuhan Karacakaya",
+      "Ogeday Girişken",
+      "Seda Ocak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Bu sezonda Seda Ocak dördüncü, Batuhan Karacakaya üçüncü oldu.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
+    "id": "yarisma-programlari-127"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2025'in şampiyonu kim oldu?",
+    "options": [
+      "Batuhan Karacakaya",
+      "Adem Kılıçcı",
+      "Nagihan Karadere",
+      "Ogeday Girişken"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Bu zafer, şampiyonun Survivor'daki ikinci şampiyonluğuydu.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
+    "id": "yarisma-programlari-128"
+  },
+  {
+    "type": "mcq",
+    "question": "Acun Ilıcalı, Survivor 2024: All Star'a hangi eski futbolcuyu getirdi?",
+    "options": [
+      "Rivaldo",
+      "Ronaldinho",
+      "Roberto Carlos",
+      "Kaká"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Ünlü futbolcu, yarışmada konuk olarak futbol oyununda yer aldı.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Acun_Il%C4%B1cal%C4%B1",
+    "id": "yarisma-programlari-129"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor All Star 2022'de ikinci olan yarışmacı kimdi?",
+    "options": [
+      "Adem Kılıçcı",
+      "Ayşe Yüksel",
+      "Batuhan Karacakaya",
+      "Turabi Çamkıran"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Bu sezonda Ayşe Yüksel dördüncü, Batuhan Karacakaya üçüncü oldu.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
+    "id": "yarisma-programlari-130"
+  },
+  {
+    "type": "mcq",
+    "question": "2021'deki MasterChef Junior Türkiye'nin sunucularından biri kimdi?",
+    "options": [
+      "Murat Bozok",
+      "Danilo Zanna",
+      "Batuhan Piatti",
+      "Hazer Amani"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/MasterChef_T%C3%BCrkiye",
+    "id": "yarisma-programlari-131"
+  },
+  {
+    "type": "mcq",
+    "question": "Survivor 2026'da ikinci olan yarışmacı kimdi?",
+    "options": [
+      "Nefise Karatay",
+      "Seda Ocak",
+      "Batuhan Karacakaya",
+      "Nagihan Karadere"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Survivor 2026'nın şampiyonu Mert Nobre oldu.",
+    "category": "yarisma-programlari",
+    "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
+    "id": "yarisma-programlari-132"
   }
 ]

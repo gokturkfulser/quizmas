@@ -109,10 +109,14 @@ function collect() {
       items.push({ key: k, origin: 'bank', sub, stateSub: m?.st ?? sub, id: q.id, q, source: q.source ?? m?.c.source ?? '', evidence: m?.c.evidence ?? '', generator: m?.c.generator ?? 'opus', knowPct: m?.c.knowPct });
     }
   }
-  // 2) Kullanılmamış kabul havuzu (tamamlama için)
+  // 2) Kullanılmamış kabul havuzu (tamamlama için) — daha önce atılanlar (removed.json) asla geri gelmez
+  const removedKeys = new Set(
+    (JSON.parse(readFileSync(join(REVIEW, 'removed.json'), 'utf8')) as { question: string; answer: string }[]).map((r) => normalize(`${r.question} ${r.answer}`)),
+  );
   for (const s of states)
     for (const c of s.cands) {
       if (c.status !== 'accepted' || used.has(qkey(c.q))) continue;
+      if (removedKeys.has(normalize(`${c.q.question} ${correct(c.q)}`))) continue;
       const sub = s.id === 'number' ? String(c.q.category) : s.id;
       items.push({ key: qkey(c.q), origin: 'pool', sub, stateSub: s.id, q: { ...c.q, category: sub, difficulty: c.difficulty, ...(c.source ? { source: c.source } : {}) }, source: c.source, evidence: c.evidence, generator: c.generator, knowPct: c.knowPct });
     }
@@ -513,7 +517,77 @@ function apply() {
   console.log(JSON.stringify(why));
 }
 
+// ------------------------------------------------------------------ topup
+
+/**
+ * Hedefli tamamlama: TOPUP="magazin:25,final-yilbasi:8,sarki-sozu:25:easy,number:+8:hard"
+ * Yalnız denetimden geçen, tekrar olmayan havuz soruları eklenir; alt kategoride aynı varlık ≤ 2; final cevabı tekil.
+ * ":easy"/":hard" verilirse yalnız o zorluk eklenir (etiket değiştirilmez, sayı tutmazsa eksik kalır).
+ */
+function topup() {
+  const items = rd<Item[]>('items.json', []);
+  const verdicts = rd<Record<string, Verdict>>('audit.json', {});
+  const losers = rd<Record<string, string>>('dup-losers.json', {});
+  const ok = (it: Item) => !it.drop?.length && (it.q.type === 'image' || !auditFail(verdicts[it.key], it).length) && !losers[it.key];
+  const entityOf = (it: Item) => normalize(verdicts[it.key]?.entity ?? '-');
+  const finalAnswers = new Set<string>();
+  for (const sub of FINAL_SUBS) for (const q of readSub(sub)) finalAnswers.add(normalizeAnswer(String(q.answer)));
+  const report: Record<string, { before: number; added: number; after: number }> = {};
+  for (const spec of String(process.env.TOPUP ?? '').split(',').filter(Boolean)) {
+    const [sub, tgt, only] = spec.split(':') as [string, string, string | undefined];
+    const isNum = sub === 'number';
+    const cur = isNum ? NUMBER_CATS.reduce((s, c) => s + readSub(c).filter((q) => q.type === 'number').length, 0) : readSub(sub).length;
+    const need = tgt.startsWith('+') ? Number(tgt.slice(1)) : Number(tgt) - cur;
+    const ents = new Map<string, number>();
+    for (const it of items.filter((i) => i.origin === 'bank' && i.sub === sub && ok(i))) ents.set(entityOf(it), (ents.get(entityOf(it)) ?? 0) + 1);
+    const cands = items.filter((i) => i.origin === 'pool' && (isNum ? i.q.type === 'number' : i.sub === sub) && ok(i) && (!only || i.q.difficulty === only));
+    // Zorluk dengesi: en büyük açığı olan dilimden seç
+    const have = (isNum ? NUMBER_CATS.flatMap((c) => readSub(c).filter((q) => q.type === 'number')) : readSub(sub)).map((q) => q.difficulty);
+    const added: Item[] = [];
+    while (added.length < need) {
+      const all = [...have, ...added.map((a) => a.q.difficulty)];
+      const share = (d: string) => all.filter((x) => x === d).length / Math.max(1, all.length);
+      const order = (['easy', 'medium', 'hard'] as const).map((d) => ({ d, gap: ({ easy: 0.4, medium: 0.4, hard: 0.2 } as const)[d] - share(d) })).sort((a, b) => b.gap - a.gap);
+      let idx = -1;
+      const fits = (x: Item) =>
+        !added.includes(x) && (entityOf(x) === '-' || (ents.get(entityOf(x)) ?? 0) < 2) && (x.q.type !== 'final' || !finalAnswers.has(normalizeAnswer(String(x.q.answer))));
+      for (const o of order) if ((idx = cands.findIndex((x) => x.q.difficulty === o.d && fits(x))) >= 0) break;
+      if (idx < 0) idx = cands.findIndex(fits);
+      if (idx < 0) break;
+      const it = cands.splice(idx, 1)[0]!;
+      ents.set(entityOf(it), (ents.get(entityOf(it)) ?? 0) + 1);
+      if (it.q.type === 'final') finalAnswers.add(normalizeAnswer(String(it.q.answer)));
+      added.push(it);
+    }
+    // Yaz (sayı soruları kendi klasik kategorilerine)
+    const bySub = new Map<string, Item[]>();
+    for (const it of added) (bySub.get(it.sub) ?? bySub.set(it.sub, []).get(it.sub)!).push(it);
+    for (const [s, adds] of bySub) {
+      const list = readSub(s);
+      const ids = nextIds(s, list, adds.length);
+      const out = [
+        ...list,
+        ...adds.map((it, i) => {
+          const { id: _i, ...rest } = it.q as Question & { id?: string };
+          void _i;
+          const q = { ...rest, id: ids[i]!, category: s } as Question;
+          if (q.type === 'number' || q.type === 'final') {
+            delete (q as Partial<Question>).options;
+            delete (q as Partial<Question>).answerIndex;
+          }
+          return q;
+        }),
+      ];
+      if (!DRY) writeSub(s, out);
+    }
+    report[sub] = { before: cur, added: added.length, after: cur + added.length };
+  }
+  wr('topup-report.json', report);
+  console.table(report);
+}
+
 const cmd = process.argv[2];
+if (cmd === 'topup') topup();
 if (cmd === 'collect' || cmd === 'all') collect();
 if (cmd === 'audit' || cmd === 'all') await audit();
 if (cmd === 'dups' || cmd === 'all') await dups();

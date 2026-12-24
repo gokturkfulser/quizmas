@@ -55,5 +55,45 @@
     "category": "final-futbol-efsaneleri",
     "source": "https://tr.wikipedia.org/wiki/Eus%C3%A9bio",
     "id": "final-futbol-efsaneleri-108"
+  },
+  {
+    "type": "final",
+    "question": "13 yaşında 23-0 biten yerel bir maçta tüm golleri atan Brezilyalı yıldız kimdir?",
+    "answer": "Ronaldinho",
+    "aliases": [
+      "Ronaldinho Gaucho"
+    ],
+    "difficulty": "medium",
+    "explanation": "Profesyonel kariyerine 1998'de Grêmio'da başladı.",
+    "category": "final-futbol-efsaneleri",
+    "source": "https://tr.wikipedia.org/wiki/Ronaldinho",
+    "id": "final-futbol-efsaneleri-109"
+  },
+  {
+    "type": "final",
+    "question": "1997'de 21 yaşında Ballon d'Or'u kazanan, ödülün en genç sahibi kimdir?",
+    "answer": "Ronaldo",
+    "aliases": [
+      "Ronaldo Nazario"
+    ],
+    "difficulty": "easy",
+    "explanation": "2002 Dünya Kupası finalinde iki gol atıp Altın Ayakkabı'yı aldı.",
+    "category": "final-futbol-efsaneleri",
+    "source": "https://tr.wikipedia.org/wiki/Ronaldo_(Brezilyal%C4%B1_futbolcu)",
+    "id": "final-futbol-efsaneleri-110"
+  },
+  {
+    "type": "final",
+    "question": "Galatasaray taraftarlarının 'Komutan' lakabını taktığı Rumen futbolcu kimdir?",
+    "answer": "Hagi",
+    "aliases": [
+      "Gheorghe Hagi",
+      "Gica Hagi"
+    ],
+    "difficulty": "medium",
+    "explanation": "Rumen taraftarlar onu 'Kral' olarak tanıyordu.",
+    "category": "final-futbol-efsaneleri",
+    "source": "https://tr.wikipedia.org/wiki/Gheorghe_Hagi",
+    "id": "final-futbol-efsaneleri-111"
   }
 ]

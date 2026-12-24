@@ -3,12 +3,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Müge Anlı",
-      "Şenay Gürler",
-      "Dilşa Demirbağ Sten",
-      "Nazan Eckes"
+      "Defne Samyeli",
+      "Nazan Eckes",
+      "Ece Temelkuran",
+      "Müge Anlı"
     ],
-    "answerIndex": 3,
+    "answerIndex": 1,
     "image": "unlu/nazan-eckes-bc2f0d.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-101",
@@ -37,12 +37,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Hakan Balta",
-      "Şenol Güneş",
-      "Ozan Tufan",
-      "Çağlar Söyüncü"
+      "Cengiz Ünder",
+      "Murat Yakın",
+      "Çağlar Söyüncü",
+      "Hakan Balta"
     ],
-    "answerIndex": 3,
+    "answerIndex": 2,
     "image": "unlu/caglar-soyuncu-b819c3.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-103",
@@ -122,12 +122,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Demet Özdemir",
+      "Songül Öden",
+      "Selma Ergeç",
       "Nebahat Çehre",
-      "Hülya Avşar",
-      "Türkân Şoray"
+      "Demet Özdemir"
     ],
-    "answerIndex": 1,
+    "answerIndex": 2,
     "image": "unlu/nebahat-cehre-827186.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-108",
@@ -139,12 +139,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Demet Özdemir",
-      "Nebahat Çehre",
       "Selma Ergeç",
-      "Candan Erçetin"
+      "Demet Özdemir",
+      "Candan Erçetin",
+      "Songül Öden"
     ],
-    "answerIndex": 3,
+    "answerIndex": 2,
     "image": "unlu/candan-ercetin-a26619.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-109",
@@ -173,12 +173,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Can Bonomo",
-      "Çağatay Ulusoy",
       "Kenan İmirzalıoğlu",
-      "İbrahim Tatlıses"
+      "Murat Yıldırım",
+      "Aras Bulut İynemli",
+      "Nuri Bilge Ceylan"
     ],
-    "answerIndex": 2,
+    "answerIndex": 0,
     "image": "unlu/kenan-imirzalıoglu-50fb58.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-111",
@@ -190,12 +190,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Kıvanç Tatlıtuğ",
       "Burak Özçivit",
-      "İlhan Mansız",
-      "Can Yaman"
+      "Çağatay Ulusoy",
+      "Kıvanç Tatlıtuğ",
+      "Nuri Bilge Ceylan"
     ],
-    "answerIndex": 1,
+    "answerIndex": 0,
     "image": "unlu/burak-ozcivit-767ec9.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-112",
@@ -207,12 +207,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
+      "Nur Fettahoğlu",
       "Tuba Büyüküstün",
-      "Fahriye Evcen",
-      "Ajda Pekkan",
-      "Meryem Uzerli"
+      "Hande Erçel",
+      "Fahriye Evcen"
     ],
-    "answerIndex": 0,
+    "answerIndex": 1,
     "image": "unlu/tuba-buyukustun-336999.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-113",
@@ -258,10 +258,10 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Hazal Kaya",
+      "Güler Duman",
       "Sezen Aksu",
-      "Meryem Uzerli",
-      "Fahriye Evcen"
+      "Hadise",
+      "Şebnem Ferah"
     ],
     "answerIndex": 1,
     "image": "unlu/sezen-aksu-47cb8c.jpg",
@@ -275,12 +275,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Aleyna Tilki",
+      "Güler Duman",
       "Hadise",
-      "Emina Sandal",
-      "Sertab Erener"
+      "Sertab Erener",
+      "Gülşen"
     ],
-    "answerIndex": 3,
+    "answerIndex": 2,
     "image": "unlu/sertab-erener-940d3f.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-117",
@@ -292,12 +292,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Azra Akın",
-      "Ajda Pekkan",
-      "Cansu Dere",
-      "Hazal Kaya"
+      "Hazal Kaya",
+      "Fahriye Evcen",
+      "Meryem Uzerli",
+      "Selma Ergeç"
     ],
-    "answerIndex": 3,
+    "answerIndex": 0,
     "image": "unlu/hazal-kaya-759759.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-118",
@@ -343,12 +343,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
-      "Aras Bulut İynemli",
-      "Mehmet Günsür",
-      "Murat Boz",
-      "Can Bonomo"
+      "Cem Adrian",
+      "Ceza",
+      "Şivan Perwer",
+      "Murat Boz"
     ],
-    "answerIndex": 2,
+    "answerIndex": 3,
     "image": "unlu/murat-boz-11de4e.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-121",
@@ -411,12 +411,12 @@
     "type": "image",
     "question": "Fotoğraftaki ünlü kim?",
     "options": [
+      "Mustafa Ceceli",
+      "Serdar Ortaç",
       "Can Bonomo",
-      "Halit Ergenç",
-      "İbrahim Tatlıses",
-      "Aras Bulut İynemli"
+      "Serhat Hacıpaşalıoğlu"
     ],
-    "answerIndex": 0,
+    "answerIndex": 2,
     "image": "unlu/can-bonomo-db9dbf.jpg",
     "imageFocus": "50% 25%",
     "id": "unluyu-bil-125",

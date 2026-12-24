@@ -641,5 +641,17 @@
     "explanation": "Şarkıyı Queen'in solisti Freddie Mercury yazmıştır.",
     "source": "https://tr.wikipedia.org/wiki/Bohemian_Rhapsody",
     "id": "yabanci-muzik-149"
+  },
+  {
+    "type": "number",
+    "question": "Bohemian Rhapsody hangi yıl Wayne's World filminde yer alarak listeye geri döndü?",
+    "answer": 1992,
+    "kind": "year",
+    "unit": "yıl",
+    "category": "yabanci-muzik",
+    "difficulty": "hard",
+    "explanation": "Şarkı bu dönüşte listeye 2 numaradan girdi.",
+    "source": "https://tr.wikipedia.org/wiki/Bohemian_Rhapsody",
+    "id": "yabanci-muzik-150"
   }
 ]

@@ -229,5 +229,67 @@
     "category": "internet-kulturu",
     "source": "https://www.haberturk.com/magazin/fiskos/haber/1346692-nusret-gokce-internet-fenomeni-oldu",
     "id": "internet-kulturu-134"
+  },
+  {
+    "type": "mcq",
+    "question": "2013'te viral olan “Çipet pet” videosundaki Şevket neyle ünlenmişti?",
+    "options": [
+      "Kuş sesleriyle",
+      "Davul çalmasıyla",
+      "Dans etmesiyle",
+      "Şarkı söylemesiyle"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Haber, videoyu yılın fenomen videoları arasında sıralıyor.",
+    "category": "internet-kulturu",
+    "source": "https://m.haber7.com/amphtml/neler-oluyor-hayatta/haber/1111448-2013-yilinin-tik-rekoru-kiran-videolari",
+    "id": "internet-kulturu-135"
+  },
+  {
+    "type": "mcq",
+    "question": "Simitçinin yanıtıyla meşhur olan sokak röportajını hangi ekip yaptı?",
+    "options": [
+      "BKM ekibi",
+      "Grafi2000 ekibi",
+      "Batesmodelpro ekibi",
+      "İzlesene ekibi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "category": "internet-kulturu",
+    "source": "https://www.webtekno.com/youtube-turkiyenin-ilk-viral-videolari-h105935.html",
+    "id": "internet-kulturu-136"
+  },
+  {
+    "type": "mcq",
+    "question": "2009 tarihli “Artis ne arar la bazarda” videosunda amca ne satmaya çalışıyordu?",
+    "options": [
+      "Otomobil",
+      "Kamyonet",
+      "Motosiklet",
+      "Traktör"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "category": "internet-kulturu",
+    "source": "https://www.webtekno.com/youtube-turkiyenin-viral-videolari-h114738.html",
+    "id": "internet-kulturu-137"
+  },
+  {
+    "type": "mcq",
+    "question": "2013'te viral videoları derleyen haberde minik Yiğithan hangi takımlıydı?",
+    "options": [
+      "Beşiktaşlı",
+      "Fenerbahçeli",
+      "Galatasaraylı",
+      "Trabzonsporlu"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Haberde Yiğithan, yılın fenomen videoları arasında anılıyor.",
+    "category": "internet-kulturu",
+    "source": "https://m.haber7.com/amphtml/neler-oluyor-hayatta/haber/1111448-2013-yilinin-tik-rekoru-kiran-videolari",
+    "id": "internet-kulturu-138"
   }
 ]
