@@ -30,6 +30,7 @@ export default function Play() {
   // Final ekranında oyun bitmiştir; kopma bandı gösterilmez, arka planda sessizce yeniden bağlanır
   const showBanner = s.status === 'in' && !s.connected && s.view?.phase !== 'podium';
   useWakeLock(s.status === 'in');
+  useKeepSubmitVisible();
   // Kumanda sahibi: sabit kumanda çubuğu görünür, içerik altta çubuk kadar boşluk bırakır
   const remoteBar = !!s.view && s.view.remote?.id === s.view.me.id;
 
@@ -68,6 +69,28 @@ export default function Play() {
       )}
     </main>
   );
+}
+
+/**
+ * iOS/Android klavye açılınca görünür alan küçülür: odaktaki alanın formundaki gönder butonu ekranda kalsın
+ * (katılım formu, final cevabı). Yalnızca kaydırma; düzen değişmez.
+ */
+function useKeepSubmitVisible() {
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const keep = () => {
+      const el = document.activeElement;
+      if (!(el instanceof HTMLInputElement)) return;
+      const submit = el.form?.querySelector<HTMLElement>('[type=submit]');
+      (submit ?? el).scrollIntoView({ block: 'end', behavior: 'instant' as ScrollBehavior });
+    };
+    vv?.addEventListener('resize', keep);
+    document.addEventListener('focusin', keep);
+    return () => {
+      vv?.removeEventListener('resize', keep);
+      document.removeEventListener('focusin', keep);
+    };
+  }, []);
 }
 
 /** Faz anahtarı: değiştiğinde ekran geçiş animasyonu oynar (cevap verince aynı soruda yeniden oynamaz). */
