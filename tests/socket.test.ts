@@ -5,6 +5,7 @@ import { io as connect, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, ServerToClientEvents } from '../shared/protocol.js';
 import { createServer, type QuizServer } from '../server/app.js';
 import { findRoot, parseTransports, type AppConfig } from '../server/config.js';
+import { call } from '../client/lib/socket.js';
 import { FakeClock, findKeyDeep, makeBank, makeRoundsBank } from './helpers.js';
 
 type C = Socket<ServerToClientEvents, ClientToServerEvents>;
@@ -120,10 +121,36 @@ describe('host girişi', () => {
     expect(ok.cookie).toMatch(/^qm_host=/);
   });
 
+  it('refuses room creation at the cap without dropping updates from the watched room', async () => {
+    const { host, code } = await hostWithRoom();
+    for (let i = 0; i < 3; i++) {
+      const current = i === 0 ? code : (await emit(host, 'host:create')).code;
+      const p = await client();
+      expect((await emit(p, 'player:join', { code: current, nickname: `Bot ${i}` })).ok).toBe(true);
+    }
+    expect((await emit(host, 'host:watch', { code })).ok).toBe(true);
+    expect((await emit(host, 'host:create')).ok).toBe(false);
+    const state = waitFor(host, v => v.code === code && v.phase === 'countdown', 600);
+    const started = emit(host, 'host:start');
+    await expect(Promise.all([started, state])).resolves.toMatchObject([{ ok: true }, { phase: 'countdown', code }]);
+  });
+
   it('cookie olmadan oda açılamaz', async () => {
     const s = await client();
     const r = await emit(s, 'host:create');
     expect(r).toMatchObject({ ok: false, error: 'unauthorized' });
+  });
+});
+
+describe('client reconnect', () => {
+  it('does not replay a join pressed while the socket was offline', async () => {
+    const { code } = await hostWithRoom();
+    const p = await client();
+    p.disconnect();
+    const offline = call(p, 'player:join', { code, nickname: 'Offline bot' });
+    await new Promise<void>(resolve => { p.once('connect', resolve); p.connect(); });
+    expect((await offline).ok).toBe(false);
+    expect(server.manager.get(code)!.playerCount).toBe(0);
   });
 });
 

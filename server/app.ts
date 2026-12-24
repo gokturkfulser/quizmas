@@ -416,8 +416,8 @@ export function createServer(opts: ServerOptions): QuizServer {
     socket.on('host:create', (ack) =>
       guard(ack, () => {
         const { key } = requireHost(socket);
-        if (socket.data.hostRoom) socket.leave(`h:${socket.data.hostRoom}`);
         const room = manager.create(key);
+        if (socket.data.hostRoom) socket.leave(`h:${socket.data.hostRoom}`);
         socket.data.hostRoom = room.code;
         socket.join(`h:${room.code}`);
         return { ok: true, code: room.code, state: room.hostView(true) };

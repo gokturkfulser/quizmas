@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { JoinOk, PlayerPublic, PlayerView, QuestionPublic } from '../../shared/protocol';
-import { call, createSocket, type QSocket } from '../lib/socket';
+import { call, createSocket, restorePlayer, type QSocket } from '../lib/socket';
 import { LAST_NICK_KEY, PLAYER_KEY, store, type PlayerSession } from '../lib/storage';
 import { deadlineFrom } from '../lib/time';
 import { preloadFlag } from '../components/QuestionBits';
@@ -91,14 +91,17 @@ export function usePlayer() {
   useEffect(() => {
     const socket = createSocket();
     sock.current = socket;
+    let resumeAttempt: AbortController | undefined;
 
-    const resume = async () => {
+    const resume = async (signal: AbortSignal) => {
       const sess = store.get<PlayerSession>(PLAYER_KEY);
       if (!sess) {
-        patch((p) => (p.status === 'boot' ? { status: 'form' } : {}));
+        patch((p) => (p.status === 'boot' ? { connected: true, status: 'form' } : { connected: true }));
         return;
       }
-      const r = await call<JoinOk>(socket, 'player:resume', { code: sess.code, token: sess.token });
+      const r = await restorePlayer(socket, { code: sess.code, token: sess.token }, signal);
+      if (!r || signal.aborted) return;
+      patch({ connected: true });
       if (r.ok) onJoined(r, sess.code, sess.nickname);
       else if (r.error === 'invalid_token' || r.error === 'room_not_found') {
         store.del(PLAYER_KEY);
@@ -108,9 +111,15 @@ export function usePlayer() {
 
     socket.on('connect', () => {
       patch({ connected: true });
-      void resume();
+      // Önceki deneme (eski bağlantı) iptal; ack kaybolursa restorePlayer yeniden dener
+      resumeAttempt?.abort();
+      resumeAttempt = new AbortController();
+      void resume(resumeAttempt.signal);
     });
-    socket.on('disconnect', () => patch({ connected: false }));
+    socket.on('disconnect', () => {
+      resumeAttempt?.abort();
+      patch({ connected: false });
+    });
     socket.on('state', (v) => applyView(v as PlayerView));
     socket.on('roster', (roster) => patch({ roster }));
     socket.on('answered', (answered) => patch({ answered }));
@@ -126,6 +135,7 @@ export function usePlayer() {
     const t = setTimeout(() => patch((p) => (p.status === 'boot' && !store.get(PLAYER_KEY) ? { status: 'form' } : {})), 1500);
     return () => {
       clearTimeout(t);
+      resumeAttempt?.abort();
       socket.disconnect();
     };
   }, [applyView, onJoined]);
