@@ -8,11 +8,10 @@ import type { HostView, Phase, PlayerPublic, PlayerView } from '../../shared/pro
 import { Avatar } from './Avatar';
 
 /** Host'un (ve kumandanın) elle ilerletebildiği fazlar. final-board ve final-say ilerletilemez. */
-export const ADVANCE_PHASES: readonly Phase[] = ['round', 'golden', 'countdown', 'reading', 'question', 'reveal', 'leaderboard', 'final-judge', 'final-reveal', 'final-tie'];
+export const ADVANCE_PHASES: readonly Phase[] = ['round', 'leaderboard', 'final-judge', 'final-reveal', 'final-tie'];
 export const canAdvance = (phase: Phase): boolean => ADVANCE_PHASES.includes(phase);
 
-/** Soru ekranındaki Devam'ın etiketi "Süreyi bitir"; diğer tüm ilerletilebilir fazlarda "Devam". */
-export const advanceLabel = (phase: Phase): string => (phase === 'question' ? 'Süreyi bitir' : 'Devam');
+const advanceLabel = (): string => 'Devam';
 
 export type RemoteOwner = { id: string; nickname: string };
 
@@ -268,7 +267,7 @@ export function RemotePicker({
   );
 }
 
-/** Host'un tek belirgin Devam düğmesi (soru fazında "Süreyi bitir") + klavye ipucu. */
+/** Host'un tek belirgin Devam düğmesi + klavye ipucu. */
 export function HostAdvanceButton({ view, connected, onAdvance }: { view: HostView; connected: boolean; onAdvance: (stepId: number) => void }) {
   if (!canAdvance(view.phase)) return null;
   return (
@@ -290,7 +289,7 @@ export function HostAdvanceButton({ view, connected, onAdvance }: { view: HostVi
         }}
         className="btn-gold h-14 min-w-44 rounded-2xl px-10 text-xl font-bold"
       >
-        {advanceLabel(view.phase)}
+        {advanceLabel()}
       </button>
     </footer>
   );
@@ -315,7 +314,7 @@ function idleNote(phase: Phase, finalist: boolean): string {
 
 /**
  * Telefonda yalnız kumanda sahibine görünen sabit, kompakt çubuk (`data-remote-bar`).
- * Faz duyarlı: ilerletilebilir fazlarda Devam ("Süreyi bitir" soruda), final-say/final-judge'da
+ * Faz duyarlı: ilerletilebilir fazlarda Devam, final-say/final-judge'da
  * iki adımlı Kabul/Reddet; kumanda sahibi finalistse karar düğmeleri gösterilmez (finalist istisnası).
  */
 export function PhoneRemoteBar({
@@ -361,7 +360,7 @@ export function PhoneRemoteBar({
             onClick={() => onNext(view.stepId)}
             className={`btn-gold h-11 rounded-xl text-base font-bold ${showOverride ? 'shrink-0 px-4' : 'min-w-0 flex-1 px-5'}`}
           >
-            {advanceLabel(phase)}
+            {advanceLabel()}
           </button>
         )}
         {!showOverride && !showAdvance && <span className="min-w-0 flex-1 truncate px-1 text-right text-xs font-semibold text-ink-300">{idleNote(phase, finalist)}</span>}

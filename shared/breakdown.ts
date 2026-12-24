@@ -7,10 +7,10 @@ const int = (n: number) => Math.round(n).toLocaleString('tr-TR');
 
 /**
  * Yalnız doğru cevapta anlamlı.
- * Örn. "Hız 912 × ⭐⭐ 1,5 + Seri 200" · "Hız 870 × Altın 3" · "Hız 940 × ⭐ 1 × D/Y 0,75".
+ * Örn. "1.000 × ⭐⭐ 1,5 + Seri 200" · "1.000 × Altın 3" · "1.000 × ⭐ 1 × D/Y 0,75".
  */
-export function breakdown(last: Pick<LastResult, 'speed' | 'difficulty' | 'golden' | 'tf' | 'bonus'>): string {
-  const parts = [`Hız ${int(last.speed)}`];
+export function breakdown(last: Pick<LastResult, 'difficulty' | 'golden' | 'tf' | 'bonus'>): string {
+  const parts = ['1.000'];
   parts.push(last.golden ? '× Altın 3' : `× ${STARS[last.difficulty]} ${num(DIFFICULTY_MULTIPLIER[last.difficulty])}`);
   if (last.tf) parts.push(`× D/Y ${num(TF_MULTIPLIER)}`);
   if (last.bonus > 0) parts.push(`+ Seri ${int(last.bonus)}`);

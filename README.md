@@ -4,9 +4,9 @@
 
 Yılbaşı gecesi arkadaşlarla oynamak için gerçek zamanlı, Kahoot tarzı bilgi yarışması. Host büyük ekranda oda açar, oyuncular telefonlarından oda kodu ve takma adla katılır. Hesap, veritabanı yok; 5–15 kişilik tek sunucu için tasarlandı.
 
-- **Host** (`/host`): tek şifreyle giriş, 4 haneli oda kodu + QR, kategori / soru sayısı (10·15·20) / süre (15·20·30 sn) seçimi, canlı soru ekranı, sıralama, podyum, "Tekrar oyna" ve "Lobiye dön".
+- **Host** (`/host`): davetle hesap açma, host adı ve PIN ile hatırlanan giriş, 4 haneli oda kodu + QR, tur/kategori/süre seçimi ve kalıcı soru geçmişi.
 - **Oyuncu** (`/`): kod + takma ad, 4 renkli/şekilli büyük buton, anında "Cevabın alındı", reveal'de doğru/yanlış + puan + sıra + seri. Sayfa yenilense ya da bağlantı kopsa aynı oyuncu olarak döner (token `localStorage`'da).
-- **Puan**: soru önce şıksız görünür (okuma kilidi), şıklar açılınca süre başlar; doğruysa `1000 × (1 − 0,35 × geçen/toplam)` (anında 1000, süre sonunda 650); 3'lü seride +100, 4'lüde +200 … en fazla +500. Süreyi yalnızca sunucu ölçer; doğru cevap reveal'e kadar istemciye gönderilmez.
+- **Puan**: doğru cevap `1000 × zorluk çarpanı`; D/Y ×0,75, altın soruda zorluk yerine ×3, 3'lü seriden itibaren +100 … en fazla +500. Doğru cevap sonuç ekranına kadar istemciye gönderilmez.
 
 ## Stack
 
@@ -41,7 +41,7 @@ npm run build && npm start  # derlenmiş frontend'i backend sunar → http://loc
 
 | Değişken | Varsayılan | Açıklama |
 |---|---|---|
-| `HOST_PASSWORD` | — (production'da zorunlu) | Host giriş şifresi. Geliştirmede boşsa `quizmas`. |
+| `HOST_PASSWORD` | — (production'da zorunlu) | Host hesabı açmak için davet şifresi. Geliştirmede boşsa `quizmas`. |
 | `HOST_PASSWORD_FILE` | — | Şifreyi dosyadan okur (Docker/Compose secret: `/run/secrets/host_password`). `HOST_PASSWORD`'e göre önceliklidir. |
 | `PORT` | `3000` | Sunucu portu. |
 | `PUBLIC_URL` | isteğin adresi | QR kodu ve "telefonundan katıl" adresi, örn. `https://quizmas.alanadi.com`. Reverse proxy arkasında mutlaka ayarla. |
@@ -50,7 +50,7 @@ npm run build && npm start  # derlenmiş frontend'i backend sunar → http://loc
 | `STATS_FILE` | production: `/data/stats.jsonl` · dev: `.data/stats.jsonl` | Soru istatistikleri (JSONL). Boş değer istatistiği kapatır. |
 | `SOCKET_TRANSPORTS` | `websocket` | `websocket,polling` yaparsan websocket açılamayan ağlarda HTTP long-polling'e düşer. |
 
-Oyun zamanlamaları (geri sayım 3 sn, cevap toleransı 400 ms, reveal 4,5 sn, sıralama 9 sn) `server/config.ts` içindeki `GAME_TIMINGS`'te. Hareketsiz oda 3 saat sonra kapanır.
+Oyun zamanlamaları (geri sayım 3 sn, cevap toleransı 400 ms, doğru cevap 5 sn gösterilip sıralamaya geçilir; sıralama host'un tek "Devam"ını süresiz bekler) `server/config.ts` içindeki `GAME_TIMINGS`'te. Hareketsiz oda 3 saat sonra kapanır.
 
 ## Docker
 
@@ -133,16 +133,22 @@ docker compose -f compose.yaml -f compose.vps.yaml up -d --build
 
 Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up -d --build` (açık odalar kapanır; oyun yokken yap).
 
+## Host profili ve soru geçmişi
+
+Hesap, scrypt ile saklanan PIN, 90 günlük oturumlar ve son gösterim tarihleri `/data/hosts.json` dosyasındadır. Docker `/data` volume'ünü koru; geliştirmede karşılığı `.data/hosts.json`. Davet şifresi rotasyonu mevcut hesabı/oturumu etkilemez. PIN sıfırlama: [HOST.md](HOST.md#2-host-hesabı-ve-davet-şifresi).
+
+Lobide **görülmemiş / toplam** sayıları ve gerekirse en eski gösterilenlerden kaç soru tamamlanacağı görünür. Host oturumuyla başka bir odada oyuncu olarak görülen sorular da hesaba yazılır. Test soruları kaydedilmez. Botlar `host:settings { recordGame: false }` ile geçmiş ve istatistik yazımından aynı anda çıkabilir.
+
 ## Oyun mekaniği
 
 - **Kategoriler** iki seviyeli: üst kategori (Eğlence, Spor, Coğrafya, Tarih, Bilim, Kültür, Özel) ve alt kategoriler. Host lobide üst kategoriye tıklayınca tüm alt kategorileri seçer/kaldırır (kısmi seçimde "–" ara durumu). **15'ten az sorusu olan alt kategori "yakında" görünür ve seçilemez.** Sorular seçilen alt kategoriler arasında eşit dağıtılır.
-- **Zorluk çarpanı:** kolay ×1, orta ×1,5, zor ×2. Hız formülü aynı kalır, çarpan sonra uygulanır; seri bonusu çarpandan bağımsızdır. Zor sorulara otomatik **+5 sn**. Soruda ⭐ / ⭐⭐ / ⭐⭐⭐ rozeti görünür.
+- **Zorluk çarpanı:** doğru cevap 1000 × kolayda 1, ortada 1,5, zorda 2. Seri bonusu çarpandan bağımsızdır. Süreli zor sorulara **+5 sn**.
 - **Doğru/Yanlış soruları:** şans %50 olduğu için zorluk (ya da altın) çarpanından sonra **×0,75**.
-- **Elle ilerleme:** geri sayım, okuma, sonuç ve sıralama gibi ekranlar host'un **Devam →** komutunu bekler (Boşluk/Sağ ok). Yalnızca soru süresi dolunca veya herkes yanıtlayınca sonuç otomatik açılır. Okuma aşamasında gelen cevap `question_locked` ile reddedilir. Host, tek bir oyuncuya telefon kumandası verebilir; sunucu yetkiyi ve komutun adım numarasını denetler. Finalist kumanda sahibinin final cevabına müdahale yetkisi yoktur.
-- **Beraberlik:** eşit puanda önce doğru cevap sayısı (çok olan), sonra toplam cevap süresi (az olan; cevapsız soru tam süre sayılır) öne geçer. Sıralamada ve podyumda geçerli.
-- **Puan dökümü:** telefonda reveal'de kazanılan puanın altında tek satır, örn. `Hız 912 × ⭐⭐ 1,5 + Seri 200`; altın soruda `× Altın 3`, D/Y'de `× D/Y 0,75`.
-- **Adalet simülasyonu:** `npm run score:sim` dört bot profiliyle (bilgili-yavaş, orta-hızlı, tahminci, ortalama) 1000 oyun oynatıp kazanma oranlarını raporlar.
-- **Zorluk presetleri** (lobide): Rahat %60/30/10, **Dengeli %40/40/20** (varsayılan), Zorlu %20/40/40 (kolay/orta/zor). Havuz yetmezse komşu zorluktan tamamlanır; soru yetmediği için oyun başlamamazlık etmez.
+- **Akış:** geri sayım, soru ve şıkların açılması, doğru cevabın gösterilmesi ve yaklaşık 5 sn sonra sıralamaya geçiş otomatiktir. Sıralamada soru/cevap şeridi kalır; host veya kumanda bir kez **Devam →** diyene kadar bekler. Tur girişleri ve final adımları ayrı onay ister. **∞** seçildiğinde Klasik/Eğlenceli/Sayı sorusu bağlı herkes yanıtlayınca veya host **Cevapları kapat** deyince kapanır.
+- **Beraberlik:** eşit puanda önce doğru sayısı, sonra zor doğru sayısı öne geçer; tam eşitlikte sıra paylaşılır. Final çizgisi tam eşitse yalnızca eşit grup tek sayı sorusuyla elenir: en yakın tahmin(ler) finale girer, puan değişmez.
+- **Puan dökümü:** telefonda reveal'de kazanılan puanın altında tek satır, örn. `1.000 × ⭐⭐ 1,5 + Seri 200`; altın soruda `× Altın 3`, D/Y'de `× D/Y 0,75`.
+- **Adalet simülasyonu:** `npm run score:sim` dört bot profiliyle kazanma oranlarını raporlar.
+- **Zorluk presetleri:** Rahat %60/30/10, **Dengeli %40/40/20**, Zorlu %20/40/40, **Orta + Zor %0/60/40** (kolay/orta/zor). Orta + Zor hiç kolay seçmez; lobi havuz yetersizliğini gösterir.
 - **Zorluk eğrisi:** seçilen sorular kolaydan zora sıralanır, komşu zorluklar sınırda hafifçe karışır (ilk üçte bir kolay, son üçte bir zor ağırlıklı). Odada daha önce sorulan sorular, taze sorular bitmeden tekrar gelmez.
 - **Altın soru** (lobide aç/kapat, varsayılan açık): son soru orta ya da zor bir sorudan seçilir ve zorluk çarpanı yerine sabit **×3** puan verir (orta da zor da ×3). Öncesinde kısa bir "ALTIN SORU · ×3 puan" giriş ekranı gelir.
 - **İstatistik:** gösterilen her soru için `/data/stats.jsonl`'e bir satır eklenir: `{ questionId, shown, correct, avgMs, ts }` (`shown` = odadaki oyuncu, `avgMs` = cevap verenlerin ortalama süresi). Yazma hatası oyunu durdurmaz, yalnızca loglanır. `npm run stats:report -- stats.jsonl` gerçek doğru oranını etiketle yan yana koyar ve etiketi yanlış görünen soruları listeler (≥ %70 kolay · %40–70 orta · < %40 zor, en az 8 gösterim).
@@ -153,8 +159,8 @@ Güncelleme: `git pull && docker compose -f compose.yaml -f compose.vps.yaml up 
 - **Oyun biçimi** (lobi): **Turlu oyun** (varsayılan) ya da **Tek tur** (eski tek turluk oyun, ayarları aynı). Turlu oyunda host turları ekler, sıralar (↑ ↓), kaldırır ve her turun soru sayısını seçer. Varsayılan akış: **Klasik 10 → Eğlenceli 10 → Sayı tahmini 5 → Final** (havuzunda soru olmayan tur varsayılan akışa girmez, lobide "yakında" görünür). Puanlar turlar boyunca birikir.
 - **Klasik** turu bilgi kategorilerini, **Eğlenceli** turu **Eğlence Turu** grubunu (Müzik, Dizi & sinema, Ünlüler, İnternet, Nostalji) kullanır. Kategori seçimi, zorluk preseti ve altın soru ayarı her turda ayrı tutulur; altın soru yalnızca **son normal turun son sorusunda** uygulanır. Üst kategorinin hangi turda kullanıldığı `categories.json`'da `"round": "fun" | "final"` ile belirlenir (yoksa klasik).
 - Her turun başında tur giriş ekranı (ad, kural, soru sayısı), turun son sorusundan sonra **genel sıralama** gelir.
-- **Sayı tahmini:** telefonda büyük tuş takımı (sil + onay, binlik ayırıcı canlı). Hız puanı yok, okuma kilidi var; süre `NUMBER_DURATION_MS` (30 sn, zorda +5). Tahminler süre bitince ya da herkes onaylayınca aynı anda açılır. Kazanan hepsini alır: soru puanı 1000 × zorluk çarpanı; **tam isabet** (yılda aynı yıl, miktarda ±%1 = `NUMBER_EXACT_TOLERANCE`) yapan herkes 2 katını alır ve başka kimse puan almaz; yoksa mutlak farkı en küçük olan(lar) alır. Cevap vermeyen yarışa katılmaz. Seri ne bozulur ne artar.
-- **Final:** toplam puanda ilk iki kişi (beraberlikte sıralama kuralı) finale kalır, puanlar taşınır. 10 kategorilik tahtadan finalistler sırayla birer kategori seçer (ilkini lider), 4 tur oynanır; her kategoriden rastgele 1 soru. Her soruda en fazla 4 deneme: 1) seçen, ipucu yok · 2) rakip, harf kutuları · 3) seçen, +1 harf · 4) rakip, +1 harf (ilk harf en son açılır). Puan `FINAL_BASE − deneme × FINAL_STEP` (1000 / 900 / 800 / 700; `server/config.ts`). Finalist cevabı önce söyler, sonra telefonuna yazar; kontrol büyük/küçük harf, Türkçe/İngilizce karakter (ı/i, ş/s, ğ/g, ü/u, ö/o, ç/c), baştaki/sondaki boşluk ve noktalamayı yok sayar, `aliases` dışında tolerans yoktur. Host her denemede **Kabul et / Reddet** ile kararı değiştirebilir (yazmadan sözlü cevap da kabul edilebilir). Eşitlikte "BERABERE!" ekranı, iki finalist de 1. olur. Seyirciler telefonda tahtayı, ipuçlarını ve sıradakini izler.
+- **Sayı tahmini:** telefonda büyük tuş takımı (sil + onay, binlik ayırıcı canlı). Süre tur ayarından gelir (∞ seçilebilir). Tahminler süre bitince ya da herkes onaylayınca aynı anda açılır. Kazanan hepsini alır: soru puanı 1000 × zorluk çarpanı; **tam isabet** (yılda aynı yıl, miktarda ±%1 = `NUMBER_EXACT_TOLERANCE`) yapan herkes 2 katını alır ve başka kimse puan almaz; yoksa mutlak farkı en küçük olan(lar) alır. Cevap vermeyen yarışa katılmaz. Seri ne bozulur ne artar.
+- **Final:** sıralama ve gerekirse tek sayı elemesi sonunda ilk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan finalistler sırayla birer kategori seçer (ilkini lider), 4 tur oynanır; her kategoriden 1 soru. Her soruda en fazla 4 deneme: 1) seçen, ipucu yok · 2) rakip, harf kutuları · 3) seçen, +1 harf · 4) rakip, +1 harf (ilk harf en son açılır). Puan `FINAL_BASE − deneme × FINAL_STEP` (1000 / 900 / 800 / 700; `server/config.ts`). Finalist cevabı önce söyler, sonra telefonuna yazar; kontrol büyük/küçük harf, Türkçe/İngilizce karakter (ı/i, ş/s, ğ/g, ü/u, ö/o, ç/c), baştaki/sondaki boşluk ve noktalamayı yok sayar, `aliases` dışında tolerans yoktur. Host her denemede **Kabul et / Reddet** ile kararı değiştirebilir (yazmadan sözlü cevap da kabul edilebilir). Eşitlikte "BERABERE!" ekranı, iki finalist de 1. olur. Seyirciler telefonda tahtayı, ipuçlarını ve sıradakini izler.
 - **Göç:** eski Özel alt kategorileri `scripts/migrate-rounds.ts` ile taşınır (`Emojiyle tahmin → Emojiyle film/dizi`, `2000'ler nostaljisi → 2000'ler çocukluğu`; id'ler korunur). İdempotent; `npm run migrate:rounds -- --dry-run` yalnızca yapılacakları yazar.
 
 ## Soru ekleme
@@ -220,6 +226,7 @@ Denetleyici tipe göre şık sayısını, `tf` şıklarını, bayrak kodunun ge�
 | `npm run simulate` | 8 sahte oyuncuyla, yalnızca test kategorileriyle 4 turlu uçtan uca oyun (Klasik → Eğlenceli → Sayı tahmini → Final): şıklı puan + seri, sayı tahmini puanı, altın soru yeri, final seçim/deneme sırası, deneme puanı, host override, cevap sızıntısı, reconnect |
 | `npm run simulate:single` | Eski tek turluk akışın simülasyonu (`SIM_QUESTIONS=20` ile dört tip de gelir) |
 | `npm run migrate:rounds [-- --dry-run]` | Özel → Eğlence Turu soru göçü (idempotent) |
+| `npx tsx scripts/screenshots-host-feedback.ts` | Hesap ve yeni akış ekranları (`artifacts/host-feedback`); önce `npm run build:client` |
 | `npm run screenshots:rounds` | Turlu oyun ekran görüntüleri (`artifacts/screens-rounds`), yalnızca test kategorileriyle |
 | `npm run validate:questions` | Soru bankası denetimi |
 | `npm run screenshots` | Playwright ekran görüntüleri (`artifacts/`), yalnızca test kategorisinin sorularıyla |

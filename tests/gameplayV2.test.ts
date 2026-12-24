@@ -8,11 +8,10 @@ import { DIFFICULTY_MULTIPLIER, GOLDEN_MULTIPLIER, HARD_EXTRA_MS, type Difficult
 import type { GameTimings } from '../server/config.js';
 import { pickQuestions, presetTargets } from '../server/game/questionBank.js';
 import { Room, RoomError } from '../server/game/room.js';
-import { multiplierFor, questionPoints, speedPoints, streakBonus } from '../server/game/scoring.js';
+import { multiplierFor, questionPoints, streakBonus } from '../server/game/scoring.js';
 import { JsonlStats, type StatEntry, type StatsSink } from '../server/game/stats.js';
-import { FakeClock, RecordingSink, findKeyDeep, makeBank, seeded, type CatSpec } from './helpers.js';
+import { step, FakeClock, RecordingSink, findKeyDeep, makeBank, seeded, type CatSpec } from './helpers.js';
 
-// Zamanlı tek faz soru; diğer fazlar host "devam" (skip) ile ilerler. readScale yok → gerçek okuma kilidi.
 const T: GameTimings = { answerGraceMs: 400 };
 
 class MemStats implements StatsSink {
@@ -34,9 +33,9 @@ type Ctx = ReturnType<typeof setup>;
 const live = (ctx: Ctx) => (ctx.room as any).questions[(ctx.room as any).index];
 const allLive = (ctx: Ctx): any[] => (ctx.room as any).questions;
 
-/** Sıradaki soru fazına kadar ilerler (golden + countdown + okuma kilidi). */
+/** Sıradaki soru fazına kadar ilerler (altın giriş ve geri sayım). */
 function toQuestion(ctx: Ctx) {
-  for (let i = 0; i < 5 && ctx.room.phase !== 'question'; i++) ctx.room.skip();
+  for (let i = 0; i < 5 && ctx.room.phase !== 'question'; i++) step(ctx);
   expect(ctx.room.phase).toBe('question');
 }
 /** Mevcut soruyu herkes `delay` ms sonra doğru cevaplar, reveal'e geçer. */
@@ -49,13 +48,11 @@ function answerAll(ctx: Ctx, delay: number, correct = true) {
 }
 
 describe('puan çarpanı', () => {
-  it('kolay ×1, orta ×1,5, zor ×2; hız formülü aynı, çarpan sonra uygulanır', () => {
+  it('kolay ×1, orta ×1,5, zor ×2; çarpan taban puana uygulanır', () => {
     expect(DIFFICULTY_MULTIPLIER).toEqual({ easy: 1, medium: 1.5, hard: 2 });
     for (const [d, m] of [['easy', 1], ['medium', 1.5], ['hard', 2]] as [Difficulty, number][]) {
-      expect(questionPoints(true, 0, 20_000, d, false)).toBe(1000 * m);
-      expect(questionPoints(true, 20_000, 20_000, d, false)).toBe(650 * m);
-      expect(questionPoints(true, 7_000, 20_000, d, false)).toBe(Math.round(speedPoints(true, 7_000, 20_000) * m));
-      expect(questionPoints(false, 0, 20_000, d, false)).toBe(0);
+      expect(questionPoints(true, d, false)).toBe(1000 * m);
+      expect(questionPoints(false, d, false)).toBe(0);
     }
   });
 
@@ -63,9 +60,8 @@ describe('puan çarpanı', () => {
     expect(GOLDEN_MULTIPLIER).toBe(3);
     expect(multiplierFor('hard', true)).toBe(3);
     expect(multiplierFor('medium', true)).toBe(3);
-    expect(questionPoints(true, 0, 25_000, 'hard', true)).toBe(3000);
-    expect(questionPoints(true, 0, 20_000, 'medium', true)).toBe(3000);
-    expect(questionPoints(true, 20_000, 20_000, 'medium', true)).toBe(1950);
+    expect(questionPoints(true, 'hard', true)).toBe(3000);
+    expect(questionPoints(true, 'medium', true)).toBe(3000);
   });
 
   it('oyunda: seri bonusu çarpandan bağımsız eklenir, LastResult çarpanı taşır', () => {
@@ -79,8 +75,8 @@ describe('puan çarpanı', () => {
       expect(last.multiplier).toBe(2);
       expect(last.bonus).toBe(streakBonus(i + 1)); // 3. doğruda +100 (×2 değil)
       expect(last.gained).toBe(2000 + streakBonus(i + 1));
-      ctx.room.skip(); // → leaderboard
-      ctx.room.skip(); // → sonraki
+      step(ctx); // → leaderboard
+      step(ctx); // → sonraki
     }
   });
 });
@@ -92,7 +88,7 @@ describe('zor sorulara +5 sn', () => {
     for (const q of allLive(ctx)) expect(q.public.durationMs).toBe(20_000 + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0));
   });
 
-  it('zor soruda 22. saniyedeki cevap kabul edilir ve süre zor sorunun süresine göre puanlanır', () => {
+  it('zor soruda 22. saniyedeki cevap kabul edilir ve tam puan alır', () => {
     const ctx = setup({ a: { hard: 12 } }, { golden: false });
     ctx.room.start();
     toQuestion(ctx);
@@ -102,7 +98,7 @@ describe('zor sorulara +5 sn', () => {
     expect(ctx.room.phase).toBe('question'); // süre 25 sn, hâlâ açık
     ctx.clock.advance(3_000 + T.answerGraceMs);
     expect(ctx.room.phase).toBe('reveal');
-    expect(ctx.room.playerView(ctx.players[0]!.id).me.last!.points).toBe(questionPoints(true, 22_000, 25_000, 'hard', false));
+    expect(ctx.room.playerView(ctx.players[0]!.id).me.last!.points).toBe(questionPoints(true, 'hard', false));
   });
 });
 
@@ -146,7 +142,7 @@ describe('zorluk presetleri', () => {
     expect(count(questions)).toEqual({ easy: 2, medium: 7, hard: 1 });
   });
 
-  it('yalnızca kolay soru varsa her preset kolaylarla doldurur', () => {
+  it('Zorlu preset yalnızca kolay soru varsa kolaylarla doldurur', () => {
     const ctx = setup({ a: { easy: 20 } }, { preset: 'hard' });
     ctx.room.start();
     expect(allLive(ctx)).toHaveLength(10);
@@ -200,25 +196,18 @@ describe('altın soru', () => {
     // Son soruya kadar ilerle
     for (let i = 0; i < 9; i++) {
       toQuestion(ctx);
-      ctx.room.skip(); // reveal
-      ctx.room.skip(); // leaderboard
-      ctx.room.skip(); // sonraki
+      step(ctx); // reveal
+      step(ctx); // leaderboard
+      step(ctx); // sonraki
     }
     expect(ctx.room.phase).toBe('golden');
     expect(ctx.sink.lastState('host')).toMatchObject({ phase: 'golden', index: 9, total: 10 });
-    // Altın giriş ekranı, geri sayım ve okuma kilidi elle ilerler
-    ctx.clock.advance(60_000);
+    ctx.clock.advance(1999);
     expect(ctx.room.phase).toBe('golden');
-    ctx.room.skip();
+    ctx.clock.advance(1);
     expect(ctx.room.phase).toBe('countdown');
     expect(ctx.sink.lastState('host').golden).toBe(true);
-    ctx.clock.advance(60_000);
-    expect(ctx.room.phase).toBe('countdown');
-    ctx.room.skip();
-    expect(ctx.room.phase).toBe('reading');
-    ctx.clock.advance(60_000);
-    expect(ctx.room.phase).toBe('reading');
-    ctx.room.skip();
+    ctx.clock.advance(3000);
     expect(ctx.room.phase).toBe('question');
     answerAll(ctx, 0);
     const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
@@ -262,15 +251,15 @@ describe('yeni soru tipleri: payload ve sızıntı', () => {
         if (type === 'flag') expect(q.flag).toBe('tr');
         if (type === 'emoji') expect(q.emoji).toBe('🎄🎁');
         if (type !== 'flag') expect(q.flag).toBeUndefined();
-        ctx.room.skip();
+        step(ctx);
         const reveal = ctx.sink.lastState('host');
         expect(reveal.phase).toBe('reveal');
         expect(reveal.answerIndex).toBe(live(ctx).answerIndex);
         expect(reveal.counts).toHaveLength(type === 'tf' ? 2 : 4);
         expect(reveal.explanation).toMatch(/açıklama/);
         if (i < 9) {
-          ctx.room.skip();
-          ctx.room.skip();
+          step(ctx);
+          step(ctx);
         }
       }
     });
@@ -304,14 +293,14 @@ describe('istatistik', () => {
     ctx.room.answer(ctx.players[0]!.id, 0, q.answerIndex);
     ctx.clock.advance(2000);
     ctx.room.answer(ctx.players[1]!.id, 0, (q.answerIndex + 1) % 4);
-    ctx.room.skip(); // 3. oyuncu cevapsız
+    step(ctx); // 3. oyuncu cevapsız
     const rows = (ctx.stats as MemStats).rows;
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ questionId: q.id, shown: 3, correct: 1, avgMs: 3000 });
     expect(Date.parse(rows[0]!.ts)).not.toBeNaN();
     // Oyunu bitir: soru ortasında bitirilen soru da gösterilmiştir → satır; hiç gösterilmeyenler yazılmaz
-    ctx.room.skip();
-    ctx.room.skip();
+    step(ctx);
+    step(ctx);
     toQuestion(ctx);
     ctx.room.end();
     expect(rows).toHaveLength(2);
@@ -328,8 +317,8 @@ describe('istatistik', () => {
     for (let i = 0; i < 10; i++) {
       toQuestion(ctx);
       answerAll(ctx, 1000);
-      ctx.room.skip();
-      if (i < 9) ctx.room.skip();
+      step(ctx);
+      step(ctx);
     }
     expect(ctx.room.phase).toBe('podium');
     expect(ctx.room.playerView(ctx.players[0]!.id).me.score).toBeGreaterThan(0);
@@ -379,8 +368,8 @@ describe('test kategorisi', () => {
     for (let i = 0; i < 10; i++) {
       toQuestion(ctx);
       answerAll(ctx, 500);
-      ctx.room.skip();
-      if (i < 9) ctx.room.skip();
+      step(ctx);
+      step(ctx);
     }
     expect((ctx.stats as MemStats).rows).toHaveLength(0);
     expect((ctx.room as any).askedIds.size).toBe(0);
@@ -389,8 +378,8 @@ describe('test kategorisi', () => {
     ctx.room.updateSettings({ categories: ['gercek'] });
     ctx.room.start();
     toQuestion(ctx);
-    ctx.room.skip();
+    step(ctx);
     expect((ctx.stats as MemStats).rows).toHaveLength(1);
-    expect((ctx.room as any).askedIds.size).toBe(10);
+    expect((ctx.room as any).askedIds.size).toBe(1);
   });
 });

@@ -34,11 +34,11 @@ import {
   type RoundTag,
   type Settings,
 } from '../../shared/protocol.js';
-import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, NUMBER_DURATION_MS, type GameTimings } from '../config.js';
+import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.js';
 import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, isValidGuess, pickerFor, revealOrder, scoreNumber, type NumberResult } from './final.js';
 import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuffleOptions, type Question, type QuestionBank, type Rng } from './questionBank.js';
 import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
-import { assignRanks, compareStandings, multiplierFor, questionPoints, readMsFor, speedPoints, streakBonus } from './scoring.js';
+import { assignRanks, compareStandings, multiplierFor, questionPoints, streakBonus } from './scoring.js';
 import { nullStats, type StatsSink } from './stats.js';
 
 export interface Clock {
@@ -63,6 +63,7 @@ export interface RoomSink {
   toPlayers(event: 'roster', payload: PlayerPublic[]): void;
   toPlayers(event: 'answered', payload: { count: number; total: number }): void;
   toPlayer(playerId: string, event: 'kicked'): void;
+  shown?(questionId: string): void;
 }
 
 export class RoomError extends Error {
@@ -78,9 +79,9 @@ interface Player {
   connected: boolean;
   score: number;
   streak: number;
-  /** Beraberlik bozma: doğru cevap sayısı ve toplam cevap süresi (cevapsız = tam süre). */
+  /** Beraberlik bozma: doğru cevap sayısı ve zor doğru sayısı. */
   correct: number;
-  timeMs: number;
+  hardCorrect: number;
   joinOrder: number;
   last: LastResult | null;
   prevRank: number | null;
@@ -92,8 +93,6 @@ interface LiveQuestion {
   public: QuestionPublic;
   answerIndex: number;
   difficulty: Difficulty;
-  /** Okuma kilidi (şıklar bu süre sonra açılır). */
-  readMs: number;
   explanation?: string;
   /** Turlu oyunda plan içindeki tur (tek turda -1). */
   round: number;
@@ -141,6 +140,7 @@ export const DEFAULT_SETTINGS = (bank: QuestionBank): Settings => ({
   durationSec: 20,
   preset: 'balanced',
   golden: true,
+  historyMode: 'unseen',
 });
 
 /** Tek tur ayar alanları: bunlardan biri mode olmadan gelirse eski (single) moda geçilir. */
@@ -181,6 +181,7 @@ export class Room {
   private numberResult: NumberResult | null = null;
   private final: FinalState | null = null;
   private finalTie = false;
+  private finalistTiebreakDone = false;
 
   constructor(
     code: string,
@@ -190,6 +191,8 @@ export class Room {
     private timings: GameTimings = GAME_TIMINGS,
     private rng: Rng = Math.random,
     private stats: StatsSink = nullStats,
+    readonly hostKey?: string,
+    private history: () => ReadonlyMap<string, string> = () => new Map(),
   ) {
     this.code = code;
     this.settings = DEFAULT_SETTINGS(bank);
@@ -215,7 +218,7 @@ export class Room {
       score: 0,
       streak: 0,
       correct: 0,
-      timeMs: 0,
+      hardCorrect: 0,
       joinOrder: this.joinCounter++,
       last: null,
       prevRank: null,
@@ -223,6 +226,7 @@ export class Room {
     };
     this.players.set(player.id, player);
     this.tokens.set(player.token, player.id);
+    if (this.phase === 'question') this.emitAnswered();
     this.recomputeRanks(false);
     this.emitRoster();
     return { player, view: this.playerView(player.id, true) };
@@ -235,6 +239,7 @@ export class Room {
     if (!player) throw new RoomError('invalid_token');
     player.connected = true;
     this.emitRoster();
+    if (this.phase === 'question') this.emitAnswered();
     if (this.final && this.phase.startsWith('final')) this.broadcast(); // finalist bağlantı durumu tahtada görünür
     return { player, view: this.playerView(player.id, true) };
   }
@@ -244,7 +249,10 @@ export class Room {
     if (!p || p.connected === connected) return;
     p.connected = connected;
     this.emitRoster();
-    if (!connected && this.phase === 'question') this.maybeEndEarly();
+    if (this.phase === 'question') {
+      this.emitAnswered();
+      if (!connected) this.maybeEndEarly();
+    }
     if (this.final && this.phase.startsWith('final')) this.broadcast();
   }
 
@@ -358,6 +366,14 @@ export class Room {
       if (!DURATIONS_SEC.includes(patch.durationSec)) throw new RoomError('bad_request');
       next.durationSec = patch.durationSec;
     }
+    if (patch.historyMode !== undefined) {
+      if (patch.historyMode !== 'unseen' && patch.historyMode !== 'all') throw new RoomError('bad_request');
+      next.historyMode = patch.historyMode;
+    }
+    if (patch.recordGame !== undefined) {
+      if (typeof patch.recordGame !== 'boolean') throw new RoomError('bad_request');
+      next.recordGame = patch.recordGame;
+    }
     this.settings = next;
     if (this.phase === 'lobby') this.broadcast();
     return next;
@@ -375,6 +391,7 @@ export class Room {
     const { questions: picked, golden } = pickQuestions(this.bank, this.settings.categories, this.settings.questionCount, this.askedIds, this.rng, {
       preset: this.settings.preset,
       golden: this.settings.golden,
+      seen: this.seen(),
     });
     if (!picked.length) throw new RoomError('no_categories');
     this.plan = [];
@@ -390,6 +407,7 @@ export class Room {
     const test = roundsAreTest(this.bank, rounds);
     const lastNormal = lastNormalIndex(rounds);
     const avoid = new Set(this.askedIds);
+    const seen = test ? undefined : this.seen();
     const perRound: Question[][] = [];
     const goldenRound: boolean[] = [];
     for (const [r, setting] of rounds.entries()) {
@@ -397,11 +415,11 @@ export class Room {
       let golden = false;
       if (isNormal(setting.kind)) {
         if (!setting.categories.length) throw new RoomError('no_categories');
-        const picked = pickQuestions(this.bank, setting.categories, setting.count, avoid, this.rng, { preset: setting.preset, golden: r === lastNormal && setting.golden });
+        const picked = pickQuestions(this.bank, setting.categories, setting.count, avoid, this.rng, { preset: setting.preset, golden: r === lastNormal && setting.golden, seen });
         qs = picked.questions;
         golden = picked.golden;
       } else if (setting.kind === 'number') {
-        qs = pickNumbers(numberPool(this.bank, numberSubs(this.bank, test)), setting.count, avoid, this.rng);
+        qs = pickNumbers(numberPool(this.bank, numberSubs(this.bank, test)), setting.count, avoid, this.rng, seen);
       } else if (!roundAvailable(this.bank, 'final', test)) throw new RoomError('round_unavailable');
       if (setting.kind !== 'final' && !qs.length) throw new RoomError('round_unavailable');
       qs.forEach((q) => avoid.add(q.id));
@@ -423,9 +441,8 @@ export class Room {
     const names = new Map(this.bank.categories.map((c) => [c.id, c.name]));
     const isNumber = q.type === 'number';
     const { options, answerIndex } = isNumber ? { options: [], answerIndex: -1 } : shuffleOptions(q, this.rng);
-    // Test oyunları "daha önce soruldu" hafızasını etkilemez
-    if (!this.testGame) this.askedIds.add(q.id);
-    const baseMs = isNumber ? NUMBER_DURATION_MS : this.settings.durationSec * 1000;
+    const duration = (round < 0 ? undefined : this.settings.rounds[round]?.durationSec) ?? this.settings.durationSec;
+    const baseMs = duration * 1000;
     const pub: QuestionPublic = {
       index: i,
       total,
@@ -436,7 +453,7 @@ export class Room {
       golden,
       text: q.question,
       options,
-      durationMs: baseMs + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0),
+      durationMs: baseMs ? baseMs + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0) : 0,
       ...(q.type === 'flag' && q.flag ? { flag: q.flag } : {}),
       ...(q.type === 'emoji' && q.emoji ? { emoji: q.emoji } : {}),
       ...(q.type === 'image' && q.imageUrl ? { image: q.imageUrl, ...(q.imageFocus ? { imageFocus: q.imageFocus } : {}) } : {}),
@@ -448,7 +465,6 @@ export class Room {
       id: q.id,
       answerIndex,
       difficulty: q.difficulty,
-      readMs: Math.round(readMsFor(q.type, q.question, q.lyric ?? '') * (this.timings.readScale ?? 1)),
       public: pub,
       round,
       ...(q.explanation ? { explanation: q.explanation } : {}),
@@ -468,6 +484,7 @@ export class Room {
     this.index = -1;
     this.final = null;
     this.finalTie = false;
+    this.finalistTiebreakDone = false;
     this.numberResult = null;
   }
 
@@ -475,7 +492,7 @@ export class Room {
     p.score = 0;
     p.streak = 0;
     p.correct = 0;
-    p.timeMs = 0;
+    p.hardCorrect = 0;
     p.last = null;
     p.prevRank = null;
   }
@@ -483,13 +500,19 @@ export class Room {
   /** Host "devam": mevcut fazı erken bitirir. Kategori seçimi ve yazma beklemesi atlanamaz. */
   skip(): void {
     this.touch();
-    if (this.phase === 'question') return this.endQuestion();
+    if (this.phase === 'question' || this.phase === 'countdown' || this.phase === 'golden' || this.phase === 'reveal') throw new RoomError('wrong_phase');
     const fn = this.then;
     if (!fn) throw new RoomError('wrong_phase');
     if (this.timer) this.clock.clearTimeout(this.timer);
     this.timer = null;
     this.then = null;
     fn();
+  }
+
+  closeAnswers(stepId: unknown): void {
+    if (!this.isCurrentStep(stepId)) return;
+    if (this.phase !== 'question') throw new RoomError('wrong_phase');
+    this.endQuestion();
   }
 
   end(): void {
@@ -519,17 +542,14 @@ export class Room {
   private acceptCheck(playerId: string, index: unknown): number {
     const now = this.clock.now();
     if (!Number.isInteger(index)) throw new RoomError('bad_request');
-    // Okuma kilidi: şıklar açılmadan gelen cevap reddedilir (puan almaz, cevap hakkını da yakmaz)
-    if (this.phase === 'reading' && index === this.index) throw new RoomError('question_locked');
     if (this.answers.has(playerId) && index === this.index) throw new RoomError('already_answered');
     if (this.phase !== 'question' || index !== this.index) {
       throw new RoomError(index === this.index || (index as number) < this.index ? 'too_late' : 'wrong_phase');
     }
     const elapsed = now - this.questionStartedAt;
     const durationMs = this.questions[this.index]!.public.durationMs;
-    if (elapsed > durationMs + this.timings.answerGraceMs) throw new RoomError('too_late');
-    // Puan hesabında süre toplam süreyi aşamaz (tolerans penceresi yalnızca kabul içindir).
-    return Math.min(elapsed, durationMs);
+    if (durationMs && elapsed > durationMs + this.timings.answerGraceMs) throw new RoomError('too_late');
+    return elapsed;
   }
 
   answer(playerId: string, index: unknown, choice: unknown): void {
@@ -551,6 +571,7 @@ export class Room {
     if (!this.players.has(playerId)) throw new RoomError('invalid_token');
     const q = this.questions[this.index];
     if (index === this.index && q && !q.number) throw new RoomError('bad_request');
+    if (q?.public.tiebreak && !q.public.tiebreak.includes(playerId)) throw new RoomError('not_your_turn');
     if (!isValidGuess(value)) throw new RoomError('bad_request');
     const elapsedMs = this.acceptCheck(playerId, index);
     this.answers.set(playerId, { choice: value, elapsedMs });
@@ -562,50 +583,49 @@ export class Room {
     this.index++;
     if (this.index >= this.questions.length) return this.plan.length ? this.nextRound() : this.toPodium();
     this.answers.clear();
-    // Altın soru: önce kısa giriş ekranı (host "devam" ile geçilir), sonra her zamanki geri sayım
-    if (this.questions[this.index]!.public.golden) return this.setPhase('golden', 0, () => this.beginCountdown());
+    if (this.questions[this.index]!.public.golden) {
+      const ms = this.timings.goldenMs ?? GAME_TIMINGS.goldenMs;
+      return this.setPhase('golden', ms, () => this.beginCountdown(), ms);
+    }
     this.beginCountdown();
   }
 
   private beginCountdown(): void {
-    this.setPhase('countdown', 0, () => this.beginReading());
-  }
-
-  /** Okuma kilidi: soru şıksız görünür; host "devam" edince şıklar açılır ve süre o an başlar. */
-  private beginReading(): void {
-    this.answers.clear();
-    const readMs = this.questions[this.index]!.readMs;
-    // readScale=0 (test/simülasyon): okuma fazı atlanır, doğrudan soruya geçilir
-    if (readMs <= 0) return this.beginQuestion();
-    this.setPhase('reading', readMs, () => this.beginQuestion());
+    const ms = this.timings.countdownMs ?? GAME_TIMINGS.countdownMs;
+    this.setPhase('countdown', ms, () => this.beginQuestion(), ms);
   }
 
   private beginQuestion(): void {
     this.answers.clear();
-    const durationMs = this.questions[this.index]!.public.durationMs;
-    // Süre ölçümü şıkların açıldığı andan başlar (okuma kilidi dahil değil)
+    const q = this.questions[this.index]!;
+    const { durationMs } = q.public;
     this.questionStartedAt = this.clock.now();
-    // Soru, süre + tolerans boyunca açık kalır; ekrandaki süre çubuğu durationMs'e göre biter.
-    this.setPhase('question', durationMs, () => this.endQuestion(), durationMs + this.timings.answerGraceMs);
+    this.setPhase('question', durationMs, () => this.endQuestion(), durationMs ? durationMs + this.timings.answerGraceMs : undefined);
+    this.noteShown(q.id);
+    if (q.public.tiebreak) this.maybeEndEarly();
+  }
+
+  private connectedAnswerers(): Player[] {
+    const eligible = this.questions[this.index]?.public.tiebreak;
+    return [...this.players.values()].filter((p) => p.connected && (!eligible || eligible.includes(p.id)));
   }
 
   private maybeEndEarly(): void {
     if (this.phase !== 'question') return;
-    const connected = [...this.players.values()].filter((p) => p.connected);
-    if (connected.length && connected.every((p) => this.answers.has(p.id))) this.endQuestion();
+    if (this.connectedAnswerers().every((p) => this.answers.has(p.id))) this.endQuestion();
   }
 
   private endQuestion(): void {
     if (this.phase !== 'question') return;
     this.scoreQuestion();
-    this.setPhase('reveal', 0, () => this.afterReveal());
+    const ms = this.timings.revealMs ?? GAME_TIMINGS.revealMs;
+    this.setPhase('reveal', ms, () => this.afterReveal(), ms);
   }
 
   private scoreQuestion(): void {
     const q = this.questions[this.index];
     if (!q) return;
     if (q.number) return this.scoreNumberQuestion(q);
-    const durationMs = q.public.durationMs;
     const golden = q.public.golden;
     const type = q.public.type;
     const multiplier = multiplierFor(q.difficulty, golden, type);
@@ -614,35 +634,42 @@ export class Room {
       const a = this.answers.get(p.id);
       const correct = !!a && a.choice === q.answerIndex;
       if (correct) correctCount++;
-      const speed = a ? speedPoints(correct, a.elapsedMs, durationMs) : 0;
-      const points = a ? questionPoints(correct, a.elapsedMs, durationMs, q.difficulty, golden, type) : 0;
+      const points = questionPoints(correct, q.difficulty, golden, type);
       p.streak = correct ? p.streak + 1 : 0;
       const bonus = correct ? streakBonus(p.streak) : 0;
       p.score += points + bonus;
-      if (correct) p.correct++;
-      p.timeMs += a ? a.elapsedMs : durationMs;
-      p.last = { choice: a?.choice ?? null, correct, speed, points, bonus, gained: points + bonus, multiplier, difficulty: q.difficulty, tf: type === 'tf', golden };
+      if (correct) {
+        p.correct++;
+        if (q.difficulty === 'hard') p.hardCorrect++;
+      }
+      p.last = { choice: a?.choice ?? null, correct, points, bonus, gained: points + bonus, multiplier, difficulty: q.difficulty, tf: type === 'tf', golden };
     }
     this.recomputeRanks(true);
     this.recordStats(q.id, correctCount);
   }
 
-  /** Sayı tahmini: kazanan hepsini alır; seri ne bozulur ne artar, hız puanı yok. */
+  /** Sayı tahmini: kazanan hepsini alır; seri ne bozulur ne artar. */
   private scoreNumberQuestion(q: LiveQuestion): void {
     const { answer, kind } = q.number!;
     const guesses = [...this.answers].filter(([id]) => this.players.has(id)).map(([id, a]) => ({ id, value: a.choice }));
     const res = scoreNumber(guesses, answer, kind, q.difficulty);
-    this.numberResult = res;
+    this.numberResult = q.public.tiebreak ? { ...res, points: 0 } : res;
+    if (q.public.tiebreak) {
+      this.numberResult = { ...res, exact: false, points: 0, winners: this.qualifyingTiebreak(q) };
+      return;
+    }
     for (const p of this.players.values()) {
       const a = this.answers.get(p.id);
       const winner = res.winners.includes(p.id);
       const points = winner ? res.points : 0;
       p.score += points;
-      if (winner) p.correct++;
+      if (winner) {
+        p.correct++;
+        if (q.difficulty === 'hard') p.hardCorrect++;
+      }
       p.last = {
         choice: null,
         correct: winner,
-        speed: 0,
         points,
         bonus: 0,
         gained: points,
@@ -659,7 +686,7 @@ export class Room {
 
   /** İstatistik satırı. Test oyunları yazılmaz; yazma hatası oyunu asla durdurmaz. */
   private recordStats(questionId: string, correct: number): void {
-    if (this.testGame) return;
+    if (this.settings.recordGame === false || this.testGame || isTestCategory(this.bank, this.bank.byId.get(questionId)?.category ?? '')) return;
     try {
       const times = [...this.answers.values()].map((a) => a.elapsedMs);
       this.stats.record({
@@ -675,13 +702,9 @@ export class Room {
   }
 
   private afterReveal(): void {
-    if (!this.plan.length) {
-      if (this.index >= this.questions.length - 1) return this.toPodium();
-      return this.setPhase('leaderboard', 0, () => this.nextQuestion());
-    }
-    if (!this.isLastInRound()) return this.setPhase('leaderboard', 0, () => this.nextQuestion());
-    // Turun sonu: genel sıralama, ardından sıradaki tur (son turdan sonra podyum)
-    if (this.roundIdx >= this.plan.length - 1) return this.toPodium();
+    const q = this.questions[this.index]!;
+    if (q.public.tiebreak) return this.setPhase('leaderboard', 0, () => this.openFinalRound());
+    if (!this.plan.length || !this.isLastInRound()) return this.setPhase('leaderboard', 0, () => this.nextQuestion());
     this.setPhase('leaderboard', 0, () => this.nextRound());
   }
 
@@ -695,18 +718,64 @@ export class Room {
     this.roundIdx++;
     const r = this.plan[this.roundIdx];
     if (!r) return this.toPodium();
-    if (r.setting.kind === 'final' && !this.setupFinal()) return this.toPodium();
-    this.setPhase('round', 0, () => (r.setting.kind === 'final' ? this.beginFinalBoard() : this.nextQuestion()));
+    if (r.setting.kind === 'final') {
+      const tied = this.cutoffTie();
+      if (tied.length && !this.finalistTiebreakDone && this.beginFinalistTiebreak(tied)) return;
+      return this.openFinalRound();
+    }
+    this.setPhase('round', 0, () => this.nextQuestion());
   }
 
   // ---------------------------------------------------------------- final
 
-  /** İlk iki kişi finale kalır (sıralama kuralı beraberliği bozar); en az iki oyuncu ve dört kategori gerekir. */
+  /** Yalnızca ikinci sıra çizgisini kesen eşitlik eleme sorusu gerektirir. */
+  private cutoffTie(): Player[] {
+    const ranked = this.ranked();
+    const cutoff = ranked[1];
+    return cutoff && ranked[2] && compareStandings(cutoff, ranked[2]) === 0 ? ranked.filter((p) => compareStandings(p, cutoff) === 0) : [];
+  }
+
+  private beginFinalistTiebreak(tied: Player[]): boolean {
+    const pool = numberPool(this.bank, numberSubs(this.bank, this.testGame));
+    const alreadyPlanned = new Set([...this.askedIds, ...this.questions.map((q) => q.id)]);
+    const unused = pool.filter((q) => !alreadyPlanned.has(q.id));
+    const source = pickNumbers(unused.length ? unused : pool, 1, alreadyPlanned, this.rng, this.seen())[0];
+    if (!source) return false;
+    this.finalistTiebreakDone = true;
+    const i = this.index + 1;
+    const q = this.live(source, i, this.questions.length + 1, false, -1);
+    q.public.tiebreak = tied.map((p) => p.id);
+    if (q.public.durationMs) q.public.durationMs = 30_000;
+    this.questions.splice(i, 0, q);
+    this.nextQuestion();
+    return true;
+  }
+
+  private qualifyingTiebreak(q: LiveQuestion): string[] {
+    const tied = q.public.tiebreak!;
+    const diff = (id: string) => this.answers.has(id) ? Math.abs(this.answers.get(id)!.choice - q.number!.answer) : Infinity;
+    const ranked = this.ranked();
+    const slots = 2 - ranked.findIndex((p) => tied.includes(p.id));
+    return ranked.filter((p) => tied.includes(p.id)).sort((a, b) => diff(a.id) - diff(b.id) || a.joinOrder - b.joinOrder).slice(0, slots).map((p) => p.id);
+  }
+
+  private openFinalRound(): void {
+    if (!this.setupFinal()) return this.toPodium();
+    this.setPhase('round', 0, () => this.beginFinalBoard());
+  }
+
+  /** İlk iki kişi finale kalır; eleme sorusu yalnızca eşit grubun sırasını değiştirir. */
   private setupFinal(): boolean {
     const ranked = this.ranked();
     if (ranked.length < 2) return false;
     const board = finalBoard(this.bank, this.testGame).map((c) => ({ id: c.id, name: c.name, available: c.count > 0 }));
     if (board.filter((c) => c.available).length < FINAL_TURNS) return false;
+    const q = this.questions[this.index];
+    if (q?.public.tiebreak) {
+      const order = this.qualifyingTiebreak(q);
+      const priority = (id: string) => order.includes(id) ? order.indexOf(id) : Infinity;
+      ranked.sort((a, b) => compareStandings(a, b) || priority(a.id) - priority(b.id) || a.joinOrder - b.joinOrder);
+    }
     const [a, b] = [ranked[0]!, ranked[1]!];
     this.final = {
       finalists: [a.id, b.id],
@@ -759,14 +828,14 @@ export class Room {
     const cell = f.board.find((c) => c.id === category);
     if (!cell || !cell.available || f.taken.has(cell.id)) throw new RoomError('bad_request');
     const list = this.bank.byCategory.get(cell.id) ?? [];
-    const fresh = list.filter((q) => !this.askedIds.has(q.id));
-    const q = shuffle(fresh.length ? fresh : list, this.rng)[0]!;
-    if (!this.testGame) this.askedIds.add(q.id);
+    const seen = this.seen();
+    const q = shuffle(list, this.rng).sort((a, b) => Number(this.askedIds.has(a.id)) - Number(this.askedIds.has(b.id)) || (seen?.get(a.id) ?? '').localeCompare(seen?.get(b.id) ?? ''))[0]!;
     f.taken.set(cell.id, this.picker());
     f.q = { id: q.id, category: cell.id, categoryName: cell.name, text: q.question, answer: q.answer as string, aliases: q.aliases ?? [], difficulty: q.difficulty, order: revealOrder(q.answer as string, this.rng) };
     f.attempt = 0;
     f.tries = [];
     this.beginSay();
+    this.noteShown(q.id);
   }
 
   private beginSay(): void {
@@ -817,7 +886,8 @@ export class Room {
       if (p) {
         p.score += points;
         p.correct++;
-        p.last = { choice: null, correct: true, speed: 0, points, bonus: 0, gained: points, multiplier: 1, difficulty: f.q!.difficulty, tf: false, golden: false };
+        if (f.q!.difficulty === 'hard') p.hardCorrect++;
+        p.last = { choice: null, correct: true, points, bonus: 0, gained: points, multiplier: 1, difficulty: f.q!.difficulty, tf: false, golden: false };
       }
       f.winner = by;
       f.gained = points;
@@ -842,8 +912,9 @@ export class Room {
 
   private finishFinal(): void {
     const f = this.final!;
-    const [a, b] = f.finalists.map((id) => this.players.get(id)?.score ?? -1);
-    f.tie = a === b && a! >= 0;
+    const a = this.players.get(f.finalists[0]);
+    const b = this.players.get(f.finalists[1]);
+    f.tie = !!a && !!b && compareStandings(a, b) === 0;
     this.finalTie = f.tie;
     if (f.tie) return this.setPhase('final-tie', 0, () => this.toPodium());
     this.toPodium();
@@ -854,8 +925,7 @@ export class Room {
   }
 
   /**
-   * Faz değişimi. `then` yalnızca elle ilerlemede (skip) çağrılan devamdır;
-   * yalnızca `timerMs` verilirse ek otomatik ilerleme zamanlayıcısı kurulur (soru fazı).
+   * Faz değişimi. `then` devam adımıdır; `timerMs` varsa sunucu bu adımı otomatik çağırır.
    */
   private setPhase(phase: Phase, visibleMs: number, then?: () => void, timerMs?: number): void {
     if (this.disposed) return;
@@ -896,7 +966,7 @@ export class Room {
       nickname: p.nickname,
       score: p.score,
       correct: p.correct,
-      timeMs: Math.round(p.timeMs),
+      hardCorrect: p.hardCorrect,
       rank: p.rank,
       prevRank: p.prevRank,
       gained: p.last?.gained ?? 0,
@@ -930,7 +1000,7 @@ export class Room {
       .filter(([id]) => this.players.has(id))
       .map(([id, a]) => ({ id, nickname: this.players.get(id)!.nickname, value: a.choice, diff: Math.abs(a.choice - answer), winner: !!res?.winners.includes(id) }))
       .sort((a, b) => a.value - b.value);
-    return { answer, kind, ...(unit ? { unit } : {}), exact: !!res?.exact, points: res?.points ?? 0, guesses };
+    return { answer, kind, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}), exact: !!res?.exact, points: res?.points ?? 0, guesses };
   }
 
   private finalView(): FinalView {
@@ -1006,22 +1076,14 @@ export class Room {
           ...(preload ? { preload } : {}),
         };
       }
-      case 'reading':
-        // Şıklar boş dizge: yalnızca sayıları (telefonda soluk butonlar için) belli, metinleri gitmez
-        return {
-          ...base,
-          phase: 'reading',
-          question: { ...q!.public, options: q!.public.options.map(() => '') },
-          remainingMs: this.remaining(),
-          readMs: q!.readMs,
-        };
       case 'question':
         return {
           ...base,
           phase: 'question',
           question: { ...q!.public, options: [...q!.public.options] },
           remainingMs: this.remaining(),
-          answered: this.answers.size,
+          answered: this.connectedAnswerers().filter((p) => this.answers.has(p.id)).length,
+          eligible: this.connectedAnswerers().length,
         };
       case 'reveal': {
         const counts = new Array<number>(q!.public.options.length).fill(0);
@@ -1041,18 +1103,24 @@ export class Room {
         };
       }
       case 'leaderboard': {
-        const roundEnd = this.plan.length > 0 && this.isLastInRound();
+        const roundEnd = !q?.public.tiebreak && this.plan.length > 0 && this.isLastInRound();
         const nextFinal = roundEnd && this.plan[this.roundIdx + 1]?.setting.kind === 'final';
+        const tie = nextFinal && this.cutoffTie().length > 0 && numberPool(this.bank, numberSubs(this.bank, this.testGame)).length > 0;
+        const { text, flag, image, emoji, lyric } = q!.public;
+        const recap = { text, flag, image, emoji, lyric, answer: q!.number ? `${q!.number.answer.toLocaleString('tr-TR')}${q!.number.unit ? ` ${q!.number.unit}` : ''}` : q!.public.options[q!.answerIndex]! };
+        const next = q!.public.tiebreak ? 'round' : tie ? 'tiebreak' : roundEnd && this.plan[this.roundIdx + 1] ? 'round' : this.index === this.questions.length - 1 ? 'podium' : 'question';
         return {
           ...base,
           phase: 'leaderboard',
           index: this.index,
           total: this.questions.length,
           top: this.ranked().slice(0, 5).map((p) => this.row(p)),
+          recap,
+          next,
           remainingMs: this.remaining(),
           ...round,
           ...(roundEnd ? { roundEnd: true } : {}),
-          ...(nextFinal && this.players.size >= 2 ? { finalists: this.ranked().slice(0, 2).map((p) => p.id) } : {}),
+          ...(nextFinal && !tie && !q!.public.tiebreak && this.players.size >= 2 ? { finalists: this.ranked().slice(0, 2).map((p) => p.id) } : {}),
         };
       }
       case 'final-board':
@@ -1083,7 +1151,7 @@ export class Room {
       streak: p.streak,
       answered: !isNumber ? (mine?.choice ?? null) : null,
       ...(isNumber && this.phase === 'question' ? { guess: mine?.choice ?? null } : {}),
-      last: this.phase === 'reveal' || this.phase === 'leaderboard' ? p.last : null,
+      last: !this.questions[this.index]?.public.tiebreak && (this.phase === 'reveal' || this.phase === 'leaderboard') ? p.last : null,
     };
     return { ...this.view(full), me };
   }
@@ -1100,9 +1168,25 @@ export class Room {
   }
 
   private emitAnswered(): void {
-    const payload = { count: this.answers.size, total: this.players.size };
+    const connected = this.connectedAnswerers();
+    const payload = { count: connected.filter((p) => this.answers.has(p.id)).length, total: connected.length };
     this.sink.toHost('answered', payload);
     this.sink.toPlayers('answered', payload);
+  }
+
+  private seen(): ReadonlyMap<string, string> | undefined {
+    return this.settings.historyMode !== 'all' ? this.history() : undefined;
+  }
+
+  private noteShown(id: string): void {
+    if (this.testGame || isTestCategory(this.bank, this.bank.byId.get(id)?.category ?? '')) return;
+    this.askedIds.add(id);
+    this.sink.shown?.(id);
+  }
+
+  visibleQuestionId(): string | undefined {
+    const q = this.questions[this.index];
+    return this.testGame ? undefined : this.phase.startsWith('final-') ? this.final?.q?.id : this.phase === 'question' || this.phase === 'reveal' || this.phase === 'leaderboard' ? q?.id : undefined;
   }
 
   touch(): void {

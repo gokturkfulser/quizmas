@@ -60,7 +60,7 @@ let ties = 0;
 
 for (let g = 0; g < GAMES; g++) {
   const { questions, golden } = pickQuestions(bank, cats, QUESTIONS, new Set(), rng, { preset: 'balanced', golden: true });
-  const players = PROFILES.map((p) => ({ p, score: 0, correct: 0, timeMs: 0, streak: 0 }));
+  const players = PROFILES.map((p) => ({ p, score: 0, correct: 0, hardCorrect: 0, streak: 0 }));
   questions.forEach((q, i) => {
     const isGolden = golden && i === questions.length - 1;
     const durationMs = DURATION_SEC * 1000 + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0);
@@ -74,11 +74,11 @@ for (let g = 0; g < GAMES; g++) {
         p.at === null
           ? p.reactionMs![0] + rng() * (p.reactionMs![1] - p.reactionMs![0])
           : Math.min(durationMs, Math.max(300, (p.at + 0.08 * gauss()) * durationMs));
-      const pts = questionPoints(right, elapsed, durationMs, q.difficulty, isGolden, q.type);
+      const pts = questionPoints(right, q.difficulty, isGolden, q.type);
       pl.streak = right ? pl.streak + 1 : 0;
       pl.score += pts + (right ? streakBonus(pl.streak) : 0);
       if (right) pl.correct++;
-      pl.timeMs += elapsed;
+      if (right && q.difficulty === 'hard') pl.hardCorrect++;
       const t = tally.get(p.name)!;
       t.answered++;
       if (right) t.correct++;

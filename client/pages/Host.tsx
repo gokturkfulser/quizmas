@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { DURATIONS_SEC, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings } from '../../shared/protocol';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CategoryTree } from '../components/CategoryTree';
 import { PRESET_LABEL, Segmented, Switch, presetSub } from '../components/Controls';
@@ -12,6 +12,8 @@ import { GamepadIcon, HostAdvanceButton, OverrideButtons, RemoteOwnerBadge, Remo
 import { Confetti } from '../components/Confetti';
 import { formatScore } from '../lib/format';
 import { Leaderboard } from '../components/Leaderboard';
+import { HostEntry, ChangePin } from '../components/HostAccount';
+import { DiscussionStrip } from '../components/DiscussionStrip';
 import { Logo, Snowflake } from '../components/Logo';
 import { PODIUM_FIRST_MS, Podium } from '../components/Podium';
 import { ANSWERS, Shape } from '../components/Shapes';
@@ -28,7 +30,7 @@ export default function Host() {
   const { s } = h;
   let body: ReactNode;
   if (s.auth === 'checking') body = <Spinner />;
-  else if (s.auth === 'out') body = <Login onLogin={h.login} />;
+  else if (s.auth === 'out') body = <HostEntry authenticate={(route, fields) => { sfx.unlock(); return h.authenticate(route, fields); }} />;
   else if (s.booting && !s.view) body = <Spinner label="Odaya bağlanıyor…" />;
   else if (!s.view) body = <NoRoom h={h} />;
   else body = <Game h={h} view={s.view} />;
@@ -55,44 +57,6 @@ function Toast({ text, onClose }: { text: string; onClose: () => void }) {
 }
 
 // ------------------------------------------------------------------ giriş
-
-function Login({ onLogin }: { onLogin: (p: string) => Promise<string | null> }) {
-  const [pw, setPw] = useState('');
-  const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [k, setK] = useState(0);
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!pw || busy) return;
-    setBusy(true);
-    sfx.unlock();
-    const e2 = await onLogin(pw);
-    setBusy(false);
-    if (e2) {
-      setErr(e2);
-      setK((x) => x + 1);
-    }
-  };
-  return (
-    <div className="flex flex-1 items-center justify-center px-6">
-      <form onSubmit={submit} className="anim-rise glass w-full max-w-md rounded-[2rem] p-8">
-        <Logo />
-        <p className="eyebrow mt-8">Host girişi</p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Gecenin sunucusu sensin</h1>
-        <p className="mt-2 text-ink-300">Oda açmak için host şifresini gir.</p>
-        <input type="password" autoFocus autoComplete="current-password" className="field mt-6 text-lg" placeholder="Şifre" value={pw} onChange={(e) => setPw(e.target.value)} />
-        {err && (
-          <p key={k} className="anim-shake mt-3 text-sm font-semibold text-[#ff9aa9]" role="alert">
-            {err}
-          </p>
-        )}
-        <button className="btn-gold mt-6 h-14 w-full rounded-2xl text-lg" disabled={!pw || busy}>
-          {busy ? 'Kontrol ediliyor…' : 'Giriş yap'}
-        </button>
-      </form>
-    </div>
-  );
-}
 
 function NoRoom({ h }: { h: H }) {
   return (
@@ -136,9 +100,9 @@ function MuteButton() {
 function TopBar({ h, children }: { h: H; children?: ReactNode }) {
   const v = h.s.view;
   return (
-    <header className="flex h-20 shrink-0 items-center justify-between gap-4 px-8">
+    <header className="flex min-h-20 shrink-0 flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8">
       <Logo size="sm" />
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2">
         {v && v.phase === 'lobby' && <RemoteOwnerBadge owner={v.remote} />}
         {v && v.phase !== 'lobby' && <RemotePicker roster={h.s.roster} owner={v.remote} onAssign={(playerId) => void h.remote(playerId)} />}
         {children}
@@ -148,11 +112,11 @@ function TopBar({ h, children }: { h: H; children?: ReactNode }) {
           </span>
         )}
         <MuteButton />
-        {!v && (
-          <button onClick={h.logout} className="btn-ghost h-10 rounded-full px-4 text-sm">
-            Çıkış
-          </button>
-        )}
+        {(!v || v.phase === 'lobby') && <>
+          <span className="max-w-48 truncate text-sm font-semibold text-silver-200" title={h.s.name}>Hoş geldin, {h.s.name}</span>
+          <ChangePin onChange={h.changePin} />
+          <button onClick={h.logout} className="btn-ghost h-9 rounded-full px-3 text-xs">Çıkış yap</button>
+        </>}
       </div>
     </header>
   );
@@ -178,7 +142,7 @@ function Game({ h, view }: { h: H; view: HostView }) {
         {view.phase === 'round' && <RoundIntro round={view.round} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
         {view.phase === 'countdown' && <Countdown view={view} />}
-        {(view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
+        {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
         {view.phase === 'leaderboard' && <Standings view={view} />}
         {view.phase === 'podium' && <Final h={h} view={view} />}
         {view.phase.startsWith('final-') && 'final' in view && <FinalStage h={h} view={view} />}
@@ -188,9 +152,9 @@ function Game({ h, view }: { h: H; view: HostView }) {
   );
 }
 
-/** Ekran geçiş anahtarı: aynı sahnede kalan fazlar (okuma→soru→reveal, final denemeleri) yeniden animasyon oynatmaz. */
+/** Ekran geçiş anahtarı: aynı sahnede kalan fazlar (soru→reveal, final denemeleri) yeniden animasyon oynatmaz. */
 function stageKey(view: HostView): string {
-  if (view.phase === 'reading' || view.phase === 'question' || view.phase === 'reveal') return 'stage';
+  if (view.phase === 'question' || view.phase === 'reveal') return 'stage';
   if (view.phase === 'final-say' || view.phase === 'final-judge' || view.phase === 'final-reveal') return `final-q:${view.final.turn}`;
   if (view.phase === 'round') return `round:${view.round.no}`;
   return `${view.phase}:${'index' in view ? view.index : ''}`;
@@ -223,7 +187,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   const [sel, setSel] = useState(0);
   const cats = s.categories;
   const test = rounds ? roundsTest(cats, settings.rounds) : settings.categories.length > 0 && settings.categories.every((id) => cats.find((c) => c.id === id)?.test);
-  const problem = rounds ? roundsProblem(settings, cats) : settings.categories.length === 0 ? 'En az bir kategori seç' : null;
+  const problem = rounds ? roundsProblem(settings, cats) : settings.categories.length === 0 ? 'En az bir kategori seç' : settings.preset === 'medium-hard' && !cats.some((c) => settings.categories.includes(c.id) && c.mediumHard) ? 'Orta veya zor soru yok' : null;
   const canStart = roster.length > 0 && !problem;
   const label = rounds ? `Başlat · ${settings.rounds.length} tur` : `Başlat · ${settings.questionCount} soru`;
   return (
@@ -276,6 +240,11 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
       {/* ayarlar + oyuncular */}
       <section className="flex flex-col gap-5 lg:col-start-2 xl:col-start-3 xl:row-start-1">
         <div className="anim-rise glass flex flex-col gap-4 rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '120ms' }}>
+          <Segmented label="Soru geçmişi" value={settings.historyMode ?? 'unseen'} items={[
+            { value: 'unseen', label: 'Çıkmışları hariç tut', sub: 'varsayılan' }, { value: 'all', label: 'Hepsi dahil', sub: 'tekrar gelebilir' },
+          ] as const} onChange={(historyMode) => h.updateSettings({ historyMode })} />
+          <ConfirmButton confirmLabel="Geçmiş silinsin mi?" onConfirm={() => void h.resetHistory()}>Geçmişi sıfırla</ConfirmButton>
+          <PoolNotice settings={settings} cats={cats} test={test} />
           {rounds ? <RoundSettings h={h} settings={settings} sel={Math.min(sel, settings.rounds.length - 1)} /> : <SingleSettings h={h} settings={settings} />}
         </div>
 
@@ -325,16 +294,31 @@ function roundsProblem(settings: Settings, cats: HostState['categories']): strin
   const test = roundsTest(cats, settings.rounds);
   for (const [i, r] of settings.rounds.entries()) {
     if ((r.kind === 'classic' || r.kind === 'fun') && !r.categories.length) return `${i + 1}. tur için kategori seç`;
+    if (r.preset === 'medium-hard' && r.categories.length && !cats.some((c) => r.categories.includes(c.id) && c.mediumHard)) return `${i + 1}. tur için orta veya zor soru yok`;
     if (!kindAvailable(cats, r.kind, test)) return `${ROUND_META[r.kind].name} turu için soru yok`;
   }
   return settings.rounds.length ? null : 'En az bir tur ekle';
 }
 
-function DurationPicker({ h, settings }: { h: H; settings: Settings }) {
+function PoolNotice({ settings, cats, test }: { settings: Settings; cats: HostState['categories']; test: boolean }) {
+  const rounds = settings.mode === 'rounds' ? settings.rounds : [{ kind: 'classic', count: settings.questionCount, categories: settings.categories, preset: settings.preset }];
+  const notices = rounds.flatMap((r, i) => {
+    if (r.kind === 'final' || (r.kind !== 'number' && !r.categories.length)) return [];
+    const pool = cats.filter((c) => r.kind === 'number' ? c.parent && c.round !== 'final' && !!c.test === test : r.categories.includes(c.id));
+    const mediumHard = r.preset === 'medium-hard';
+    const total = pool.reduce((sum, c) => sum + (r.kind === 'number' ? c.numberCount ?? 0 : mediumHard ? c.mediumHard ?? 0 : c.count), 0);
+    const fresh = pool.reduce((sum, c) => sum + (r.kind === 'number' ? c.numberUnseen ?? 0 : mediumHard ? c.unseenMediumHard ?? 0 : c.unseen ?? c.count), 0);
+    const repeat = settings.historyMode !== 'all' && fresh < Math.min(r.count, total) ? ` · ${Math.min(r.count, total) - fresh} soru en eski çıkanlardan tamamlanır` : '';
+    return total < r.count || repeat ? [`${rounds.length > 1 ? `${i + 1}. tur: ` : ''}${total} uygun soru var${settings.historyMode !== 'all' ? ` (${fresh} görülmemiş)` : ''}${repeat}.`] : [];
+  });
+  return notices.length ? <ul className="rounded-xl bg-white/5 p-3 text-xs text-gold-200">{notices.map((notice) => <li key={notice}>{notice}</li>)}</ul> : null;
+}
+
+function DurationPicker({ value, onChange }: { value: Settings['durationSec']; onChange: (d: Settings['durationSec']) => void }) {
   return (
     <div>
       <p className="eyebrow mb-2">Süre (sn)</p>
-      <Segmented label="Soru başına süre" value={settings.durationSec} items={DURATIONS_SEC.map((n) => ({ value: n, label: n }))} onChange={(durationSec) => h.updateSettings({ durationSec })} />
+      <Segmented label="Soru başına süre" value={value} items={DURATIONS_SEC.map((n) => ({ value: n, label: n || '∞' }))} onChange={onChange} />
     </div>
   );
 }
@@ -343,7 +327,7 @@ function PresetPicker({ value, onChange }: { value: Settings['preset']; onChange
   return (
     <div>
       <p className="eyebrow mb-2">Zorluk</p>
-      <Segmented label="Zorluk" value={value} items={(['relaxed', 'balanced', 'hard'] as const).map((p) => ({ value: p, label: PRESET_LABEL[p], sub: presetSub(p) }))} onChange={onChange} />
+      <Segmented label="Zorluk" value={value} items={PRESETS.map((p) => ({ value: p, label: PRESET_LABEL[p], sub: presetSub(p) }))} onChange={onChange} />
       <p className="mt-1.5 text-[11px] text-ink-400">Kolay / orta / zor yüzdesi. Kolay ×1 · orta ×1,5 · zor ×2 puan, zor sorulara +5 sn.</p>
     </div>
   );
@@ -373,7 +357,7 @@ function SingleSettings({ h, settings }: { h: H; settings: Settings }) {
           <p className="eyebrow mb-2">Soru</p>
           <Segmented label="Soru sayısı" value={settings.questionCount} items={QUESTION_COUNTS.map((n) => ({ value: n, label: n }))} onChange={(questionCount) => h.updateSettings({ mode: 'single', questionCount })} />
         </div>
-        <DurationPicker h={h} settings={settings} />
+        <DurationPicker value={settings.durationSec} onChange={(durationSec) => h.updateSettings({ durationSec })} />
       </div>
       <GoldenSwitch on={settings.golden} onChange={(golden) => h.updateSettings({ mode: 'single', golden })} />
     </>
@@ -405,7 +389,7 @@ function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: nu
           {r?.kind === 'number' ? 'Sayı tahmininde zorluk preseti ve altın soru yok; soru puanı 1000 × zorluk çarpanı.' : 'Final ayarı yok: 4 tur, deneme başına 1000 / 900 / 800 / 700 puan.'}
         </p>
       )}
-      <DurationPicker h={h} settings={settings} />
+      {r && r.kind !== 'final' && <DurationPicker value={r.durationSec ?? settings.durationSec} onChange={(durationSec) => patch({ durationSec })} />}
     </>
   );
 }
@@ -484,8 +468,10 @@ function PlayerChip({
   );
 }
 
-/** Geri sayım ekranı: otomatik zamanlayıcı yok; host "Devam" deyince okuma/soruya geçilir. */
+/** Geri sayım sonunda soru otomatik açılır. */
 function Countdown({ view }: { view: Extract<HostView, { phase: 'countdown' }> }) {
+  const [deadline] = useState(() => performance.now() + view.remainingMs);
+  const left = useSecondsLeft(deadline);
   useEffect(() => preloadFlag(view.preload?.flag), [view.preload?.flag]);
   useEffect(() => preloadImage(view.preload?.image), [view.preload?.image]);
   return (
@@ -500,16 +486,15 @@ function Countdown({ view }: { view: Extract<HostView, { phase: 'countdown' }> }
         <div className="anim-pulse absolute inset-8 rounded-full bg-gold-300/10 blur-sm" />
         <Snowflake className="anim-spin relative size-24 text-gold-300 [animation-duration:14s]" />
       </div>
-      <p className="anim-rise mt-8 text-lg font-semibold text-ink-300">Hazır ol · Devam ile soruyu aç</p>
+      <p className="anim-rise mt-8 text-lg font-semibold text-ink-300">Hazır ol · {Math.max(1, left)}</p>
     </div>
   );
 }
 
-function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; q: QuestionPublic }) {
+function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
   const reveal = view.phase === 'reveal';
-  // Okuma kilidi: şık alanı yer tutar ama Devam basılana kadar gizli
-  const reading = view.phase === 'reading';
-  const left = useSecondsLeft(reveal || reading ? null : h.s.deadline);
+  const untimed = q.durationMs === 0;
+  const left = useSecondsLeft(reveal ? null : h.s.deadline);
   const counts = reveal ? view.counts : null;
   const answered = reveal ? (view.number ? view.number.guesses.length : counts!.reduce((a, b) => a + b, 0)) : h.s.answered.count;
   const visual = q.type === 'flag' || q.type === 'emoji' || q.type === 'lyric';
@@ -543,8 +528,8 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         <div className="grid size-28 shrink-0 place-items-center rounded-full bg-night-950/60 ring-1 ring-white/10">
           {reveal ? (
             <span className="anim-pop text-4xl">✓</span>
-          ) : reading ? (
-            <span className="text-sm font-bold tracking-[0.2em] text-silver-200 uppercase">Oku</span>
+          ) : untimed ? (
+            <span className="font-display text-5xl" aria-label="Süresiz">∞</span>
           ) : (
             <span key="clock" className={`anim-pop font-display text-5xl font-black tabular-nums ${left <= 5 ? 'text-[#ff8a9c]' : ''}`}>{left}</span>
           )}
@@ -561,23 +546,19 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           )}
         </div>
       )}
-      {reading ? (
-        <p className="mt-5 text-sm font-semibold text-ink-300" data-reading-bar>{number ? 'Tuşları' : 'Şıkları'} açmak için Devam’a bas.</p>
-      ) : (
-        <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />
-      )}
+      {!untimed && <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />}
       {/* Fotoğraf sorusu: solda büyük fotoğraf, sağda şıklar alt alta */}
       {image && q.image && (
         <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6">
           <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(56vh,36rem)] w-full" />
-          <Options q={q} view={view} reading={reading} barIn={barIn} stacked className="min-h-0" />
+          <Options q={q} view={view} barIn={barIn} stacked className="min-h-0" />
         </div>
       )}
 
       {number ? (
-        <NumberPanel view={view} q={q} reading={reading} />
+        <NumberPanel view={view} q={q} />
       ) : image ? null : (
-        <Options q={q} view={view} reading={reading} barIn={barIn} className="mt-6 flex-1" />
+        <Options q={q} view={view} barIn={barIn} className="mt-6 flex-1" />
       )}
 
       {/* reveal: doğru cevabın altında tek satır açıklama */}
@@ -597,23 +578,24 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           <span key={answered} className="anim-bump inline-block font-display text-3xl leading-none font-black text-silver-200 tabular-nums">
             {answered}
           </span>
-          <span className="font-display text-xl leading-none tabular-nums">/ {view.players}</span>
+          <span className="font-display text-xl leading-none tabular-nums">/ {view.phase === 'question' ? h.s.answered.total : view.players}</span>
           <span className="ml-1">{number ? 'tahmin etti' : 'cevapladı'}</span>
         </div>
+        {!reveal && <button type="button" disabled={!h.s.connected} className="btn-gold h-12 rounded-xl px-5" onClick={() => void h.closeAnswers(view.stepId)}>Cevapları kapat</button>}
       </div>
     </div>
   );
 }
 
 /** Şık kartları (reveal'de doğru şık ve dağılım). `stacked`: tek sütun (fotoğraf yanında). */
-function Options({ q, view, reading, barIn, stacked = false, className = '' }: { q: QuestionPublic; view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; reading: boolean; barIn: boolean; stacked?: boolean; className?: string }) {
+function Options({ q, view, barIn, stacked = false, className = '' }: { q: QuestionPublic; view: Extract<HostView, { phase: 'question' | 'reveal' }>; barIn: boolean; stacked?: boolean; className?: string }) {
   const reveal = view.phase === 'reveal';
   const counts = reveal ? view.counts : null;
   const maxCount = counts ? Math.max(1, ...counts) : 1;
   const tf = q.type === 'tf';
   const visual = q.type !== 'mcq' && q.type !== 'tf';
   return (
-    <div className={`grid gap-4 ${stacked ? 'grid-cols-1 grid-rows-4' : 'grid-cols-2'} ${className}`} style={{ visibility: reading ? 'hidden' : 'visible' }}>
+    <div className={`grid gap-4 ${stacked ? 'grid-cols-1 grid-rows-4' : 'grid-cols-2'} ${className}`}>
         {q.options.map((opt, i) => {
           const vi = visualIndex(q.type, i);
           const a = ANSWERS[vi]!;
@@ -621,8 +603,7 @@ function Options({ q, view, reading, barIn, stacked = false, className = '' }: {
           const dim = reveal && !correct;
           return (
             // Dış katman giriş animasyonu; iç katman reveal soldurması (animasyon fill'i inline opacity'yi ezmesin)
-            // Okuma kilidinde gizli; kilit açılınca (key değişir) giriş animasyonu o an oynar
-            <div key={`${q.index}-${i}-${reading ? 'r' : 'o'}`} className="anim-rise relative flex" style={{ animationDelay: `${i * 60}ms`, zIndex: correct ? 1 : 0 }}>
+            <div key={`${q.index}-${i}`} className="anim-rise relative flex" style={{ animationDelay: `${i * 60}ms`, zIndex: correct ? 1 : 0 }}>
               <div
                 className={`relative flex flex-1 items-center overflow-hidden rounded-[1.75rem] ${tf ? 'min-h-40 flex-col justify-center gap-3 px-8 text-center' : visual ? 'min-h-20 gap-5 px-7' : 'min-h-28 gap-5 px-7'}`}
                 style={{
@@ -660,7 +641,7 @@ function Options({ q, view, reading, barIn, stacked = false, className = '' }: {
 }
 
 /** Sayı tahmini: soru sırasında tahminler gizli; reveal'de sayı doğrusu. */
-function NumberPanel({ view, q, reading }: { view: Extract<HostView, { phase: 'reading' | 'question' | 'reveal' }>; q: QuestionPublic; reading: boolean }) {
+function NumberPanel({ view, q }: { view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
   if (view.phase === 'reveal' && view.number)
     return (
       <div className="mt-6 flex flex-1 flex-col justify-center gap-4">
@@ -671,11 +652,11 @@ function NumberPanel({ view, q, reading }: { view: Extract<HostView, { phase: 'r
   return (
     <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-5 rounded-[2rem] bg-white/3 ring-1 ring-white/8">
       <span className="emoji-font text-7xl">🔢</span>
-      <p className="font-display text-4xl font-bold">{reading ? 'Soruyu oku…' : 'Tahminini telefonuna yaz!'}</p>
+      <p className="font-display text-4xl font-bold">{q.tiebreak ? 'Finale kalmak için son tahmin!' : 'Tahminini telefonuna yaz!'}</p>
       <p className="text-xl text-ink-300">
-        {q.kind === 'year' ? 'Cevap bir yıl.' : q.unit ? `Birim: ${q.unit}.` : 'Cevap bir sayı.'} Tahminler süre bitince ya da herkes onaylayınca aynı anda açılır.
+        {q.kind === 'year' ? 'Cevap bir yıl.' : q.unit ? `Birim: ${q.unit}.` : 'Cevap bir sayı.'} {q.durationMs ? 'Tahminler süre bitince ya da herkes onaylayınca açılır.' : 'Tahminler herkes onaylayınca veya host cevapları kapatınca açılır.'}
       </p>
-      <p className="rounded-full bg-white/6 px-4 py-1.5 text-sm font-bold text-ink-300">En yakın kazanır · tam isabet ×2 · hız puanı yok</p>
+      <p className="rounded-full bg-white/6 px-4 py-1.5 text-sm font-bold text-ink-300">{q.tiebreak ? 'En yakın tahmin finale kalır · puan değişmez' : 'En yakın kazanır · tam isabet ×2'}</p>
     </div>
   );
 }
@@ -684,6 +665,7 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
   const finalists = view.finalists?.map((id) => view.top.find((r) => r.id === id)?.nickname ?? '').filter(Boolean);
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+      <DiscussionStrip recap={view.recap} />
       <div className="anim-rise text-center">
         <p className="eyebrow text-sm">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
         <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">{view.roundEnd ? 'Genel sıralama' : 'Sıralama'}</h1>
@@ -697,7 +679,7 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
         </p>
       )}
       <div className="mt-auto flex items-center justify-between pt-8 text-ink-400">
-        <span className="font-semibold">{view.roundEnd ? 'Sıradaki tur' : 'Sonraki soru'} için Devam'a bas</span>
+        <span className="font-semibold">{{ podium: 'Podyum', round: 'Sıradaki tur', tiebreak: 'Final elemesi', question: 'Sonraki soru' }[view.next]} için Devam'a bas</span>
       </div>
     </div>
   );

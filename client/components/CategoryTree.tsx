@@ -55,6 +55,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
   const test = groups.filter((g) => g.parent.test);
   const realPlayable = real.flatMap((g) => g.subs.filter((s) => s.playable).map((s) => s.id));
   const allReal = realPlayable.length > 0 && realPlayable.every((id) => sel.has(id));
+  const count = (c: CategoryInfo) => `${c.unseen ?? c.count} / ${c.count}`;
   const pickedCount = categories.filter((c) => c.parent && sel.has(c.id)).reduce((s, c) => s + c.count, 0);
 
   const toggleSub = (c: CategoryInfo) => onChange(sel.has(c.id) ? applySelection(categories, selected, [], [c.id]) : applySelection(categories, selected, [c.id], []));
@@ -85,7 +86,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
             <CategoryIcon name={g.parent.icon} className="size-4" />
           </span>
           <span className={`min-w-0 flex-1 truncate font-display font-bold ${g.parent.playable ? '' : 'text-ink-400'}`}>{isTest ? '🧪 Test' : g.parent.name}</span>
-          <span className="text-xs font-semibold text-ink-400 tabular-nums">{g.parent.count}</span>
+          <span className="text-xs font-semibold text-ink-400 tabular-nums">{count(g.parent)}</span>
         </button>
         {playableSubs.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -100,7 +101,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
                 >
                   <span aria-hidden className="absolute inset-0 -z-1 rounded-full bg-gold-300" style={{ opacity: on ? 1 : 0, transition: 'opacity 160ms ease' }} />
                   {s.name}
-                  <span className={`text-[11px] font-bold tabular-nums ${on ? 'text-night-950/70' : 'text-ink-400'}`}>{s.count}</span>
+                  <span className={`text-[11px] font-bold tabular-nums ${on ? 'text-night-950/70' : 'text-ink-400'}`}>{count(s)}</span>
                 </button>
               );
             })}
@@ -114,7 +115,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
               <span key={s.id}>
                 <span aria-disabled title={`${s.count} soru · en az 15 gerekli`} className="whitespace-nowrap">
                   {s.name}
-                  {s.count > 0 && <span className="ml-1 text-ink-500/80 tabular-nums">{s.count}</span>}
+                  {s.count > 0 && <span className="ml-1 text-ink-500/80 tabular-nums">{count(s)}</span>}
                 </span>
                 {i < soonSubs.length - 1 && <span className="text-ink-500/60"> · </span>}
               </span>
@@ -137,7 +138,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="min-w-0 truncate font-display text-xl font-bold">{title}</h2>
-        <span className="ml-auto text-xs font-semibold text-ink-400 tabular-nums">{pickedCount} soru havuzda</span>
+        <span className="ml-auto text-xs font-semibold text-ink-400 tabular-nums">Görülmemiş / toplam · {pickedCount} soru seçili</span>
         <button className="text-sm font-semibold text-gold-300" onClick={() => onChange(allReal ? [] : applySelection(categories, selected, realPlayable, []))}>
           {allReal ? 'Hiçbiri' : 'Tümü'}
         </button>

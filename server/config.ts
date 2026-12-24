@@ -3,23 +3,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/**
- * Oyun zamanlamaları. Yalnızca soru fazı zamanlıdır (süre + tolerans sonunda otomatik reveal);
- * geri sayım, okuma, reveal, sıralama, tur girişi, final karar/reveal/beraberlik ve podyum
- * yalnızca host "devam" (skip) ile ilerler — bu fazlar için otomatik ilerleme süresi yoktur.
- */
+/** Soru ve sunum süreleri; sıralama, tur girişi ve final adımları elle ilerler. */
 export interface GameTimings {
-  /** Süre bittikten sonra ağ gecikmesi için cevap kabul toleransı (puan yine toplam süreyle sınırlı). */
   answerGraceMs: number;
-  /**
-   * Okuma kilidi ölçeği: 1 = gerçek formül (varsayılan), 0 = kilit yok (okuma fazı atlanır).
-   * Yalnızca testler/simülasyon için küçültülür; prod'da her zaman 1.
-   */
-  readScale?: number;
+  countdownMs?: number;
+  goldenMs?: number;
+  revealMs?: number;
 }
 
-export const GAME_TIMINGS: GameTimings = {
+export const GAME_TIMINGS: Required<GameTimings> = {
   answerGraceMs: 400,
+  countdownMs: 3_000,
+  goldenMs: 2_000,
+  revealMs: 5_000,
 };
 
 // ------------------------------------------------------------------ puanlama ayarları (kolay değişsin)
@@ -39,7 +35,10 @@ export const MAX_PLAYERS_PER_ROOM = 40;
 export const HOST_COOKIE = 'qm_host';
 /** Host girişi: IP başına dakikada en fazla 5 deneme, aşınca 429. */
 export const LOGIN_RATE_LIMIT = { attempts: 5, windowMs: 60_000 };
-export const HOST_COOKIE_MAX_AGE_S = 12 * 60 * 60;
+export const HOST_COOKIE_MAX_AGE_S = 90 * 24 * 60 * 60;
+
+export const hostProfilesFile = (root: string, production: boolean) =>
+  production ? '/data/hosts.json' : join(root, '.data', 'hosts.json');
 
 /** package.json'ı bularak repo kökünü çözer (dev: server/, prod: dist/node/server/). */
 export function findRoot(start = dirname(fileURLToPath(import.meta.url))): string {
@@ -75,6 +74,7 @@ export interface AppConfig {
   testMode?: boolean;
   /** Soru istatistiklerinin eklendiği JSONL dosyası; null = kapalı. */
   statsFile?: string | null;
+  profilesFile?: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -95,6 +95,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     testMode: /^(1|true|yes|on)$/i.test(env.TEST_MODE ?? ''),
     // Production: /data (compose'da named volume). Geliştirme: repo içinde .data/ (gitignore'da). STATS_FILE= boş → kapalı.
     statsFile: env.STATS_FILE !== undefined ? env.STATS_FILE.trim() || null : production ? '/data/stats.jsonl' : join(findRoot(), '.data', 'stats.jsonl'),
+    profilesFile: hostProfilesFile(findRoot(), production),
     production,
     root: findRoot(),
   };
