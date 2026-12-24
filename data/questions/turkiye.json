@@ -633,5 +633,17 @@
     "explanation": "Köprü, Sarıyer'in Garipçe'si ile Beykoz'un Poyrazköy'ü arasındadır.",
     "source": "https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_K%C3%B6pr%C3%BCs%C3%BC",
     "id": "turkiye-143"
+  },
+  {
+    "type": "number",
+    "question": "İzmit Körfezi'ndeki Osmangazi Köprüsü'nün orta açıklığı kaç metredir?",
+    "answer": 1550,
+    "kind": "quantity",
+    "unit": "metre",
+    "category": "turkiye",
+    "difficulty": "hard",
+    "explanation": "Köprü, körfez geçişini 2 saatten 6 dakikaya indirdi.",
+    "source": "https://tr.wikipedia.org/wiki/Osmangazi_K%C3%B6pr%C3%BCs%C3%BC",
+    "id": "turkiye-144"
   }
 ]

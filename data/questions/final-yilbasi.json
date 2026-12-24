@@ -68,5 +68,44 @@
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/Hanuka",
     "id": "final-yilbasi-110"
+  },
+  {
+    "type": "final",
+    "question": "Türkiye'de her yıl 31 Aralık gecesi özel yılbaşı çekilişi yapılan şans oyunu hangisi?",
+    "answer": "Milli Piyango",
+    "aliases": [
+      "Piyango"
+    ],
+    "difficulty": "easy",
+    "explanation": "Normal çekilişler her ayın 9, 19 ve 29'uncu günleri yapılır.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Mill%C3%AE_Piyango",
+    "id": "final-yilbasi-111"
+  },
+  {
+    "type": "final",
+    "question": "İlk kez 1957'de bir Dr. Seuss hikâyesinde ortaya çıkan Noel karşıtı karakter kimdir?",
+    "answer": "Grinch",
+    "aliases": [
+      "Grinç"
+    ],
+    "difficulty": "easy",
+    "explanation": "Peluş bebekler ve Cadılar Bayramı kostümlerine de resmedilmiştir.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Grinch",
+    "id": "final-yilbasi-112"
+  },
+  {
+    "type": "final",
+    "question": "Adı Latincede 'doğum' anlamına gelen Natalis kelimesinden türeyen bayram hangisi?",
+    "answer": "Noel",
+    "aliases": [
+      "Christmas"
+    ],
+    "difficulty": "easy",
+    "explanation": "Kelime Türkçeye Fransızca üzerinden geçmiştir.",
+    "category": "final-yilbasi",
+    "source": "https://tr.wikipedia.org/wiki/Noel",
+    "id": "final-yilbasi-113"
   }
 ]

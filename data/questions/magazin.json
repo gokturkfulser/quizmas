@@ -266,5 +266,132 @@
     "category": "magazin",
     "source": "https://tr.wikipedia.org/wiki/Kenan_Do%C4%9Fulu",
     "id": "magazin-127"
+  },
+  {
+    "type": "mcq",
+    "question": "Fahriye Evcen ile Burak Özçivit'in 2023'te doğan ikinci oğlunun adı nedir?",
+    "options": [
+      "Aziz",
+      "Serkay",
+      "Kerem",
+      "Halit"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Çiftin ilk oğulları Karan, 13 Nisan 2019'da dünyaya geldi.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Fahriye_Evcen",
+    "id": "magazin-128"
+  },
+  {
+    "type": "mcq",
+    "question": "2026'da evlenen Zeynep Bastık, evlilik teklifini hangi şehirde aldı?",
+    "options": [
+      "Düsseldorf",
+      "Paris",
+      "Los Angeles",
+      "Solingen"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Bastık teklifi birlikteliklerinin ikinci yılında aldı.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Zeynep_Bast%C4%B1k",
+    "id": "magazin-129"
+  },
+  {
+    "type": "mcq",
+    "question": "Zeynep Bastık 2021'de hangi menajeriyle evlendi?",
+    "options": [
+      "Erdem Kınay",
+      "Anıl Piyancı",
+      "Murat Dalkılıç",
+      "Tolga Akış"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Bastık, 2021'de Exxen'de Zeynep Bastık ve Konukları'nı sundu.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Zeynep_Bast%C4%B1k",
+    "id": "magazin-130"
+  },
+  {
+    "type": "mcq",
+    "question": "Ata Demirer 2012'de hangi oyuncuyla evlendi?",
+    "options": [
+      "Songül Öden",
+      "Özge Borak",
+      "Tuba Büyüküstün",
+      "Farah Zeynep Abdullah"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Çift, 11 Kasım 2011 tarihinde nişanlanmıştı.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Ata_Demirer",
+    "id": "magazin-131"
+  },
+  {
+    "type": "mcq",
+    "question": "Ata Demirer 1992'de hangi grubun \"İsmail\" şarkısının klibinde oynadı?",
+    "options": [
+      "Grup Yorum",
+      "Grup Vitamin",
+      "Grup Gündoğarken",
+      "MFÖ"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "1994'te Turkish Kovboylar'daki uzun hava bölümünü seslendirdi.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Ata_Demirer",
+    "id": "magazin-132"
+  },
+  {
+    "type": "mcq",
+    "question": "Beren Saat üniversitede işletme okurken hangi yarışmaya katıldı?",
+    "options": [
+      "Popstar",
+      "Türkiye'nin Yıldızları",
+      "Biri Bizi Gözetliyor",
+      "Yetenek Sizsiniz Türkiye"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Yarışmanın ardından Tomris Giritlioğlu'nun dikkatini çekti.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Beren_Saat",
+    "id": "magazin-133"
+  },
+  {
+    "type": "mcq",
+    "question": "Beren Saat, Türkiye'nin Yıldızları yarışmasını kaçıncı sırada bitirdi?",
+    "options": [
+      "Birinci",
+      "İkinci",
+      "Üçüncü",
+      "Dördüncü"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Yarışmanın jürisinde Hamdi Alkan da yer alıyordu.",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/Beren_Saat",
+    "id": "magazin-134"
+  },
+  {
+    "type": "mcq",
+    "question": "Gülşen 1997'de kiminle evlendi?",
+    "options": [
+      "Özkan Turgay",
+      "Murat Varol",
+      "Erol Köse",
+      "Mahsun Kırmızıgül"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "category": "magazin",
+    "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C5%9Fen",
+    "id": "magazin-135"
   }
 ]

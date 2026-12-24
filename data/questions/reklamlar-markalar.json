@@ -241,5 +241,81 @@
     "category": "reklamlar-markalar",
     "source": "https://www.marketingturkiye.com.tr/kampanyalar/gary-ile-metin-mobil-odeme-ekraninda/",
     "id": "reklamlar-markalar-130"
+  },
+  {
+    "type": "mcq",
+    "question": "Yapı Kredi World’ün maskotunun adı neydi?",
+    "options": [
+      "Vadaa",
+      "Ugi",
+      "Deniz Adam",
+      "Selahattin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "category": "reklamlar-markalar",
+    "source": "https://www.aa.com.tr/tr/isdunyasi/finans/yapi-krediden-worldun-30-yilina-ozel-vadaa-nft-koleksiyonu/668718",
+    "id": "reklamlar-markalar-131"
+  },
+  {
+    "type": "mcq",
+    "question": "TEB reklamlarında Selahattin Çakaler karakterini hangi oyuncu canlandırdı?",
+    "options": [
+      "Şevket Çoruh",
+      "Olgun Şimşek",
+      "Beyazıt Öztürk",
+      "Erdal Özyağcılar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "category": "reklamlar-markalar",
+    "source": "https://www.aa.com.tr/tr/arsiv/teb-reklamlari-gumus-effie-ile-odullendirildi/259352",
+    "id": "reklamlar-markalar-132"
+  },
+  {
+    "type": "mcq",
+    "question": "Hangi şeker markasının maskotu Altın Ayıcık’tır?",
+    "options": [
+      "Tadelle",
+      "HARIBO",
+      "Bebeto",
+      "Kent"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Markanın reklam şarkısı da güçlü marka değerleri arasında sayılıyor.",
+    "category": "reklamlar-markalar",
+    "source": "https://m.aa.com.tr/tr/politika/haribo-altin-ayicik-cocuklugunun-efsane-tatlari-serisini-tanitti/3828279",
+    "id": "reklamlar-markalar-133"
+  },
+  {
+    "type": "mcq",
+    "question": "“Mutluluk Denince Akla, Hemen Onun Adı Gelir!” sözü hangi markanın reklamında geçti?",
+    "options": [
+      "Ülker",
+      "Eti",
+      "Pınar",
+      "Ülker Bizim"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "category": "reklamlar-markalar",
+    "source": "https://www.pazarlamasyon.com/eti-mutluluk-kelimesini-fisildadi",
+    "id": "reklamlar-markalar-134"
+  },
+  {
+    "type": "mcq",
+    "question": "İşCep reklamlarında animasyon karakteri olarak görünen komedyen kimdi?",
+    "options": [
+      "Ata Demirer",
+      "Cem Yılmaz",
+      "Şahan Gökbakar",
+      "Beyazıt Öztürk"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "category": "reklamlar-markalar",
+    "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri",
+    "id": "reklamlar-markalar-135"
   }
 ]

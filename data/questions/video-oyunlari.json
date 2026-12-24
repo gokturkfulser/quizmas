@@ -550,5 +550,17 @@
     "category": "video-oyunlari",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Burc_Halife"
+  },
+  {
+    "type": "number",
+    "question": "PlayStation 4, Nisan 2021 itibarıyla kaç milyon satış rakamına ulaştı?",
+    "answer": 116,
+    "kind": "quantity",
+    "unit": "milyon adet",
+    "category": "video-oyunlari",
+    "difficulty": "hard",
+    "explanation": "PlayStation 2, 150 milyonu aşan satışla en çok satılan konsol oldu.",
+    "source": "https://tr.wikipedia.org/wiki/PlayStation",
+    "id": "video-oyunlari-153"
   }
 ]

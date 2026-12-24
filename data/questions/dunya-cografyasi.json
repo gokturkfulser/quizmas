@@ -660,5 +660,17 @@
     "explanation": "Skytree 22 Mayıs 2012'de halka açıldı.",
     "source": "https://tr.wikipedia.org/wiki/Tokyo_Skytree",
     "id": "dunya-cografyasi-148"
+  },
+  {
+    "type": "number",
+    "question": "Çin'deki 127 katlı Şanghay Kulesi kaç metre yüksekliğindedir?",
+    "answer": 632,
+    "kind": "quantity",
+    "unit": "metre",
+    "category": "dunya-cografyasi",
+    "difficulty": "hard",
+    "explanation": "Bina, dünyanın en hızlı asansörüne sahiptir.",
+    "source": "https://tr.wikipedia.org/wiki/%C5%9Eanghay_Kulesi",
+    "id": "dunya-cografyasi-149"
   }
 ]
