@@ -21,6 +21,9 @@ import { PhoneRemoteBar } from '../components/RemoteBits';
 import { useSecondsLeft } from '../lib/time';
 import { useWakeLock } from '../lib/wakeLock';
 import { usePlayer, type PlayerState } from './usePlayer';
+import { studio } from '../lib/theme';
+import { Glyph, GlyphText } from '../components/Glyph';
+import { STUDIO_PODIUM_FIRST_MS, StudioCountdown, StudioPodium } from '../components/studio/Studio';
 
 export default function Play() {
   const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset } = usePlayer();
@@ -35,13 +38,13 @@ export default function Play() {
   else if (s.status === 'form') body = <JoinForm onJoin={join} error={s.error} connected={s.connected} />;
   else if (s.status === 'kicked')
     body = (
-      <FullMessage icon="👋" title="Odadan çıkarıldın" action={<button className="btn-ghost h-14 w-full rounded-2xl" onClick={reset}>Başka odaya katıl</button>}>
+      <FullMessage icon={<Glyph name="wave" className="text-4xl text-gold-300" />} title="Odadan çıkarıldın" action={<button className="btn-ghost h-14 w-full rounded-2xl" onClick={reset}>Başka odaya katıl</button>}>
         Host seni bu odadan çıkardı.
       </FullMessage>
     );
   else if (s.status === 'closed')
     body = (
-      <FullMessage icon="🌙" title="Oda kapandı" action={<button className="btn-gold h-14 w-full rounded-2xl text-lg" onClick={reset}>Yeni odaya katıl</button>}>
+      <FullMessage icon={<Glyph name="moon" className="text-4xl text-gold-300" />} title="Oda kapandı" action={<button className="btn-gold h-14 w-full rounded-2xl text-lg" onClick={reset}>Yeni odaya katıl</button>}>
         Bu oda uzun süre hareketsiz kaldığı için kapatıldı.
       </FullMessage>
     );
@@ -252,7 +255,7 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
               {p.nickname}
               {view.remote?.id === p.id && (
                 <span className="text-xs" title="Kumanda sahibi" aria-label="Kumanda sahibi">
-                  🎮
+                  <Glyph name="gamepad" />
                 </span>
               )}
             </li>
@@ -270,6 +273,13 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
 function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }> }) {
   const [deadline] = useState(() => performance.now() + view.remainingMs);
   const left = useSecondsLeft(deadline);
+  if (studio)
+    return (
+      <div className="flex flex-1 flex-col">
+        <Header view={view} />
+        <StudioCountdown compact left={left} label={`${view.round ? `${roundLabel(view.round)} · ` : ''}Soru ${questionLabel(view)}`} category={view.categoryName} golden={view.golden} />
+      </div>
+    );
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
@@ -326,7 +336,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
           {q.text}
         </h1>
       </div>
-      <div className={`grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
+      <div className={`answer-grid grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
         {q.options.map((opt, i) => (
           <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} onPress={() => onAnswer(i)} />
         ))}
@@ -348,7 +358,7 @@ function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: n
       }}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
       aria-label={`${a.name}: ${label}`}
-      className={`group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
+      className={`answer-key st-tone-${i} group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
       style={{
         background: `linear-gradient(160deg, color-mix(in oklab, ${a.color} 100%, white 8%), color-mix(in oklab, ${a.color} 82%, black))`,
         color: a.ink,
@@ -357,8 +367,9 @@ function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: n
         opacity: state === 'dim' ? 0.35 : 1,
       }}
     >
+      {!big && <span className="key-letter" aria-hidden>{a.letter}</span>}
       <Shape i={i} className={`drop-shadow-sm ${big ? 'size-11' : 'size-8'}`} />
-      <span className={big ? 'font-display text-[2.1rem] leading-none font-bold' : 'mt-3 line-clamp-3 text-[1.05rem] leading-tight font-bold'}>{label}</span>
+      <span className={`key-label ${big ? 'font-display text-[2.1rem] leading-none font-bold' : 'mt-3 line-clamp-3 text-[1.05rem] leading-tight font-bold'}`}>{label}</span>
     </button>
   );
 }
@@ -397,9 +408,9 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
   const cvi = visualIndex(q?.type ?? 'mcq', view.answerIndex);
   const status = !last || last.choice === null ? 'none' : last.correct ? 'right' : 'wrong';
   const tone = {
-    right: { bg: 'from-[#22b07d]/35', title: 'Doğru!', emoji: '✓', ring: 'bg-[#22b07d]' },
-    wrong: { bg: 'from-[#f0506e]/30', title: 'Olmadı', emoji: '✕', ring: 'bg-[#f0506e]' },
-    none: { bg: 'from-white/10', title: 'Süre doldu', emoji: '⏱', ring: 'bg-ink-500' },
+    right: { bg: 'from-[#22b07d]/35', title: 'Doğru!', emoji: studio ? <Glyph name="check" /> : '✓', ring: 'bg-[#22b07d]' },
+    wrong: { bg: 'from-[#f0506e]/30', title: 'Olmadı', emoji: studio ? <Glyph name="cross" /> : '✕', ring: studio ? 'bg-[#d9483b]' : 'bg-[#f0506e]' },
+    none: { bg: 'from-white/10', title: 'Süre doldu', emoji: <Glyph name="stopwatch" />, ring: 'bg-ink-500' },
   }[status];
   return (
     <div className="flex flex-1 flex-col">
@@ -425,7 +436,7 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
             </span>
             {last.bonus > 0 && (
               <span className="anim-pop mt-3 rounded-full bg-[#f0506e]/15 px-3 py-1.5 text-sm font-bold text-[#ff9aa9]" style={{ animationDelay: '500ms' }}>
-                🔥 {view.me.streak}'li seri · {formatScore(last.bonus, { sign: true })} bonus
+                <GlyphText name="fire">{view.me.streak}'li seri</GlyphText> · {formatScore(last.bonus, { sign: true })} bonus
               </span>
             )}
           </div>
@@ -446,7 +457,7 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
       <div className="anim-rise glass grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '220ms' }}>
         <Stat label="Sıran" value={`#${view.me.rank}`} />
         <Stat label="Puan" value={<CountUp value={view.me.score} from={view.me.score - (last?.gained ?? 0)} />} />
-        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+        <Stat label="Seri" value={view.me.streak ? <GlyphText name="fire">{view.me.streak}</GlyphText> : '—'} />
       </div>
     </div>
   );
@@ -495,7 +506,7 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
       <div className="anim-rise glass mt-auto grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '700ms' }}>
         <Stat label="Bu soru" value={formatScore(view.me.last?.gained ?? 0, { sign: true })} />
         <Stat label="Puan" value={formatScore(view.me.score)} />
-        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+        <Stat label="Seri" value={view.me.streak ? <GlyphText name="fire">{view.me.streak}</GlyphText> : '—'} />
       </div>
     </div>
   );
@@ -506,7 +517,7 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
   const [fire, setFire] = useState(0);
   useEffect(() => {
     // 3 → 2 → 1 sütunları yükselir; 1. sütun yerine oturunca confetti
-    const t = setTimeout(() => setFire(Date.now()), PODIUM_FIRST_MS);
+    const t = setTimeout(() => setFire(Date.now()), studio ? STUDIO_PODIUM_FIRST_MS : PODIUM_FIRST_MS);
     return () => clearTimeout(t);
   }, []);
   const title = place === 1 ? (view.finalTie ? 'Ortak şampiyonsun!' : 'Şampiyon sensin!') : place <= 3 ? 'Podyumdasın!' : 'Oyun bitti';
@@ -522,7 +533,7 @@ function Final({ view }: { view: Extract<PlayerView, { phase: 'podium' }> }) {
         </p>
       </div>
       <div className="mt-10">
-        <Podium ranking={view.ranking} compact />
+        {studio ? <StudioPodium ranking={view.ranking} compact /> : <Podium ranking={view.ranking} compact />}
       </div>
       <p className="mt-auto flex items-center justify-center gap-2 pt-8 text-sm text-ink-400">
         <Snowflake className="size-4 text-gold-300" />
@@ -572,7 +583,7 @@ function Guessed({ s }: { s: PlayerState }) {
     <div className="flex flex-1 flex-col">
       <Header view={view} right={q.durationMs > 0 && <Clock deadline={s.deadline} durationMs={q.durationMs} />} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <span className="emoji-font anim-pop text-6xl">🔢</span>
+        <Glyph name="hash" className="anim-pop text-6xl text-gold-300" />
         <p className="eyebrow mt-6">Tahminin alındı</p>
         <p className="anim-pop mt-2 font-display text-6xl font-black tabular-nums gold-text" style={{ animationDelay: '80ms' }}>
           {formatNumber(s.myGuess!, q.kind)}
@@ -603,7 +614,7 @@ function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'revea
   const mine = view.me.last?.number;
   const won = !!mine?.winner;
   const none = !mine || mine.guess === null;
-  const tone = won ? { bg: 'from-[#22b07d]/35', title: mine!.exact ? 'TAM İSABET!' : 'En yakın sensin!', emoji: mine!.exact ? '🎯' : '🏆', ring: 'bg-[#22b07d]' } : none ? { bg: 'from-white/10', title: 'Tahmin yok', emoji: '⏱', ring: 'bg-ink-500' } : { bg: 'from-[#4c7dff]/25', title: 'Bu sefer olmadı', emoji: '📏', ring: 'bg-[#4c7dff]' };
+  const tone = won ? { bg: 'from-[#22b07d]/35', title: mine!.exact ? 'TAM İSABET!' : 'En yakın sensin!', emoji: mine!.exact ? ('target' as const) : ('trophy' as const), ring: 'bg-[#22b07d]' } : none ? { bg: 'from-white/10', title: 'Tahmin yok', emoji: 'stopwatch' as const, ring: 'bg-ink-500' } : { bg: 'from-[#4c7dff]/25', title: 'Bu sefer olmadı', emoji: 'ruler' as const, ring: 'bg-[#4c7dff]' };
   const extra = !none && !won && mine!.diff !== null && mine!.winnerDiff !== null ? mine!.diff - mine!.winnerDiff : null;
   return (
     <div className="flex flex-1 flex-col">
@@ -611,7 +622,7 @@ function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'revea
       <Header view={view} />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <div className={`anim-pop relative grid size-24 place-items-center rounded-full text-5xl ${tone.ring}`}>
-          <span className="emoji-font">{tone.emoji}</span>
+          <Glyph name={tone.emoji} />
         </div>
         <h1 className={`anim-rise mt-5 font-display font-bold tracking-tight ${mine?.exact ? 'text-5xl text-[#3ddc97]' : 'text-4xl'}`}>{tone.title}</h1>
         {won && <CountUp value={view.me.last!.gained} from={0} sign className="anim-rise mt-2 font-display text-5xl font-black gold-text" />}
@@ -623,7 +634,7 @@ function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'revea
           {won ? (
             // Kazanan kendi farkını zaten görür: sayı yok, yalnızca ünvan (eşitlikte ortak kazanan)
             <div className="flex items-center rounded-2xl bg-[#22b07d]/18 px-3.5 py-2.5 ring-1 ring-[#3ddc97]/50" data-winner-box>
-              <span className="font-display text-[15px] leading-tight font-bold text-[#9ff0c9]">🏆 {r.guesses.filter((g) => g.winner).length > 1 ? 'Kazananlardan birisin' : 'Kazanan sensin'}</span>
+              <span className="font-display text-[15px] leading-tight font-bold text-[#9ff0c9]"><GlyphText name="trophy">{r.guesses.filter((g) => g.winner).length > 1 ? 'Kazananlardan birisin' : 'Kazanan sensin'}</GlyphText></span>
             </div>
           ) : (
             <Fact label="Kazananın farkı" value={mine?.winnerDiff === null || mine?.winnerDiff === undefined ? '—' : formatNumber(mine.winnerDiff, r.kind === 'year' ? 'quantity' : r.kind)} />
@@ -638,7 +649,7 @@ function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'revea
       <div className="anim-rise glass grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '320ms' }}>
         <Stat label="Sıran" value={`#${view.me.rank}`} />
         <Stat label="Puan" value={<CountUp value={view.me.score} from={view.me.score - (view.me.last?.gained ?? 0)} />} />
-        <Stat label="Seri" value={view.me.streak ? `🔥 ${view.me.streak}` : '—'} />
+        <Stat label="Seri" value={view.me.streak ? <GlyphText name="fire">{view.me.streak}</GlyphText> : '—'} />
       </div>
     </div>
   );
@@ -677,7 +688,7 @@ function FinalPhone({ s, view, actions }: { s: PlayerState; view: Extract<Player
       </div>
       {picking ? (
         <div className="flex flex-1 flex-col justify-center gap-4 py-4">
-          <h1 className="anim-rise text-center font-display text-2xl font-bold">{f.picker === me ? '🎯 Kategorini seç!' : `${finalName(f, f.picker)} kategori seçiyor…`}</h1>
+          <h1 className="anim-rise text-center font-display text-2xl font-bold">{f.picker === me ? <GlyphText name="target">Kategorini seç!</GlyphText> : `${finalName(f, f.picker)} kategori seçiyor…`}</h1>
           <FinalBoard final={f} compact onPick={f.picker === me ? (id) => void actions.onPick(id) : undefined} />
           {!finalist && <p className="text-center text-xs text-ink-400">Finali izliyorsun. Sıradaki: {finalName(f, f.picker)}</p>}
         </div>
@@ -690,7 +701,7 @@ function FinalPhone({ s, view, actions }: { s: PlayerState; view: Extract<Player
           {f.hint && <HintBoxes cells={f.hint} compact tone={view.phase === 'final-reveal' ? 'answer' : 'idle'} />}
           {view.phase === 'final-say' && (
             <p className="anim-pop flex items-center gap-2 rounded-full bg-white/6 px-4 py-2 font-semibold text-ink-300">
-              <span className="emoji-font anim-mic">🎤</span> {f.attempter === me ? 'Sıra sende' : `Sıra ${finalName(f, f.attempter)}'de`} · {f.points} puan
+              <Glyph name="mic" className="anim-mic" /> {f.attempter === me ? 'Sıra sende' : `Sıra ${finalName(f, f.attempter)}'de`} · {f.points} puan
             </p>
           )}
           {view.phase === 'final-judge' && <TypedReveal typed={f.typed} verdict={!!f.verdict} overridden={f.overridden} compact />}
@@ -719,9 +730,21 @@ function TypeAnswer({ view, onSubmit }: { s: PlayerState; view: Extract<PlayerVi
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const send = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const t = setTimeout(() => ref.current?.focus(), 700);
-    return () => clearTimeout(t);
+    // Klavye açılınca (görünür alan küçülür) gönder butonu ekranın içinde kalsın
+    const vv = window.visualViewport;
+    const keep = () => {
+      if (document.activeElement === ref.current) send.current?.scrollIntoView({ block: 'end', behavior: 'instant' as ScrollBehavior });
+    };
+    vv?.addEventListener('resize', keep);
+    window.addEventListener('resize', keep);
+    return () => {
+      clearTimeout(t);
+      vv?.removeEventListener('resize', keep);
+      window.removeEventListener('resize', keep);
+    };
   }, []);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -741,7 +764,7 @@ function TypeAnswer({ view, onSubmit }: { s: PlayerState; view: Extract<PlayerVi
         <AttemptLadder final={f} compact />
       </div>
       <div className="anim-say-in mt-auto rounded-3xl bg-gold-300/10 p-4 ring-1 ring-gold-300/40">
-        <p className="font-display text-lg leading-snug font-bold">✍️ Söylediğini yaz.</p>
+        <p className="font-display text-lg leading-snug font-bold"><GlyphText name="pencil">Söylediğini yaz.</GlyphText></p>
         <p className="mt-0.5 text-sm font-semibold text-[#ffb3c0]">Yazım hatası yapma, dikkatli yaz!</p>
         <input
           ref={ref}
@@ -757,7 +780,7 @@ function TypeAnswer({ view, onSubmit }: { s: PlayerState; view: Extract<PlayerVi
           onChange={(e) => setText(e.target.value)}
           aria-label="Cevabını yaz"
         />
-        <button type="submit" disabled={!text.trim() || busy} className="btn-gold mt-3 h-14 w-full rounded-2xl text-lg">
+        <button ref={send} type="submit" disabled={!text.trim() || busy} className="btn-gold mt-3 h-14 w-full rounded-2xl text-lg">
           {busy ? 'Gönderiliyor…' : `Gönder · ${f.points} puan`}
         </button>
       </div>

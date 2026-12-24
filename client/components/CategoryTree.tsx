@@ -3,6 +3,7 @@
 // Test kategorisi (yalnızca TEST_MODE) ayrı durur ve gerçek kategorilerle birlikte seçilemez.
 import type { CategoryInfo } from '../../shared/protocol';
 import { CategoryIcon } from './CategoryIcon';
+import { GlyphText } from './Glyph';
 
 type Tri = 'none' | 'some' | 'all';
 
@@ -85,7 +86,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
           <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${isTest ? 'bg-[#a08bff]/20 text-[#d4c9ff]' : state === 'none' ? 'bg-white/6 text-ink-300' : 'bg-gold-300/90 text-night-950'}`}>
             <CategoryIcon name={g.parent.icon} className="size-4" />
           </span>
-          <span className={`min-w-0 flex-1 truncate font-display font-bold ${g.parent.playable ? '' : 'text-ink-400'}`}>{isTest ? '🧪 Test' : g.parent.name}</span>
+          <span className={`min-w-0 flex-1 truncate font-display font-bold ${g.parent.playable ? '' : 'text-ink-400'}`}>{isTest ? <GlyphText name="flask">Test</GlyphText> : g.parent.name}</span>
           <span className="text-xs font-semibold text-ink-400 tabular-nums">{count(g.parent)}</span>
         </button>
         {playableSubs.length > 0 && (

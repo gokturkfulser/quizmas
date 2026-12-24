@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GAME_TIMINGS, loadConfig } from '../server/config.js';
+import { themedIndex } from '../server/app.js';
 
 describe('loadConfig', () => {
   it('production\'da şifre yoksa başlamaz', () => {
@@ -26,3 +27,20 @@ describe('GAME_TIMINGS', () => {
   });
 });
 
+
+describe('UI_THEME', () => {
+  it('studio | classic; boş ya da bilinmeyen değer classic', () => {
+    expect(loadConfig({ HOST_PASSWORD: 'x' }).uiTheme).toBe('classic');
+    expect(loadConfig({ HOST_PASSWORD: 'x', UI_THEME: 'studio' }).uiTheme).toBe('studio');
+    expect(loadConfig({ HOST_PASSWORD: 'x', UI_THEME: ' STUDIO ' }).uiTheme).toBe('studio');
+    expect(loadConfig({ HOST_PASSWORD: 'x', UI_THEME: 'neon' }).uiTheme).toBe('classic');
+  });
+  it('index.html\'e data-theme ve theme-color yazılır (tekrar yazımda çiftlenmez)', () => {
+    const src = '<html lang="tr"><head><meta name="theme-color" content="#080b22" /></head></html>';
+    const out = themedIndex(src, 'studio');
+    expect(out).toContain('<html lang="tr" data-theme="studio">');
+    expect(out).toContain('content="#1c110c"');
+    expect(themedIndex(out, 'classic')).toContain('<html lang="tr" data-theme="classic">');
+    expect(themedIndex(out, 'classic').match(/data-theme/g)).toHaveLength(1);
+  });
+});

@@ -1,4 +1,7 @@
 // Soru tiplerine özel görseller: bayrak, emoji, zorluk rozeti, altın soru girişi.
+import { studio } from '../lib/theme';
+import { Glyph } from './Glyph';
+import { StudioGolden } from './studio/Studio';
 import { DIFFICULTY_MULTIPLIER, GOLDEN_MULTIPLIER, flagUrl, type Difficulty, type QuestionType } from '../../shared/protocol';
 
 /**
@@ -38,6 +41,7 @@ export function EmojiLine({ text, className = '' }: { text: string; className?: 
 }
 
 const STARS: Record<Difficulty, string> = { easy: '⭐', medium: '⭐⭐', hard: '⭐⭐⭐' };
+const STAR_N: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 const DIFF_NAME: Record<Difficulty, string> = { easy: 'Kolay', medium: 'Orta', hard: 'Zor' };
 const fmtMult = (m: number) => `×${String(m).replace('.', ',')}`;
 
@@ -47,7 +51,7 @@ export function DifficultyBadge({ difficulty, golden = false, size = 'md' }: { d
   return (
     <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, puan ${fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}${golden ? `, altın soru ${fmtMult(GOLDEN_MULTIPLIER)}` : ''}`}>
       <span className={`inline-flex items-center gap-1 rounded-full bg-white/7 font-bold tracking-normal text-silver-200 ring-1 ring-white/10 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>
-        <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>
+        {studio ? <span className="flex gap-0.5 text-[#f0c856]" aria-hidden>{Array.from({ length: STAR_N[difficulty] }, (_, i) => <svg key={i} viewBox="0 0 24 24" style={{ width: '0.95em', height: '0.95em' }} fill="currentColor"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.4l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" /></svg>)}</span> : <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>}
         {/* Altın soruda zorluk çarpanı uygulanmaz (yerine sabit ×3) */}
         {!golden && <span className="text-ink-300">{fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}</span>}
       </span>
@@ -60,6 +64,7 @@ export function DifficultyBadge({ difficulty, golden = false, size = 'md' }: { d
 
 /** Altın soru giriş ekranı (host ve telefon). Animasyonlar yalnızca transform/opacity. */
 export function GoldenIntro({ compact = false, index, total }: { compact?: boolean; index: number; total: number }) {
+  if (studio) return <StudioGolden index={index} total={total} compact={compact} />;
   const ray = compact ? 'size-[36rem]' : 'size-[70rem]';
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden text-center">

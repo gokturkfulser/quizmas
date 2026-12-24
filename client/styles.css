@@ -1,6 +1,9 @@
 @import '@fontsource-variable/bricolage-grotesque/index.css';
 @import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
 @import 'tailwindcss';
+@import './theme-studio.css';
 
 @theme {
   --font-display: 'Bricolage Grotesque Variable', ui-serif, Georgia, serif;
@@ -27,6 +30,10 @@
   --color-a1: #4c7dff; /* mavi · elmas */
   --color-a2: #f5b83d; /* sarı · daire */
   --color-a3: #22b07d; /* yeşil · kare */
+  --color-a0-ink: #fff;
+  --color-a1-ink: #fff;
+  --color-a2-ink: #1a1200;
+  --color-a3-ink: #fff;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -643,3 +650,4 @@
     transition-duration: 1ms !important;
   }
 }
+

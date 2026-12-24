@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import type { RankRow } from '../../shared/protocol';
 import { formatScore } from '../lib/format';
 import { CountUp } from './CountUp';
+import { GlyphText } from './Glyph';
 
 /**
  * Sıralama listesi. Satırlar absolute + translateY ile konumlanır;
@@ -47,7 +48,7 @@ export function Leaderboard({ rows, highlight, size = 'lg' }: { rows: RankRow[];
             <span className={`min-w-0 flex-1 truncate font-display font-semibold ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{r.nickname}</span>
             {r.streak >= 3 && (
               <span className="hidden shrink-0 rounded-full bg-[#f0506e]/15 px-2.5 py-1 text-xs font-bold text-[#ff8a9c] sm:inline">
-                🔥 {r.streak}
+                <GlyphText name="fire">{r.streak}</GlyphText>
               </span>
             )}
             {r.gained > 0 && (

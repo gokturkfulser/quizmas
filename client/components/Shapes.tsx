@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
 
 export const ANSWERS = [
-  { name: 'Üçgen', color: 'var(--color-a0)', ink: '#fff' },
-  { name: 'Elmas', color: 'var(--color-a1)', ink: '#fff' },
-  { name: 'Daire', color: 'var(--color-a2)', ink: '#1a1200' },
-  { name: 'Kare', color: 'var(--color-a3)', ink: '#fff' },
+  { name: 'Üçgen', letter: 'A', color: 'var(--color-a0)', ink: 'var(--color-a0-ink)' },
+  { name: 'Elmas', letter: 'B', color: 'var(--color-a1)', ink: 'var(--color-a1-ink)' },
+  { name: 'Daire', letter: 'C', color: 'var(--color-a2)', ink: 'var(--color-a2-ink)' },
+  { name: 'Kare', letter: 'D', color: 'var(--color-a3)', ink: 'var(--color-a3-ink)' },
 ] as const;
 
 const PATHS = [
