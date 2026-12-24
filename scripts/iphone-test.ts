@@ -28,7 +28,7 @@ bank.byCategory.set('test-sorulari', [
   ...(['mcq', 'tf', 'flag', 'emoji'] as const).flatMap((type) => classic.filter((q) => q.type === type).slice(0, 2)),
   ...classic.filter((q) => q.type === 'number'),
 ]);
-const server = createServer({ config, bank, recordGames: false, timings: { answerGraceMs: 300, countdownMs: 650, goldenMs: 650, revealMs: 1800 } });
+const server = createServer({ config, bank, recordGames: false, timings: { answerGraceMs: 300, countdownMs: 650, goldenMs: 650, revealMs: 1100 } });
 const ack = async <T extends object = object>(s: Socket, event: string, ...args: unknown[]): Promise<T> => {
   const r = await s.timeout(5000).emitWithAck(event, ...args);
   assert(r?.ok, `${event} rejected: ${r?.error ?? 'no ack'}`);
@@ -162,9 +162,12 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
     await shot('join');
     await keyboard('join-code', codeInput, 'input[autocomplete=one-time-code], form button[type=submit]');
     await keyboard('join-nickname', nick, 'input[autocomplete=nickname], form button[type=submit]');
+    stage = 'join-submit';
     await tap(page.getByRole('button', { name: 'Katıl', exact: true }));
+    stage = 'join-lobby';
     await page.getByRole('heading', { name: `Hazırsın, ${phoneName}!` }).waitFor();
     const id = roomPlayers().find((p) => p.nickname === phoneName)!.id;
+    stage = 'lobby-remote';
     await ack(host, 'host:remote', { playerId: id });
     await page.locator(remote).waitFor();
     const safeRules = await page.evaluate(() => {
@@ -410,8 +413,8 @@ try {
   const cookie = login.headers.get('set-cookie')?.split(';', 1)[0];
   assert(cookie && cookie.startsWith('qm_host='));
   browser = await webkit.launch();
-  const runningBrowser = browser;
-  await Promise.all(names.map((name) => run(runningBrowser, url, cookie, name)));
+  // Windows WebKit's touch/focus simulation can interfere across simultaneous pages.
+  for (const name of names) await run(browser, url, cookie, name);
 } finally {
   await browser?.close();
   await server.close();
