@@ -174,6 +174,7 @@ while (room().phase !== 'podium' && Date.now() - t0 > -1 && Date.now() - t0 < 6 
       await minFont(host, `host açılış ${kind}`);
       await shot(phone, `75-telefon-sonuc-${kind}`, 0);
     }
+    if (room().phase === 'reveal' && room().questions[room().index]?.social) await next();
     while (room().phase === 'reveal') await sleep(150);
   } else if (ph === 'leaderboard') {
     if (!seen.has('lb')) {

@@ -665,7 +665,7 @@ export class Room {
   /** Host "devam": mevcut fazı erken bitirir. Kategori seçimi ve yazma beklemesi atlanamaz. */
   skip(): void {
     this.touch();
-    const numberReveal = this.phase === 'reveal' && !!this.numberStage;
+    const numberReveal = this.phase === 'reveal' && (!!this.numberStage || !!this.questions[this.index]?.social);
     if (this.phase === 'question' || this.phase === 'countdown' || this.phase === 'golden' || (this.phase === 'reveal' && !numberReveal)) throw new RoomError('wrong_phase');
     const fn = this.then;
     if (!fn) throw new RoomError('wrong_phase');
@@ -806,6 +806,8 @@ export class Room {
       return this.setPhase('reveal', 0, () => this.numberStep());
     }
     this.scoreQuestion();
+    // Sosyal tur sonucu kendiliğinden geçmez: host ya da kumanda "Devam"a basana kadar kalır
+    if (q?.social) return this.setPhase('reveal', 0, () => this.afterReveal());
     const ms = this.timings.revealMs ?? GAME_TIMINGS.revealMs;
     this.setPhase('reveal', ms, () => this.afterReveal(), ms);
   }
@@ -926,8 +928,7 @@ export class Room {
     q.social.skipped = true;
     this.answers.clear();
     this.scoreQuestion();
-    const ms = this.timings.revealMs ?? GAME_TIMINGS.revealMs;
-    this.setPhase('reveal', ms, () => this.afterReveal(), ms);
+    this.setPhase('reveal', 0, () => this.afterReveal());
   }
 
   // ---------------------------------------------------------------- Kim Yazdı? cevap toplama

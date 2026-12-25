@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
 import { SocialStage, WhoseCounter, isSocialQ } from '../components/SocialBits';
 import { Avatar } from '../components/Avatar';
@@ -419,6 +419,33 @@ function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: nu
   );
 }
 
+/** Oyuncu adı kesilmez: kutuya sığmazsa yazı boyu küçülür. */
+function FitName({ name }: { name: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      let size = base;
+      while (el.scrollWidth > el.clientWidth + 0.5 && size > base * 0.62) {
+        size -= 0.5;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [name]);
+  return (
+    <span ref={ref} className="player-chip-name max-w-32 min-w-0 overflow-hidden whitespace-nowrap">
+      {name}
+    </span>
+  );
+}
+
 function PlayerChip({
   name,
   connected,
@@ -447,7 +474,7 @@ function PlayerChip({
       } ${connected ? '' : 'opacity-45'}`}
     >
       <Avatar name={name} className="size-8 text-sm" />
-      <span className="player-chip-name max-w-32 truncate">{name}</span>
+      <FitName name={name} />
       {!connected && <span className="text-xs font-medium text-ink-400">çevrimdışı</span>}
       {isOwner ? (
         <>

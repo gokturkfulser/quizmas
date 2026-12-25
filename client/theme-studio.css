@@ -1103,6 +1103,67 @@ html:not(.tv) .st-tree {
     padding-inline: 0.45rem;
   }
 }
+/* kısa ekran (laptop, tarayıcı çubuğu açık): 6 tur ve 15 oyuncu kaydırmadan sığar */
+@media (min-width: 1280px) and (max-height: 900px) {
+  html.tv[data-theme='studio'] .lobby-grid {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  html.tv[data-theme='studio'] .lobby-rounds {
+    padding: 0.7rem 0.9rem;
+  }
+  html.tv[data-theme='studio'] .lobby-rounds > div {
+    gap: 0.5rem;
+  }
+  html.tv[data-theme='studio'] .re-list {
+    gap: 0.3rem;
+    min-height: 0;
+  }
+  html.tv[data-theme='studio'] .re-list > li > [role='button'] {
+    height: 2.3rem;
+  }
+  html.tv[data-theme='studio'] .re-list [role='radiogroup'] {
+    align-self: center;
+    padding: 0.1rem;
+  }
+  html.tv[data-theme='studio'] .re-list [role='radiogroup'] button {
+    height: 1.7rem;
+    min-height: 0;
+    line-height: 1;
+  }
+  html.tv[data-theme='studio'] .re-add button {
+    height: 1.65rem;
+    font-size: 12px;
+    padding-inline: 0.6rem;
+  }
+  html.tv[data-theme='studio'] .lobby-players {
+    max-height: none;
+    padding: 0.6rem 0.9rem;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem 0.3rem;
+    margin-top: 0.35rem;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list > li {
+    padding-block: 0.1rem;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list > li > .size-8 {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  html.tv[data-theme='studio'] .lobby-players .btn-gold {
+    height: 2.6rem;
+    margin-top: 0.5rem;
+  }
+}
+/* sığmayan liste kaydırılabildiğini belli eder */
+html.tv[data-theme='studio'] .re-list,
+html.tv[data-theme='studio'] .lobby-player-list,
+html.tv[data-theme='studio'] .lobby-settings {
+  scrollbar-width: thin;
+  scrollbar-color: var(--p-mustard, #e9b949) rgb(255 255 255 / 0.1);
+}
 /* oda kodu: tek plaka, panel genişliğine sığar, rakamlarda çizgi yok */
 [data-theme='studio'] .lobby-code {
   font-size: clamp(2.6rem, 4.4vw, 6rem);

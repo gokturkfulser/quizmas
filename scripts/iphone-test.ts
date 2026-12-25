@@ -314,6 +314,8 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
               await page.locator('[data-social-reveal]').waitFor();
               await shot(`reveal-${type}`);
             }
+            // sosyal sonuç kendiliğinden geçmez: host Devam
+            if (room.phase === 'reveal') await ack(host, 'host:next', { stepId: room.hostView().stepId });
             await until(() => room.phase !== 'reveal', 'social reveal advance');
             break;
           }

@@ -107,6 +107,8 @@ export const AUDIT = `(() => {
   for (let i = 0; i < leafs.length; i++) for (let j = i + 1; j < leafs.length; j++) {
     const a = leafs[i], b = leafs[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    // kazanan spotu bilerek kartların üstüne açılır
+    if (!!a.el.closest('.nsc-spot') !== !!b.el.closest('.nsc-spot')) continue;
     const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
     const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
     if (x > 3 && y > 3) out.push('üst üste: ' + a.label + ' / ' + b.label);
@@ -233,6 +235,8 @@ for (let guard = 0; guard < 600 && room().phase !== 'podium'; guard++) {
         await shot(host, `t05-acilis-${tag}-2`, 1900);
         await shot(phone, `p04-sonuc-${tag}`, 0);
       });
+      // sosyal sonuç kendiliğinden geçmez: Devam
+      if (room().phase === 'reveal' && room().questions[room().index]?.social) await next();
       for (let g = 0; g < 60 && room().phase === 'reveal'; g++) await sleep(100);
     }
   } else if (ph === 'leaderboard') {

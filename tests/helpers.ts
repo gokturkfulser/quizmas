@@ -193,8 +193,8 @@ export function makeRoundsBank(spec: RoundsBankSpec = {}): QuestionBank {
 /** Fazın gerçek sürücüsü: geçiş saati veya host onayı. */
 export function step({ room, clock }: { room: import('../server/game/room.js').Room; clock: FakeClock }): void {
   const view = room.hostView();
-  // Sayı açılışı (tahminler → sayaç → sonuç) yalnız host onayıyla ilerler
-  if (view.phase === 'reveal' && view.number) room.advance(view.stepId);
+  // Sayı açılışı ve sosyal tur sonucu yalnız host onayıyla ilerler
+  if (view.phase === 'reveal' && (view.number || view.social)) room.advance(view.stepId);
   else if (view.phase === 'countdown' || view.phase === 'reveal' || view.phase === 'golden') clock.advance(view.remainingMs);
   else if (view.phase === 'question') room.closeAnswers(view.stepId);
   else room.advance(view.stepId);
