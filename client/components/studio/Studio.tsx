@@ -1,5 +1,6 @@
 // QTV stüdyo teması: yapısı klasikten farklı ekran parçaları. Yalnızca görünüm; oyun mantığına dokunmaz.
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { Quip } from '../Quip';
 import { POINTS, pts } from '../../../shared/points';
 import type { RankRow, RoundIntro as RoundIntroInfo, RoundKind } from '../../../shared/protocol';
 import { formatScore } from '../../lib/format';
@@ -124,7 +125,7 @@ export function StudioLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown', whose: 'pencil', majority: 'target' };
 
-export function StudioRoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
+export function StudioRoundIntro({ round, compact = false, quip }: { round: RoundIntroInfo; compact?: boolean; quip?: string }) {
   const final = round.kind === 'final';
   return (
     <div className="st-intro">
@@ -157,6 +158,7 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
           <p className={`st-intro-line mx-auto font-semibold text-[var(--p-board-sub)] ${compact ? 'mt-3 text-[1rem]' : 'mt-[1.5vh] max-w-4xl text-[min(1.8rem,2.8vh)]'}`} style={{ animationDelay: '1150ms' }}>
             {round.rule}
           </p>
+          {quip && !compact && <Quip text={quip} size="lg" delayMs={1500} className="mx-auto mt-[2vh] w-fit" />}
         </div>
       </div>
       {!final && (

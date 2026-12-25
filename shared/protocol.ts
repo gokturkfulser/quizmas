@@ -337,6 +337,8 @@ export interface LastResult {
   golden: boolean;
   /** Sosyal tur: mine = cevap bu oyuncunundu (seçimi puan getirmez) · mystery = kimse bilemedi, gizem bonusu · skipped = cevap geçildi · tie = zirvede eşitlik. */
   social?: { kind: SocialKind; mine?: boolean; mystery?: boolean; skipped?: boolean; tie?: boolean };
+  /** Bu yanlışla bozulan seri (3 ve üzeriyse telefonda yazı çıkar). */
+  brokenStreak?: number;
   /** Sayı tahmini sorusu: kendi tahmini, farkı, kazandı mı. */
   number?: { guess: number | null; diff: number | null; winner: boolean; exact: boolean; bullseye?: boolean; winnerDiff: number | null };
 }
@@ -352,6 +354,8 @@ export interface Me {
   /** Sayı tahmini: bu soru için onaylanmış tahmin. */
   guess?: number | null;
   last: LastResult | null;
+  /** Önceki sıralamadaki yeri (telefondaki "yükseldin/düştün" yazısı için). */
+  prevRank?: number | null;
   /** Kim Yazdı?: ekrandaki cevap bu oyuncunun ("Bu senin, belli etme!"). Yalnızca sahibine gider. */
   mine?: boolean;
   /** Kim Yazdı? turu planlandıysa kişisel sorular. */
@@ -359,6 +363,8 @@ export interface Me {
 }
 
 interface Base {
+  /** TV'deki eğlenceli yazı (shared/quips.ts); bir adımda en fazla bir tane. */
+  quip?: string;
   stepId: number;
   remote: { id: string; nickname: string } | null;
   code: string;

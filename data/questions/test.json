@@ -403,6 +403,22 @@
     "imageFocus": "center"
   },
   {
+    "id": "test-image-kare",
+    "category": "test-eglence",
+    "type": "image",
+    "question": "Test fotoğraf (kare): bu görsel hangi test şekli?",
+    "options": [
+      "Kare",
+      "Daire",
+      "Üçgen",
+      "Yıldız"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "image": "test/kare.png",
+    "imageFocus": "center"
+  },
+  {
     "id": "test-lyric-01",
     "category": "test-eglence",
     "type": "lyric",

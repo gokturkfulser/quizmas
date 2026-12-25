@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { phoneQuip } from '../lib/phoneQuips';
+import { QUIPS, phoneRevealKind, phoneStandingKind } from '../../shared/quips';
+import { Quip } from '../components/Quip';
 import { choiceFromKey, keyOf, useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 import { POINTS, pts } from '../../shared/points';
 import { questionLabel, type PlayerView } from '../../shared/protocol';
@@ -113,6 +116,16 @@ function phaseKey(s: PlayerState): string {
 
 // ------------------------------------------------------------------ katılım
 
+/** Ana sayfa yazısı: sırayla değişir (4,5 sn). */
+function HomeQuip() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % QUIPS.home.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+  return <Quip key={i} size="phone" className="mt-4" text={QUIPS.home[i]} />;
+}
+
 function JoinForm({ onJoin, error, connected }: { onJoin: (code: string, nick: string) => Promise<boolean>; error: string | null; connected: boolean }) {
   const initialCode = useMemo(() => new URLSearchParams(location.search).get('code')?.replace(/\D/g, '').slice(0, 4) ?? '', []);
   const [code, setCode] = useState(initialCode);
@@ -143,6 +156,7 @@ function JoinForm({ onJoin, error, connected }: { onJoin: (code: string, nick: s
       <div className="anim-rise mb-10 flex flex-col items-center text-center">
         <Logo size="lg" />
         <p className="mt-4 max-w-xs text-ink-300">Yılbaşı gecesinin bilgi yarışması. Kodu gir, ismini seç, hazırsın.</p>
+        <HomeQuip />
       </div>
       <form onSubmit={submit} className="glass anim-rise flex flex-col gap-4 rounded-[1.75rem] p-5" style={{ animationDelay: '80ms' }}>
         <label className="flex flex-col gap-2">
@@ -493,7 +507,35 @@ function Answered({ s }: { s: PlayerState }) {
   );
 }
 
+/** TV'de doğru şık 0,5 sn karartmadan sonra parlar; telefonda sonuç ondan önce görünmez. */
+const PHONE_REVEAL_HOLD_MS = 550;
+function useRevealHold(key: number): boolean {
+  const reduce = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [held, setHeld] = useState(!reduce);
+  useEffect(() => {
+    if (reduce) return setHeld(false);
+    setHeld(true);
+    const t = setTimeout(() => setHeld(false), PHONE_REVEAL_HOLD_MS);
+    return () => clearTimeout(t);
+  }, [key, reduce]);
+  return held;
+}
+
 function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase: 'reveal' }> }) {
+  const held = useRevealHold(view.stepId);
+  if (held)
+    return (
+      <div className="flex flex-1 flex-col" data-reveal-hold>
+        <Header view={view} />
+        <div className="flex flex-1 flex-col items-center justify-center text-center">
+          <p className="anim-pulse font-display text-3xl font-bold text-ink-300">Gözün ekranda…</p>
+        </div>
+      </div>
+    );
+  return <RevealResult s={s} view={view} />;
+}
+
+function RevealResult({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase: 'reveal' }> }) {
   const last = view.me.last;
   const q = s.question;
   const correctText = q?.options[view.answerIndex];
@@ -514,6 +556,7 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
           <div className={`anim-pop relative grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
         </div>
         <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
+        <Quip size="phone" delayMs={250} className="mt-3 max-w-xs" text={phoneQuip(view.code, view.stepId, phoneRevealKind({ status, streak: view.me.streak, brokenStreak: last?.brokenStreak }))} />
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
@@ -566,9 +609,11 @@ function Stat({ label, value }: { label: string; value: React.ReactNode }) {
 
 function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }> }) {
   const inTop = view.top.some((r) => r.id === view.me.id);
+  const quip = phoneQuip(view.code, view.stepId, phoneStandingKind(view.me.rank, view.me.prevRank, view.players));
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
+      <Quip size="phone" delayMs={400} className="mx-auto mt-2 w-fit max-w-full" text={quip} />
       <DiscussionStrip recap={view.recap} />
       <div className="anim-rise mt-6 text-center">
         <p className="eyebrow">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti · genel sıralama` : `Soru ${questionLabel(view)} sonrası`}</p>

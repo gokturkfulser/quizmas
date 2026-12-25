@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { POINTS, pts } from '../../shared/points';
-import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
+import { Quip } from '../components/Quip';
+import { DURATIONS_SEC, NUMBER_ANIM_MS, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
 import { SocialStage, WhoseCounter, isSocialQ } from '../components/SocialBits';
 import { Avatar } from '../components/Avatar';
 import { CategoryTree } from '../components/CategoryTree';
@@ -149,7 +150,7 @@ function Game({ h, view }: { h: H; view: HostView }) {
       </TopBar>
       <div key={stageKey(view)} className={`anim-phase flex min-h-0 flex-1 flex-col px-8 ${view.phase === 'lobby' ? 'xl:overflow-hidden' : 'overflow-hidden'} ${canAdvance(view) ? 'pb-0' : 'pb-4'}`}>
         {view.phase === 'lobby' && <Lobby h={h} view={view} />}
-        {view.phase === 'round' && <RoundIntro round={view.round} />}
+        {view.phase === 'round' && <RoundIntro round={view.round} quip={view.quip} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
         {view.phase === 'countdown' && <Countdown view={view} />}
         {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && (isSocialQ(h.s.question) ? <SocialStageHost h={h} view={view} q={h.s.question} /> : <QuestionStage h={h} view={view} q={h.s.question} />)}
@@ -564,7 +565,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
     return () => cancelAnimationFrame(id);
   }, [reveal]);
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col" data-stage-phase={view.phase}>
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold tracking-[0.18em] text-ink-400 uppercase ${studio ? 'st-q-meta' : ''}`}>
         {q.round && <span className="text-silver-200">{roundLabel(q.round)}</span>}
         <span>Soru {questionLabel(q)}</span>
@@ -638,26 +639,27 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         <Options q={q} view={view} barIn={barIn} className="mt-6 min-h-0 flex-1" />
       )}
 
-      {/* reveal: doğru cevabın altında tek satır açıklama */}
-      {explanation && !number && (
-        <p className="anim-rise mt-4 flex min-w-0 items-center gap-3 rounded-2xl bg-white/5 px-5 py-3 text-lg ring-1 ring-white/10" style={{ animationDelay: '450ms' }}>
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#22b07d] text-sm font-black text-white">✓</span>
-          <span className="shrink-0 font-bold text-silver-200">{q.options[answerIndex]}</span>
-          <span className="text-ink-500">·</span>
-          <span className="min-w-0 truncate text-ink-300" title={explanation}>
-            {explanation}
-          </span>
-        </p>
-      )}
-
-      <div className="mt-5 flex items-center justify-between">
-        <div className="flex items-baseline gap-1.5 text-lg font-semibold text-ink-300">
+      {/* alt çubuk sabit yükseklikte: açılışta (buton gidince, açıklama gelince) sahne boyu değişmez */}
+      <div className="mt-5 flex min-h-12 items-center justify-between gap-6">
+        <div className="flex shrink-0 items-baseline gap-1.5 text-lg font-semibold text-ink-300">
           <span key={answered} className="anim-bump inline-block font-display text-3xl leading-none font-black text-silver-200 tabular-nums">
             {answered}
           </span>
           <span className="font-display text-xl leading-none tabular-nums">/ {view.phase === 'question' ? h.s.answered.total : view.players}</span>
           <span className="ml-1">{number ? 'tahmin etti' : 'cevapladı'}</span>
         </div>
+        {/* reveal: doğru cevabın açıklaması tek satır, alt çubukta */}
+        {explanation && !number && reveal && (
+          <p className="anim-rise flex h-12 min-w-0 flex-1 items-center gap-3 rounded-2xl bg-white/5 px-5 text-lg ring-1 ring-white/10" style={{ animationDelay: '1000ms' }}>
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#22b07d] text-sm font-black text-white">✓</span>
+            <span className="shrink-0 font-bold text-silver-200">{q.options[answerIndex]}</span>
+            <span className="text-ink-500">·</span>
+            <span className="min-w-0 truncate text-ink-300" title={explanation}>
+              {explanation}
+            </span>
+          </p>
+        )}
+        {reveal && view.quip && <Quip text={view.quip} delayMs={number ? NUMBER_ANIM_MS - Math.min(NUMBER_ANIM_MS, view.number?.elapsedMs ?? 0) : 1200} className="ml-auto max-w-[45%] shrink truncate" />}
         {!reveal && <button type="button" disabled={!h.s.connected} className="btn-gold h-12 rounded-xl px-5" onClick={() => void h.closeAnswers(view.stepId)}>Cevapları kapat</button>}
       </div>
     </div>
@@ -750,8 +752,9 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
           <Glyph name="crown" className="text-gold-300" /> Finale kalanlar: <span className="font-display font-bold text-gold-300">{finalists.join(' & ')}</span>
         </p>
       )}
-      <div className="mt-auto flex items-center justify-between pt-8 text-ink-400">
-        <span className="font-semibold">{{ podium: 'Podyum', round: 'Sıradaki tur', tiebreak: 'Final elemesi', question: 'Sonraki soru' }[view.next]} için Devam'a bas</span>
+      <div className="mt-auto flex items-center justify-between gap-6 pt-8 text-ink-400">
+        <Quip text={view.quip} delayMs={1400} className="max-w-[60%] truncate" />
+        <span className="ml-auto shrink-0 font-semibold">{{ podium: 'Podyum', round: 'Sıradaki tur', tiebreak: 'Final elemesi', question: 'Sonraki soru' }[view.next]} için Devam'a bas</span>
       </div>
     </div>
   );
@@ -888,6 +891,9 @@ function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unk
 // ------------------------------------------------------------------ stüdyo teması
 
 /** Şıklar yarışmacı kürsüleri: renk + şekil + harf (telefondaki tuşlarla aynı). */
+/** Cevap açılışı (studio): 0–0,5 sn hepsi kararır → doğru şıkka spot → oy sayıları. Toplam ≤ 2 sn. CSS ile aynı. */
+export const REVEAL_TIMING = { darkMs: 500, countsMs: 900, doneMs: 1900 } as const;
+
 function DeskOptions({ q, view, barIn, stacked, className }: { q: QuestionPublic; view: Extract<HostView, { phase: 'question' | 'reveal' }>; barIn: boolean; stacked: boolean; className: string }) {
   const reveal = view.phase === 'reveal';
   const counts = reveal ? view.counts : null;
@@ -911,16 +917,17 @@ function DeskOptions({ q, view, barIn, stacked, className }: { q: QuestionPublic
                   <Shape i={vi} className="size-9" />
                 </span>
                 <span className={`st-desk-text ${tf ? 'flex-none text-[clamp(2.4rem,3.6vw,3.6rem)]' : compact ? 'text-[clamp(1.35rem,1.75vw,2rem)]' : 'text-[clamp(1.5rem,2.05vw,2.35rem)]'}`}>{opt}</span>
+                {/* Oy kutusu soru sırasında da yer tutar (görünmez): açılışta şık yazısı ve kürsü boyu değişmez */}
+                <span className={`st-desk-count text-[2rem] ${counts ? 'st-count-in' : 'invisible'}`} style={counts ? { animationDelay: `${REVEAL_TIMING.countsMs + i * 60}ms` } : undefined} aria-hidden={!counts}>
+                  {counts ? counts[i] : 0}
+                </span>
                 {counts && (
-                  <>
-                    <span className="st-desk-count anim-pop text-[2rem]" style={{ animationDelay: `${200 + i * 60}ms` }}>{counts[i]}</span>
-                    <span className="st-desk-bar" aria-hidden>
-                      <span style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform 800ms var(--ease-out-expo) ${150 + i * 60}ms` }} />
-                    </span>
-                  </>
+                  <span className="st-desk-bar" aria-hidden>
+                    <span style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform 700ms var(--ease-out-expo) ${REVEAL_TIMING.countsMs + i * 60}ms` }} />
+                  </span>
                 )}
               </div>
-              {correct && <span className="st-win-tag text-[1.2rem]"><span className="anim-pop inline-block">DOĞRU</span></span>}
+              {correct && <span className={`st-win-tag st-tag-in ${compact || stacked ? 'st-win-tag-sm' : 'text-[1.1rem]'}`}>DOĞRU</span>}
             </div>
           </div>
         );
@@ -941,6 +948,7 @@ function StudioFinal({ h, view, fire }: { h: H; view: Extract<HostView, { phase:
       <h1 className="anim-rise mt-2 font-display text-[3.2rem] leading-none font-black" style={{ fontStretch: '125%' }}>
         Yılın <span className="text-gold-300">{view.finalTie ? 'şampiyonları' : 'şampiyonu'}</span>
       </h1>
+      <Quip text={view.quip} size="lg" delayMs={STUDIO_PODIUM_FIRST_MS} className="mt-2" />
       <div className="mt-3">
         <StudioPodium ranking={view.ranking} />
       </div>

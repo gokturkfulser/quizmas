@@ -23,8 +23,8 @@ export const ROUND_STYLE: Record<RoundKind, { emoji: string; ray: string; text: 
 export const roundLabel = (r: { no: number; of: number; kind: RoundKind; name: string }) => (r.kind === 'final' ? 'Final' : `${r.no}. tur · ${r.name}`);
 
 /** Gösterişli tur giriş ekranı (host ve telefon). */
-export function RoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
-  if (studio) return <StudioRoundIntro round={round} compact={compact} />;
+export function RoundIntro({ round, compact = false, quip }: { round: RoundIntroInfo; compact?: boolean; quip?: string }) {
+  if (studio) return <StudioRoundIntro round={round} compact={compact} quip={quip} />;
   const st = ROUND_STYLE[round.kind];
   const final = round.kind === 'final';
   return (
@@ -109,7 +109,9 @@ export function preloadImage(url: string | undefined) {
 export function QuestionImage({ src, focus, className = '' }: { src: string; focus?: string; className?: string }) {
   return (
     <span className={`relative block overflow-hidden rounded-[1.6rem] bg-white/5 ${className}`} style={{ boxShadow: '0 0 0 1px rgb(255 255 255 / .18), 0 30px 60px -30px rgb(0 0 0 / .9)' }}>
-      <img src={src} alt="Soru fotoğrafı" draggable={false} decoding="async" className="block size-full object-cover" style={{ objectPosition: focus ?? 'center' }} />
+      {/* Fotoğraf kesilmez (contain); boş kalan kenarları aynı fotoğrafın bulanık hali doldurur */}
+      <img src={src} alt="" aria-hidden draggable={false} decoding="async" className="q-image-fill absolute inset-0 size-full scale-110 object-cover opacity-55 blur-2xl" />
+      <img src={src} alt="Soru fotoğrafı" draggable={false} decoding="async" data-q-image className="relative block size-full object-contain" style={{ objectPosition: focus ?? 'center' }} />
     </span>
   );
 }

@@ -126,7 +126,7 @@ describe('soru bankası kalitesi (scripts/validate-questions.ts)', () => {
     expect(t.types).toMatchObject({ mcq: 10, tf: 5, flag: 5, emoji: 5, number: 6, image: 0, lyric: 0, final: 0 });
     expect(t.easy && t.medium && t.hard).toBeTruthy();
     const e = r.categories.find((c) => c.id === 'test-eglence')!;
-    expect(e.types).toMatchObject({ mcq: 4, emoji: 2, image: 3, lyric: 3 });
+    expect(e.types).toMatchObject({ mcq: 4, emoji: 2, image: 4, lyric: 3 });
     const finals = r.categories.filter((c) => c.parent === 'test-final');
     expect(finals).toHaveLength(10);
     for (const f of finals) expect(f.types.final, f.id).toBe(2);
