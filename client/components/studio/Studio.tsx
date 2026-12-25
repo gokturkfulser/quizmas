@@ -1,5 +1,5 @@
 // QTV stüdyo teması: yapısı klasikten farklı ekran parçaları. Yalnızca görünüm; oyun mantığına dokunmaz.
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Quip } from '../Quip';
 import { POINTS, pts } from '../../../shared/points';
 import type { RankRow, RoundIntro as RoundIntroInfo, RoundKind } from '../../../shared/protocol';
@@ -257,33 +257,86 @@ function ScoreFlaps({ text, delay }: { text: string; delay: number }) {
   );
 }
 
+/** Sütun sayısı: 8 kişiye kadar 1, 9–16 arası 2, fazlası 3. */
+export const boardColumns = (n: number): number => (n <= 8 ? 1 : n <= 16 ? 2 : 3);
+/** 1920×1080'de (1rem = 20px) isim boyu: tek sütun 44px, iki sütun 34px, üç sütun 28px. */
+const BOARD_REM = [2.2, 1.7, 1.4] as const;
+
 /**
- * Sıralama: isim tek parça, kalın, normal yazımla (1920×1080'de ≥ 44px; podyum altı liste ≥ 28px).
- * Sıra değişimi satırın önceki yerinden kaymasıyla görünür (yalnızca transform). Birinci hardal satır.
+ * Sıralama: herkes, kaydırmadan. Sıra soldan aşağı, sonra sağ sütun. İsim tek parça, kalın, normal yazımla.
+ * Yazı boyu sütun sayısına göre; kutu yetmezse (çok kısa ekran) yüksekliğe sığacak kadar küçülür.
+ * Sıra değişimi satırın önceki yerinden (başka sütundan da) kaymasıyla görünür (yalnızca transform). Birinci hardal satır.
  */
 export function FlapBoard({ rows, compact = false, title, right }: { rows: RankRow[]; nameLen?: number; compact?: boolean; title?: ReactNode; right?: ReactNode }) {
   const sorted = [...rows].sort((a, b) => a.rank - b.rank || b.score - a.score);
-  const many = sorted.length > 6;
-  const perCol = many ? Math.ceil(sorted.length / 2) : sorted.length;
-  const font = compact ? '1.45rem' : '2.3rem';
+  const n = sorted.length;
+  const cols = boardColumns(n);
+  const perCol = Math.max(1, Math.ceil(n / cols));
+  const box = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<number | null>(null);
+  // kutunun yüksekliğine sığdır: önce tahmin (satır ≈ 1.62em), sonra gerçek yüksekliğe göre düzelt; isim sığmazsa o satırda küçülür
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const want = (compact ? Math.min(BOARD_REM[cols - 1]!, 1.4) : BOARD_REM[cols - 1]!) * rem;
+      const head = el.querySelector<HTMLElement>('.st-lb-head')?.offsetHeight ?? 0;
+      const h = el.clientHeight - head;
+      if (h <= 0) return setFit(want);
+      let f = Math.max(10, Math.min(want, h / (perCol * 1.62 + (perCol - 1) * 0.2)));
+      const ol = el.querySelector<HTMLElement>('ol');
+      if (ol) {
+        for (let k = 0; k < 4; k++) {
+          el.style.fontSize = `${f}px`;
+          // offsetHeight: kayan satırların (transform) taşması sayılmaz
+          const used = ol.offsetHeight;
+          if (used <= h + 1) break;
+          f = Math.max(10, f * (h / used) * 0.99);
+        }
+        // isim: kesilmesin, sığmazsa o satırda küçülsün (en az %72)
+        for (const n of el.querySelectorAll<HTMLElement>('.st-lb-name')) {
+          n.style.fontSize = '';
+          let scale = 1;
+          while (n.scrollWidth > n.clientWidth + 0.5 && scale > 0.72) {
+            scale -= 0.04;
+            n.style.fontSize = `${scale}em`;
+          }
+        }
+      }
+      setFit(f);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [cols, perCol, compact, n]);
+  const pos = (i: number) => ({ col: Math.floor(i / perCol), row: i % perCol });
+  // önceki sıralamadaki yer: prevRank sırasına göre (eşitlikte önceki puan)
+  const prevOrder = [...sorted].sort((a, b) => (a.prevRank ?? 999) - (b.prevRank ?? 999) || b.score - b.gained - (a.score - a.gained));
+  const prevIdx = new Map(prevOrder.map((r, i) => [r.id, i]));
   return (
-    <div className={`st-lb w-full ${compact ? 'compact' : ''}`} style={{ fontSize: font }} data-leaderboard>
+    <div ref={box} className={`st-lb flex h-full min-h-0 w-full flex-col ${compact ? 'compact' : ''}`} style={{ fontSize: fit ? `${fit}px` : undefined, visibility: fit ? undefined : 'hidden' }} data-leaderboard data-cols={cols}>
       {(title || right) && (
         <div className="st-lb-head">
           <span>{title}</span>
           <span>{right}</span>
         </div>
       )}
-      <ol className={many ? 'grid grid-flow-col gap-x-5' : 'grid'} style={many ? { gridTemplateRows: `repeat(${perCol}, auto)` } : undefined}>
+      <ol className="st-lb-grid grid grid-flow-col content-start" style={{ gridTemplateRows: `repeat(${perCol}, auto)`, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {sorted.map((r, i) => {
-          const col = many ? Math.floor(i / perCol) : 0;
-          const rowIdx = many ? i % perCol : i;
-          // önceki sıradan kayarak gelir (aynı sütunda; listede yoksa alttan)
-          const prev = r.prevRank && r.prevRank !== r.rank ? r.prevRank - 1 : i;
-          const from = Math.max(-perCol, Math.min(perCol, (many ? (Math.floor(prev / perCol) === col ? prev % perCol : perCol) : Math.min(prev, sorted.length)) - rowIdx));
+          const at = pos(i);
+          const was = pos(r.prevRank !== null && r.prevRank !== r.rank ? (prevIdx.get(r.id) ?? i) : i);
+          const fx = was.col - at.col;
+          const fy = was.row - at.row;
           const top = r.rank === 1;
           return (
-            <li key={r.id} className={`st-lb-row ${top ? 'first' : ''} ${from ? 'moved' : ''}`} style={{ '--from': from, animationDelay: `${300 + rowIdx * 60}ms` } as CSSProperties} data-row={r.rank}>
+            <li
+              key={r.id}
+              className={`st-lb-row ${top ? 'first' : ''} ${fx || fy ? 'moved' : ''} ${r.connected === false ? 'offline' : ''}`}
+              style={{ '--fx': fx, '--fy': fy, animationDelay: `${300 + at.row * 60 + at.col * 120}ms` } as CSSProperties}
+              data-row={r.rank}
+            >
               <span className="st-lb-rank tabular-nums">{r.rank}</span>
               <span className="st-lb-name" title={r.nickname}>
                 {r.nickname}
@@ -298,7 +351,7 @@ export function FlapBoard({ rows, compact = false, title, right }: { rows: RankR
                   {r.gained > 0 && <span className="st-lb-gain tabular-nums">{formatScore(r.gained, { sign: true })}</span>}
                 </span>
               )}
-              <ScoreFlaps text={formatScore(r.score)} delay={500 + rowIdx * 90} />
+              <ScoreFlaps text={formatScore(r.score)} delay={500 + at.row * 90} />
             </li>
           );
         })}

@@ -35,7 +35,8 @@ export function Leaderboard({ rows, highlight, size = 'lg' }: { rows: RankRow[];
         return (
           <li
             key={r.id}
-            className={`absolute inset-x-0 flex items-center gap-3 rounded-2xl px-4 ${me ? 'bg-gold-300/14 ring-1 ring-gold-300/50' : 'glass'}`}
+            data-me={me || undefined}
+            className={`absolute inset-x-0 flex items-center gap-3 rounded-2xl px-4 ${me ? 'bg-gold-300/20 ring-2 ring-gold-300' : 'glass'} ${r.connected === false ? 'opacity-50' : ''}`}
             style={{
               height: rowH,
               transform: `translate3d(0, ${i * (rowH + gap)}px, 0)`,

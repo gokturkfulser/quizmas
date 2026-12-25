@@ -1,6 +1,7 @@
 // Sayı tahmini açılış sahnesi (TV) ve telefon sonucu. Tema bağımsız: renkler .nsc-* sınıflarında CSS değişkenleriyle.
 // Adımlar sunucudan gelir (guesses → count → result); count adımında zaman çizelgesi elapsedMs'ten sürdürülür.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { FitZoom } from './FitZoom';
 import { NUMBER_TIMELINE, type NumberReveal, type PlayerPublic } from '../../shared/protocol';
 import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter, shortNumber } from '../lib/numberTimeline';
 import { formatScore } from '../lib/format';
@@ -70,7 +71,8 @@ export function NumberWaiting({ roster, guessed }: { roster: PlayerPublic[]; gue
   const set = new Set(guessed);
   const many = roster.length > 10;
   return (
-    <div className="nsc-wait mt-3 grid min-h-0 flex-1 content-center gap-3" style={{ gridTemplateColumns: `repeat(${many ? 5 : Math.min(5, Math.max(3, roster.length))}, minmax(0, 1fr))` }} data-number-waiting>
+    <FitZoom className="mt-3 flex min-h-0 flex-1 flex-col justify-center" deps={`w${roster.length}`}>
+    <div className="nsc-wait grid content-center gap-3" style={{ gridTemplateColumns: `repeat(${many ? 5 : Math.min(5, Math.max(3, roster.length))}, minmax(0, 1fr))` }} data-number-waiting>
       {roster.map((p) => {
         const on = set.has(p.id);
         return (
@@ -82,6 +84,7 @@ export function NumberWaiting({ roster, guessed }: { roster: PlayerPublic[]; gue
         );
       })}
     </div>
+    </FitZoom>
   );
 }
 
@@ -107,11 +110,11 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
 
   // kart ölçüsü: tek tarafta 15 kart da sığar (gerekirse iki sütun)
   const sideW = W * 0.34;
-  const colsFor = (k: number) => (k > 10 ? 3 : k > 7 ? 2 : 1);
+  const colsFor = (k: number) => (k > 24 ? 4 : k > 10 ? 3 : k > 7 ? 2 : 1);
   const sideCols = colsFor(n);
   const sideRows = Math.max(1, Math.ceil(n / sideCols));
   const zoneH = H - missingH - headH;
-  const cardH = Math.max(80 * s, Math.min(112 * s, (zoneH - (sideRows - 1) * gap) / sideRows));
+  const cardH = Math.max(n > 30 ? 30 * s : 80 * s, Math.min(112 * s, (zoneH - (sideRows - 1) * gap) / sideRows));
   const cardW = (sideW - (sideCols - 1) * gap) / sideCols;
 
   // (b) tahminler: ortada ızgara
@@ -219,7 +222,8 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
           <div
             key={g.id}
             className={`nsc-card nsc-open absolute ${glowing ? 'pass' : ''} ${out ? 'out' : ''} ${win ? 'win' : ''} ${hidden ? 'gone' : ''}`}
-            style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, width: p.w, height: p.h, left: 0, top: 0 }}
+            // dar/kısa kutuda (çok oyuncu) kart yazısı kutuya göre küçülür: tahmin ve fark kesilmez
+            style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, width: p.w, height: p.h, left: 0, top: 0, fontSize: `${s * Math.max(0.55, Math.min(1, p.h / (104 * s), p.w / (290 * s)))}px` }}
             data-card={g.id}
             data-side={open ? side(g.id) : 'grid'}
           >

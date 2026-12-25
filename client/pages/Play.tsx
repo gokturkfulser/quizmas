@@ -608,41 +608,29 @@ function Stat({ label, value }: { label: string; value: React.ReactNode }) {
 }
 
 function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }> }) {
-  const inTop = view.top.some((r) => r.id === view.me.id);
   const quip = phoneQuip(view.code, view.stepId, phoneStandingKind(view.me.rank, view.me.prevRank, view.players));
+  const list = useRef<HTMLDivElement>(null);
+  // tam liste kaydırılabilir; açılınca kendi satırın görünür alana gelir
+  useEffect(() => {
+    const t = setTimeout(() => list.current?.querySelector('[data-me]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 950);
+    return () => clearTimeout(t);
+  }, [view.stepId]);
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <Header view={view} />
       <Quip size="phone" delayMs={400} className="mx-auto mt-2 w-fit max-w-full" text={quip} />
       <DiscussionStrip recap={view.recap} />
-      <div className="anim-rise mt-6 text-center">
+      <div className="anim-rise mt-3 text-center">
         <p className="eyebrow">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti · genel sıralama` : `Soru ${questionLabel(view)} sonrası`}</p>
-        <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">
+        <h1 className="mt-1 font-display text-4xl font-bold tracking-tight">
           <span className="gold-text">#{view.me.rank}</span>
           <span className="text-2xl text-ink-400"> / {view.players}</span>
         </h1>
       </div>
-      <div className="mt-8">
+      <div ref={list} className="phone-board mt-3 min-h-[12rem] flex-1 overflow-y-auto overscroll-contain rounded-2xl pr-1" data-phone-board>
         <Leaderboard rows={view.top} highlight={view.me.id} size="sm" />
       </div>
-      {!inTop ? (
-        <>
-          <div className="my-1 text-center font-display text-xl leading-none text-ink-500" aria-hidden>
-            ⋯
-          </div>
-          <div className="anim-rise flex h-[60px] items-center gap-4 rounded-2xl bg-gold-300/14 px-5 ring-1 ring-gold-300/50" style={{ animationDelay: '600ms' }}>
-            <span className="w-9 text-center font-display text-xl font-bold">{view.me.rank}</span>
-            <span className="flex-1 truncate font-display text-lg font-semibold">
-              Sen <span className="text-sm font-medium text-ink-400">· {view.me.nickname}</span>
-            </span>
-            <span className="flex shrink-0 flex-col items-end leading-tight">
-              <span className="font-display text-lg font-bold tabular-nums">{formatScore(view.me.score)}</span>
-              {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">{formatScore(view.me.last.gained, { sign: true })}</span>}
-            </span>
-          </div>
-        </>
-      ) : null}
-      <div className="anim-rise glass mt-auto grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '700ms' }}>
+      <div className="anim-rise glass mt-3 grid shrink-0 grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '700ms' }}>
         <Stat label="Bu soru" value={formatScore(view.me.last?.gained ?? 0, { sign: true })} />
         <Stat label="Puan" value={formatScore(view.me.score)} />
         <Stat label="Seri" value={view.me.streak ? <GlyphText name="fire">{view.me.streak}</GlyphText> : '—'} />

@@ -195,9 +195,10 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     const right = optionOf(ctx, owner);
     const others = ctx.players.filter((p) => p.id !== owner);
     const streaks = ctx.players.map((p) => I(ctx).players.get(p.id).streak);
-    ctx.room.answer(owner, live(ctx).public.index, right);
+    // sahibi kendi adını seçemez; başkasını seçer, seçimi sayılmaz
+    ctx.room.answer(owner, live(ctx).public.index, optionOf(ctx, others[1]!.id));
     ctx.room.answer(others[0]!.id, live(ctx).public.index, right);
-    ctx.room.answer(others[1]!.id, live(ctx).public.index, (right + 1) % live(ctx).public.options.length);
+    ctx.room.answer(others[1]!.id, live(ctx).public.index, optionOf(ctx, others[0]!.id));
     ctx.room.answer(others[2]!.id, live(ctx).public.index, right);
     expect(ctx.room.phase).toBe('reveal');
     const score = (id: string) => I(ctx).players.get(id).score;
@@ -220,8 +221,13 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     toQuestion(ctx);
     const owner = ownerOf(ctx);
     const right = optionOf(ctx, owner);
-    const wrong = (right + 1) % live(ctx).public.options.length;
-    for (const p of ctx.players) ctx.room.answer(p.id, live(ctx).public.index, wrong);
+    // herkes yanlış (ve kendi adı olmayan) birini seçer
+    const n = live(ctx).public.options.length;
+    for (const p of ctx.players) {
+      let c = (right + 1) % n;
+      while (c === optionOf(ctx, p.id) || c === right) c = (c + 1) % n;
+      ctx.room.answer(p.id, live(ctx).public.index, c);
+    }
     expect(I(ctx).players.get(owner).score).toBe(POINTS.whose.mystery);
     expect(ctx.sink.lastState('host').social.mystery).toBe(true);
     expect(ctx.sink.lastState(`p:${owner}`).me.last.social).toMatchObject({ mine: true, mystery: true });
@@ -248,16 +254,21 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     expect(ctx.sink.lastState('host').recap.answer).toBe('Geçildi');
   });
 
-  it('4 / 6 oyuncuda herkes şık; 15 oyuncuda sahibi + 5 kişi', () => {
-    for (const n of [4, 6, 15]) {
-      const ctx = setup({ n, rounds: [R('whose', 5)] });
-      writeAll(ctx);
+  it('adaylar odadaki herkes (yazmayan ve bağlantısı kopan dahil), Türkçe alfabetik; kendi adı seçilemez', () => {
+    for (const n of [4, 6, 15, 20]) {
+      const names = Array.from({ length: n }, (_, k) => ['Ümit', 'Çağla', 'İrem', 'Ozan', 'Şule', 'Ilgaz', 'Öykü', 'Ceren', 'Zeki', 'Gökhan', 'Uğur', 'Sena', 'Ahmet', 'Ğ test', 'Deniz', 'Ece', 'Hakan', 'Kaan', 'Leyla', 'Nur'][k]!);
+      const ctx = setup({ names, rounds: [R('whose', 5)] });
+      // yalnız ilk 3 kişi yazar; biri kopar
+      ctx.players.slice(0, 3).forEach((p, i) => ctx.room.whoseAnswer(p.id, 0, `cevap numara ${i} gizli`));
       ctx.room.start();
+      ctx.room.setConnected(ctx.players[n - 1]!.id, false);
       toQuestion(ctx);
-      const choices = live(ctx).public.social.choices as { id: string }[];
-      expect(choices).toHaveLength(Math.min(n, 6));
-      expect(choices.map((c) => c.id)).toContain(ownerOf(ctx));
-      expect(live(ctx).public.options).toHaveLength(choices.length);
+      const choices = live(ctx).public.social.choices as { id: string; nickname: string }[];
+      expect(choices).toHaveLength(n);
+      expect(choices.map((c) => c.nickname)).toEqual([...names].sort((a, b) => a.localeCompare(b, 'tr', { sensitivity: 'base' }) || a.localeCompare(b, 'tr')));
+      expect(live(ctx).public.options).toEqual(choices.map((c) => c.nickname));
+      const voter = ctx.players.find((p) => p.id !== ownerOf(ctx))!;
+      expectError(() => ctx.room.answer(voter.id, live(ctx).public.index, optionOf(ctx, voter.id)), 'bad_request');
     }
   });
 
@@ -400,7 +411,7 @@ describe('Çoğunluk Kazanır', () => {
     expect(ctx.sink.lastState(`p:${a!.id}`).me.last.social).toMatchObject({ kind: 'majority', tie: true });
   });
 
-  it('genel ve "Aramızda kim?" karışık; 15 oyuncuda 6 isim, herkes yaklaşık eşit çıkar', () => {
+  it('genel ve "Aramızda kim?" karışık; kişi sorusunda adaylar herkes, alfabetik; kendini seçebilir', () => {
     const ctx = setup({ n: 15, rounds: [R('majority', 15)] });
     ctx.room.start();
     toQuestion(ctx);
@@ -409,12 +420,14 @@ describe('Çoğunluk Kazanır', () => {
     const among = qs.filter((q: any) => q.social.among);
     expect(among.length).toBeGreaterThan(0);
     expect(among.length).toBeLessThan(15);
-    for (const q of among) expect(q.public.options).toHaveLength(6);
-    const sets = amongChoiceSets(Array.from({ length: 15 }, (_, k) => ({ id: `p${k}` })), 10, seeded(5));
-    const used = new Map<string, number>();
-    sets.flat().forEach((p) => used.set(p.id, (used.get(p.id) ?? 0) + 1));
-    expect(Math.max(...used.values()) - Math.min(...used.values())).toBeLessThanOrEqual(1);
-    expect(whoseChoices(Array.from({ length: 4 }, (_, k) => ({ id: `p${k}` })), 'p1', seeded(1))).toHaveLength(4);
+    for (const q of among) expect(q.public.options).toHaveLength(15);
+    const names = ctx.players.map((p) => p.nickname);
+    for (const q of among) expect(q.public.options).toEqual([...names].sort((a, b) => a.localeCompare(b, 'tr', { sensitivity: 'base' }) || a.localeCompare(b, 'tr')));
+    // genel çoğunluk soruları değişmedi (4 şık)
+    for (const q of qs.filter((q: any) => !q.social.among)) expect(q.public.options.length).toBeLessThanOrEqual(4);
+    const sets = amongChoiceSets(Array.from({ length: 15 }, (_, k) => ({ id: `p${k}`, nickname: `Oyuncu ${k}` })), 3, seeded(5));
+    expect(sets.every((x) => x.length === 15)).toBe(true);
+    expect(whoseChoices(Array.from({ length: 4 }, (_, k) => ({ id: `p${k}`, nickname: `N${k}` })), 'p1', seeded(1))).toHaveLength(4);
   });
 
   it('çıkmış soru takibi: aynı odada yeni oyunda aynı çoğunluk soruları tekrar gelmez', () => {

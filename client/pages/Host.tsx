@@ -726,7 +726,7 @@ function NumberPanel({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'q
   if (view.phase === 'reveal' && view.number) return <NumberScene reveal={view.number} studio={studio} />;
   const roster = q.tiebreak ? h.s.roster.filter((p) => q.tiebreak!.includes(p.id)) : h.s.roster.filter((p) => p.connected);
   return (
-    <div className="mt-4 flex flex-1 flex-col">
+    <div className="mt-4 flex min-h-0 flex-1 flex-col">
       <p className="text-center text-2xl font-bold text-ink-300">
         {q.tiebreak ? 'Finale kalmak için son tahmin · en yakın kalır, puan değişmez' : `Tahminini telefonuna yaz · ${q.kind === 'year' ? 'cevap bir yıl' : q.unit ? `birim: ${q.unit}` : 'cevap bir sayı'} · en yakın kazanır, tam isabet ${pts(POINTS.number.exact)} puan`}
       </p>
@@ -738,21 +738,21 @@ function NumberPanel({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'q
 function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }> }) {
   const finalists = view.finalists?.map((id) => view.top.find((r) => r.id === id)?.nickname ?? '').filter(Boolean);
   return (
-    <div className={`mx-auto flex w-full flex-1 flex-col ${studio ? 'max-w-[80rem]' : 'max-w-3xl'}`}>
+    <div className={`mx-auto flex min-h-0 w-full flex-1 flex-col ${studio ? (view.top.length > 16 ? 'max-w-none' : view.top.length > 8 ? 'max-w-[96rem]' : 'max-w-[80rem]') : 'max-w-3xl'}`}>
       <DiscussionStrip recap={view.recap} />
-      <div className="anim-rise text-center">
+      <div className={`anim-rise text-center ${studio && view.top.length > 5 ? 'st-lb-title-tight' : ''}`}>
         <p className="eyebrow text-sm">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
         <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">{view.roundEnd ? 'Genel sıralama' : 'Sıralama'}</h1>
       </div>
-      <div className="mt-10">
+      <div className={studio ? 'mt-4 min-h-0 flex-1' : 'mt-10 min-h-0 flex-1 overflow-y-auto'}>
         {studio ? <FlapBoard rows={view.top} /> : <Leaderboard rows={view.top} />}
       </div>
       {finalists && finalists.length === 2 && (
-        <p className="anim-rise mt-6 text-center text-xl font-semibold text-ink-300" style={{ animationDelay: '900ms' }}>
+        <p className="anim-rise mt-3 shrink-0 text-center text-xl font-semibold text-ink-300" style={{ animationDelay: '900ms' }}>
           <Glyph name="crown" className="text-gold-300" /> Finale kalanlar: <span className="font-display font-bold text-gold-300">{finalists.join(' & ')}</span>
         </p>
       )}
-      <div className="mt-auto flex items-center justify-between gap-6 pt-8 text-ink-400">
+      <div className="flex shrink-0 items-center justify-between gap-6 pt-3 pb-1 text-ink-400">
         <Quip text={view.quip} delayMs={1400} className="max-w-[60%] truncate" />
         <span className="ml-auto shrink-0 font-semibold">{{ podium: 'Podyum', round: 'Sıradaki tur', tiebreak: 'Final elemesi', question: 'Sonraki soru' }[view.next]} için Devam'a bas</span>
       </div>
@@ -939,7 +939,7 @@ function DeskOptions({ q, view, barIn, stacked, className }: { q: QuestionPublic
 function StudioFinal({ h, view, fire }: { h: H; view: Extract<HostView, { phase: 'podium' }>; fire: number }) {
   const rest = view.ranking.slice(3);
   return (
-    <div className="flex flex-1 flex-col items-center">
+    <div className="flex min-h-0 flex-1 flex-col items-center">
       <Confetti fire={fire} />
       <span className="st-plate anim-rise text-[1.2rem]">
         <span className="lamp st-round" />
@@ -953,7 +953,8 @@ function StudioFinal({ h, view, fire }: { h: H; view: Extract<HostView, { phase:
         <StudioPodium ranking={view.ranking} />
       </div>
       {rest.length > 0 && (
-        <div className="anim-rise mt-4 w-full max-w-6xl" style={{ animationDelay: `${STUDIO_PODIUM_FIRST_MS + 400}ms` }}>
+        // 4. sıradan sonrası: herkes, kaydırmadan (yüksekliğe sığar)
+        <div className={`anim-rise mt-4 min-h-0 w-full flex-1 pb-4 ${rest.length > 16 ? '' : 'max-w-6xl'}`} style={{ animationDelay: `${STUDIO_PODIUM_FIRST_MS + 400}ms` }}>
           <FlapBoard rows={rest} compact />
         </div>
       )}
