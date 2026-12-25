@@ -80,10 +80,14 @@ const audit = async (label: string) => {
     const cards = [...document.querySelectorAll('[data-card]')];
     const rects = cards.map((c) => c.getBoundingClientRect());
     for (const [i, c] of cards.entries()) {
+      const cr = c.getBoundingClientRect();
       for (const el of c.querySelectorAll('.nsc-name, .nsc-value')) {
         const fs = parseFloat(getComputedStyle(el).fontSize);
         if (fs < 27.5) out.push('küçük yazı ' + Math.round(fs) + 'px');
-        if (el.scrollWidth > el.clientWidth + 1) out.push('kesilen isim/tahmin');
+      }
+      for (const el of c.querySelectorAll('.nsc-fit')) {
+        const r = el.getBoundingClientRect();
+        if (r.right > cr.right - 2 || r.left < cr.left) out.push('kesilen isim/tahmin');
       }
       const r = rects[i];
       if (r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || r.left < -1) out.push('ekran dışı kart');

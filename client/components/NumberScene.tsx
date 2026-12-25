@@ -1,6 +1,6 @@
 // Sayı tahmini açılış sahnesi (TV) ve telefon sonucu. Tema bağımsız: renkler .nsc-* sınıflarında CSS değişkenleriyle.
 // Adımlar sunucudan gelir (guesses → count → result); count adımında zaman çizelgesi elapsedMs'ten sürdürülür.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { NUMBER_TIMELINE, type NumberReveal, type PlayerPublic } from '../../shared/protocol';
 import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter } from '../lib/numberTimeline';
 import { formatScore } from '../lib/format';
@@ -43,6 +43,25 @@ function useSize<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
+/** Tek satır metni kesmeden sığdırır: yazı boyu korunur (≥ 28px), gerekirse yatayda daraltılır. */
+function Fit({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    if (!el || !box) return;
+    el.style.transform = '';
+    const avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+    const need = el.scrollWidth;
+    if (need > avail && avail > 0) el.style.transform = `scaleX(${Math.max(0.55, avail / need)})`;
+  });
+  return (
+    <span ref={ref} className={`nsc-fit ${className}`} style={style}>
+      {children}
+    </span>
+  );
+}
+
 const stretchFor = (name: string) => ([...name].length > 13 ? '72%' : [...name].length > 10 ? '85%' : '100%');
 
 // ------------------------------------------------------------------ (a) cevap toplanırken: kapalı kartlar
@@ -57,7 +76,7 @@ export function NumberWaiting({ roster, guessed }: { roster: PlayerPublic[]; gue
         return (
           <div key={p.id} className={`nsc-card nsc-closed ${on ? 'lit' : ''}`}>
             <span className="nsc-bulb st-round" aria-hidden />
-            <span className="nsc-name" style={{ fontStretch: stretchFor(p.nickname) }}>{p.nickname}</span>
+            <Fit className="nsc-name" style={{ fontStretch: stretchFor(p.nickname) }}>{p.nickname}</Fit>
             <span className="nsc-sub">{on ? 'tahmin geldi' : 'bekleniyor'}</span>
           </div>
         );
@@ -173,11 +192,11 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
             data-side={open ? side(g.id) : 'grid'}
           >
             <div className="nsc-flip" style={{ animationDelay: open ? '0ms' : `${200 + i * 110}ms` }}>
-              <span className="nsc-name" style={{ fontStretch: stretchFor(g.nickname) }}>{g.nickname}</span>
-              <span className="nsc-row">
+              <Fit className="nsc-name" style={{ fontStretch: stretchFor(g.nickname) }}>{g.nickname}</Fit>
+              <Fit className="nsc-row">
                 <span className="nsc-value tabular-nums">{formatCard(g.value, reveal.kind, dec)}</span>
                 {answered && <span className={`nsc-diff ${g.value === reveal.answer ? 'exact' : ''}`}>{diffLabel(g.value, reveal.answer!, reveal.kind, dec)}</span>}
-              </span>
+              </Fit>
             </div>
           </div>
         );
@@ -199,7 +218,7 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
                 <div key={w.id} className="flex flex-col items-center">
                   <span className="nsc-spot-name">{w.nickname}</span>
                   <span className="nsc-spot-line tabular-nums">
-                    Tahmin {formatCounter(w.value, reveal.kind, dec)} · {w.value === reveal.answer ? 'tam!' : `fark ${formatCounter(w.diff ?? 0, reveal.kind === 'year' ? 'quantity' : reveal.kind, dec)}`}
+                    Tahmin {formatCard(w.value, reveal.kind, dec)} · {w.value === reveal.answer ? 'tam!' : `fark ${formatCounter(w.diff ?? 0, reveal.kind === 'year' ? 'quantity' : reveal.kind, dec)}`}
                   </span>
                 </div>
               ))}

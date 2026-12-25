@@ -746,9 +746,16 @@ main[data-remote] .q-image {
   60% { transform: rotateY(-12deg); }
   100% { transform: none; }
 }
+.nsc-fit {
+  display: inline-block;
+  max-width: none;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+.nsc-row.nsc-fit {
+  display: inline-flex;
+}
 .nsc-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-display);
   font-size: 30em;
@@ -758,8 +765,7 @@ main[data-remote] .q-image {
 .nsc-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4em;
+  gap: 0.45em;
 }
 .nsc-value {
   font-family: var(--font-display);
@@ -843,8 +849,9 @@ main[data-remote] .q-image {
   box-shadow: 0 0 0 6px var(--nsc-win), 0 26px 60px -20px rgb(0 0 0 / 0.6);
 }
 .nsc-exact {
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 54em;
+  font-size: 50em;
   font-weight: 900;
   color: var(--nsc-red);
   letter-spacing: 0.04em;
