@@ -50,7 +50,8 @@ import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, 
 import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuffleOptions, type Question, type QuestionBank, type Rng } from './questionBank.js';
 import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
 import { POINTS } from '../../shared/points.js';
-import { QUIPS, QuipDeck, fillName, numberQuipKind, revealQuipKind, standingsQuipKind, type TvQuipKind } from '../../shared/quips.js';
+import { QUIPS, QuipDeck, fillName, type Headline, type TvQuipKind } from '../../shared/quips.js';
+import { chooseEvent, findEvents, headlineFor, numberComment, type AnnounceEvent } from './announcer.js';
 import { assignRanks, compareStandings, multiplierFor, questionPoints, streakBonus } from './scoring.js';
 import { nullStats, type StatsSink } from './stats.js';
 import { EMPTY_SOCIAL, TEST_SOCIAL, amongChoiceSets, cleanAnswer, contentReady, majorityMix, pickFresh, pickWhoseItems, roundStatus, scoreMajority, scoreWhose, testModeOn, whoseChoices, type SocialContent } from './social.js';
@@ -213,6 +214,11 @@ export class Room {
   /** Eğlenceli yazılar: oyun boyunca tekrarsız seçim; adım başına tek yazı (önbellek). */
   private quipDeck: QuipDeck | null = null;
   private quipCache: { step: number; text: string | null } | null = null;
+  /** Spiker: oyuncu başına soru geçmişi (bildi mi, soru sonrası sıra), son duyuru ve bu sorunun başlığı. */
+  private annHist = new Map<string, { correct: boolean; rank: number }[]>();
+  private lastAnn: { type: AnnounceEvent['type']; id?: string } | null = null;
+  private headline: Headline | null = null;
+  private numberNote: Headline | null = null;
   private numberCountAt = 0;
   private final: FinalState | null = null;
   private finalTie = false;
@@ -440,6 +446,10 @@ export class Room {
     if (this.phase !== 'lobby') throw new RoomError('wrong_phase');
     this.quipDeck = new QuipDeck(this.rng);
     this.quipCache = null;
+    this.annHist.clear();
+    this.lastAnn = null;
+    this.headline = null;
+    this.numberNote = null;
     if (!this.players.size) throw new RoomError('no_players');
     if (this.settings.mode === 'rounds') return this.startRounds();
     if (!this.settings.categories.length) throw new RoomError('no_categories');
@@ -847,6 +857,7 @@ export class Room {
     }
     this.recomputeRanks(true);
     this.recordStats(q.id, correctCount);
+    this.announce(q);
   }
 
   /** Sayı tahmini: kazanan hepsini alır; seri ne bozulur ne artar. */
@@ -883,6 +894,7 @@ export class Room {
     }
     this.recomputeRanks(true);
     this.recordStats(q.id, res.winners.length);
+    this.announce(q);
   }
 
   /** Sosyal tur puanı: hız, zorluk çarpanı ve seri yok (seri ne bozulur ne artar). İstatistik yazılmaz. */
@@ -926,6 +938,7 @@ export class Room {
       }
     }
     this.recomputeRanks(true);
+    this.announce(q);
   }
 
   /** "Bu cevabı geç" (host ya da kumanda): kimse puan almaz, cevabın sahibi açıklanmaz. */
@@ -1318,6 +1331,7 @@ export class Room {
   }
 
   private toPodium(): void {
+    this.applyPodiumRanks();
     this.setPhase('podium', 0);
   }
 
@@ -1374,11 +1388,41 @@ export class Room {
 
   /** Podyum sıralaması; final berabere bittiyse iki finalist de 1. */
   private podiumRows(): RankRow[] {
-    const rows = this.ranked().map((p) => this.row(p));
-    if (!this.finalTie || !this.final) return rows;
-    const ids = new Set(this.final.finalists);
-    const top = rows.filter((r) => ids.has(r.id)).map((r) => ({ ...r, rank: 1 }));
-    return [...top, ...rows.filter((r) => !ids.has(r.id))];
+    return this.podiumOrder().map((p) => this.row(p));
+  }
+
+  /**
+   * Podyum sırası: final oynandıysa iki finalist her zaman 1. ve 2. (berabereyse ikisi de 1.);
+   * puanı finaliste eşit olan başka oyuncular 3.'den başlar.
+   */
+  private podiumOrder(): Player[] {
+    const list = this.ranked();
+    const f = this.final;
+    if (!f || this.phase !== 'podium') return list;
+    const fin = f.finalists.map((id) => this.players.get(id)).filter((p): p is Player => !!p);
+    if (!fin.length) return list;
+    fin.sort((a, b) => compareStandings(a, b) || a.joinOrder - b.joinOrder);
+    const rest = list.filter((p) => !fin.includes(p));
+    return [...fin, ...rest];
+  }
+
+  /** Podyuma geçerken sıraları podyum düzenine göre yazar (telefon ve sıralama aynı sırayı görür). */
+  private applyPodiumRanks(): void {
+    const f = this.final;
+    if (!f) return;
+    const fin = f.finalists.map((id) => this.players.get(id)).filter((p): p is Player => !!p);
+    if (!fin.length) return;
+    fin.sort((a, b) => compareStandings(a, b) || a.joinOrder - b.joinOrder);
+    fin.forEach((p, i) => {
+      p.prevRank = p.rank;
+      p.rank = this.finalTie ? 1 : i + 1;
+    });
+    const rest = this.ranked().filter((p) => !fin.includes(p));
+    const ranks = assignRanks(rest);
+    rest.forEach((p, i) => {
+      p.prevRank = p.rank;
+      p.rank = ranks[i]! + fin.length;
+    });
   }
 
   roster(): PlayerPublic[] {
@@ -1404,7 +1448,7 @@ export class Room {
     const missing = this.ranked().filter((p) => !this.answers.has(p.id) && (!eligible || eligible.has(p.id))).map((p) => p.nickname);
     const base = { stage, kind, guesses, missing, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}) };
     if (!open) return base;
-    return { ...base, answer, exact: !!res?.exact, ...(res?.bullseye ? { bullseye: true } : {}), points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
+    return { ...base, answer, exact: !!res?.exact, ...(res?.bullseye ? { bullseye: true } : {}), points: res?.points ?? 0, ...(this.numberNote ? { note: this.numberNote } : {}), ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
   }
 
   private finalView(): FinalView {
@@ -1529,6 +1573,7 @@ export class Room {
           top: this.ranked().map((p) => this.row(p)),
           recap,
           next,
+          ...(this.headline ? { headline: this.headline } : {}),
           remainingMs: this.remaining(),
           ...round,
           ...(roundEnd ? { roundEnd: true } : {}),
@@ -1546,6 +1591,45 @@ export class Room {
     }
   }
 
+  /** Soru puanlandıktan sonra: spiker başlığını ve (sayı sorusunda) yorumu sunucu verisinden hesaplar. */
+  private announce(q: LiveQuestion): void {
+    this.headline = null;
+    this.numberNote = null;
+    if (q.public.tiebreak || !this.quipDeck) return;
+    const kind: 'choice' | 'number' | 'social' = q.social ? 'social' : q.number ? 'number' : 'choice';
+    const snaps = [...this.players.values()].map((p) => {
+      const h = this.annHist.get(p.id) ?? [];
+      const correct = !!p.last?.correct;
+      h.push({ correct, rank: p.rank });
+      this.annHist.set(p.id, h);
+      const L = h.length;
+      return {
+        id: p.id,
+        nickname: p.nickname,
+        score: p.score,
+        prevScore: p.score - (p.last?.gained ?? 0),
+        rank: p.rank,
+        prevRank: p.prevRank,
+        rank3Ago: L >= 4 ? h[L - 4]!.rank : null,
+        last3Correct: L >= 3 && h.slice(-3).every((x) => x.correct),
+        streak: p.streak,
+        correctNow: kind === 'choice' ? correct : null,
+        brokenStreak: p.last?.brokenStreak ?? 0,
+      };
+    });
+    const correctCount = kind === 'choice' ? snaps.filter((x) => x.correctNow).length : 0;
+    const ev = chooseEvent(findEvents(snaps, { kind, index: this.index, players: snaps.length, correctCount }, this.rng), this.lastAnn);
+    if (ev) {
+      this.headline = headlineFor(ev, this.quipDeck);
+      this.lastAnn = { type: ev.type, ...(ev.id ? { id: ev.id } : {}) };
+    }
+    if (q.number && this.numberResult) {
+      const r = this.numberResult;
+      const win = r.winners.length === 1 ? this.players.get(r.winners[0]!)?.nickname : undefined;
+      this.numberNote = numberComment({ ...r, bullseye: !!r.bullseye }, [...this.answers.values()].map((a) => a.choice), q.number.answer, q.number.kind, win, this.quipDeck);
+    }
+  }
+
   /** Bu adımın TV yazısı (yoksa undefined). Aynı adımda hep aynı yazı döner. */
   private quipNow(): string | undefined {
     if (!this.quipDeck) return undefined;
@@ -1554,28 +1638,7 @@ export class Room {
     if (this.phase === 'reveal' && this.numberStage === 'guesses') return undefined;
     const pick = (kind: TvQuipKind, name?: string) => fillName(this.quipDeck!.pick(kind, QUIPS.tv[kind]), name);
     let text: string | null = null;
-    const q = this.questions[this.index];
-    if (this.phase === 'reveal' && q && !q.social && !q.public.tiebreak) {
-      if (q.number) {
-        const res = this.numberResult;
-        const kind = numberQuipKind(!!res?.bullseye, [...this.answers.values()].map((a) => a.choice), q.number.answer);
-        if (kind) text = pick(kind);
-      } else {
-        const counts = new Array<number>(q.public.options.length).fill(0);
-        const correct: string[] = [];
-        for (const [id, a] of this.answers) {
-          const pl = this.players.get(id);
-          if (!pl) continue;
-          counts[a.choice]!++;
-          if (a.choice === q.answerIndex) correct.push(pl.nickname);
-        }
-        const r = revealQuipKind({ answered: correct.length + counts.reduce((x, y) => x + y, 0) - correct.length, players: this.players.size, correct, counts, answerIndex: q.answerIndex });
-        text = pick(r.kind, r.name);
-      }
-    } else if (this.phase === 'leaderboard' && q && !q.social) {
-      const r = standingsQuipKind(this.ranked().map((p) => ({ nickname: p.nickname, rank: p.rank, prevRank: p.prevRank })));
-      if (r) text = pick(r.kind, r.name);
-    } else if (this.phase === 'round' && this.plan[this.roundIdx]?.setting.kind === 'final') {
+    if (this.phase === 'round' && this.plan[this.roundIdx]?.setting.kind === 'final') {
       text = pick('finalStart');
     } else if (this.phase === 'podium') {
       const champ = this.podiumRows()[0];

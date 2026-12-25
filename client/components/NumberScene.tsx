@@ -6,6 +6,7 @@ import { NUMBER_TIMELINE, type NumberReveal, type PlayerPublic } from '../../sha
 import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter, shortNumber } from '../lib/numberTimeline';
 import { formatScore } from '../lib/format';
 import { Confetti } from './Confetti';
+import { HeadlineText } from './Headline';
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -278,6 +279,11 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
               ))
             )}
             <span className="nsc-spot-points tabular-nums">{reveal.tiebreak ? (winners.length > 1 ? 'Finale kalanlar' : 'Finale kalan') : `${formatScore(reveal.points ?? 0, { sign: true })} puan`}</span>
+            {reveal.note && !reveal.tiebreak && (
+              <span className="nsc-note anim-rise block max-w-full truncate font-display font-bold" style={{ animationDelay: '500ms', fontSize: `${Math.max(18, 30 * s)}px` }} data-number-note>
+                <HeadlineText h={reveal.note} nameClass="text-[#b07a10]" />
+              </span>
+            )}
           </div>
         </div>
       )}

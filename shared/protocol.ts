@@ -1,3 +1,4 @@
+import type { Headline } from './quips.js';
 // İstemci ve sunucunun paylaştığı tipler ve sabitler.
 // Payload'lar bilinçli olarak küçük tutulur: soru metni ve şıklar yalnızca
 // soru fazı başladığında (ve yeniden bağlanmada) bir kez gönderilir.
@@ -265,6 +266,8 @@ export interface NumberReveal {
   points?: number;
   /** count/result: kazananın farkı 0 (exact && !bullseye → kıl payı). */
   bullseye?: boolean;
+  /** Sayı turu yorumu (kazananın altında, tek satır). */
+  note?: Headline;
   /** count: adım başladığından beri geçen süre (yeniden bağlanan istemci animasyonu buradan sürdürür). */
   elapsedMs?: number;
 }
@@ -362,7 +365,7 @@ export interface Me {
 }
 
 interface Base {
-  /** TV'deki eğlenceli yazı (shared/quips.ts); bir adımda en fazla bir tane. */
+  /** TV yazısı (final açılışı, şampiyon; shared/quips.ts). */
   quip?: string;
   stepId: number;
   remote: { id: string; nickname: string } | null;
@@ -409,6 +412,8 @@ export type RoomView =
       top: RankRow[];
       recap: { text: string; answer: string; flag?: string; image?: string; emoji?: string; lyric?: string };
       next: 'question' | 'round' | 'podium' | 'tiebreak';
+      /** Spiker başlığı: bu sorudaki en ilginç olay (yoksa "Sıralama"). */
+      headline?: Headline;
       remainingMs: number;
       round?: RoundTag;
       /** Turun son sorusundan sonraki genel sıralama. */

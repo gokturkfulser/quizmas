@@ -113,7 +113,16 @@ const MEASURE = `(() => {
       if (x > 2 && y > 2 && b.width > 0) { issues.push('DOĞRU etiketi şık yazısına biniyor'); break; }
     }
   }
-  return { img: r(img), opts, issues, W: innerWidth, H: innerHeight };
+  // kürsü durumu ve yanlış şıkların zemin rengi (hepsi aynı olmalı); soru panosu ve fotoğraf kararmaz
+  const desks = [...document.querySelectorAll('.st-desk')];
+  const states = desks.map((d) => d.getAttribute('data-desk-state') || '');
+  const loseBg = desks.filter((d) => d.classList.contains('lose')).map((d) => getComputedStyle(d.querySelector('.st-desk-front')).backgroundColor);
+  const filters = [...document.querySelectorAll('.st-marquee, [data-q-image], .q-image img')].map((e) => getComputedStyle(e).filter).filter((f) => f && f !== 'none');
+  for (const d of desks) {
+    const l = d.querySelector('.st-desk-letter'), c = d.querySelector('.st-desk-count:not(.invisible)');
+    if (l && c) { const a = l.getBoundingClientRect(), b = c.getBoundingClientRect(); if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) issues.push('harf ile oy sayısı üst üste'); }
+  }
+  return { img: r(img), opts, issues, states, loseBg, filters, W: innerWidth, H: innerHeight };
 })()`;
 
 const report: Record<string, unknown> = {};
@@ -136,7 +145,7 @@ for (let guard = 0; guard < 2000 && done.size < Object.keys(CASES).length; guard
   // FRAMES=1: video için açılışın 2,6 sn'si ~12 kare/sn
   if (process.env.FRAMES && (tag === 'foto-yatay' || tag === 'uzun-sik')) {
     mkdirSync(join(out, 'frames', tag), { recursive: true });
-    for (let k = 0; Date.now() - t0 < 2600; k++) await host.screenshot({ path: join(out, 'frames', tag, `${String(k).padStart(3, '0')}-${Date.now() - t0}.png`) });
+    for (let k = 0; Date.now() - t0 < 3400; k++) await host.screenshot({ path: join(out, 'frames', tag, `${String(k).padStart(3, '0')}-${Date.now() - t0}.png`) });
   }
   const shots: Array<[number, string]> = [[150, 'a'], [600, 'b'], [1200, 'c'], [2200, 'd']];
   const frames: any[] = [];
@@ -149,6 +158,11 @@ for (let guard = 0; guard < 2000 && done.size < Object.keys(CASES).length; guard
   const moved = (a: number[] | null, b: number[] | null) => !!a && !!b && a.some((v, i) => Math.abs(v - b[i]!) > 2);
   const fin = frames.at(-1);
   const issues = new Set<string>(frames.flatMap((f) => f.issues));
+  // karartmada (150 ms) dört şık aynı; sonunda bir win, kalanı lose ve aynı renk; pano/fotoğraf filtresiz
+  if (frames[0].states.length && new Set(frames[0].states).size !== 1) issues.add(`karartmada şıklar farklı: ${frames[0].states.join(',')}`);
+  if (fin.states.length && (fin.states.filter((x: string) => x === 'win').length !== 1 || fin.states.some((x: string) => x !== 'win' && x !== 'lose'))) issues.add(`açılış sonu durum: ${fin.states.join(',')}`);
+  if (new Set(fin.loseBg).size > 1) issues.add(`yanlış şıklar farklı renk: ${fin.loseBg.join(' | ')}`);
+  for (const f of frames) if (f.filters.length) { issues.add(`pano/fotoğraf karardı: ${f.filters[0]}`); break; }
   if (moved(before.img, fin.img)) issues.add(`fotoğraf yer/boyut değiştirdi ${JSON.stringify(before.img)} → ${JSON.stringify(fin.img)}`);
   before.opts.forEach((o: number[], i: number) => { if (moved(o, fin.opts[i])) issues.add(`şık ${i + 1} yer/boyut değiştirdi ${JSON.stringify(o)} → ${JSON.stringify(fin.opts[i])}`); });
   report[tag] = { before, frames, issues: [...issues] };

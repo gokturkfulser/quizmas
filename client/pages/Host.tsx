@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { POINTS, pts } from '../../shared/points';
 import { Quip } from '../components/Quip';
+import { REVEAL_TIMING, deskClass, deskState } from '../lib/reveal';
+import { AnnouncerTitle } from '../components/Headline';
 import { DURATIONS_SEC, NUMBER_ANIM_MS, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
 import { SocialStage, WhoseCounter, isSocialQ } from '../components/SocialBits';
 import { Avatar } from '../components/Avatar';
@@ -659,7 +661,6 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
             </span>
           </p>
         )}
-        {reveal && view.quip && <Quip text={view.quip} delayMs={number ? NUMBER_ANIM_MS - Math.min(NUMBER_ANIM_MS, view.number?.elapsedMs ?? 0) : 1200} className="ml-auto max-w-[45%] shrink truncate" />}
         {!reveal && <button type="button" disabled={!h.s.connected} className="btn-gold h-12 rounded-xl px-5" onClick={() => void h.closeAnswers(view.stepId)}>Cevapları kapat</button>}
       </div>
     </div>
@@ -741,8 +742,10 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
     <div className={`mx-auto flex min-h-0 w-full flex-1 flex-col ${studio ? (view.top.length > 16 ? 'max-w-none' : view.top.length > 8 ? 'max-w-[96rem]' : 'max-w-[80rem]') : 'max-w-3xl'}`}>
       <DiscussionStrip recap={view.recap} />
       <div className={`anim-rise text-center ${studio && view.top.length > 5 ? 'st-lb-title-tight' : ''}`}>
-        <p className="eyebrow text-sm">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
-        <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">{view.roundEnd ? 'Genel sıralama' : 'Sıralama'}</h1>
+        <p className="eyebrow text-sm">{view.headline ? (view.roundEnd ? 'Genel sıralama · ' : 'Sıralama · ') : ''}{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
+        <div className="mt-2">
+          <AnnouncerTitle h={view.headline} fallback={view.roundEnd ? 'Genel sıralama' : 'Sıralama'} delayMs={1500} maxPx={studio ? (view.top.length > 8 ? 56 : 64) : 48} minPx={studio ? 30 : 28} />
+        </div>
       </div>
       <div className={studio ? 'mt-4 min-h-0 flex-1' : 'mt-10 min-h-0 flex-1 overflow-y-auto'}>
         {studio ? <FlapBoard rows={view.top} /> : <Leaderboard rows={view.top} />}
@@ -753,7 +756,6 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
         </p>
       )}
       <div className="flex shrink-0 items-center justify-between gap-6 pt-3 pb-1 text-ink-400">
-        <Quip text={view.quip} delayMs={1400} className="max-w-[60%] truncate" />
         <span className="ml-auto shrink-0 font-semibold">{{ podium: 'Podyum', round: 'Sıradaki tur', tiebreak: 'Final elemesi', question: 'Sonraki soru' }[view.next]} için Devam'a bas</span>
       </div>
     </div>
@@ -891,43 +893,59 @@ function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unk
 // ------------------------------------------------------------------ stüdyo teması
 
 /** Şıklar yarışmacı kürsüleri: renk + şekil + harf (telefondaki tuşlarla aynı). */
-/** Cevap açılışı (studio): 0–0,5 sn hepsi kararır → doğru şıkka spot → oy sayıları. Toplam ≤ 2 sn. CSS ile aynı. */
-export const REVEAL_TIMING = { darkMs: 500, countsMs: 900, doneMs: 1900 } as const;
+/** Cevap açılışı (studio): client/lib/reveal.ts (zaman çizelgesi ve kürsü durumu). */
+export { REVEAL_TIMING };
+
+/** Işık anı: reveal başladıktan darkMs sonra (hareket azaltılmışsa hemen). */
+function useRevealLit(reveal: boolean, key: string): boolean {
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [lit, setLit] = useState(false);
+  useEffect(() => {
+    if (!reveal) return setLit(false);
+    if (reduce) return setLit(true);
+    setLit(false);
+    const t = setTimeout(() => setLit(true), REVEAL_TIMING.darkMs);
+    return () => clearTimeout(t);
+  }, [reveal, key, reduce]);
+  return reveal && lit;
+}
 
 function DeskOptions({ q, view, barIn, stacked, className }: { q: QuestionPublic; view: Extract<HostView, { phase: 'question' | 'reveal' }>; barIn: boolean; stacked: boolean; className: string }) {
   const reveal = view.phase === 'reveal';
+  const lit = useRevealLit(reveal, `${q.index}`);
   const counts = reveal ? view.counts : null;
   const maxCount = counts ? Math.max(1, ...counts) : 1;
   const tf = q.type === 'tf';
   const compact = q.type !== 'mcq' && q.type !== 'tf';
+  const answerIndex = reveal ? (view as { answerIndex: number }).answerIndex : undefined;
   return (
     <div style={{ gridAutoRows: '1fr' }} className={`grid min-h-0 gap-x-6 ${stacked ? 'st-stacked grid-cols-1 grid-rows-[repeat(4,minmax(0,1fr))] gap-y-4' : tf ? 'grid-cols-2 gap-y-6' : 'grid-cols-2 gap-y-7'} ${className}`}>
       {q.options.map((opt, i) => {
         const vi = visualIndex(q.type, i);
         const a = ANSWERS[vi]!;
-        const correct = reveal && i === (view as { answerIndex: number }).answerIndex;
-        const dim = reveal && !correct;
+        // doğru şık bilgisi yalnız ışık anında stile yansır (deskState testli)
+        const state = deskState(i, answerIndex, lit);
         return (
           <div key={`${q.index}-${i}`} className="anim-rise flex" style={{ animationDelay: `${i * 70}ms` }}>
-            <div className={`st-desk st-tone-${vi} flex-1 ${compact ? 'st-desk-compact' : ''} ${correct ? 'win' : dim ? 'dim' : ''}`}>
+            <div className={`st-desk st-tone-${vi} flex-1 ${compact ? 'st-desk-compact' : ''} ${reveal ? 'revealing' : ''} ${deskClass(state)}`} data-desk-state={state}>
               <span className="st-desk-top" aria-hidden />
               <div className={`st-desk-front ${tf ? 'min-h-[min(24vh,13rem)] justify-center' : compact ? '' : 'min-h-[min(15vh,8.5rem)]'}`}>
-                {!tf && <span className="st-desk-letter" aria-hidden>{a.letter}</span>}
+                {/* harf açılışta gizlenir: oy sayısı sağda tek başına */}
+                {!tf && !reveal && <span className="st-desk-letter" aria-hidden>{a.letter}</span>}
                 <span className="st-desk-id" aria-hidden>
-                  <Shape i={vi} className="size-9" />
+                  {state === 'win' ? <span className="st-desk-check">✓</span> : <Shape i={vi} className="st-desk-shape size-9" />}
                 </span>
                 <span className={`st-desk-text ${tf ? 'flex-none text-[clamp(2.4rem,3.6vw,3.6rem)]' : compact ? 'text-[clamp(1.35rem,1.75vw,2rem)]' : 'text-[clamp(1.5rem,2.05vw,2.35rem)]'}`}>{opt}</span>
                 {/* Oy kutusu soru sırasında da yer tutar (görünmez): açılışta şık yazısı ve kürsü boyu değişmez */}
-                <span className={`st-desk-count text-[2rem] ${counts ? 'st-count-in' : 'invisible'}`} style={counts ? { animationDelay: `${REVEAL_TIMING.countsMs + i * 60}ms` } : undefined} aria-hidden={!counts}>
+                <span className={`st-desk-count text-[2rem] ${counts ? 'st-count-in' : 'invisible'}`} style={counts ? { animationDelay: `${REVEAL_TIMING.countsMs + i * 40}ms` } : undefined} aria-hidden={!counts}>
                   {counts ? counts[i] : 0}
                 </span>
                 {counts && (
                   <span className="st-desk-bar" aria-hidden>
-                    <span style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform 700ms var(--ease-out-expo) ${REVEAL_TIMING.countsMs + i * 60}ms` }} />
+                    <span style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform ${REVEAL_TIMING.barMs}ms var(--ease-out-expo) ${REVEAL_TIMING.countsMs + i * 40}ms` }} />
                   </span>
                 )}
               </div>
-              {correct && <span className={`st-win-tag st-tag-in ${compact || stacked ? 'st-win-tag-sm' : 'text-[1.1rem]'}`}>DOĞRU</span>}
             </div>
           </div>
         );

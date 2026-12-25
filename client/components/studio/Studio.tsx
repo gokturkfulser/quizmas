@@ -23,6 +23,7 @@ export function StudioBackdrop() {
       </div>
       <div className="st-floor" />
       <div className="st-vignette" />
+      <div className="st-dimmer" />
     </div>
   );
 }

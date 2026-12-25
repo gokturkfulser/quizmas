@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { phoneQuip } from '../lib/phoneQuips';
-import { QUIPS, phoneRevealKind, phoneStandingKind } from '../../shared/quips';
+import { QUIPS, phoneStandingKind } from '../../shared/quips';
 import { Quip } from '../components/Quip';
 import { choiceFromKey, keyOf, useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 import { POINTS, pts } from '../../shared/points';
@@ -556,7 +556,6 @@ function RevealResult({ s, view }: { s: PlayerState; view: Extract<PlayerView, {
           <div className={`anim-pop relative grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
         </div>
         <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
-        <Quip size="phone" delayMs={250} className="mt-3 max-w-xs" text={phoneQuip(view.code, view.stepId, phoneRevealKind({ status, streak: view.me.streak, brokenStreak: last?.brokenStreak }))} />
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
