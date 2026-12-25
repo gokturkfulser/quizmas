@@ -26,6 +26,21 @@ ok(await emit(host, 'host:settings', {
     { kind: 'final', count: 4, categories: [], golden: false, preset: 'balanced' },
   ],
 } as never), 'settings');
+// SHOTS=klasör: aynı host oturumuyla TV ekranını izleyip sayı sonucu ve spikerli sıralamayı çeker
+const shotsDir = process.env.SHOTS;
+const tv = shotsDir ? await (async () => {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? 'msedge' });
+  const u = new URL(base);
+  const [name, value] = cookie.split('=');
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, ...(process.env.HOST_HEADER ? { extraHTTPHeaders: { host: process.env.HOST_HEADER } } : {}) });
+  await ctx.addCookies([{ name: name!, value: value!, domain: u.hostname, path: '/' }]);
+  await ctx.addInitScript((c) => localStorage.setItem('quizmas.hostRoom', JSON.stringify(c)), code);
+  const page = await ctx.newPage();
+  await page.goto(`${base}/host`);
+  return { browser, page, shot: async (f: string) => page.screenshot({ path: `${shotsDir}/${f}` }) };
+})() : null;
+const shot = { number: false, board: false };
 const bots: { id: string; name: string; s: Client }[] = [];
 for (let i = 0; i < 6; i++) {
   const s = await target.socket();
@@ -63,6 +78,11 @@ for (;;) {
     }
     case 'reveal': {
       const kind = intros.at(-1) ?? 'unknown';
+      if (tv && !shot.number && kind === 'number' && (v as any).number?.stage === 'count' && latest().stepId === v.stepId) {
+        await sleep(13_000);
+        await tv.shot('canli-sayi-sonucu.png');
+        shot.number = true;
+      }
       if (latest().stepId === v.stepId) {
         reveals[kind] = (reveals[kind] ?? 0) + 1;
         await sleep(kind === 'number' ? 1500 : 2500);
@@ -70,7 +90,13 @@ for (;;) {
       }
       break;
     }
-    case 'leaderboard': await sleep(1200); if (latest().stepId === v.stepId) await next(v); break;
+    case 'leaderboard':
+      if (tv && !shot.board && (v as any).headline && (v as any).top?.length >= 6) {
+        await sleep(3000);
+        await tv.shot('canli-siralama-spiker.png');
+        shot.board = true;
+      }
+      await sleep(1200); if (latest().stepId === v.stepId) await next(v); break;
     case 'final-board': {
       const cell = v.final.board.find((c) => c.available && !c.taken)!;
       const picker = bots.find((b) => b.id === v.final.picker)!;
@@ -91,7 +117,10 @@ for (;;) {
       const top = v.ranking.slice(0, 3).map((r) => `${r.nickname} ${r.score}`);
       console.log(JSON.stringify({ code, rounds: intros, reveals, answered, players: roster.length, podium: top, seconds: Math.round((Date.now() - started) / 1000), verdict: 'pass' }));
       await emit(host, 'host:end').catch(() => {});
+      // bot odası kapatılır (canlıda açık oda kalmasın)
+      await emit(host, 'host:close').catch(() => {});
       for (const b of bots) b.s.disconnect();
+      if (tv) await tv.browser.close();
       host.disconnect();
       await sleep(500);
       process.exit(0);
