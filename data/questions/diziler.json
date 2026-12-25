@@ -389,10 +389,10 @@
     "type": "mcq",
     "question": "\"Leyla ile Mecnun\" dizisinde Mecnun'un soyadı nedir?",
     "options": [
-      "Mecnun Yılmaz",
-      "Mecnun Kaya",
-      "Mecnun Çınar",
-      "Mecnun Demir"
+      "Yılmaz",
+      "Kaya",
+      "Çınar",
+      "Demir"
     ],
     "answerIndex": 2,
     "difficulty": "medium",

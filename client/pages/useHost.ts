@@ -16,7 +16,7 @@ export interface HostState {
   question: QuestionPublic | null;
   deadline: number | null;
   roster: PlayerPublic[];
-  answered: { count: number; total: number };
+  answered: { count: number; total: number; ids?: string[] };
   categories: CategoryInfo[];
   error: string | null;
   booting: boolean;
@@ -54,7 +54,7 @@ export function useHost() {
       }
       if (v.phase === 'question') {
         next.question = v.question;
-        next.answered = { count: v.answered, total: v.eligible };
+        next.answered = { count: v.answered, total: v.eligible, ...(v.guessed ? { ids: v.guessed } : {}) };
       }
       if (v.phase === 'reveal' && v.question) next.question = v.question;
       next.deadline = v.phase === 'question' && v.question.durationMs > 0 ? deadlineFrom(v.remainingMs) : null;

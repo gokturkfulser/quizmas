@@ -167,10 +167,29 @@ const jaccard = (a: Set<string>, b: Set<string>) => {
 };
 
 /** Tüm bankada birebir / çok benzer soru tespiti (validate-questions'daki eşik), ayrıca aynı soru+aynı doğru cevap. */
+export interface BannedTopic { id: string; category: string; answer: string; topic: string }
+/** Elle atılan soruların cevap ve konu listesi (data/review/banned-topics.json): üretim bunları bir daha yazmaz. */
+export function bannedTopics(): BannedTopic[] {
+  const f = join(REVIEW, 'banned-topics.json');
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as BannedTopic[]) : [];
+}
+
 export class Dedupe {
   private items: { key: string; norm: string; w: Set<string>; ans: string; type: string }[] = [];
-  constructor(seed: { question: string; options: string[]; answerIndex: number; type?: string; flag?: string; emoji?: string }[] = []) {
+  private banned: { ans: string; w: Set<string> }[];
+  constructor(seed: { question: string; options: string[]; answerIndex: number; type?: string; flag?: string; emoji?: string }[] = [], banned: BannedTopic[] = bannedTopics()) {
     for (const q of seed) this.add(q);
+    // atılan soruların metinleri de "çok benzer" kontrolüne girer
+    const rf = join(REVIEW, 'removed.json');
+    const ids = new Set(banned.map((x) => x.id));
+    if (existsSync(rf)) for (const r of JSON.parse(readFileSync(rf, 'utf8')) as { id: string; question?: string }[]) if (ids.has(r.id) && r.question) this.add({ question: r.question, options: [], answerIndex: 0 });
+    this.banned = banned.map((x) => ({ ans: normalize(x.answer ?? ''), w: words(x.topic) }));
+  }
+  /** Atılmış konu: aynı cevap ya da cevabın soru metninde geçmesi. */
+  private bannedHit(q: { question: string; options?: string[]; answerIndex: number; answer?: string }): boolean {
+    const ans = normalize(q.answer ?? q.options?.[q.answerIndex] ?? '');
+    const text = normalize(q.question);
+    return this.banned.some((b) => !!b.ans && b.ans.length >= 3 && (b.ans === ans || ` ${text} `.includes(` ${b.ans} `)));
   }
   private keyOf(q: { question: string; flag?: string; emoji?: string }) {
     return `${q.question} ${q.flag ?? ''} ${q.emoji ?? ''}`;
@@ -180,6 +199,7 @@ export class Dedupe {
     const norm = normalize(key) + (q.emoji ?? '');
     const w = words(key);
     const visual = q.type === 'flag' || q.type === 'emoji';
+    if (this.bannedHit(q as never)) return 'atılmış konu';
     for (const s of this.items) {
       if (s.norm === norm) return 'birebir aynı';
       if (!visual && s.type !== 'flag' && s.type !== 'emoji' && jaccard(w, s.w) >= LIMITS.similarity) return 'çok benzer';

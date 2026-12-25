@@ -103,6 +103,12 @@ describe('Host geri bildirimleri', () => {
     expect(tie.type).toBe('number');
     ids.forEach((id, i) => room.guess(id, tie.index, [1800, 1923, 1930][i]!));
     clock.advance(5_000);
+    // sayı açılışı kendiliğinden ilerlemez: tahminler → sayaç → (animasyon sürerken) sonuç → sıralama
+    expect(room.hostView()).toMatchObject({ phase: 'reveal', number: { stage: 'guesses' } });
+    next(room);
+    next(room);
+    next(room);
+    expect(room.hostView().phase).toBe('leaderboard');
     next(room);
     expect(room.hostView()).toMatchObject({ phase: 'round', round: { kind: 'final', finalists: [{ id: ids[1], score: 0, nickname: 'Bora' }, { id: ids[2], score: 0, nickname: 'Cem' }] } });
   });

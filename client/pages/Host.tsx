@@ -6,7 +6,8 @@ import { CategoryTree } from '../components/CategoryTree';
 import { PRESET_LABEL, Segmented, Switch, presetSub } from '../components/Controls';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { DifficultyBadge, EmojiLine, Flag, GoldenIntro, preloadFlag, visualIndex } from '../components/QuestionBits';
-import { LyricQuote, NumberLine, NumberWinners, QuestionImage, ROUND_STYLE, RoundIntro, preloadImage, roundLabel, withUnit } from '../components/RoundBits';
+import { NumberScene, NumberWaiting } from '../components/NumberScene';
+import { LyricQuote, QuestionImage, ROUND_STYLE, RoundIntro, preloadImage, roundLabel, withUnit } from '../components/RoundBits';
 import { AttemptLadder, FinalBoard, FinalScores, HintBoxes, SayBanner, TieScreen, Tries, TypedReveal, finalName } from '../components/FinalBits';
 import { RoundsEditor, kindAvailable, lastNormal, roundsTest } from '../components/RoundsEditor';
 import { GamepadIcon, HostAdvanceButton, OverrideButtons, RemoteOwnerBadge, RemotePicker, canAdvance, useHostAdvanceKeys } from '../components/RemoteBits';
@@ -144,7 +145,7 @@ function Game({ h, view }: { h: H; view: HostView }) {
           </ConfirmButton>
         )}
       </TopBar>
-      <div key={stageKey(view)} className={`anim-phase flex min-h-0 flex-1 flex-col px-8 ${canAdvance(view.phase) ? 'pb-0' : 'pb-8'}`}>
+      <div key={stageKey(view)} className={`anim-phase flex min-h-0 flex-1 flex-col px-8 ${canAdvance(view) ? 'pb-0' : 'pb-8'}`}>
         {view.phase === 'lobby' && <Lobby h={h} view={view} />}
         {view.phase === 'round' && <RoundIntro round={view.round} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
@@ -534,11 +535,16 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         <span className="text-gold-300">{q.categoryName}</span>
         <DifficultyBadge difficulty={q.difficulty} golden={q.golden} />
       </div>
-      {studio ? (
+      {number && reveal ? (
+        // sayı açılışı: soru tek satır, sahne tüm alanı kullanır
+        <p className="mt-3 truncate font-display text-[2.2rem] leading-tight font-extrabold" title={q.text} data-number-title>
+          {q.text}
+        </p>
+      ) : studio ? (
         <div key={q.index} className={`st-marquee st-marquee-sm chase mt-4 ${visual || image ? '' : 'min-h-[min(30vh,17rem)]'} flex`}>
           <div className="st-board flex flex-1 items-center gap-6 px-8 py-5">
             <h1 className={`anim-rise min-w-0 flex-1 font-display leading-[1.12] font-extrabold text-balance ${visual || image ? 'text-[clamp(1.7rem,2.5vw,2.7rem)]' : 'text-[clamp(2rem,3.1vw,3.4rem)]'}`}>{q.text}</h1>
-            <div className="grid size-[6.5rem] shrink-0 place-items-center rounded-[8px] bg-[#24140d] text-[#ffe6a6]">
+            <div className="grid size-[6.5rem] shrink-0 place-items-center rounded-[8px] bg-[var(--p-ink)] text-[var(--p-mustard-hi)]">
               {reveal ? (
                 <Glyph name="check" className="anim-pop text-5xl text-[#9ff0c9]" label="Cevap açıklandı" />
               ) : untimed ? (
@@ -581,7 +587,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           )}
         </div>
       )}
-      {!untimed && <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />}
+      {!untimed && !(number && reveal) && <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />}
       {/* Fotoğraf sorusu: solda büyük fotoğraf, sağda şıklar alt alta */}
       {image && q.image && (
         <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6">
@@ -591,7 +597,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
       )}
 
       {number ? (
-        <NumberPanel view={view} q={q} />
+        <NumberPanel h={h} view={view} q={q} />
       ) : image ? null : (
         <Options q={q} view={view} barIn={barIn} className="mt-6 flex-1" />
       )}
@@ -677,22 +683,16 @@ function Options({ q, view, barIn, stacked = false, className = '' }: { q: Quest
 }
 
 /** Sayı tahmini: soru sırasında tahminler gizli; reveal'de sayı doğrusu. */
-function NumberPanel({ view, q }: { view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
-  if (view.phase === 'reveal' && view.number)
-    return (
-      <div className="mt-6 flex flex-1 flex-col justify-center gap-4">
-        <NumberLine reveal={view.number} />
-        <NumberWinners reveal={view.number} />
-      </div>
-    );
+/** Sayı tahmini: soru sırasında kapalı kartlar (tahmin gelenin ampulü yanar), açılışta sayaç sahnesi. */
+function NumberPanel({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
+  if (view.phase === 'reveal' && view.number) return <NumberScene reveal={view.number} studio={studio} />;
+  const roster = q.tiebreak ? h.s.roster.filter((p) => q.tiebreak!.includes(p.id)) : h.s.roster.filter((p) => p.connected);
   return (
-    <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-5 rounded-[2rem] bg-white/3 ring-1 ring-white/8">
-      <Glyph name="hash" className="text-7xl text-gold-300" />
-      <p className="font-display text-4xl font-bold">{q.tiebreak ? 'Finale kalmak için son tahmin!' : 'Tahminini telefonuna yaz!'}</p>
-      <p className="text-xl text-ink-300">
-        {q.kind === 'year' ? 'Cevap bir yıl.' : q.unit ? `Birim: ${q.unit}.` : 'Cevap bir sayı.'} {q.durationMs ? 'Tahminler süre bitince ya da herkes onaylayınca açılır.' : 'Tahminler herkes onaylayınca veya host cevapları kapatınca açılır.'}
+    <div className="mt-4 flex flex-1 flex-col">
+      <p className="text-center text-2xl font-bold text-ink-300">
+        {q.tiebreak ? 'Finale kalmak için son tahmin · en yakın kalır, puan değişmez' : `Tahminini telefonuna yaz · ${q.kind === 'year' ? 'cevap bir yıl' : q.unit ? `birim: ${q.unit}` : 'cevap bir sayı'} · en yakın kazanır, tam isabet ×2`}
       </p>
-      <p className="rounded-full bg-white/6 px-4 py-1.5 text-sm font-bold text-ink-300">{q.tiebreak ? 'En yakın tahmin finale kalır · puan değişmez' : 'En yakın kazanır · tam isabet ×2'}</p>
+      <NumberWaiting roster={roster} guessed={h.s.answered.ids ?? []} />
     </div>
   );
 }

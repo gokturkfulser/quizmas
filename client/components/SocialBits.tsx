@@ -261,6 +261,21 @@ export function SocialRevealPhone({ view }: { view: Extract<PlayerView, { phase:
 /** Kişisel sorular: her biri ayrı form (gönder butonu klavye açıkken görünür kalır), soru bir kez değişir. */
 export function WhoseForm({ whose, onSave, onSwap, compact = false }: { whose: WhoseMe; onSave: (slot: number, text: string) => Promise<boolean>; onSwap: (slot: number) => Promise<boolean>; compact?: boolean }) {
   const [open, setOpen] = useState(!compact);
+  // Klavye açılınca (görünür alan küçülür) yazılan satır ve kaydet butonu görünür kalsın
+  useEffect(() => {
+    const keep = () => {
+      const el = document.activeElement;
+      const form = el instanceof HTMLInputElement ? el.closest('[data-whose-form] form') : null;
+      if (form) form.scrollIntoView({ block: 'center' });
+    };
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', keep);
+    window.addEventListener('resize', keep);
+    return () => {
+      vv?.removeEventListener('resize', keep);
+      window.removeEventListener('resize', keep);
+    };
+  }, []);
   const done = whose.prompts.filter((p) => p.answer).length;
   if (!open)
     return (

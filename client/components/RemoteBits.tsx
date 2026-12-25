@@ -9,7 +9,8 @@ import { Avatar } from './Avatar';
 
 /** Host'un (ve kumandanın) elle ilerletebildiği fazlar. final-board ve final-say ilerletilemez. */
 export const ADVANCE_PHASES: readonly Phase[] = ['round', 'leaderboard', 'final-judge', 'final-reveal', 'final-tie'];
-export const canAdvance = (phase: Phase): boolean => ADVANCE_PHASES.includes(phase);
+/** Sayı açılışı (reveal + number) da elle ilerler: tahminler → sayaç → sonuç → sıralama. */
+export const canAdvance = (v: { phase: Phase; number?: unknown }): boolean => ADVANCE_PHASES.includes(v.phase) || (v.phase === 'reveal' && !!v.number);
 
 const advanceLabel = (): string => 'Devam';
 
@@ -73,7 +74,7 @@ export function useHostAdvanceKeys(view: HostView | null, enabled: boolean, onAd
       if (!space && e.key !== 'ArrowRight' && e.key !== 'Right') return;
       const cur = ref.current;
       const v = cur.view;
-      if (!cur.enabled || !v || !canAdvance(v.phase)) return;
+      if (!cur.enabled || !v || !canAdvance(v)) return;
       if (isInteractiveTarget(e.target)) return;
       e.preventDefault();
       cur.onAdvance(v.stepId);
@@ -269,7 +270,7 @@ export function RemotePicker({
 
 /** Host'un tek belirgin Devam düğmesi + klavye ipucu. */
 export function HostAdvanceButton({ view, connected, onAdvance }: { view: HostView; connected: boolean; onAdvance: (stepId: number) => void }) {
-  if (!canAdvance(view.phase)) return null;
+  if (!canAdvance(view)) return null;
   return (
     <footer className="flex h-16 shrink-0 items-center justify-end gap-4 px-8">
       <span className="hidden items-center gap-1.5 text-xs font-semibold text-ink-400 sm:flex" aria-hidden>
@@ -337,7 +338,7 @@ export function PhoneRemoteBar({
   const finalView = 'final' in view ? view.final : null;
   const finalist = !!finalView && finalView.finalists.some((f) => f.id === view.me.id);
   const showOverride = judging && !finalist;
-  const showAdvance = canAdvance(phase);
+  const showAdvance = canAdvance(view);
   const answered = phase === 'final-judge' && finalView?.typed !== undefined;
   // Kim Yazdı?: soru sırasında "Bu cevabı geç"
   const showSkip = !!onSkip && phase === 'question' && view.question.social?.kind === 'whose';

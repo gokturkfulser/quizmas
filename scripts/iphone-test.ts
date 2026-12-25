@@ -12,11 +12,16 @@ import { loadConfig } from '../server/config.js';
 import { loadQuestionBank } from '../server/game/questionBank.js';
 import type { RoundSetting } from '../shared/protocol.js';
 
+// sosyal turlar (soon) TEST_MODE'da denenebilir; test içeriği kullanılır
+process.env.TEST_MODE = 'true';
 const names = ['iPhone SE', 'iPhone 15'] as const;
-const types = ['emoji', 'flag', 'image', 'lyric', 'mcq', 'number', 'tf'];
+const types = ['emoji', 'flag', 'image', 'lyric', 'majority', 'mcq', 'number', 'tf', 'whose'];
 const rounds: RoundSetting[] = [
   { kind: 'classic', count: 10, categories: ['test-sorulari'], preset: 'balanced', golden: false },
   { kind: 'fun', count: 15, categories: ['test-eglence'], preset: 'balanced', golden: true },
+  // sosyal turlar (TEST_MODE'da "soon" turlar denenebilir; en az 4 oyuncu: telefon + 3 bot)
+  { kind: 'whose', count: 5, categories: [], preset: 'balanced', golden: false },
+  { kind: 'majority', count: 5, categories: [], preset: 'balanced', golden: false },
   { kind: 'number', count: 3, categories: [], preset: 'balanced', golden: false },
   { kind: 'final', count: 4, categories: [], preset: 'balanced', golden: false },
 ];
@@ -190,6 +195,19 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
     check(Object.values(safeRules).every(Boolean), 'Missing viewport-fit=cover or top/bottom safe-area rules');
     await shot('lobby-remote');
 
+    // Kim Yazdı? kişisel sorular: lobide form, klavye açıkken kaydet butonu görünür kalmalı
+    stage = 'lobby-whose';
+    const whoseForm = page.locator('[data-whose-form] form').first();
+    await whoseForm.waitFor();
+    const whoseInput = whoseForm.locator('input');
+    await whoseInput.fill('Test telefon cevabı');
+    const whoseControls = '[data-whose-form] form:first-of-type input, [data-whose-form] form:first-of-type button[type=submit]';
+    await measure('whose-form-normal', whoseControls);
+    await shot('lobby-whose');
+    await keyboard('whose-answer', whoseInput, whoseControls);
+    await tap(whoseForm.locator('button[type=submit]'));
+    await until(() => !!room.playerView(id).me.whose?.prompts[0]?.answer, 'whose answer saved');
+
     const reconnect = async () => {
       stage = 'reconnect';
       const beforeScore = room.playerView(id).me.score;
@@ -229,12 +247,13 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
     const bots = await Promise.all(['Bot One', 'Bot Two', 'Bot Three'].map(async (nickname) => {
       const sock = await socket();
       const joined = await ack<{ playerId: string }>(sock, 'player:join', { code, nickname });
+      for (const slot of [0, 1]) await ack(sock, 'player:whose-answer', { slot, text: `Test ${nickname} ${slot + 1}` });
       return { sock, id: joined.playerId };
     }));
     stage = 'start';
     await ack(host, 'host:start');
     const planned = room['questions'];
-    assert(planned.every((q) => q.id.startsWith('test-')), 'Non-test question in plan');
+    assert(planned.every((q) => q.id.startsWith('test-') || !!q.placeholder), 'Non-test question in plan');
     assert.deepEqual([...new Set(planned.map((q) => q.public.type))].sort(), types, 'Test plan must cover all question types');
     // A grouped 12-digit quantity plus the longest selected unit is the worst width case.
     const widestNumber = planned.filter((q) => q.number).sort((a, b) => {
@@ -273,9 +292,32 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
           await until(() => room.hostView().stepId !== view.stepId, `${view.phase} advance`);
           break;
         case 'question': {
-          const q = planned[view.question.index]!;
-          assert(q.id.startsWith('test-'));
+          const q = room['questions'][view.question.index]!;
           const type = q.public.type;
+          if (type === 'whose' || type === 'majority') {
+            assert(q.id.startsWith('test-') || q.id.startsWith('whose-'), 'Non-test social question');
+            const first = !seen.has(type);
+            seen.add(type);
+            const buttons = page.locator('.social-choices button');
+            await buttons.first().waitFor();
+            if (first) {
+              await measure(`question-${type}-safe-area`, `.social-choices button, ${remote} button`);
+              await shot(`question-${type}`);
+            }
+            await tap(buttons.first());
+            await until(() => room.playerView(id).me.answered !== null || room.phase !== 'question', 'phone social choice received');
+            const n = view.question.options.length;
+            await Promise.all(bots.map((b, i) => b.sock.timeout(5000).emitWithAck('player:answer', { index: view.question.index, choice: (i + 1) % n }).catch(() => null)));
+            if (room.phase === 'question') await ack(host, 'host:close-answers', { stepId: room.hostView().stepId });
+            await until(() => room.phase === 'reveal', 'social reveal');
+            if (!shots.has(`reveal-${type}`)) {
+              await page.locator('[data-social-reveal]').waitFor();
+              await shot(`reveal-${type}`);
+            }
+            await until(() => room.phase !== 'reveal', 'social reveal advance');
+            break;
+          }
+          assert(q.id.startsWith('test-'));
           const first = !seen.has(type);
           seen.add(type);
           const correct = q.number;
@@ -308,9 +350,20 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
             await Promise.all(bots.map((b, i) => ack(b.sock, 'player:answer', { index: view.question.index, choice: i === 0 ? q.answerIndex : (q.answerIndex + 1) % q.public.options.length })));
           }
           await until(() => room.phase === 'reveal', 'question reveal');
+          if (correct) {
+            // Sayı açılışı: tahminler (cevap yok) → Devam → sayaç/sonuç → Devam → sıralama
+            await page.locator('[data-number-phone=wait]').waitFor();
+            await shot('reveal-number-guesses');
+            await measure('reveal-number-guesses', `[data-number-phone], ${remote} button`);
+            await tap(page.locator(remote).getByRole('button'));
+            await page.locator('[data-number-phone=result]').waitFor(); // reducedMotion: sonuç hareketsiz, hemen
+            await measure('reveal-number-result', `[data-number-phone] > div, ${remote} button`);
+            await shot('reveal-number');
+            for (let k = 0; k < 3 && room.phase === 'reveal'; k++) await next();
+            break;
+          }
           if (!shots.has(`reveal-${type}`)) {
-            if (correct) await page.locator('[data-number-phone]').waitFor();
-            else await page.getByRole('heading', { name: 'Doğru!', exact: true }).waitFor();
+            await page.getByRole('heading', { name: 'Doğru!', exact: true }).waitFor();
             await shot(`reveal-${type}`);
           }
           await until(() => room.phase !== 'reveal', 'reveal advance');
@@ -383,14 +436,14 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
     }
     assert.equal(room.phase, 'podium', 'Full game did not reach podium');
     assert(finalTurns === 4 && typed >= 1, 'Phone did not play the entire final and type an answer');
-    assert.deepEqual(entered, ['classic', 'fun', 'number', 'final']);
+    assert.deepEqual(entered, ['classic', 'fun', 'whose', 'majority', 'number', 'final']);
     assert.deepEqual([...seen].sort(), types);
     await page.getByRole('heading', { name: /Şampiyon sensin|Ortak şampiyonsun|Podyumdasın/ }).waitFor();
     await shot('podium');
     observations.game = { rounds: entered, questionTypes: [...seen].sort(), finalTurns, typed, podium: true };
   } catch (error) {
     // Avoid dumping Playwright locators/DOM or question/answer text into CI logs.
-    const message = error instanceof Error ? error.message.split('\n')[0] : 'Unknown error';
+    const message = error instanceof Error ? (error.name === 'AssertionError' ? error.message.replace(/\s+/g, ' ').slice(0, 300) : error.message.split('\n')[0]) : 'Unknown error';
     failures.push(`${stage}: ${message}`);
     await shot('failure').catch(() => {});
   } finally {

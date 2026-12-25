@@ -51,7 +51,7 @@ export function DifficultyBadge({ difficulty, golden = false, size = 'md' }: { d
   return (
     <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, puan ${fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}${golden ? `, altın soru ${fmtMult(GOLDEN_MULTIPLIER)}` : ''}`}>
       <span className={`inline-flex items-center gap-1 rounded-full bg-white/7 font-bold tracking-normal text-silver-200 ring-1 ring-white/10 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>
-        {studio ? <span className="flex gap-0.5 text-[#f0c856]" aria-hidden>{Array.from({ length: STAR_N[difficulty] }, (_, i) => <svg key={i} viewBox="0 0 24 24" style={{ width: '0.95em', height: '0.95em' }} fill="currentColor"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.4l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" /></svg>)}</span> : <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>}
+        {studio ? <span className="flex gap-0.5 text-[var(--p-mustard)]" aria-hidden>{Array.from({ length: STAR_N[difficulty] }, (_, i) => <svg key={i} viewBox="0 0 24 24" style={{ width: '0.95em', height: '0.95em' }} fill="currentColor"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.4l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" /></svg>)}</span> : <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>}
         {/* Altın soruda zorluk çarpanı uygulanmaz (yerine sabit ×3) */}
         {!golden && <span className="text-ink-300">{fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}</span>}
       </span>

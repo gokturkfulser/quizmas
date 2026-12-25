@@ -510,21 +510,6 @@
     "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
   },
   {
-    "id": "turk-tarihi-117",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "Mustafa Kemal, Sivas Kongresi delegelerinin nerede kalmasını yasaklamıştı?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Sivas_Kongresi",
-    "options": [
-      "Kışlalarda",
-      "Hanlarda",
-      "Medreselerde",
-      "Otellerde"
-    ],
-    "answerIndex": 3
-  },
-  {
     "id": "turk-tarihi-118",
     "category": "turk-tarihi",
     "type": "mcq",

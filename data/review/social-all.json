@@ -54,7 +54,7 @@
     },
     {
       "id": "personal-14",
-      "text": "Gizli suçluluk zevkin olan dizi ya da program?"
+      "text": "İzlediğini itiraf etmeye utandığın dizi ya da program?"
     },
     {
       "id": "personal-15",
@@ -229,8 +229,8 @@
       "text": "Bir filmin içine girebilsen hangisini seçerdin?"
     },
     {
-      "id": "personal-58",
-      "text": "Herkesin tuhaf bulduğu ama senin bayıldığın yemek ikilisi?"
+      "id": "personal-61",
+      "text": "Gizli suçluluk zevkin olan dizi ya da program?"
     },
     {
       "id": "personal-59",
@@ -323,16 +323,6 @@
       ]
     },
     {
-      "id": "majority-9",
-      "text": "Çayın yanına en çok ne yakışır?",
-      "options": [
-        "Simit",
-        "Poğaça",
-        "Kurabiye",
-        "Açma"
-      ]
-    },
-    {
       "id": "majority-10",
       "text": "Hangi diziyi baştan izlemekten bıkılmaz?",
       "options": [
@@ -363,18 +353,8 @@
       ]
     },
     {
-      "id": "majority-13",
-      "text": "Tatlıların kralı hangisi?",
-      "options": [
-        "Baklava",
-        "Künefe",
-        "Fırın sütlaç",
-        "Profiterol"
-      ]
-    },
-    {
       "id": "majority-14",
-      "text": "Lahmacunun içine ne konur?",
+      "text": "Lahmacun nasıl yenir?",
       "options": [
         "Bol maydanoz ve limon",
         "Soğan salatası",
@@ -443,26 +423,6 @@
       ]
     },
     {
-      "id": "majority-21",
-      "text": "Patates kızartmasının yanına hangisi?",
-      "options": [
-        "Ketçap",
-        "Mayonez",
-        "İkisi karışık",
-        "Barbekü sosu"
-      ]
-    },
-    {
-      "id": "majority-22",
-      "text": "Film gecesinin atıştırmalığı hangisi?",
-      "options": [
-        "Patlamış mısır",
-        "Çekirdek",
-        "Cips",
-        "Çikolata"
-      ]
-    },
-    {
       "id": "majority-23",
       "text": "Yılbaşı gecesi oynanacak oyun?",
       "options": [
@@ -473,16 +433,6 @@
       ]
     },
     {
-      "id": "majority-24",
-      "text": "Pizzada ilk tercih hangisi?",
-      "options": [
-        "Karışık",
-        "Margarita",
-        "Sucuklu",
-        "Bol peynirli"
-      ]
-    },
-    {
       "id": "majority-25",
       "text": "Yemekleriyle en iddialı şehir hangisi?",
       "options": [
@@ -490,16 +440,6 @@
         "Hatay",
         "Adana",
         "İzmir"
-      ]
-    },
-    {
-      "id": "majority-26",
-      "text": "Dondurmada ilk tercih hangi top?",
-      "options": [
-        "Çikolata",
-        "Vanilya",
-        "Antep fıstığı",
-        "Maraş usulü sade"
       ]
     },
     {
@@ -553,16 +493,6 @@
       ]
     },
     {
-      "id": "majority-32",
-      "text": "Günün kahvesi hangisi olmalı?",
-      "options": [
-        "Türk kahvesi",
-        "Filtre kahve",
-        "Latte",
-        "Espresso"
-      ]
-    },
-    {
       "id": "majority-33",
       "text": "Döner en güzel nasıl yenir?",
       "options": [
@@ -570,16 +500,6 @@
         "Ekmek arası",
         "İskender",
         "Pilav üstü"
-      ]
-    },
-    {
-      "id": "majority-34",
-      "text": "Sokakta yenen en iyi şey hangisi?",
-      "options": [
-        "Balık ekmek",
-        "Midye dolma",
-        "Kokoreç",
-        "Islak hamburger"
       ]
     },
     {
@@ -600,16 +520,6 @@
         "Hazır bir çalma listesi",
         "Klasik bir film",
         "Hiçbir şey, sohbet yeter"
-      ]
-    },
-    {
-      "id": "majority-37",
-      "text": "Pidenin en iyisi hangisi?",
-      "options": [
-        "Kıymalı",
-        "Kuşbaşılı",
-        "Kaşarlı",
-        "Karışık"
       ]
     },
     {
@@ -663,16 +573,6 @@
       ]
     },
     {
-      "id": "majority-43",
-      "text": "Börekte en iyi iç hangisi?",
-      "options": [
-        "Peynirli",
-        "Kıymalı",
-        "Patatesli",
-        "Ispanaklı"
-      ]
-    },
-    {
       "id": "majority-44",
       "text": "Gece yarısı acıkınca ilk ne yapılır?",
       "options": [
@@ -680,16 +580,6 @@
         "Hazır erişte",
         "Sipariş verilir",
         "Dolapta ne varsa"
-      ]
-    },
-    {
-      "id": "majority-45",
-      "text": "Kebapçıda ilk sipariş hangisi?",
-      "options": [
-        "Adana",
-        "Urfa",
-        "İskender",
-        "Beyti"
       ]
     },
     {
@@ -763,36 +653,6 @@
       ]
     },
     {
-      "id": "majority-53",
-      "text": "Mantının üstüne en çok ne yakışır?",
-      "options": [
-        "Bol sarımsaklı yoğurt",
-        "Tereyağında pul biber",
-        "Sumak ve kuru nane",
-        "Domates sosu"
-      ]
-    },
-    {
-      "id": "majority-54",
-      "text": "Yılbaşında hangi film açılır?",
-      "options": [
-        "Evde Tek Başına",
-        "Aşk Her Yerde",
-        "Grinch",
-        "Kutup Ekspresi"
-      ]
-    },
-    {
-      "id": "majority-55",
-      "text": "Menemene soğan girer mi?",
-      "options": [
-        "Tabii ki girer",
-        "Asla, menemen bozulur",
-        "Az, belli olmayacak kadar",
-        "Kim yapıyorsa o karar verir"
-      ]
-    },
-    {
       "id": "majority-56",
       "text": "Serpme kahvaltıda ilk el nereye gider?",
       "options": [
@@ -860,16 +720,6 @@
         "Midye dolma",
         "Karpuz ve peynir",
         "Kaşarlı tost"
-      ]
-    },
-    {
-      "id": "majority-63",
-      "text": "Tostun en iyisi hangisi?",
-      "options": [
-        "Sade kaşarlı",
-        "Karışık",
-        "Sucuklu kaşarlı",
-        "Ayvalık tostu"
       ]
     },
     {
@@ -973,16 +823,6 @@
       ]
     },
     {
-      "id": "majority-74",
-      "text": "Market rafının en iyi çikolatası?",
-      "options": [
-        "Albeni",
-        "Metro",
-        "Kinder Bueno",
-        "Snickers"
-      ]
-    },
-    {
       "id": "majority-75",
       "text": "Yılbaşı mesajı ne zaman atılır?",
       "options": [
@@ -1041,6 +881,166 @@
         "Star Wars",
         "Marvel"
       ]
+    },
+    {
+      "id": "majority-81",
+      "text": "Okunmamış bildirimin normali kaçtır?",
+      "options": [
+        "Hep sıfır",
+        "Birkaç tane",
+        "Yüzlerce, umursamam",
+        "Bildirimler zaten kapalı"
+      ]
+    },
+    {
+      "id": "majority-82",
+      "text": "Yılbaşında masada hangi oyun döner?",
+      "options": [
+        "Tombala",
+        "Tabu",
+        "Okey",
+        "Pişti"
+      ]
+    },
+    {
+      "id": "majority-83",
+      "text": "Arabada müziği kim seçer?",
+      "options": [
+        "Arabayı kullanan",
+        "Ön koltuktaki",
+        "Telefonu bağlayan",
+        "Sırayla herkes"
+      ]
+    },
+    {
+      "id": "majority-84",
+      "text": "Telefonun sesi nasıl durur?",
+      "options": [
+        "Hep sessizde",
+        "Sadece titreşim",
+        "Sesi tam açık",
+        "Saate göre değişir"
+      ]
+    },
+    {
+      "id": "majority-85",
+      "text": "Arkadaş buluşmasında kaç dakika gecikme normal sayılır?",
+      "options": [
+        "Hiç, tam saatinde",
+        "10 dakikaya kadar",
+        "Yarım saate kadar",
+        "Saat zaten sembolik"
+      ]
+    },
+    {
+      "id": "majority-86",
+      "text": "Grupta plan yaparken en büyük kriz ne?",
+      "options": [
+        "Tarihte anlaşamamak",
+        "Mekân seçememek",
+        "Kimin geleceği belirsiz",
+        "Plan yapılıp iptal olması"
+      ]
+    },
+    {
+      "id": "majority-87",
+      "text": "Sesli mesaj en fazla kaç saniye olmalı?",
+      "options": [
+        "15 saniye",
+        "30 saniye",
+        "1 dakika",
+        "Sesli mesaj atılmaz zaten"
+      ]
+    },
+    {
+      "id": "majority-88",
+      "text": "Mesajın sonuna konan nokta ne anlatır?",
+      "options": [
+        "Hiçbir şey, sadece nokta",
+        "Kızgın olduğunu",
+        "Konunun kapandığını",
+        "Ciddi bir şey olduğunu"
+      ]
+    },
+    {
+      "id": "majority-89",
+      "text": "\"Müsait misin?\" mesajına ne cevap verilir?",
+      "options": [
+        "Evet, söyle",
+        "Ne oldu?",
+        "Önce konuyu yaz",
+        "Görüp bir saat beklemek"
+      ]
+    },
+    {
+      "id": "majority-90",
+      "text": "Tatile varınca ilk iş ne yapılır?",
+      "options": [
+        "Hemen denize koşmak",
+        "Odaya girip uyumak",
+        "Çevreyi keşfetmek",
+        "Fotoğraf çekip paylaşmak"
+      ]
+    },
+    {
+      "id": "majority-91",
+      "text": "Arkadaşlarla tatilde plan nasıl olmalı?",
+      "options": [
+        "Saat saat program",
+        "Birkaç ana plan yeter",
+        "Hiç plan, akışına",
+        "Biri planlasın, ben gelirim"
+      ]
+    },
+    {
+      "id": "majority-92",
+      "text": "Tatil dönüşü bavul ne zaman boşaltılır?",
+      "options": [
+        "Eve girer girmez",
+        "Ertesi gün",
+        "Hafta içinde bir ara",
+        "Bir sonraki tatile kadar"
+      ]
+    },
+    {
+      "id": "majority-93",
+      "text": "Tuvalet kâğıdı nasıl takılır?",
+      "options": [
+        "Ucu önden sarkacak",
+        "Ucu arkadan sarkacak",
+        "Fark etmez",
+        "Rafa konur, takılmaz"
+      ]
+    },
+    {
+      "id": "majority-94",
+      "text": "Misafirlikte ayakkabı çıkarılır mı?",
+      "options": [
+        "Kapıda hemen çıkarılır",
+        "Misafir çıkarmaz",
+        "Ev sahibine sorulur",
+        "Terlik verilirse çıkarılır"
+      ]
+    },
+    {
+      "id": "majority-95",
+      "text": "Buluşma yerine kim karar verir?",
+      "options": [
+        "Grubun planlıcısı",
+        "En son konuşan",
+        "Ankete dökülür",
+        "Kimse, plan iptal olur"
+      ]
+    },
+    {
+      "id": "majority-96",
+      "text": "Ortak fotoğraflar gruba ne zaman atılır?",
+      "options": [
+        "Daha o akşam",
+        "Ertesi gün",
+        "Biri hatırlatınca",
+        "Hiçbir zaman"
+      ]
     }
   ],
   "among": [
@@ -1050,11 +1050,11 @@
     },
     {
       "id": "among-2",
-      "text": "Gece 3'te seni kim arar?"
+      "text": "Gece 3'te kim arar?"
     },
     {
       "id": "among-3",
-      "text": "Aramızda kim yılbaşı hediyesini son dakika benzinlikten alır?"
+      "text": "Yılbaşı hediyesini son dakika benzinlikten kim alır?"
     },
     {
       "id": "among-4",
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "among-5",
-      "text": "Aramızda kim gruba atılan mesajı üç gün sonra görür?"
+      "text": "Gruba atılan mesajı kim üç gün sonra görür?"
     },
     {
       "id": "among-6",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "among-7",
-      "text": "Aramızda kim kaybolup sonra 'Ben de sizi arıyordum' der?"
+      "text": "Kim kaybolup sonra 'Ben de sizi arıyordum' der?"
     },
     {
       "id": "among-8",
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "among-9",
-      "text": "Aramızda kim 'Beş dakikaya oradayım' deyip bir saat sonra gelir?"
+      "text": "Kim 'Beş dakikaya oradayım' deyip bir saat sonra gelir?"
     },
     {
       "id": "among-10",
@@ -1086,11 +1086,11 @@
     },
     {
       "id": "among-11",
-      "text": "Aramızda kim bir dizinin finalini herkese spoiler verir?"
+      "text": "Bir dizinin finalini herkese kim spoiler verir?"
     },
     {
       "id": "among-12",
-      "text": "Aramızda kim bir gün ünlü olup bizi tanımazdan gelir?"
+      "text": "Kim bir gün ünlü olup bizi tanımazdan gelir?"
     },
     {
       "id": "among-13",
@@ -1098,11 +1098,11 @@
     },
     {
       "id": "among-14",
-      "text": "Aramızda kim telefonunu elindeyken arar?"
+      "text": "Telefonu elindeyken onu kim arar?"
     },
     {
       "id": "among-15",
-      "text": "Aramızda kim yemek siparişinde yarım saat karar veremez?"
+      "text": "Yemek siparişinde kim yarım saat karar veremez?"
     },
     {
       "id": "among-16",
@@ -1110,19 +1110,19 @@
     },
     {
       "id": "among-17",
-      "text": "Aramızda kim sabah alarmını on kez erteler?"
+      "text": "Sabah alarmını kim on kez erteler?"
     },
     {
       "id": "among-18",
-      "text": "Aramızda kim bir tartışmayı kaybetse bile asla kabul etmez?"
+      "text": "Bir tartışmayı kaybetse bile kim asla kabul etmez?"
     },
     {
       "id": "among-19",
-      "text": "Aramızda kim gidilen her yerde garsonla kanka olur?"
+      "text": "Gidilen her yerde garsonla kim kanka olur?"
     },
     {
       "id": "among-20",
-      "text": "Aramızda kim bir sokak kedisi için evini kedi oteline çevirir?"
+      "text": "Bir sokak kedisi için evini kim kedi oteline çevirir?"
     },
     {
       "id": "among-21",
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "among-22",
-      "text": "Aramızda kim navigasyon açıkken bile yolu kaybeder?"
+      "text": "Navigasyon açıkken bile yolu kim kaybeder?"
     },
     {
       "id": "among-23",
@@ -1138,11 +1138,11 @@
     },
     {
       "id": "among-24",
-      "text": "Aramızda kim 'Bu son tur' deyip en son kalkar?"
+      "text": "Kim 'Bu son tur' deyip en son kalkar?"
     },
     {
       "id": "among-25",
-      "text": "Aramızda kim emekli olunca bahçede domates yetiştirir?"
+      "text": "Emekli olunca bahçede kim domates yetiştirir?"
     },
     {
       "id": "among-26",
@@ -1150,11 +1150,11 @@
     },
     {
       "id": "among-27",
-      "text": "Aramızda kim yılbaşı kararlarını 2 Ocak'ta unutur?"
+      "text": "Yılbaşı kararlarını kim 2 Ocak'ta unutur?"
     },
     {
       "id": "among-28",
-      "text": "Aramızda kim kendi doğum gününü unutur?"
+      "text": "Kendi doğum gününü kim unutur?"
     },
     {
       "id": "among-29",
@@ -1162,7 +1162,7 @@
     },
     {
       "id": "among-30",
-      "text": "Aramızda kim markete gidip istediği hiçbir şeyi almadan döner?"
+      "text": "Markete gidip istediği hiçbir şeyi almadan kim döner?"
     },
     {
       "id": "among-31",
@@ -1170,11 +1170,11 @@
     },
     {
       "id": "among-32",
-      "text": "Aramızda kim tavlada yenilince zarı suçlar?"
+      "text": "Tavlada yenilince zarı kim suçlar?"
     },
     {
       "id": "among-33",
-      "text": "Aramızda kim kahve siparişini beş dakika anlatır?"
+      "text": "Kahve siparişini kim beş dakika anlatır?"
     },
     {
       "id": "among-34",
@@ -1182,11 +1182,11 @@
     },
     {
       "id": "among-35",
-      "text": "Aramızda kim saksıdaki çiçekle dertleşir?"
+      "text": "Saksıdaki çiçekle kim dertleşir?"
     },
     {
       "id": "among-36",
-      "text": "Aramızda kim filmin ilk on dakikasında uyuyakalır?"
+      "text": "Filmin ilk on dakikasında kim uyuyakalır?"
     },
     {
       "id": "among-37",
@@ -1194,15 +1194,15 @@
     },
     {
       "id": "among-38",
-      "text": "Aramızda kim beş dakikalık sesli mesaj atar?"
+      "text": "Beş dakikalık sesli mesajı kim atar?"
     },
     {
       "id": "among-39",
-      "text": "Aramızda kim her cevaptan sonra 'Aslında bunu biliyordum' der?"
+      "text": "Her cevaptan sonra kim 'Aslında bunu biliyordum' der?"
     },
     {
       "id": "among-40",
-      "text": "Aramızda kim mobilyayı kılavuza bakmadan kurup elinde vida artırır?"
+      "text": "Mobilyayı kılavuza bakmadan kurup elinde vida artıran kim?"
     },
     {
       "id": "among-41",
@@ -1210,11 +1210,11 @@
     },
     {
       "id": "among-42",
-      "text": "Aramızda kim hayvanlarla konuşabilse sabaha kadar dedikodu yapar?"
+      "text": "Hayvanlarla konuşabilse sabaha kadar kim dedikodu yapar?"
     },
     {
       "id": "among-43",
-      "text": "Aramızda kim sokaktaki her köpeğe selam verir?"
+      "text": "Sokaktaki her köpeğe kim selam verir?"
     },
     {
       "id": "among-44",
@@ -1222,15 +1222,15 @@
     },
     {
       "id": "among-45",
-      "text": "Aramızda kim emojileri hep yanlış anlamda kullanır?"
+      "text": "Emojileri hep yanlış anlamda kim kullanır?"
     },
     {
       "id": "among-46",
-      "text": "Aramızda kim şarkı sözlerini kendisi uydurur?"
+      "text": "Şarkı sözlerini kim kendisi uydurur?"
     },
     {
       "id": "among-47",
-      "text": "Aramızda kim kar yağınca ilk dışarı fırlar?"
+      "text": "Kar yağınca kim ilk dışarı fırlar?"
     },
     {
       "id": "among-48",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "among-49",
-      "text": "Aramızda kim yeni bir hobiye başlayıp bir hafta sonra bırakır?"
+      "text": "Yeni bir hobiye başlayıp bir hafta sonra kim bırakır?"
     },
     {
       "id": "among-50",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "among-51",
-      "text": "Aramızda kim çay demlemek için bile tarif açar?"
+      "text": "Çay demlemek için bile kim tarif açar?"
     },
     {
       "id": "among-52",
@@ -1254,15 +1254,15 @@
     },
     {
       "id": "among-53",
-      "text": "Aramızda kim yeni telefonunun kutusunu yıllarca saklar?"
+      "text": "Yeni telefonunun kutusunu kim yıllarca saklar?"
     },
     {
       "id": "among-54",
-      "text": "Aramızda kim tatlıyı yemekten önce yer?"
+      "text": "Tatlıyı yemekten önce kim yer?"
     },
     {
       "id": "among-55",
-      "text": "Aramızda kim boş evde bile 'Bir ses duydum' der?"
+      "text": "Boş evde bile kim 'Bir ses duydum' der?"
     },
     {
       "id": "among-56",
@@ -1274,15 +1274,15 @@
     },
     {
       "id": "among-58",
-      "text": "Aramızda kim grubun adını her hafta değiştirir?"
+      "text": "Grubun adını kim her hafta değiştirir?"
     },
     {
       "id": "among-59",
-      "text": "Aramızda kim 'Ben hallederim' deyip gizlice YouTube'dan öğrenir?"
+      "text": "Kim 'Ben hallederim' deyip gizlice YouTube'dan öğrenir?"
     },
     {
       "id": "among-60",
-      "text": "Aramızda kim tatilde bin fotoğraf çekip hiçbirine bakmaz?"
+      "text": "Tatilde bin fotoğraf çekip hiçbirine kim bakmaz?"
     }
   ]
 }

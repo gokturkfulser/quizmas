@@ -89,7 +89,8 @@ const nextAt = (host: C, code: string) => emit(host, 'host:next', { stepId: view
 const closeAnswers = (host: C, code: string) => emit(host, 'host:close-answers', { stepId: viewAt(code).stepId });
 async function advancePhase(host: C, code: string) {
   const v = viewAt(code);
-  if (v.phase === 'countdown' || v.phase === 'reveal' || v.phase === 'golden') clock.advance(v.remainingMs);
+  if (v.phase === 'reveal' && v.number) expect((await nextAt(host, code)).ok).toBe(true);
+  else if (v.phase === 'countdown' || v.phase === 'reveal' || v.phase === 'golden') clock.advance(v.remainingMs);
   else if (v.phase === 'question') expect((await closeAnswers(host, code)).ok).toBe(true);
   else expect((await nextAt(host, code)).ok).toBe(true);
 }

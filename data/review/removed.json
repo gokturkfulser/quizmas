@@ -8953,5 +8953,85 @@
     ],
     "question": "1999 milenyum oylamasında tüm zamanların en iyi fizikçisi seçilen isim kim?",
     "answer": "Einstein"
+  },
+  {
+    "id": "final-bilim-insanlari-112",
+    "subcategory": "final-bilim-insanlari",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Feza Gürsey"
+    ],
+    "question": "Remziye Hisar'ın ilk çocuğu olarak 1921'de İstanbul'da doğan Türk fizikçi kimdir?",
+    "answer": "Feza Gürsey"
+  },
+  {
+    "id": "final-yilbasi-115",
+    "subcategory": "final-yilbasi",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Arthur Christmas filminin yapım stüdyosu"
+    ],
+    "question": "Arthur Christmas'ı Sony ile birlikte üreten, Flushed Away'i de yapan stüdyo hangisi?",
+    "answer": "Aardman"
+  },
+  {
+    "id": "final-yilbasi-114",
+    "subcategory": "final-yilbasi",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: İskoç yeni yıl kutlaması (Hogmanay)"
+    ],
+    "question": "Eve kömür ve 'black bun' keki getirilen İskoç yeni yıl kutlamasının adı nedir?",
+    "answer": "Hogmanay"
+  },
+  {
+    "id": "genel-bilim-124",
+    "subcategory": "genel-bilim",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Manyetik alan tersinmesini kaydeden kayaçlar"
+    ],
+    "question": "Dünya'nın manyetik alanındaki tersinmeleri kaydeden kayaçlar hangileridir?",
+    "answer": "Bazaltlar"
+  },
+  {
+    "id": "turk-pop-133",
+    "subcategory": "turk-pop",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Bengü şarkıları / 2011 aramaları"
+    ],
+    "question": "Google verilerine göre 2011'in en çok aranan şarkısı olan Bengü hiti hangisidir?",
+    "answer": "Aşkım"
+  },
+  {
+    "id": "turk-pop-132",
+    "subcategory": "turk-pop",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Bengü albümleri"
+    ],
+    "question": "Bengü asıl çıkışını 2005'te hangi ikinci albümüyle yaptı?",
+    "answer": "Bağlasan Durmam"
+  },
+  {
+    "id": "turk-tarihi-117",
+    "subcategory": "turk-tarihi",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Sivas Kongresi delegelerinin konaklaması"
+    ],
+    "question": "Mustafa Kemal, Sivas Kongresi delegelerinin nerede kalmasını yasaklamıştı?",
+    "answer": "Otellerde"
+  },
+  {
+    "id": "turkiye-129",
+    "subcategory": "turkiye",
+    "stage": "kullanıcı 25.12",
+    "reasons": [
+      "elle atıldı: Kızılırmak Deltası ilçeleri"
+    ],
+    "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
+    "answer": "Bafra, Alaçam, 19 Mayıs"
   }
 ]

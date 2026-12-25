@@ -238,18 +238,42 @@ export interface WhoseMe {
   open: boolean;
 }
 
-/** Sayı tahmini reveal'i: tüm tahminler aynı anda açılır. */
+/**
+ * Sayı tahmini açılışı üç adımdır, host "Devam" ile ilerler (kendiliğinden ilerlemez):
+ * - guesses: kartlar döner, tahminler görünür. Doğru cevap, fark ve kazanan bu adımda HİÇBİR istemciye gitmez.
+ * - count: sayaç yükselir (NUMBER_ANIM_MS); doğru cevap ve sonuçlar bu adımda gider. elapsedMs = adımın başından beri geçen süre.
+ * - result: animasyon sürerken "Devam" basıldıysa sonuç hareketsiz gösterilir. Sonraki "Devam" sıralamaya geçer.
+ */
+export type NumberStage = 'guesses' | 'count' | 'result';
+export interface NumberGuess {
+  id: string;
+  nickname: string;
+  value: number;
+  /** count/result adımında. */
+  diff?: number;
+  winner?: boolean;
+}
 export interface NumberReveal {
+  stage: NumberStage;
   tiebreak?: boolean;
-  answer: number;
   unit?: string;
   kind: NumberKind;
-  /** Tam isabet var mı (kazananlar ×2). */
-  exact: boolean;
-  /** Kazanana verilen puan (tam isabette ×2 dahil). */
-  points: number;
-  guesses: { id: string; nickname: string; value: number; diff: number; winner: boolean }[];
+  /** Küçükten büyüğe. */
+  guesses: NumberGuess[];
+  /** Tahmin göndermeyenler (takma adlar). */
+  missing: string[];
+  /** count/result: doğru cevap. */
+  answer?: number;
+  /** count/result: tam isabet var mı (kazananlar ×2). */
+  exact?: boolean;
+  /** count/result: kazanana verilen puan (tam isabette ×2 dahil). */
+  points?: number;
+  /** count: adım başladığından beri geçen süre (yeniden bağlanan istemci animasyonu buradan sürdürür). */
+  elapsedMs?: number;
 }
+/** Sayaç + doğru cevap + eleme + kazanan toplamı (≤ 12 sn). TV ve telefon aynı zaman çizelgesini kullanır. */
+export const NUMBER_TIMELINE = { countMs: 5200, holdMs: 1300, eliminateMs: 2600, pauseMs: 700, winnerMs: 1400 } as const;
+export const NUMBER_ANIM_MS = NUMBER_TIMELINE.countMs + NUMBER_TIMELINE.holdMs + NUMBER_TIMELINE.eliminateMs + NUMBER_TIMELINE.pauseMs + NUMBER_TIMELINE.winnerMs;
 
 /** Final tahtasındaki hücre: harf kutusu (box) gizliyse ch=null. Boşluk ve noktalama baştan görünür. */
 export interface HintCell {
@@ -356,7 +380,7 @@ export type RoomView =
       /** Sıradaki sorunun önden yüklenecek görseli (bayrak/fotoğraf). Cevapla ilgisi yoktur. */
       preload?: { flag?: string; image?: string };
     })
-  | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number; eligible: number })
+  | (Base & { phase: 'question'; question: QuestionPublic; remainingMs: number; answered: number; eligible: number; /** Sayı: tahmin gönderenlerin id'leri (değer yok). */ guessed?: string[] })
   | (Base & {
       phase: 'reveal';
       index: number;

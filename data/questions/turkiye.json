@@ -435,22 +435,6 @@
     "source": "https://tr.wikipedia.org/wiki/%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1"
   },
   {
-    "id": "turkiye-129",
-    "category": "turkiye",
-    "type": "mcq",
-    "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
-    "options": [
-      "Bafra, Alaçam, 19 Mayıs",
-      "Çarşamba, Terme, Salıpazarı",
-      "Vezirköprü, Havza, Ladik",
-      "Tekkeköy, Canik, Atakum"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Delta, Karadeniz kıyısında geniş sulak alanlar barındırır.",
-    "source": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak_Deltas%C4%B1"
-  },
-  {
     "id": "turkiye-130",
     "category": "turkiye",
     "type": "mcq",

@@ -328,6 +328,8 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     ctx.clock.advance(5000);
     ctx.room.guess(b!.id, q.public.index, ans + 3); // aynı fark, geç cevap: yine eşit puan (hız yok)
     step(ctx); // c cevap vermedi
+    expect(ctx.room.playerView(a!.id).me.last).toBeNull(); // tahmin adımında sonuç yok
+    step(ctx); // sayaç adımı: puanlanır
     const lastA = ctx.room.playerView(a!.id).me.last!;
     const lastB = ctx.room.playerView(b!.id).me.last!;
     const lastC = ctx.room.playerView(c!.id).me.last!;
