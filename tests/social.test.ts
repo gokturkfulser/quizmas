@@ -68,6 +68,7 @@ function writeAll(ctx: Ctx, perPlayer = 1) {
   });
 }
 
+const ROUND_KIND = ['whose', 'majority', 'number'];
 const ownerOf = (ctx: Ctx) => live(ctx).social.ownerId as string;
 const optionOf = (ctx: Ctx, id: string) => live(ctx).public.social.choices.findIndex((c: { id: string }) => c.id === id) as number;
 
@@ -285,6 +286,31 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     expect(namesOwner('Elifin telefonu', 'Elif')).toBe(true);
     expect(namesOwner('kalite', 'Ali')).toBe(false);
     expect(cleanAnswer('a\u0001b')).toBeUndefined();
+  });
+
+  it('Kim Yazdı? istenenden az cevap çıkarsa sonraki turlar atlanmaz, tur etiketleri doğru kalır', () => {
+    const ctx = setup({ rounds: [R('whose', 8), R('majority', 5), R('number', 3)] });
+    // yalnız 2 cevap → 8 yuvadan 6'sı düşer
+    ctx.room.whoseAnswer(ctx.players[0]!.id, 0, 'birinci gizli cevap metni');
+    ctx.room.whoseAnswer(ctx.players[1]!.id, 0, 'ikinci gizli cevap metni');
+    ctx.room.start();
+    const kinds: string[] = [];
+    const played: string[] = [];
+    for (let i = 0; i < 300 && ctx.room.phase !== 'podium'; i++) {
+      const v = ctx.room.hostView() as any;
+      if (v.phase === 'round') kinds.push(v.round.kind);
+      if (v.phase === 'question') {
+        played.push(`${ROUND_KIND[v.question.round?.no - 1] ?? '?'}:${v.question.type}`);
+        if (v.question.type === 'number') for (const p of ctx.players) ctx.room.guess(p.id, v.question.index, 10);
+      }
+      step(ctx);
+    }
+    expect(kinds).toEqual(['whose', 'majority', 'number']);
+    expect(played.filter((x) => x.endsWith(':whose'))).toHaveLength(2);
+    expect(played.filter((x) => x.endsWith(':majority'))).toHaveLength(5);
+    expect(played.filter((x) => x.endsWith(':number'))).toHaveLength(3);
+    // her soru kendi turunun etiketiyle
+    for (const x of played) expect(x.split(':')[0]).toBe(x.split(':')[1]);
   });
 
   it('kimse yazmadıysa tur atlanır', () => {

@@ -22,3 +22,21 @@ function pick(): Theme {
 export const theme: Theme = pick();
 export const studio = theme === 'studio';
 document.documentElement.dataset.theme = theme;
+
+// Stüdyo paleti (renkler theme-studio.css'teki tek blokta). Önizleme: ?palet=petrol | krem | bordo (bu tarayıcıda saklanır).
+export type Palette = 'petrol' | 'krem' | 'bordo';
+const PKEY = 'quizmas.palette';
+const PALETTES: readonly Palette[] = ['petrol', 'krem', 'bordo'];
+function pickPalette(): Palette {
+  try {
+    const q = new URLSearchParams(location.search).get('palet');
+    if (q && (PALETTES as readonly string[]).includes(q)) localStorage.setItem(PKEY, q);
+    const saved = localStorage.getItem(PKEY);
+    if (saved && (PALETTES as readonly string[]).includes(saved)) return saved as Palette;
+  } catch {
+    // localStorage kapalı: varsayılan
+  }
+  return 'petrol';
+}
+export const palette: Palette = pickPalette();
+document.documentElement.dataset.palette = palette;

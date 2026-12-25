@@ -286,15 +286,26 @@ function Lobby({ s, view, onLeave, actions }: { s: PlayerState; view: Extract<Pl
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
-      <section className={`anim-rise flex flex-col items-center justify-center text-center ${whose ? 'py-4' : 'flex-1 py-8'}`}>
-        <div className="relative mb-6">
-          <div className="anim-pulse absolute -inset-4 rounded-full bg-gold-300/15 blur-xl" />
-          <Avatar name={view.me.nickname} className="relative size-24 text-4xl" />
-        </div>
-        <p className="eyebrow">Oda {view.code}</p>
-        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
-        <p className="mt-3 max-w-xs text-ink-300">Host oyunu başlatınca sorular burada belirecek. Gözün ekranda olsun.</p>
-      </section>
+      {whose ? (
+        // Kim Yazdı? formu varken karşılama kısa: form ilk ekranda görünsün
+        <section className="anim-rise flex items-center gap-3 py-3">
+          <Avatar name={view.me.nickname} className="size-11 text-lg" />
+          <div className="min-w-0">
+            <p className="eyebrow">Oda {view.code}</p>
+            <h1 className="truncate font-display text-2xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
+          </div>
+        </section>
+      ) : (
+        <section className="anim-rise flex flex-1 flex-col items-center justify-center py-8 text-center">
+          <div className="relative mb-6">
+            <div className="anim-pulse absolute -inset-4 rounded-full bg-gold-300/15 blur-xl" />
+            <Avatar name={view.me.nickname} className="relative size-24 text-4xl" />
+          </div>
+          <p className="eyebrow">Oda {view.code}</p>
+          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
+          <p className="mt-3 max-w-xs text-ink-300">Host oyunu başlatınca sorular burada belirecek. Gözün ekranda olsun.</p>
+        </section>
+      )}
       {whose && (
         <div className="mb-4">
           <WhoseForm whose={whose} onSave={actions.onWhoseSave} onSwap={actions.onWhoseSwap} />

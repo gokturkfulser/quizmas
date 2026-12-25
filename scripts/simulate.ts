@@ -374,7 +374,13 @@ async function drive(v: View) {
       return roundIntros.length === 1 ? hostPathChecks(v) : advance(v);
     case 'golden':
     case 'countdown':
+      return;
     case 'reveal':
+      // sayı açılışı elle ilerler (tahminler → sayaç → sonuç); tahmin adımında cevap gitmez
+      if (v.number) {
+        if (v.number.stage === 'guesses') check(v.number.answer === undefined && !JSON.stringify(v).includes('"diff"'), 'sayı cevabı tahmin adımında sızdı');
+        return advance(v);
+      }
       return;
     case 'final-reveal':
     case 'final-tie':

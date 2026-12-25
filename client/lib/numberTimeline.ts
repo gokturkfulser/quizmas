@@ -93,8 +93,24 @@ export function formatCounter(v: number, kind: NumberKind, decimals: number): st
   return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(decimals ? v : Math.round(v));
 }
 
+/** Kısa biçim (kart ve fark): milyondan büyükler "1,7 milyon"; farkta 10 binden büyükler "46,1 bin". */
+export function shortNumber(v: number, decimals: number, thousands = false): string {
+  const a = Math.abs(v);
+  const f = (x: number, unit: string) => `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(x)} ${unit}`;
+  if (a >= 1e12) return f(v / 1e12, 'trilyon');
+  if (a >= 1e9) return f(v / 1e9, 'milyar');
+  if (a >= 1e6) return f(v / 1e6, 'milyon');
+  if (thousands && a >= 1e4) return f(v / 1e3, 'bin');
+  return formatCounter(v, 'quantity', decimals);
+}
+
+/** Kart üstündeki tahmin: yıl ayırıcısız; çok büyük miktar kısaltılır. */
+export function formatCard(v: number, kind: NumberKind, decimals: number): string {
+  return kind === 'year' ? String(Math.round(v)) : shortNumber(v, decimals);
+}
+
 /** "18 az" / "112 çok" / "tam!" */
 export function diffLabel(value: number, answer: number, kind: NumberKind, decimals: number): string {
   if (value === answer) return 'tam!';
-  return `${formatCounter(Math.abs(value - answer), kind === 'year' ? 'quantity' : kind, decimals)} ${value < answer ? 'az' : 'çok'}`;
+  return `${shortNumber(Math.abs(value - answer), decimals, true)} ${value < answer ? 'az' : 'çok'}`;
 }

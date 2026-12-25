@@ -267,6 +267,14 @@ while (Date.now() - loopStart < 12 * 60_000) {
     await next();
     continue;
   }
+  if (ph === 'reveal' && room().view().number) {
+    // final eşitliği sayı sorusu da aynı açılışı kullanır
+    await sleep(VIDEO ? 2500 : 600);
+    await next();
+    await sleep(VIDEO ? 12500 : 400);
+    while (room().phase === 'reveal') await next();
+    continue;
+  }
   if (ph === 'countdown') {
     if (want.has('countdown')) {
       await shot(host, '04-host-geri-sayim', 900);
@@ -293,6 +301,11 @@ while (Date.now() - loopStart < 12 * 60_000) {
       await shot(phone, '47-telefon-siralama', 0);
       want.delete('leaderboard');
     }
+    if (VIDEO) {
+      // videoda sıralama en az 5 sn görünür (kayan satırlar, dönen puanlar)
+      marks.push({ name: `siralama-${v.index}`, t: (Date.now() - t0) / 1000 });
+      await sleep(5600);
+    }
     if (v.roundEnd && v.finalists && !roundEnd) {
       await shot(host, '17-host-genel-siralama-finalistler', 2600);
       roundEnd = true;
@@ -315,10 +328,23 @@ while (Date.now() - loopStart < 12 * 60_000) {
       await phone.locator('button[aria-label="Onayla"]').dispatchEvent('pointerdown', { pointerType: 'touch', button: 0 });
       await waitPhase('reveal', 30000);
       if (want.has('number-reveal')) {
-        await shot(host, '16-host-sayi-dogrusu-reveal', 4200);
-        await shot(phone, '52-telefon-sayi-reveal', 0);
+        await shot(host, '16a-host-sayi-tahminler', 2600);
+        await check(host, 'host sayı tahminler', true);
+        await shot(phone, '52a-telefon-sayi-tahminler', 0);
+        await next();
+        await shot(host, '16b-host-sayi-sayac', 2600);
+        await shot(host, '16c-host-sayi-dogru-cevap', 3200);
+        await shot(phone, '52b-telefon-sayi-sonuc', 0);
+        await shot(host, '16d-host-sayi-eleme', 2400);
+        await shot(host, '16e-host-sayi-kazanan', 3200);
+        await check(host, 'host sayı kazanan', true);
         want.delete('number-reveal');
+      } else {
+        await sleep(VIDEO ? 2500 : 600);
+        await next();
+        await sleep(VIDEO ? 12500 : 400);
       }
+      while (room().phase === 'reveal') await next();
       continue;
     }
     await phone.waitForSelector('button[aria-label*=": "]');

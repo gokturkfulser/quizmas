@@ -2,7 +2,7 @@
 // Adımlar sunucudan gelir (guesses → count → result); count adımında zaman çizelgesi elapsedMs'ten sürdürülür.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NUMBER_TIMELINE, type NumberReveal, type PlayerPublic } from '../../shared/protocol';
-import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCounter } from '../lib/numberTimeline';
+import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter } from '../lib/numberTimeline';
 import { formatScore } from '../lib/format';
 import { Confetti } from './Confetti';
 
@@ -80,12 +80,13 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
     [open, guesses, reveal.answer, reveal.kind],
   );
   const s = Math.max(0.62, Math.min(1.1, W / 1800));
-  const missingH = reveal.missing.length ? 52 * s : 0;
+  const missingText = reveal.missing.join(' · ');
+  const missingH = reveal.missing.length ? (missingText.length > 95 ? 84 : 48) * s : 0;
   const headH = open ? 56 * s : 0;
   const gap = 14 * s;
 
   // kart ölçüsü: tek tarafta 15 kart da sığar (gerekirse iki sütun)
-  const sideW = W * 0.3;
+  const sideW = W * 0.34;
   const sideCols = n > 7 ? 2 : 1;
   const sideRows = Math.max(1, Math.ceil(n / sideCols));
   const zoneH = H - missingH - headH;
@@ -102,8 +103,6 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
     const p = tl?.passAt.get(id);
     return p !== null && p !== undefined && t >= p + 380 ? 'left' : 'right';
   };
-  const lefts = open ? guesses.filter((g) => side(g.id) === 'left') : [];
-  const rights = open ? guesses.filter((g) => side(g.id) === 'right') : [];
   const pos = (id: string, i: number) => {
     if (!open) {
       const r = Math.floor(i / gCols), c = i % gCols;
@@ -112,10 +111,9 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
       const y0 = (zoneH - (gRows * gH + (gRows - 1) * gap)) / 2;
       return { x: x0 + c * (gW + gap), y: y0 + r * (gH + gap), w: gW, h: gH };
     }
+    // sabit yuva: kart sırası (küçükten büyüğe) her iki tarafta aynı satır → kart yalnız yatay kayar, kimse yer değiştirmez
     const l = side(id) === 'left';
-    const list = l ? lefts : rights;
-    const k = list.findIndex((g) => g.id === id);
-    const r = k % sideRows, c = Math.floor(k / sideRows);
+    const r = i % sideRows, c = Math.floor(i / sideRows);
     const x = l ? c * (cardW + gap) : W - sideW + c * (cardW + gap);
     return { x, y: headH + r * (cardH + gap), w: cardW, h: cardH };
   };
@@ -145,7 +143,7 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
           </div>
           {/* (c) ampullü dev pano */}
           <div
-            className={`nsc-board absolute flex flex-col items-center justify-center ${studio ? 'st-marquee' : ''} ${answered ? (studio ? 'chase-loop lit' : 'lit') : ''}`}
+            className={`nsc-board absolute z-10 flex flex-col items-center justify-center ${studio ? 'st-marquee' : ''} ${answered ? (studio ? 'chase-loop lit' : 'lit') : ''}`}
             style={{ left: sideW + gap * 2, width: boardW, top: headH, height: Math.min(zoneH, 520 * s) }}
             data-number-board
           >
@@ -177,7 +175,7 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
             <div className="nsc-flip" style={{ animationDelay: open ? '0ms' : `${200 + i * 110}ms` }}>
               <span className="nsc-name" style={{ fontStretch: stretchFor(g.nickname) }}>{g.nickname}</span>
               <span className="nsc-row">
-                <span className="nsc-value tabular-nums">{formatCounter(g.value, reveal.kind, dec)}</span>
+                <span className="nsc-value tabular-nums">{formatCard(g.value, reveal.kind, dec)}</span>
                 {answered && <span className={`nsc-diff ${g.value === reveal.answer ? 'exact' : ''}`}>{diffLabel(g.value, reveal.answer!, reveal.kind, dec)}</span>}
               </span>
             </div>
@@ -193,7 +191,7 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
 
       {/* (e) kazanan(lar) spot ışığında */}
       {winnersOn && winners.length > 0 && (
-        <div className="nsc-spot absolute inset-0 z-20 grid place-items-center" data-number-winner>
+        <div className="nsc-spot absolute inset-y-0 z-20 grid place-items-center" style={{ left: sideW + gap, width: W - 2 * (sideW + gap) }} data-number-winner>
           <div className="nsc-spot-card anim-pop flex flex-col items-center text-center">
             {reveal.exact && <span className="nsc-exact">TAM İSABET · ×2</span>}
             <div className="flex flex-wrap justify-center gap-x-10 gap-y-3">
@@ -212,8 +210,8 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
       )}
 
       {reveal.missing.length > 0 && (
-        <p className="nsc-missing absolute inset-x-0 bottom-0 truncate text-center" style={{ height: missingH, lineHeight: `${missingH}px` }}>
-          Tahmin yok: {reveal.missing.join(' · ')}
+        <p className="nsc-missing absolute inset-x-0 bottom-0 flex items-center justify-center text-center" style={{ height: missingH }}>
+          <span className="line-clamp-2">Tahmin yok: {missingText}</span>
         </p>
       )}
     </div>
@@ -226,7 +224,7 @@ export function NumberPhoneResult({ reveal, meId, gained }: { reveal: NumberReve
   const t = useNumberClock(reveal);
   const mine = reveal.guesses.find((g) => g.id === meId);
   const dec = decimalsOf([...(reveal.answer !== undefined ? [reveal.answer] : []), ...reveal.guesses.map((g) => g.value)]);
-  const fmt = (v: number) => `${formatCounter(v, reveal.kind, dec)}${reveal.unit ? ` ${reveal.unit}` : ''}`;
+  const fmt = (v: number) => `${formatCard(v, reveal.kind, dec)}${reveal.unit ? ` ${reveal.unit}` : ''}`;
   // TV'den önce belli olmasın: sonuç, sayaç doğru cevapta durduğu anda
   const shown = reveal.stage !== 'guesses' && reveal.answer !== undefined && t >= NUMBER_TIMELINE.countMs;
   if (!shown)

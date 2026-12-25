@@ -157,7 +157,16 @@ async function playRoom(number: number, base: string, invite: string, signal: Ab
           break;
         }
         case 'reveal': {
-          assert.equal(lastPhase, 'question');
+          // Sayı açılışı: tahminler (cevap yok) → sayaç (puan) → sonuç; her adım Devam ile
+          if (v.number && v.number.stage !== 'count') {
+            if (v.number.stage === 'guesses') {
+              assert.equal(lastPhase, 'question');
+              assert.equal(v.number.answer, undefined, 'number answer leaked before count');
+            }
+            ok(await emit(host, 'host:next', { stepId: v.stepId }), 'number reveal next');
+            break;
+          }
+          assert.equal(lastPhase, v.number ? 'reveal' : 'question');
           const played = done.get(v.index);
           assert.ok(played, 'reveal without a played question');
           const { q, sent } = played;
@@ -181,6 +190,7 @@ async function playRoom(number: number, base: string, invite: string, signal: Ab
             assert.ok(q.round);
             revealCounts[q.round.kind] = (revealCounts[q.round.kind] ?? 0) + 1;
           }
+          if (v.number) ok(await emit(host, 'host:next', { stepId: v.stepId }), 'number count next');
           break;
         }
         case 'leaderboard': {

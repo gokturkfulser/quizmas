@@ -25,7 +25,7 @@ export function StudioBackdrop() {
   );
 }
 
-const BULB_COLORS = ['#e8533f', '#f0c856', '#4fa36b', '#fff0cf', '#2f62d8'];
+const BULB_COLORS = ['var(--p-red)', 'var(--p-mustard)', '#4fa36b', 'var(--p-cream)', '#2f62d8'];
 
 /** Ölçülü yılbaşı süsü: ampul dizisi, simli yıldız, köşede küçük çam. */
 export function StudioDecor() {
@@ -36,15 +36,16 @@ export function StudioDecor() {
       Array.from({ length: n }, (_, i) => {
         const x = ((i + 0.5) / n) * 100;
         const seg = ((i + 0.5) / n) * 3; // 3 sarkma
-        const y = tv ? 6 + Math.sin((seg % 1) * Math.PI) * 16 : -3 + Math.sin((seg % 1) * Math.PI) * 4;
+        // sarkma sığ: ampuller üst çubuktaki düğmelerin üstüne/arkasına gelmez
+        const y = tv ? -2 + Math.sin((seg % 1) * Math.PI) * 5 : -3 + Math.sin((seg % 1) * Math.PI) * 3;
         return { x, y, c: BULB_COLORS[i % BULB_COLORS.length]!, tw: i % 3 === 0, d: (i * 0.37) % 2.6 };
       }),
     [n],
   );
   return (
     <div className="st-decor" aria-hidden>
-      <svg className="st-garland" viewBox="0 0 100 46" preserveAspectRatio="none" style={tv ? undefined : { height: 12 }}>
-        <path d="M0 4 Q16.7 26 33.3 4 T66.7 4 T100 4" fill="none" stroke="#2a1a10" strokeWidth="0.5" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} />
+      <svg className="st-garland" viewBox="0 0 100 46" preserveAspectRatio="none" style={{ height: tv ? 12 : 10 }}>
+        <path d="M0 4 Q16.7 26 33.3 4 T66.7 4 T100 4" fill="none" stroke="var(--p-ink)" strokeWidth="0.5" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} />
       </svg>
       {bulbs.map((b, i) => (
         <span
@@ -52,19 +53,14 @@ export function StudioDecor() {
           className={`absolute ${b.tw ? 'st-garland-tw' : ''}`}
           style={{ left: `${b.x}%`, top: `${b.y}px`, transform: 'translateX(-50%)' }}
         >
-          <span className={`block translate-x-[2px] rounded-[1px] bg-[#3a2a1c] ${tv ? 'h-[5px] w-[7px]' : 'h-[3px] w-[5px]'}`} />
+          <span className={`block translate-x-[2px] rounded-[1px] bg-[var(--p-deep)] ${tv ? 'h-[4px] w-[6px]' : 'h-[3px] w-[5px]'}`} />
           <span
-            className={`block rounded-[50%_50%_50%_50%/60%_60%_40%_40%] ${tv ? 'h-[14px] w-[11px]' : 'h-[8px] w-[6px]'} ${b.tw ? 'st-bulb-tw' : ''}`}
+            className={`block rounded-[50%_50%_50%_50%/60%_60%_40%_40%] ${tv ? 'h-[11px] w-[9px]' : 'h-[8px] w-[6px]'} ${b.tw ? 'st-bulb-tw' : ''}`}
             style={{ background: b.c, boxShadow: 'inset -2px -3px 0 rgb(0 0 0 / .25)', animationDelay: `${b.d}s` }}
           />
         </span>
       ))}
-      <svg className="st-star" viewBox="0 0 54 54">
-        <path d="m27 4 6.4 13.8 15.1 1.7-11.2 10.3 3 14.9L27 37.3 13.7 44.7l3-14.9L5.5 19.5l15.1-1.7z" fill="#f0c856" stroke="#8a5a1e" strokeWidth="2" strokeLinejoin="round" />
-        <path d="m27 12 3.6 7.8 8.5 1-6.3 5.8 1.7 8.4L27 30.8l-7.5 4.2 1.7-8.4-6.3-5.8 8.5-1z" fill="#ffe6a6" opacity=".55" />
-        <path className="spark" d="M45 6v8M41 10h8" stroke="#fff6d8" strokeWidth="2" strokeLinecap="round" />
-        <path className="spark" style={{ animationDelay: '1.7s' }} d="M8 40v6M5 43h6" stroke="#fff6d8" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+      {/* yıldız süsü kaldırıldı: üst çubuktaki düğmelerin üstüne geliyordu */}
     </div>
   );
 }
@@ -75,15 +71,15 @@ export function StudioTree({ className = '' }: { className?: string }) {
   return (
       <svg className={className} aria-hidden viewBox="0 0 120 150">
       <rect x="52" y="124" width="16" height="20" fill="#5a3a22" />
-      <rect x="38" y="140" width="44" height="8" fill="#3a2516" />
+      <rect x="38" y="140" width="44" height="8" fill="var(--p-ink)" />
       <path d="M60 10 92 60H74l26 36H78l28 34H14l28-34H20l26-36H28z" fill="#2f7a4f" stroke="#1a4a2e" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M34 62q26 10 52-2M26 98q34 12 68-2" fill="none" stroke="#f0c856" strokeWidth="2.5" strokeDasharray="4 5" />
-      <circle cx="46" cy="76" r="4.5" fill="#e8533f" />
-      <circle cx="76" cy="84" r="4.5" fill="#f0c856" />
+      <path d="M34 62q26 10 52-2M26 98q34 12 68-2" fill="none" stroke="var(--p-mustard)" strokeWidth="2.5" strokeDasharray="4 5" />
+      <circle cx="46" cy="76" r="4.5" fill="var(--p-red)" />
+      <circle cx="76" cy="84" r="4.5" fill="var(--p-mustard)" />
       <circle cx="58" cy="108" r="4.5" fill="#2f62d8" />
-      <circle cx="88" cy="114" r="4.5" fill="#e8533f" />
-      <circle cx="34" cy="116" r="4.5" fill="#fff0cf" />
-      <path d="m60 2 3 6.5 7 .8-5.2 4.8 1.4 7L60 17.6l-6.2 3.5 1.4-7L50 9.3l7-.8z" fill="#f0c856" stroke="#8a5a1e" strokeWidth="1.5" />
+      <circle cx="88" cy="114" r="4.5" fill="var(--p-red)" />
+      <circle cx="34" cy="116" r="4.5" fill="var(--p-cream)" />
+      <path d="m60 2 3 6.5 7 .8-5.2 4.8 1.4 7L60 17.6l-6.2 3.5 1.4-7L50 9.3l7-.8z" fill="var(--p-mustard)" stroke="var(--p-mustard-deep)" strokeWidth="1.5" />
       </svg>
   );
 }
@@ -98,22 +94,22 @@ export function StudioLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
     <div className="flex items-center gap-3" aria-label="Quizmas">
       <span
         className={`inline-block font-display leading-none font-black whitespace-nowrap ${cls}`}
-        style={{ fontStretch: '125%', letterSpacing: '-0.035em', transform: 'skewX(-7deg)', color: '#fff0cf', textShadow: '0 0.07em 0 #9d5334' }}
+        style={{ fontStretch: '125%', letterSpacing: '-0.035em', transform: 'skewX(-7deg)', color: 'var(--p-cream)', textShadow: '0 0.07em 0 var(--p-red-deep)' }}
       >
         <span className="relative inline-block">
           Q
           <svg viewBox="0 0 28 23" className="pointer-events-none absolute -top-[0.3em] -left-[0.16em] h-[0.6em] w-[0.73em] -rotate-[20deg]" aria-hidden data-santa-hat>
-            <path d="M5 18C5.8 10.8 8 4 14.2 3c4.2-.7 7 1.9 9 7-4.8-2-7 .5-5.3 7.3Z" fill="#e8453a" stroke="#7d1d1a" strokeWidth="1.4" />
-            <circle cx="23.3" cy="9.7" r="3.2" fill="#fff6e8" />
-            <rect x="3.2" y="15.3" width="17.5" height="5.9" rx="2.7" fill="#fff6e8" stroke="#c9b48e" strokeWidth=".8" />
+            <path d="M5 18C5.8 10.8 8 4 14.2 3c4.2-.7 7 1.9 9 7-4.8-2-7 .5-5.3 7.3Z" fill="var(--p-red)" stroke="var(--p-red-deep)" strokeWidth="1.4" />
+            <circle cx="23.3" cy="9.7" r="3.2" fill="var(--p-cream)" />
+            <rect x="3.2" y="15.3" width="17.5" height="5.9" rx="2.7" fill="var(--p-cream)" stroke="#c9b48e" strokeWidth=".8" />
           </svg>
         </span>
-        uiz<span style={{ color: '#f0c856' }}>mas</span>
+        uiz<span style={{ color: 'var(--p-mustard)' }}>mas</span>
       </span>
       {size !== 'lg' && (tv || size === 'md') && (
         <span
-          className="inline-block bg-[#fce6b3] px-1.5 py-0.5 font-display text-[0.7rem] leading-none font-black text-[#3a2418]"
-          style={{ transform: 'skewX(-8deg)', boxShadow: '0 3px 0 #9d5334', fontStretch: '120%' }}
+          className="inline-block bg-[var(--p-cream)] px-1.5 py-0.5 font-display text-[0.7rem] leading-none font-black text-[var(--p-ink)]"
+          style={{ transform: 'skewX(-8deg)', boxShadow: '0 3px 0 var(--p-red-deep)', fontStretch: '120%' }}
           aria-hidden
         >
           QTV
@@ -145,7 +141,7 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
             <span>QTV · Yılbaşı özel</span>
             <b>{final ? 'Büyük final' : `Tur ${round.no} / ${round.of}`}</b>
           </div>
-          <Glyph name={ROUND_GLYPH[round.kind]} className={`st-intro-line mx-auto text-[#9a3f2d] ${compact ? 'text-5xl' : 'text-[6rem]'}`} />
+          <Glyph name={ROUND_GLYPH[round.kind]} className={`st-intro-line mx-auto text-[var(--p-red-deep)] ${compact ? 'text-5xl' : 'text-[6rem]'}`} />
           <h1
             className={`st-intro-line mt-2 font-display leading-none font-black ${compact ? 'text-[2.6rem]' : 'text-[clamp(5rem,8vw,8.5rem)]'}`}
             style={{ fontStretch: '125%', letterSpacing: '-0.03em', animationDelay: '900ms' }}
@@ -153,11 +149,11 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
             {round.title ?? round.name}
           </h1>
           {round.tagline && (
-            <p className={`st-intro-line font-display font-extrabold text-[#9a3f2d] ${compact ? 'mt-2 text-[1.15rem]' : 'mt-4 text-[2.4rem]'}`} style={{ animationDelay: '1050ms' }}>
+            <p className={`st-intro-line font-display font-extrabold text-[var(--p-red-deep)] ${compact ? 'mt-2 text-[1.15rem]' : 'mt-4 text-[2.4rem]'}`} style={{ animationDelay: '1050ms' }}>
               {round.tagline}
             </p>
           )}
-          <p className={`st-intro-line mx-auto font-semibold text-[#533123] ${compact ? 'mt-3 text-[1rem]' : 'mt-5 max-w-4xl text-[1.8rem]'}`} style={{ animationDelay: '1150ms' }}>
+          <p className={`st-intro-line mx-auto font-semibold text-[var(--p-board-sub)] ${compact ? 'mt-3 text-[1rem]' : 'mt-5 max-w-4xl text-[1.8rem]'}`} style={{ animationDelay: '1150ms' }}>
             {round.rule}
           </p>
         </div>
@@ -172,17 +168,17 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
           {round.finalists.map((f, i) => (
             <div key={f.id} className={`anim-slide-x st-plate flex-col !items-start ${compact ? 'px-3 py-2' : 'px-7 py-4'}`} style={{ animationDelay: `${1400 + i * 180}ms` }}>
               <span className={`flex items-center gap-2 normal-case ${compact ? 'max-w-28 text-base' : 'text-[2rem]'}`}>
-                <Glyph name={i === 0 ? 'crown' : 'swords'} className="text-[#f0c856]" />
+                <Glyph name={i === 0 ? 'crown' : 'swords'} className="text-[var(--p-mustard)]" />
                 <span className="truncate">{f.nickname}</span>
               </span>
-              <span className={`font-mono text-[#f0c856] tabular-nums ${compact ? 'text-sm' : 'text-[1.4rem]'}`}>{formatScore(f.score)} puan</span>
+              <span className={`font-mono text-[var(--p-mustard)] tabular-nums ${compact ? 'text-sm' : 'text-[1.4rem]'}`}>{formatScore(f.score)} puan</span>
             </div>
           ))}
         </div>
       )}
       <div className={`relative flex items-center gap-2 ${compact ? 'mt-5' : 'mt-8'}`} aria-hidden>
         {Array.from({ length: round.of }, (_, i) => (
-          <span key={i} className={`st-round block ${compact ? 'size-3' : 'size-5'} ${i + 1 === round.no ? 'bg-[#f0c856]' : i + 1 < round.no ? 'bg-[#a8732a]' : 'bg-[#3a261c]'}`} style={{ boxShadow: 'inset 0 0 0 2px #24140d' }} />
+          <span key={i} className={`st-round block ${compact ? 'size-3' : 'size-5'} ${i + 1 === round.no ? 'bg-[var(--p-mustard)]' : i + 1 < round.no ? 'bg-[var(--p-mustard-deep)]' : 'bg-[var(--p-deep)]'}`} style={{ boxShadow: 'inset 0 0 0 2px var(--p-ink)' }} />
         ))}
       </div>
     </div>
@@ -198,7 +194,7 @@ export function StudioCountdown({ left, label, category, golden, compact = false
         <span className="lamp st-round" />
         {label}
       </span>
-      <p className={`anim-rise mt-4 font-display font-black text-[#f0c856] ${compact ? 'text-3xl' : 'text-[3.4rem]'}`} style={{ fontStretch: '118%' }}>
+      <p className={`anim-rise mt-4 font-display font-black text-[var(--p-mustard)] ${compact ? 'text-3xl' : 'text-[3.4rem]'}`} style={{ fontStretch: '118%' }}>
         {category}
       </p>
       {golden && <span className={`anim-pop st-plate st-plate-gold mt-3 ${compact ? 'text-sm' : 'text-[1.4rem]'}`}>Altın soru · ×3 puan</span>}
@@ -228,7 +224,7 @@ export function StudioGolden({ index, total, compact = false }: { index: number;
         Son soru · {index + 1} / {total}
       </span>
       <div className={`st-intro-card st-marquee chase-loop mt-6 ${compact ? 'st-marquee-sm' : ''}`} style={{ animationDelay: '0ms' }}>
-        <div className={`flex items-center gap-5 bg-[#f0c856] text-[#24140d] ${compact ? 'px-5 py-4' : 'px-14 py-8'}`} style={{ border: '4px solid #24140d', boxShadow: 'inset 0 -10px 0 #b9862f' }}>
+        <div className={`flex items-center gap-5 bg-[var(--p-mustard)] text-[var(--p-ink)] ${compact ? 'px-5 py-4' : 'px-14 py-8'}`} style={{ border: '4px solid var(--p-ink)', boxShadow: 'inset 0 -10px 0 var(--p-mustard-deep)' }}>
           <Glyph name="star" className={compact ? 'text-5xl' : 'text-[7rem]'} />
           <h1 className={`font-display leading-none font-black ${compact ? 'text-[2.6rem]' : 'text-[8rem]'}`} style={{ fontStretch: '125%' }}>
             ALTIN SORU
@@ -243,17 +239,15 @@ export function StudioGolden({ index, total, compact = false }: { index: number;
   );
 }
 
-// ------------------------------------------------------------------ harfli skor tabelası
+// ------------------------------------------------------------------ skor tabelası
 
-const pad = (s: string, n: number) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length));
-
-/** Bir satırın plakaları. `delay` ms sonra dönmeye başlar; değer değişmedikçe yeniden dönmez. */
-function Flaps({ text, delay, step = 28, gold = false, className = '' }: { text: string; delay: number; step?: number; gold?: boolean; className?: string }) {
+/** Puan: yalnızca rakamlar dönen tabela plakası gibi döner (ortadan çizgi yok, sıfır çizgisiz). */
+function ScoreFlaps({ text, delay }: { text: string; delay: number }) {
   return (
-    <span className={`st-flaps ${className}`}>
+    <span className="st-score" aria-label={text}>
       {[...text].map((ch, i) => (
-        <span key={`${i}:${ch}`} className={`st-flap spin ${gold ? 'gold' : ''} ${ch === ' ' ? 'blank' : ''}`} style={{ animationDelay: `${delay + i * step}ms` }}>
-          {ch === ' ' ? '·' : ch}
+        <span key={`${i}:${ch}`} className={`st-digit spin ${/\d/.test(ch) ? '' : 'sep'}`} style={{ animationDelay: `${delay + i * 40}ms` }} aria-hidden>
+          {ch}
         </span>
       ))}
     </span>
@@ -261,45 +255,47 @@ function Flaps({ text, delay, step = 28, gold = false, className = '' }: { text:
 }
 
 /**
- * Sıralama: mekanik harfli tabela. Satırlar yerinde durur, içerik plaka plaka döner (yalnızca transform + opacity).
- * Satır başına tek gecikme + karakter başına küçük kayma; 15 satırda da toplam ≈ 2 sn.
+ * Sıralama: isim tek parça, kalın, normal yazımla (1920×1080'de ≥ 44px; podyum altı liste ≥ 28px).
+ * Sıra değişimi satırın önceki yerinden kaymasıyla görünür (yalnızca transform). Birinci hardal satır.
  */
-export function FlapBoard({ rows, nameLen = 12, compact = false, title, right }: { rows: RankRow[]; nameLen?: number; compact?: boolean; title?: ReactNode; right?: ReactNode }) {
+export function FlapBoard({ rows, compact = false, title, right }: { rows: RankRow[]; nameLen?: number; compact?: boolean; title?: ReactNode; right?: ReactNode }) {
   const sorted = [...rows].sort((a, b) => a.rank - b.rank || b.score - a.score);
-  const many = sorted.length > 8;
-  const rowStep = many ? 70 : 140;
-  const font = compact ? (many ? '1.25rem' : '1.5rem') : many ? '1.55rem' : '2.3rem';
-  const scoreLen = Math.max(5, ...sorted.map((r) => formatScore(r.score).length));
+  const many = sorted.length > 6;
+  const perCol = many ? Math.ceil(sorted.length / 2) : sorted.length;
+  const font = compact ? '1.45rem' : '2.3rem';
   return (
-    <div className="st-flapboard w-full" style={{ fontSize: font }}>
+    <div className={`st-lb w-full ${compact ? 'compact' : ''}`} style={{ fontSize: font }} data-leaderboard>
       {(title || right) && (
-        <div className="flex items-center justify-between gap-4 border-b-2 border-[#76593d] py-3 font-display font-black text-[#ffe4a4]" style={{ fontSize: '0.7em', fontStretch: '118%' }}>
+        <div className="st-lb-head">
           <span>{title}</span>
-          <span className="font-mono text-[#edbf7e]">{right}</span>
+          <span>{right}</span>
         </div>
       )}
-      <ol className={many ? 'grid grid-cols-2 gap-x-8' : ''}>
+      <ol className={many ? 'grid grid-flow-col gap-x-5' : 'grid'} style={many ? { gridTemplateRows: `repeat(${perCol}, auto)` } : undefined}>
         {sorted.map((r, i) => {
-          const name = pad([...r.nickname.toLocaleUpperCase('tr')].join(''), nameLen);
-          const score = formatScore(r.score).padStart(scoreLen, ' ');
+          const col = many ? Math.floor(i / perCol) : 0;
+          const rowIdx = many ? i % perCol : i;
+          // önceki sıradan kayarak gelir (aynı sütunda; listede yoksa alttan)
+          const prev = r.prevRank && r.prevRank !== r.rank ? r.prevRank - 1 : i;
+          const from = Math.max(-perCol, Math.min(perCol, (many ? (Math.floor(prev / perCol) === col ? prev % perCol : perCol) : Math.min(prev, sorted.length)) - rowIdx));
           const top = r.rank === 1;
           return (
-            <li key={r.id} className="st-flap-row" style={{ paddingBlock: many ? '0.16em' : '0.38em', gridTemplateColumns: many ? '2.4em minmax(0,1fr) auto' : undefined }}>
-              <span className={`font-mono font-extrabold tabular-nums ${top ? 'text-[#ffdc79]' : 'text-[#f4cea0]'}`}>{r.rank}</span>
-              <span className="min-w-0 overflow-hidden" title={r.nickname}>
-                <Flaps text={name} delay={i * rowStep} gold={top} />
+            <li key={r.id} className={`st-lb-row ${top ? 'first' : ''} ${from ? 'moved' : ''}`} style={{ '--from': from, animationDelay: `${300 + rowIdx * 60}ms` } as CSSProperties} data-row={r.rank}>
+              <span className="st-lb-rank tabular-nums">{r.rank}</span>
+              <span className="st-lb-name" title={r.nickname}>
+                {r.nickname}
               </span>
-              {!many && (
-                <span className="flex items-center gap-2" style={{ fontSize: '0.55em' }}>
+              {!compact && (
+                <span className="st-lb-badges">
                   {r.streak >= 3 && (
-                    <span className="flex items-center gap-1 bg-[#5a2418] px-2 py-1 font-bold text-[#ffb3a0]">
+                    <span className="st-lb-streak">
                       <Glyph name="fire" /> {r.streak}
                     </span>
                   )}
-                  {r.gained > 0 && <span className="bg-[#1f4a35] px-2 py-1 font-mono font-bold text-[#9ff0c9] tabular-nums">{formatScore(r.gained, { sign: true })}</span>}
+                  {r.gained > 0 && <span className="st-lb-gain tabular-nums">{formatScore(r.gained, { sign: true })}</span>}
                 </span>
               )}
-              <Flaps text={score} delay={i * rowStep + nameLen * 20} step={34} gold={top} />
+              <ScoreFlaps text={formatScore(r.score)} delay={500 + rowIdx * 90} />
             </li>
           );
         })}
@@ -311,9 +307,9 @@ export function FlapBoard({ rows, nameLen = 12, compact = false, title, right }:
 // ------------------------------------------------------------------ podyum
 
 const STEP: { h: string; hc: string; block: string; dark: string }[] = [
-  { h: 'h-[min(17vh,11rem)]', hc: 'h-32', block: '#f0c856', dark: '#a97532' },
-  { h: 'h-[min(11vh,7rem)]', hc: 'h-24', block: '#e98957', dark: '#a84c31' },
-  { h: 'h-[min(8.5vh,5.4rem)]', hc: 'h-16', block: '#79c2b4', dark: '#427c71' },
+  { h: 'h-[min(17vh,11rem)]', hc: 'h-32', block: 'var(--p-mustard)', dark: 'var(--p-mustard-deep)' },
+  { h: 'h-[min(11vh,7rem)]', hc: 'h-24', block: 'var(--p-cream)', dark: 'var(--p-cream-2)' },
+  { h: 'h-[min(8.5vh,5.4rem)]', hc: 'h-16', block: 'var(--p-red)', dark: 'var(--p-red-deep)' },
 ];
 const ORDER = [1, 0, 2];
 const DELAY = [1000, 500, 0];
@@ -322,13 +318,13 @@ export const STUDIO_PODIUM_FIRST_MS = 1000 + 560 - 60;
 function Trophy({ className = '', style }: { className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 96 110" className={className} style={style} aria-hidden>
-      <path d="M22 8h52v26c0 16-11.6 30-26 30S22 50 22 34z" fill="#f0c856" stroke="#24140d" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M22 16H8v6c0 11 8 18 18 18M74 16h14v6c0 11-8 18-18 18" fill="none" stroke="#24140d" strokeWidth="4" />
-      <path d="M34 14v18c0 6 3 11 7 14" fill="none" stroke="#fff3c4" strokeWidth="4" strokeLinecap="round" />
-      <path d="M42 64h12v14H42z" fill="#d9a23a" stroke="#24140d" strokeWidth="4" />
-      <path d="M28 78h40l4 14H24z" fill="#8a5a2e" stroke="#24140d" strokeWidth="4" strokeLinejoin="round" />
-      <rect x="20" y="92" width="56" height="12" fill="#5a3a22" stroke="#24140d" strokeWidth="4" />
-      <path d="M48 22l3 6.5 7 .8-5.2 4.8 1.4 7L48 37.6l-6.2 3.5 1.4-7-5.2-4.8 7-.8z" fill="#fff3c4" />
+      <path d="M22 8h52v26c0 16-11.6 30-26 30S22 50 22 34z" fill="var(--p-mustard)" stroke="var(--p-ink)" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M22 16H8v6c0 11 8 18 18 18M74 16h14v6c0 11-8 18-18 18" fill="none" stroke="var(--p-ink)" strokeWidth="4" />
+      <path d="M34 14v18c0 6 3 11 7 14" fill="none" stroke="var(--p-mustard-hi)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M42 64h12v14H42z" fill="var(--p-mustard)" stroke="var(--p-ink)" strokeWidth="4" />
+      <path d="M28 78h40l4 14H24z" fill="#8a5a2e" stroke="var(--p-ink)" strokeWidth="4" strokeLinejoin="round" />
+      <rect x="20" y="92" width="56" height="12" fill="#5a3a22" stroke="var(--p-ink)" strokeWidth="4" />
+      <path d="M48 22l3 6.5 7 .8-5.2 4.8 1.4 7L48 37.6l-6.2 3.5 1.4-7-5.2-4.8 7-.8z" fill="var(--p-mustard-hi)" />
     </svg>
   );
 }
@@ -352,11 +348,11 @@ export function StudioPodium({ ranking, compact = false }: { ranking: RankRow[];
           <div key={r.id} className={`relative flex flex-col items-center ${w}`} style={{ zIndex: pos === 0 ? 2 : 1 }}>
             {tier === 0 && show && <Trophy className={`st-trophy ${compact ? 'mb-1 h-16' : 'mb-2 h-[min(10vh,6rem)]'}`} />}
             <div className="anim-fade w-full" style={{ animationDelay: `${DELAY[pos]! + 560}ms`, animationDuration: '500ms' }}>
-              <div className="flex min-h-[2.4em] flex-col items-center justify-center border-[3px] border-b-0 bg-[#291b15] px-2 py-1" style={{ borderColor: st.block }}>
+              <div className="flex min-h-[2.4em] flex-col items-center justify-center border-[3px] border-b-0 bg-[var(--p-deep)] px-2 py-1" style={{ borderColor: st.block }}>
                 <span className={`block max-w-full truncate font-display font-black ${compact ? 'text-[0.85rem]' : 'text-[1.75rem]'}`} style={{ fontStretch: compact ? '100%' : '108%' }} title={r.nickname}>
                   {r.nickname}
                 </span>
-                <CountUp value={r.score} from={0} duration={1400} className={`font-mono font-bold text-[#f9daad] ${compact ? 'text-xs' : 'text-[1.3rem]'}`} />
+                <CountUp value={r.score} from={0} duration={1400} className={`font-mono font-bold text-[var(--p-text)] ${compact ? 'text-xs' : 'text-[1.3rem]'}`} />
               </div>
             </div>
             <div className="w-full overflow-hidden">

@@ -535,11 +535,16 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         <span className="text-gold-300">{q.categoryName}</span>
         <DifficultyBadge difficulty={q.difficulty} golden={q.golden} />
       </div>
-      {studio ? (
+      {number && reveal ? (
+        // sayı açılışı: soru tek satır, sahne tüm alanı kullanır
+        <p className="mt-3 truncate font-display text-[2.2rem] leading-tight font-extrabold" title={q.text} data-number-title>
+          {q.text}
+        </p>
+      ) : studio ? (
         <div key={q.index} className={`st-marquee st-marquee-sm chase mt-4 ${visual || image ? '' : 'min-h-[min(30vh,17rem)]'} flex`}>
           <div className="st-board flex flex-1 items-center gap-6 px-8 py-5">
             <h1 className={`anim-rise min-w-0 flex-1 font-display leading-[1.12] font-extrabold text-balance ${visual || image ? 'text-[clamp(1.7rem,2.5vw,2.7rem)]' : 'text-[clamp(2rem,3.1vw,3.4rem)]'}`}>{q.text}</h1>
-            <div className="grid size-[6.5rem] shrink-0 place-items-center rounded-[8px] bg-[#24140d] text-[#ffe6a6]">
+            <div className="grid size-[6.5rem] shrink-0 place-items-center rounded-[8px] bg-[var(--p-ink)] text-[var(--p-mustard-hi)]">
               {reveal ? (
                 <Glyph name="check" className="anim-pop text-5xl text-[#9ff0c9]" label="Cevap açıklandı" />
               ) : untimed ? (
@@ -582,7 +587,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           )}
         </div>
       )}
-      {!untimed && <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />}
+      {!untimed && !(number && reveal) && <TimerBar className="mt-5" deadline={reveal ? null : h.s.deadline} durationMs={q.durationMs} paused={reveal} />}
       {/* Fotoğraf sorusu: solda büyük fotoğraf, sağda şıklar alt alta */}
       {image && q.image && (
         <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6">

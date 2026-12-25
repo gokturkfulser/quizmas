@@ -751,14 +751,18 @@ export class Room {
 
   private nextQuestion(): void {
     this.index++;
-    while (this.shouldDrop(this.questions[this.index])) {
-      const cur = this.questions[this.index]!;
-      const nxt = this.questions[this.index + 1];
-      // Turun kalan soruları düştüyse sıradaki tura geç
-      if (!nxt || nxt.round !== cur.round) return this.plan.length ? this.nextRound() : this.toPodium();
+    // düşen soruları (sosyal turda içerik eksikliği, sahibi çıkan cevap) atla
+    let skipped = false;
+    while (this.index < this.questions.length && this.shouldDrop(this.questions[this.index])) {
       this.index++;
+      skipped = true;
     }
     if (this.index >= this.questions.length) return this.plan.length ? this.nextRound() : this.toPodium();
+    // Turun kalan soruları düştüyse sıradaki tura geç: indeks yeni turun ilk sorusunun hemen öncesine
+    if (skipped && this.plan.length && this.questions[this.index]!.round > this.roundIdx) {
+      this.index--;
+      return this.nextRound();
+    }
     this.answers.clear();
     if (this.questions[this.index]!.public.golden) {
       const ms = this.timings.goldenMs ?? GAME_TIMINGS.goldenMs;
