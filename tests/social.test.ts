@@ -439,3 +439,24 @@ describe('Çoğunluk Kazanır', () => {
     expect(live(ctx).public.text).toMatch(/^Test /);
   });
 });
+
+describe('sosyal tur sonucu', () => {
+  for (const kind of ['whose', 'majority'] as const) {
+    it(`${kind}: sonuç kendiliğinden geçmez, host ya da kumanda "Devam" ile geçer`, () => {
+      const ctx = setup({ rounds: [R(kind, 5)] });
+      if (kind === 'whose') writeAll(ctx);
+      ctx.room.start();
+      toQuestion(ctx);
+      ctx.room.closeAnswers(ctx.room.hostView().stepId);
+      expect(ctx.room.phase).toBe('reveal');
+      ctx.clock.advance(10 * 60_000);
+      expect(ctx.room.phase).toBe('reveal');
+      const remote = ctx.players[0]!.id;
+      ctx.room.assignRemote(remote);
+      // kumandadaki "Devam" için oyuncu görünümünde de sosyal sonuç işareti var
+      expect((ctx.room.playerView(remote) as any).social ?? (ctx.room.playerView(remote) as any).question?.social).toBeTruthy();
+      ctx.room.advance(ctx.room.hostView().stepId, remote);
+      expect(ctx.room.phase).not.toBe('reveal');
+    });
+  }
+});

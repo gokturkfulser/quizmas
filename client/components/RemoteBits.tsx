@@ -9,8 +9,9 @@ import { Avatar } from './Avatar';
 
 /** Host'un (ve kumandanın) elle ilerletebildiği fazlar. final-board ve final-say ilerletilemez. */
 export const ADVANCE_PHASES: readonly Phase[] = ['round', 'leaderboard', 'final-judge', 'final-reveal', 'final-tie'];
-/** Sayı açılışı (reveal + number) da elle ilerler: tahminler → sayaç → sonuç → sıralama. */
-export const canAdvance = (v: { phase: Phase; number?: unknown }): boolean => ADVANCE_PHASES.includes(v.phase) || (v.phase === 'reveal' && !!v.number);
+/** Sayı açılışı (reveal + number) ve sosyal tur sonucu da elle ilerler. */
+export const canAdvance = (v: { phase: Phase; number?: unknown; social?: unknown; question?: { social?: unknown } }): boolean =>
+  ADVANCE_PHASES.includes(v.phase) || (v.phase === 'reveal' && (!!v.number || !!v.social || !!v.question?.social));
 
 const advanceLabel = (): string => 'Devam';
 
