@@ -14,6 +14,8 @@ import {
 } from '../../shared/protocol';
 import { CategoryTree } from './CategoryTree';
 import { ROUND_STYLE } from './RoundBits';
+import { Glyph, type GlyphName } from './Glyph';
+import { ROUND_GLYPH } from './studio/Studio';
 
 const poolOf = (c: CategoryInfo): CategoryPool => c.round ?? 'classic';
 const normal = (k: RoundKind) => k === 'classic' || k === 'fun';
@@ -104,7 +106,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
                 className={`flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl px-2.5 ring-1 ${on ? 'bg-gold-300/10 ring-gold-300/60' : 'bg-white/3 ring-white/8 hover:ring-white/20'}`}
               >
                 <span className={`grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-black ${on ? 'bg-gold-300 text-night-950' : 'bg-white/8 text-ink-300'}`}>{i + 1}</span>
-                <span className="emoji-font text-lg">{st.emoji}</span>
+                <Glyph name={ROUND_GLYPH[r.kind]} className="text-lg text-gold-300" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-display font-bold">{ROUND_META[r.kind].name}</span>
                   {missing && <span className="block text-[11px] font-semibold text-[#ff9aa9]">Kategori seç</span>}
@@ -175,11 +177,11 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
               onChange={(cats) => patchRound(Math.min(sel, rounds.length - 1), { categories: cats })}
             />
           ) : cur.kind === 'number' ? (
-            <InfoCard emoji="🔢" title="Sayı tahmini">
+            <InfoCard emoji="hash" title="Sayı tahmini">
               Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.
             </InfoCard>
           ) : (
-            <InfoCard emoji="👑" title="Final">
+            <InfoCard emoji="crown" title="Final">
               İlk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan sırayla 4 kategori seçilir ({finalReady(categories, test)} kategori hazır). Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
             </InfoCard>
           )}
@@ -206,10 +208,10 @@ function IconBtn({ label, disabled, onClick, children }: { label: string; disabl
   );
 }
 
-function InfoCard({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) {
+function InfoCard({ emoji, title, children }: { emoji: GlyphName; title: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3 rounded-2xl bg-white/4 p-4 ring-1 ring-white/8">
-      <span className="emoji-font text-3xl">{emoji}</span>
+      <Glyph name={emoji} className="text-3xl text-gold-300" />
       <div>
         <p className="font-display text-lg font-bold">{title}</p>
         <p className="mt-1 text-sm leading-relaxed text-ink-300">{children}</p>

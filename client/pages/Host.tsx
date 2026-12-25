@@ -22,6 +22,9 @@ import { TimerBar } from '../components/TimerBar';
 import { sfx } from '../lib/sound';
 import { useSecondsLeft } from '../lib/time';
 import { useHost, type HostState } from './useHost';
+import { studio } from '../lib/theme';
+import { Glyph, GlyphText } from '../components/Glyph';
+import { FlapBoard, StudioTree, ROUND_GLYPH, STUDIO_PODIUM_FIRST_MS, StudioCountdown, StudioPodium } from '../components/studio/Studio';
 
 type H = ReturnType<typeof useHost>;
 
@@ -101,7 +104,10 @@ function TopBar({ h, children }: { h: H; children?: ReactNode }) {
   const v = h.s.view;
   return (
     <header className="flex min-h-20 shrink-0 flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8">
-      <Logo size="sm" />
+      <div className="flex items-center gap-4">
+        <Logo size="sm" />
+        {studio && <StudioTree className="h-14 w-auto" />}
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         {v && v.phase === 'lobby' && <RemoteOwnerBadge owner={v.remote} />}
         {v && v.phase !== 'lobby' && <RemotePicker roster={h.s.roster} owner={v.remote} onAssign={(playerId) => void h.remote(playerId)} />}
@@ -192,9 +198,9 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   const label = rounds ? `Başlat · ${settings.rounds.length} tur` : `Başlat · ${settings.questionCount} soru`;
   return (
     // ≥1280: QR | tur akışı / kategori ağacı | ayarlar + oyuncular · 1024–1279: QR solda, sağda alt alta · mobil: tek sütun
-    <div className="my-auto grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,3.6fr)_minmax(0,7.8fr)_minmax(0,4.3fr)] 2xl:gap-6">
+    <div className="lobby-grid my-auto grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,3.6fr)_minmax(0,7.8fr)_minmax(0,4.3fr)] 2xl:gap-6">
       {/* katılım kartı */}
-      <section className="anim-rise glass relative flex flex-col items-center justify-center self-stretch overflow-hidden rounded-[2rem] px-6 py-8 text-center lg:row-span-2 xl:row-span-1">
+      <section className="lobby-qr anim-rise glass relative flex flex-col items-center justify-center self-stretch overflow-hidden rounded-[2rem] px-6 py-8 text-center lg:row-span-2 xl:row-span-1">
         <div className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gold-300/10 blur-3xl" />
         <p className="eyebrow">Telefonundan katıl</p>
         <p className="mt-2 max-w-full truncate font-display text-xl font-semibold text-ink-300 2xl:text-2xl">{joinHost}</p>
@@ -206,7 +212,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           {view.code.split('').map((d, i) => (
             <span
               key={i}
-              className="anim-pop grid h-20 w-15 place-items-center rounded-2xl bg-night-950/70 font-display text-5xl font-black ring-1 ring-gold-300/30 gold-text 2xl:h-24 2xl:w-20 2xl:text-6xl"
+              className="st-code anim-pop grid h-20 w-15 place-items-center rounded-2xl bg-night-950/70 font-display text-5xl font-black ring-1 ring-gold-300/30 gold-text 2xl:h-24 2xl:w-20 2xl:text-6xl"
               style={{ animationDelay: `${i * 70}ms` }}
             >
               {d}
@@ -216,7 +222,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
       </section>
 
       {/* tur akışı (turlu) ya da kategori ağacı (tek tur) */}
-      <section className="anim-rise glass flex min-h-0 flex-col rounded-[2rem] p-5 xl:max-h-[calc(100dvh-7rem)] 2xl:p-6" style={{ animationDelay: '80ms' }}>
+      <section className="lobby-rounds anim-rise glass flex min-h-0 flex-col rounded-[2rem] p-5 xl:max-h-[calc(100dvh-7rem)] 2xl:p-6" style={{ animationDelay: '80ms' }}>
         <div className="mb-4">
           <Segmented
             label="Oyun biçimi"
@@ -238,8 +244,8 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
       </section>
 
       {/* ayarlar + oyuncular */}
-      <section className="flex flex-col gap-5 lg:col-start-2 xl:col-start-3 xl:row-start-1">
-        <div className="anim-rise glass flex flex-col gap-4 rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '120ms' }}>
+      <section className="lobby-side flex flex-col gap-5 lg:col-start-2 xl:col-start-3 xl:row-start-1">
+        <div className="lobby-settings anim-rise glass flex flex-col gap-4 rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '120ms' }}>
           <Segmented label="Soru geçmişi" value={settings.historyMode ?? 'unseen'} items={[
             { value: 'unseen', label: 'Çıkmışları hariç tut', sub: 'varsayılan' }, { value: 'all', label: 'Hepsi dahil', sub: 'tekrar gelebilir' },
           ] as const} onChange={(historyMode) => h.updateSettings({ historyMode })} />
@@ -248,7 +254,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           {rounds ? <RoundSettings h={h} settings={settings} sel={Math.min(sel, settings.rounds.length - 1)} /> : <SingleSettings h={h} settings={settings} />}
         </div>
 
-        <div className="anim-rise glass flex flex-col rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '160ms' }}>
+        <div className="lobby-players anim-rise glass flex flex-col rounded-[2rem] p-5 2xl:p-6" style={{ animationDelay: '160ms' }}>
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-xl font-bold">Oyuncular</h2>
             <span className="font-display text-2xl font-bold text-gold-300 tabular-nums">{roster.length}</span>
@@ -281,7 +287,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
               void h.start();
             }}
           >
-            {roster.length === 0 ? 'Oyuncu bekleniyor' : problem ?? `${test ? '🧪 ' : ''}${label}`}
+            {roster.length === 0 ? 'Oyuncu bekleniyor' : problem ?? (test ? <GlyphText name="flask">{label}</GlyphText> : label)}
           </button>
         </div>
       </section>
@@ -373,7 +379,7 @@ function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: nu
   return (
     <>
       <div className="flex items-center gap-2.5">
-        {r && <span className="emoji-font text-2xl">{ROUND_STYLE[r.kind].emoji}</span>}
+        {r && (studio ? <Glyph name={ROUND_GLYPH[r.kind]} className="text-2xl text-gold-300" /> : <span className="emoji-font text-2xl">{ROUND_STYLE[r.kind].emoji}</span>)}
         <div className="min-w-0">
           <p className="eyebrow">Seçili tur ayarları</p>
           <p className="truncate font-display text-lg font-bold">{r ? `${sel + 1}. tur · ${ROUND_META[r.kind].name}` : '—'}</p>
@@ -474,6 +480,7 @@ function Countdown({ view }: { view: Extract<HostView, { phase: 'countdown' }> }
   const left = useSecondsLeft(deadline);
   useEffect(() => preloadFlag(view.preload?.flag), [view.preload?.flag]);
   useEffect(() => preloadImage(view.preload?.image), [view.preload?.image]);
+  if (studio) return <StudioCountdown left={left} label={`${view.round ? `${roundLabel(view.round)} · ` : ''}Soru ${questionLabel(view)}`} category={view.categoryName} golden={view.golden} />;
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
       <p className="eyebrow text-base">
@@ -510,12 +517,28 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
   }, [reveal]);
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold tracking-[0.18em] text-ink-400 uppercase">
+      <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold tracking-[0.18em] text-ink-400 uppercase ${studio ? 'st-q-meta' : ''}`}>
         {q.round && <span className="text-silver-200">{roundLabel(q.round)}</span>}
         <span>Soru {questionLabel(q)}</span>
         <span className="text-gold-300">{q.categoryName}</span>
         <DifficultyBadge difficulty={q.difficulty} golden={q.golden} />
       </div>
+      {studio ? (
+        <div key={q.index} className={`st-marquee st-marquee-sm chase mt-4 ${visual || image ? '' : 'min-h-[min(30vh,17rem)]'} flex`}>
+          <div className="st-board flex flex-1 items-center gap-6 px-8 py-5">
+            <h1 className={`anim-rise min-w-0 flex-1 font-display leading-[1.12] font-extrabold text-balance ${visual || image ? 'text-[clamp(1.7rem,2.5vw,2.7rem)]' : 'text-[clamp(2rem,3.1vw,3.4rem)]'}`}>{q.text}</h1>
+            <div className="grid size-[6.5rem] shrink-0 place-items-center rounded-[8px] bg-[#24140d] text-[#ffe6a6]">
+              {reveal ? (
+                <Glyph name="check" className="anim-pop text-5xl text-[#9ff0c9]" label="Cevap açıklandı" />
+              ) : untimed ? (
+                <span className="font-display text-6xl" aria-label="Süresiz">∞</span>
+              ) : (
+                <span key="clock" className={`anim-pop font-mono text-[3.2rem] font-extrabold tabular-nums ${left <= 5 ? 'text-[#ff8a7a]' : ''}`}>{left}</span>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
       <div className="mt-5 flex items-start gap-8">
         <div className="min-w-0 flex-1">
           <h1
@@ -535,12 +558,13 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
           )}
         </div>
       </div>
+      )}
       {visual && (
         <div key={`v${q.index}`} className="anim-pop mt-4 flex justify-center" style={{ animationDelay: '80ms' }}>
-          {q.type === 'flag' && q.flag && <Flag code={q.flag} className="h-[clamp(9rem,24vh,16rem)]" />}
-          {q.type === 'emoji' && q.emoji && <EmojiLine text={q.emoji} className="text-[clamp(4.5rem,11vh,8rem)]" />}
+          {q.type === 'flag' && q.flag && <Flag code={q.flag} className={studio ? 'h-[min(19vh,12rem)]' : 'h-[clamp(9rem,24vh,16rem)]'} />}
+          {q.type === 'emoji' && q.emoji && <EmojiLine text={q.emoji} className={studio ? 'text-[min(10vh,6.5rem)]' : 'text-[clamp(4.5rem,11vh,8rem)]'} />}
           {q.type === 'lyric' && q.lyric && (
-            <div className="w-full max-w-5xl py-6">
+            <div className={`w-full max-w-5xl ${studio ? 'py-2' : 'py-6'}`}>
               <LyricQuote text={q.lyric} />
             </div>
           )}
@@ -550,7 +574,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
       {/* Fotoğraf sorusu: solda büyük fotoğraf, sağda şıklar alt alta */}
       {image && q.image && (
         <div className="mt-6 grid min-h-0 flex-1 grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6">
-          <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(56vh,36rem)] w-full" />
+          <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className={`anim-pop w-full ${studio ? 'h-[min(47vh,30rem)]' : 'h-[min(56vh,36rem)]'}`} />
           <Options q={q} view={view} barIn={barIn} stacked className="min-h-0" />
         </div>
       )}
@@ -594,6 +618,7 @@ function Options({ q, view, barIn, stacked = false, className = '' }: { q: Quest
   const maxCount = counts ? Math.max(1, ...counts) : 1;
   const tf = q.type === 'tf';
   const visual = q.type !== 'mcq' && q.type !== 'tf';
+  if (studio) return <DeskOptions q={q} view={view} barIn={barIn} stacked={stacked} className={className} />;
   return (
     <div className={`grid gap-4 ${stacked ? 'grid-cols-1 grid-rows-4' : 'grid-cols-2'} ${className}`}>
         {q.options.map((opt, i) => {
@@ -651,7 +676,7 @@ function NumberPanel({ view, q }: { view: Extract<HostView, { phase: 'question' 
     );
   return (
     <div className="mt-6 flex flex-1 flex-col items-center justify-center gap-5 rounded-[2rem] bg-white/3 ring-1 ring-white/8">
-      <span className="emoji-font text-7xl">🔢</span>
+      <Glyph name="hash" className="text-7xl text-gold-300" />
       <p className="font-display text-4xl font-bold">{q.tiebreak ? 'Finale kalmak için son tahmin!' : 'Tahminini telefonuna yaz!'}</p>
       <p className="text-xl text-ink-300">
         {q.kind === 'year' ? 'Cevap bir yıl.' : q.unit ? `Birim: ${q.unit}.` : 'Cevap bir sayı.'} {q.durationMs ? 'Tahminler süre bitince ya da herkes onaylayınca açılır.' : 'Tahminler herkes onaylayınca veya host cevapları kapatınca açılır.'}
@@ -664,18 +689,18 @@ function NumberPanel({ view, q }: { view: Extract<HostView, { phase: 'question' 
 function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }> }) {
   const finalists = view.finalists?.map((id) => view.top.find((r) => r.id === id)?.nickname ?? '').filter(Boolean);
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+    <div className={`mx-auto flex w-full flex-1 flex-col ${studio ? 'max-w-[80rem]' : 'max-w-3xl'}`}>
       <DiscussionStrip recap={view.recap} />
       <div className="anim-rise text-center">
         <p className="eyebrow text-sm">{view.roundEnd && view.round ? `${roundLabel(view.round)} bitti` : `${view.round ? `${roundLabel(view.round)} · ` : ''}${questionLabel(view)} soru sonrası`}</p>
         <h1 className="mt-2 font-display text-5xl font-bold tracking-tight">{view.roundEnd ? 'Genel sıralama' : 'Sıralama'}</h1>
       </div>
       <div className="mt-10">
-        <Leaderboard rows={view.top} />
+        {studio ? <FlapBoard rows={view.top} /> : <Leaderboard rows={view.top} />}
       </div>
       {finalists && finalists.length === 2 && (
         <p className="anim-rise mt-6 text-center text-xl font-semibold text-ink-300" style={{ animationDelay: '900ms' }}>
-          👑 Finale kalanlar: <span className="font-display font-bold text-gold-300">{finalists.join(' & ')}</span>
+          <Glyph name="crown" className="text-gold-300" /> Finale kalanlar: <span className="font-display font-bold text-gold-300">{finalists.join(' & ')}</span>
         </p>
       )}
       <div className="mt-auto flex items-center justify-between pt-8 text-ink-400">
@@ -688,10 +713,11 @@ function Standings({ view }: { view: Extract<HostView, { phase: 'leaderboard' }>
 function Final({ h, view }: { h: H; view: Extract<HostView, { phase: 'podium' }> }) {
   const [fire, setFire] = useState(0);
   useEffect(() => {
-    const t = setTimeout(() => setFire(Date.now()), PODIUM_FIRST_MS);
+    const t = setTimeout(() => setFire(Date.now()), studio ? STUDIO_PODIUM_FIRST_MS : PODIUM_FIRST_MS);
     return () => clearTimeout(t);
   }, []);
   const rest = view.ranking.slice(3);
+  if (studio) return <StudioFinal h={h} view={view} fire={fire} />;
   return (
     <div className="flex flex-1 flex-col items-center">
       <Confetti fire={fire} />
@@ -754,7 +780,7 @@ function FinalStage({ h, view }: { h: H; view: Extract<HostView, { final: unknow
       {picking ? (
         <div className="flex flex-1 flex-col justify-center gap-8">
           <h1 className="anim-rise text-center font-display text-5xl font-bold tracking-tight">
-            🎯 <span className="gold-text">{finalName(f, f.picker)}</span>, kategorini seç!
+            <Glyph name="target" className="text-gold-300" /> <span className="gold-text">{finalName(f, f.picker)}</span>, kategorini seç!
           </h1>
           <FinalBoard final={f} onPick={(id) => void h.finalPick(id)} />
           <p className="text-center text-sm text-ink-400">Finalist telefonundan seçer. Telefonu yoksa bir kategoriye tıklayıp onun yerine seçebilirsin.</p>
@@ -808,6 +834,82 @@ function FinalQuestion({ h, view }: { h: H; view: Extract<HostView, { final: unk
           />
         </div>
       )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ stüdyo teması
+
+/** Şıklar yarışmacı kürsüleri: renk + şekil + harf (telefondaki tuşlarla aynı). */
+function DeskOptions({ q, view, barIn, stacked, className }: { q: QuestionPublic; view: Extract<HostView, { phase: 'question' | 'reveal' }>; barIn: boolean; stacked: boolean; className: string }) {
+  const reveal = view.phase === 'reveal';
+  const counts = reveal ? view.counts : null;
+  const maxCount = counts ? Math.max(1, ...counts) : 1;
+  const tf = q.type === 'tf';
+  const compact = q.type !== 'mcq' && q.type !== 'tf';
+  return (
+    <div style={{ gridAutoRows: '1fr' }} className={`grid min-h-0 gap-x-6 ${stacked ? 'grid-cols-1 grid-rows-4 gap-y-6' : tf ? 'grid-cols-2 gap-y-6' : 'grid-cols-2 gap-y-7'} ${className}`}>
+      {q.options.map((opt, i) => {
+        const vi = visualIndex(q.type, i);
+        const a = ANSWERS[vi]!;
+        const correct = reveal && i === (view as { answerIndex: number }).answerIndex;
+        const dim = reveal && !correct;
+        return (
+          <div key={`${q.index}-${i}`} className="anim-rise flex" style={{ animationDelay: `${i * 70}ms` }}>
+            <div className={`st-desk st-tone-${vi} flex-1 ${compact ? 'st-desk-compact' : ''} ${correct ? 'win' : dim ? 'dim' : ''}`}>
+              <span className="st-desk-top" aria-hidden />
+              <div className={`st-desk-front ${tf ? 'min-h-[min(24vh,13rem)] justify-center' : compact ? '' : 'min-h-[min(15vh,8.5rem)]'}`}>
+                {!tf && <span className="st-desk-letter" aria-hidden>{a.letter}</span>}
+                <span className="st-desk-id" aria-hidden>
+                  <Shape i={vi} className="size-9" />
+                </span>
+                <span className={`st-desk-text ${tf ? 'flex-none text-[clamp(2.4rem,3.6vw,3.6rem)]' : compact ? 'text-[clamp(1.35rem,1.75vw,2rem)]' : 'text-[clamp(1.5rem,2.05vw,2.35rem)]'}`}>{opt}</span>
+                {counts && (
+                  <>
+                    <span className="st-desk-count anim-pop text-[2rem]" style={{ animationDelay: `${200 + i * 60}ms` }}>{counts[i]}</span>
+                    <span className="st-desk-bar" aria-hidden>
+                      <span style={{ transform: `scaleX(${barIn ? counts[i]! / maxCount : 0})`, transition: `transform 800ms var(--ease-out-expo) ${150 + i * 60}ms` }} />
+                    </span>
+                  </>
+                )}
+              </div>
+              {correct && <span className="st-win-tag text-[1.2rem]"><span className="anim-pop inline-block">DOĞRU</span></span>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function StudioFinal({ h, view, fire }: { h: H; view: Extract<HostView, { phase: 'podium' }>; fire: number }) {
+  const rest = view.ranking.slice(3);
+  return (
+    <div className="flex flex-1 flex-col items-center">
+      <Confetti fire={fire} />
+      <span className="st-plate anim-rise text-[1.2rem]">
+        <span className="lamp st-round" />
+        Oyun bitti · canlı yayın
+      </span>
+      <h1 className="anim-rise mt-2 font-display text-[3.2rem] leading-none font-black" style={{ fontStretch: '125%' }}>
+        Yılın <span className="text-gold-300">{view.finalTie ? 'şampiyonları' : 'şampiyonu'}</span>
+      </h1>
+      <div className="mt-3">
+        <StudioPodium ranking={view.ranking} />
+      </div>
+      {rest.length > 0 && (
+        <div className="anim-rise mt-4 w-full max-w-6xl" style={{ animationDelay: `${STUDIO_PODIUM_FIRST_MS + 400}ms` }}>
+          <FlapBoard rows={rest} compact />
+        </div>
+      )}
+      <div className="fixed top-[6.2rem] right-8 z-10 flex gap-4">
+        <button className="btn-ghost h-14 px-7 text-lg" onClick={() => void h.again(false)}>
+          Lobiye dön
+        </button>
+        <button className="btn-gold h-14 px-8 text-lg" onClick={() => void h.again(true)}>
+          Tekrar oyna
+        </button>
+      </div>
     </div>
   );
 }

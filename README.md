@@ -46,6 +46,7 @@ npm run build && npm start  # derlenmiş frontend'i backend sunar → http://loc
 | `PORT` | `3000` | Sunucu portu. |
 | `PUBLIC_URL` | isteğin adresi | QR kodu ve "telefonundan katıl" adresi, örn. `https://quizmas.alanadi.com`. Reverse proxy arkasında mutlaka ayarla. |
 | `CLIENT_IP_HEADER` | — | Gerçek istemci IP'sini taşıyan güvenilir başlık (Cloudflare arkasında `cf-connecting-ip`). Host girişi IP başına dakikada 5 denemeyle sınırlıdır (aşınca 429); bu başlık yoksa proxy arkasında herkes aynı IP görünebilir. Yalnızca proxy'nin kendisinin yazdığı bir başlığı ver. |
+| `UI_THEME` | `classic` | Arayüz teması, yalnızca görünüm: `classic` ya da `studio` (QTV yarışma stüdyosu). Bilinmeyen değer `classic`. Önizleme için tarayıcıda `?tema=studio` (geri: `?tema=sunucu`). |
 | `TEST_MODE` | `false` | `true` yapınca lobide "🧪 Test" kategorisi görünür (yalnızca deneme için; bkz. HOST.md). |
 | `STATS_FILE` | production: `/data/stats.jsonl` · dev: `.data/stats.jsonl` | Soru istatistikleri (JSONL). Boş değer istatistiği kapatır. |
 | `SOCKET_TRANSPORTS` | `websocket` | `websocket,polling` yaparsan websocket açılamayan ağlarda HTTP long-polling'e düşer. |

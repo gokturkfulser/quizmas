@@ -1,3 +1,4 @@
+import { studio } from '../lib/theme';
 import { useState, type FormEvent } from 'react';
 import { Logo } from './Logo';
 
@@ -28,7 +29,8 @@ export function HostEntry({ authenticate }: { authenticate: (route: 'login' | 'r
   };
   return (
     <div className="flex flex-1 items-center justify-center px-6 py-10">
-      <section className="anim-rise glass w-full max-w-md rounded-[2rem] p-8">
+      <div className={studio ? 'st-marquee st-marquee-sm chase-loop anim-rise w-full max-w-xl' : 'contents'}>
+      <section className={`host-entry anim-rise glass w-full rounded-[2rem] p-8 ${studio ? '' : 'max-w-md'}`}>
         <Logo />
         <p className="eyebrow mt-8">Host paneli</p>
         <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">{mode === 'login' ? 'Giriş yap' : mode === 'register' ? 'Host hesabı oluştur' : 'Gecenin sunucusu sensin'}</h1>
@@ -49,6 +51,7 @@ export function HostEntry({ authenticate }: { authenticate: (route: 'login' | 'r
           {forgot && <p role="status" className="text-ink-300">Göktürk'e yaz</p>}
         </form>}
       </section>
+      </div>
     </div>
   );
 }

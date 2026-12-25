@@ -1,6 +1,6 @@
 // HTTP + Socket.IO uygulaması. Testler createServer()'ı doğrudan kullanır.
 import { createServer as createHttpServer, type Server as HttpServer } from 'node:http';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import express from 'express';
 import QRCode from 'qrcode';
@@ -299,8 +299,10 @@ export function createServer(opts: ServerOptions): QuizServer {
       // Soru görselleri: build'de üretilen /images/<içerik-hash>.webp (değişmez); olmayan görsel 404
       app.use('/images', express.static(join(clientDir, 'images'), { immutable: true, maxAge: '30d', fallthrough: false }));
       app.use(express.static(clientDir, { index: false, maxAge: '1h' }));
+      // Tema (UI_THEME) sunucu tarafında <html data-theme> olarak yazılır: ilk boyamada doğru tema, ek istek yok
+      const html = themedIndex(readFileSync(join(clientDir, 'index.html'), 'utf8'), config.uiTheme ?? 'classic');
       app.get(/^\/(?!socket\.io).*/, (_req, res) => {
-        res.set('Cache-Control', 'no-cache').sendFile(join(clientDir, 'index.html'));
+        res.set('Cache-Control', 'no-cache').type('html').send(html);
       });
     }
   }
@@ -497,4 +499,12 @@ export function createServer(opts: ServerOptions): QuizServer {
         io.close(() => resolve());
       }),
   };
+}
+
+/** index.html'e tema işaretini yazar (`<html ... data-theme="studio">`, theme-color dahil). */
+export function themedIndex(html: string, theme: string): string {
+  const color = theme === 'studio' ? '#1c110c' : '#080b22';
+  return html
+    .replace(/<html([^>]*?)(\sdata-theme="[^"]*")?>/, `<html$1 data-theme="${theme}">`)
+    .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${color}$2`);
 }

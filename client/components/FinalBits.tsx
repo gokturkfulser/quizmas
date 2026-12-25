@@ -1,3 +1,4 @@
+import { studio } from '../lib/theme';
 // Final turu görselleri: finalist skorları, kategori tahtası, harf kutuları, "SÖYLE" bandı,
 // harf harf açılan cevap, beraberlik ekranı. Animasyonlar yalnızca transform/opacity.
 import { useEffect, useRef, useState } from 'react';
@@ -7,6 +8,7 @@ import { Avatar } from './Avatar';
 import { CategoryIcon } from './CategoryIcon';
 import { Confetti } from './Confetti';
 import { CountUp } from './CountUp';
+import { Glyph } from './Glyph';
 
 const nameOf = (f: FinalView, id: string | null | undefined) => f.finalists.find((x) => x.id === id)?.nickname ?? '';
 export const finalName = nameOf;
@@ -29,7 +31,7 @@ export function FinalScores({ final, active, label, compact = false, me }: { fin
             {!compact && <Avatar name={f.nickname} className="relative size-14 shrink-0 text-2xl" />}
             <div className="relative min-w-0 flex-1">
               <div className={`flex items-center gap-1 truncate font-display font-bold ${compact ? 'text-[14px]' : 'text-3xl'}`}>
-                {lead === f.id && <span className="emoji-font text-[0.8em]">👑</span>}
+                {lead === f.id && <Glyph name="crown" className="text-[0.8em] text-gold-300" />}
                 <span className="truncate">{f.id === me ? 'Sen' : f.nickname}</span>
               </div>
               {on && label && <div className={`truncate font-bold tracking-wider whitespace-nowrap text-gold-300 uppercase ${compact ? 'text-[9.5px]' : 'text-sm'}`}>{label}</div>}
@@ -138,12 +140,12 @@ export function SayBanner({ name, compact = false }: { name: string; compact?: b
       <div className={`relative grid place-items-center ${compact ? 'size-16' : 'size-28'}`}>
         <span aria-hidden className="anim-wave absolute inset-0 rounded-full bg-gold-300/30" />
         <span aria-hidden className="anim-wave absolute inset-0 rounded-full bg-gold-300/25" style={{ animationDelay: '0.8s' }} />
-        <span className={`anim-mic emoji-font relative ${compact ? 'text-4xl' : 'text-7xl'}`}>🎤</span>
+        <Glyph name="mic" className={`anim-mic relative text-gold-300 ${compact ? 'text-4xl' : 'text-7xl'}`} />
       </div>
       <h2 className={`anim-say-in mt-3 font-display leading-[0.95] font-black tracking-tight uppercase ${compact ? 'text-3xl' : 'text-[clamp(3.5rem,6.5vw,6.5rem)]'}`}>
         <span className="gold-text">{name.toLocaleUpperCase('tr')}</span>
         <span className="text-silver-200">, cevabını </span>
-        <span className="text-[#ff8ccf]">SÖYLE!</span>
+        <span className={studio ? 'text-[#f58b53]' : 'text-[#ff8ccf]'}>SÖYLE!</span>
       </h2>
     </div>
   );
@@ -245,7 +247,7 @@ export function TieScreen({ final, compact = false }: { final: FinalView; compac
         {final.finalists.map((f, i) => (
           <div key={f.id} className="flex flex-col items-center">
             <span className={`anim-crown-drop emoji-font ${compact ? 'text-4xl' : 'text-8xl'}`} style={{ animationDelay: `${700 + i * 250}ms` }}>
-              👑
+              <Glyph name="crown" />
             </span>
             <Avatar name={f.nickname} className={`anim-pop ${compact ? 'mt-1 size-16 text-2xl' : 'mt-2 size-32 text-5xl'}`} />
             <span className={`mt-3 font-display font-bold ${compact ? 'max-w-28 truncate text-lg' : 'text-4xl'}`}>{f.nickname}</span>

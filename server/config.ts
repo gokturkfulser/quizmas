@@ -75,7 +75,13 @@ export interface AppConfig {
   /** Soru istatistiklerinin eklendiği JSONL dosyası; null = kapalı. */
   statsFile?: string | null;
   profilesFile?: string;
+  /** UI_THEME: arayüz teması (yalnızca görünüm). Bilinmeyen değer → classic. */
+  uiTheme?: UiTheme;
 }
+
+export const UI_THEMES = ['classic', 'studio'] as const;
+export type UiTheme = (typeof UI_THEMES)[number];
+export const parseUiTheme = (v: string | undefined): UiTheme => (UI_THEMES as readonly string[]).includes(v?.trim().toLowerCase() ?? '') ? (v!.trim().toLowerCase() as UiTheme) : 'classic';
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const production = env.NODE_ENV === 'production';
@@ -93,6 +99,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     transports: parseTransports(env.SOCKET_TRANSPORTS),
     clientIpHeader: env.CLIENT_IP_HEADER?.trim().toLowerCase() || null,
     testMode: /^(1|true|yes|on)$/i.test(env.TEST_MODE ?? ''),
+    uiTheme: parseUiTheme(env.UI_THEME),
     // Production: /data (compose'da named volume). Geliştirme: repo içinde .data/ (gitignore'da). STATS_FILE= boş → kapalı.
     statsFile: env.STATS_FILE !== undefined ? env.STATS_FILE.trim() || null : production ? '/data/stats.jsonl' : join(findRoot(), '.data', 'stats.jsonl'),
     profilesFile: hostProfilesFile(findRoot(), production),

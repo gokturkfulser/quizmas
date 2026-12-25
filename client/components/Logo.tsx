@@ -1,3 +1,6 @@
+import { studio } from '../lib/theme';
+import { StudioLogo } from './studio/Studio';
+
 export function Snowflake({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
@@ -8,6 +11,7 @@ export function Snowflake({ className = '' }: { className?: string }) {
 }
 
 export function Logo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+  if (studio) return <StudioLogo size={size} />;
   const cls = size === 'lg' ? 'text-6xl sm:text-7xl' : size === 'sm' ? 'text-2xl' : 'text-4xl';
   const flake = size === 'lg' ? 'size-10 sm:size-12' : size === 'sm' ? 'size-5' : 'size-7';
   return (

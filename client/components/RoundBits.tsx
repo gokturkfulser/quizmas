@@ -5,6 +5,9 @@ import type { NumberKind, NumberReveal, RoundIntro as RoundIntroInfo, RoundKind 
 import { formatScore } from '../lib/format';
 import { Avatar } from './Avatar';
 import { Confetti } from './Confetti';
+import { Glyph } from './Glyph';
+import { StudioRoundIntro } from './studio/Studio';
+import { studio } from '../lib/theme';
 
 export const ROUND_STYLE: Record<RoundKind, { emoji: string; ray: string; text: string; ring: string }> = {
   classic: { emoji: '📚', ray: 'rgb(242 210 122 / .14)', text: 'from-gold-200 via-gold-300 to-gold-600', ring: 'ring-gold-300/40' },
@@ -18,6 +21,7 @@ export const roundLabel = (r: { no: number; of: number; kind: RoundKind; name: s
 
 /** Gösterişli tur giriş ekranı (host ve telefon). */
 export function RoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
+  if (studio) return <StudioRoundIntro round={round} compact={compact} />;
   const st = ROUND_STYLE[round.kind];
   const final = round.kind === 'final';
   return (
@@ -130,7 +134,8 @@ export const formatNumber = (n: number, kind: NumberKind = 'quantity') => (kind 
 export const withUnit = (n: number, kind: NumberKind, unit?: string) => (unit ? `${formatNumber(n, kind)} ${unit}` : formatNumber(n, kind));
 
 export const KEYPAD_MAX_DIGITS = 12;
-const LINE_LEVELS = 6;
+const LINE_LEVELS = studio ? 9 : 6;
+const CHAR_PX = studio ? 13.5 : 9;
 
 /** Büyük sayı tuş takımı: 0–9, sil, onay. Değer metin olarak tutulur (baştaki sıfırlar atılır). */
 export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false }: { value: string; onChange: (v: string) => void; onSubmit: () => void; kind: NumberKind; unit?: string; disabled?: boolean }) {
@@ -145,9 +150,9 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
   const shown = value ? formatNumber(Number(value), kind) : '';
   return (
     <div className="flex flex-col gap-3">
-      <div className="glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
-        <span className={`truncate font-display font-black tabular-nums ${shown.length > 11 ? 'text-3xl' : 'text-[2.6rem]'} ${shown ? 'text-silver-200' : 'text-ink-500'}`}>{shown || (kind === 'year' ? 'yıl' : '0')}</span>
-        {unit && <span className="shrink-0 pt-2 text-lg font-semibold text-ink-400">{unit}</span>}
+      <div className="kp-display glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
+        <span style={{ fontStretch: shown.length > 10 ? '100%' : undefined }} className={`min-w-0 truncate font-display font-black tabular-nums ${shown.length > 13 ? (unit ? 'text-[1.35rem]' : 'text-[1.6rem]') : shown.length > 10 ? (unit ? 'text-[1.7rem]' : 'text-[2rem]') : 'text-[2.6rem]'} ${shown ? 'text-silver-200' : 'text-ink-500'}`}>{shown || (kind === 'year' ? 'yıl' : '0')}</span>
+        {unit && <span className={`shrink-0 pt-1 font-semibold text-ink-400 ${shown.length > 10 ? 'text-sm' : 'text-lg'}`}>{unit}</span>}
       </div>
       <div className="grid grid-cols-3 gap-2.5">
         {keys.map((k) => {
@@ -163,7 +168,7 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
                 if (e.pointerType !== 'mouse' || e.button === 0) press(k);
               }}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && press(k)}
-              className={`grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
+              className={`kp-key grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
                 ok ? 'bg-gradient-to-b from-gold-200 to-gold-400 text-night-950' : action ? 'bg-white/8 text-ink-300 ring-1 ring-white/10' : 'bg-white/10 text-silver-200 ring-1 ring-white/12'
               }`}
               style={{ transition: 'transform 120ms var(--ease-out-expo)', touchAction: 'manipulation' }}
@@ -205,7 +210,7 @@ export function NumberLine({ reveal, highlight }: { reveal: NumberReveal; highli
     // İsim etiketleri üst üste binmesin: etiket genişliği tahmin edilir (≈ % olarak), çakışan bir üst satıra çıkar
     const right: number[] = [];
     const levels = guesses.map((g) => {
-      const half = (([...g.nickname].length + formatNumber(g.value, kind).length) * 9 + 56) / 13 / 2; // px → % (≈1300 px genişlik)
+      const half = (([...g.nickname].length + formatNumber(g.value, kind).length) * CHAR_PX + (studio ? 72 : 56)) / 13 / 2; // px → % (≈1300 px genişlik)
       const px = x(g.value);
       let lv = 0;
       while (lv < LINE_LEVELS - 1 && right[lv] !== undefined && px - half < right[lv]! + 0.6) lv++;
@@ -218,7 +223,7 @@ export function NumberLine({ reveal, highlight }: { reveal: NumberReveal; highli
   return (
     <div className="relative w-full select-none" data-number-line>
       <Confetti fire={fire} />
-      <div className="relative mx-10 h-[22rem]">
+      <div className={`relative mx-10 ${studio ? 'h-[25rem]' : 'h-[22rem]'}`}>
         {/* doğru cevap çizgisi: etiketlerin arkasında, yukarıdan eksene düşer */}
         <div className="absolute top-0 bottom-20 w-1 -translate-x-1/2" style={{ left: `${x(answer)}%` }}>
           <div className="anim-drop h-full w-full origin-top rounded-full bg-gradient-to-b from-gold-300/0 via-gold-300/70 to-gold-300 shadow-[0_0_24px_rgba(242,210,122,.6)]" style={{ animationDelay: `${lineAt}ms` }} />
@@ -237,7 +242,7 @@ export function NumberLine({ reveal, highlight }: { reveal: NumberReveal; highli
                   <span className="max-w-28 truncate">{g.nickname}</span>
                   <span className="font-display text-gold-200 tabular-nums">{formatNumber(g.value, kind)}</span>
                 </span>
-                <span className="w-px bg-white/25" style={{ height: `${12 + lv * 40}px` }} />
+                <span className="w-px bg-white/25" style={{ height: `${12 + lv * (studio ? 36 : 40)}px` }} />
                 <span className="relative grid size-4 place-items-center">
                   {g.winner && <span aria-hidden className="anim-win-pulse absolute -inset-3 rounded-full bg-[#3ddc97]/45 blur-[2px]" style={{ animationDelay: `${winAt}ms`, opacity: 0 }} />}
                   <span className={`relative size-4 rounded-full ring-2 ring-night-950 ${g.winner ? 'bg-[#3ddc97]' : 'bg-silver-200'}`} />
@@ -272,7 +277,7 @@ export function NumberWinners({ reveal }: { reveal: NumberReveal }): ReactNode {
   if (!reveal.guesses.length) return <p className="text-center text-lg text-ink-400">Kimse tahmin göndermedi.</p>;
   return (
     <p className="anim-rise text-center text-xl font-semibold text-ink-300" style={{ animationDelay: `${lineAt + 900}ms` }}>
-      {reveal.exact ? '🎯 ' : '🏆 '}
+      <Glyph name={reveal.exact ? 'target' : 'trophy'} className="mr-1.5 align-[-0.15em] text-gold-300" />
       <span className="font-display font-bold text-silver-200">{winners.map((w) => w.nickname).join(', ')}</span>
       {reveal.exact ? ' tam isabet!' : ` en yakın (${formatNumber(winners[0]!.diff, reveal.kind)} fark)`}
       <span className="ml-2 font-display font-black text-[#3ddc97] tabular-nums">{formatScore(reveal.points, { sign: true })}</span>

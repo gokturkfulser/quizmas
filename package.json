@@ -30,6 +30,8 @@
     "stats:report": "tsx scripts/stats-report.ts"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "cookie": "^2.0.2",
     "express": "^5.3.0",
     "qrcode": "^1.5.4",

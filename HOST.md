@@ -111,6 +111,23 @@ docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv TEST_MO
 - İkisi de konteyneri yeniden oluşturur: **açık odalar kapanır**, oyun yokken yap. Host sayfasını yenileyip yeni oda aç.
 - Sonraki her güncellemede (`git pull && … up -d --build`) `TEST_MODE` yazmazsan test modu kendiliğinden kapanır.
 
+## 9b. Arayüz teması (classic / studio)
+
+Tema yalnızca görünümü değiştirir; oyun akışı, puanlar ve odalar aynıdır.
+
+- **Önizleme (sunucuya dokunmadan):** adresin sonuna `?tema=studio` ekle (ör. `https://quizmas.gokturkfulser.com/host?tema=studio`). Seçim o tarayıcıda saklanır; telefonlarda da ayrı ayrı açılır. Sunucunun temasına dönmek için `?tema=sunucu`.
+- **Herkes için değiştir:**
+
+```bash
+cd /opt/quizmas
+UI_THEME=studio TEST_MODE=true docker compose -f compose.yaml -f compose.vps.yaml up -d
+# eskiye dön
+UI_THEME=classic TEST_MODE=true docker compose -f compose.yaml -f compose.vps.yaml up -d
+docker compose -f compose.yaml -f compose.vps.yaml exec quizmas printenv UI_THEME
+```
+
+- Konteyner yeniden oluşur: açık odalar kapanır, oyun yokken yap. `UI_THEME` yazılmazsa `classic` olur.
+
 ## 10. Turlu oyun ve final
 
 - Lobide üstte **Turlu oyun / Tek tur** seçimi var. Turlu oyunda **Tur akışı** listesinden tur ekle (+ Klasik, + Eğlenceli, + Sayı tahmini, + Final), sırala (↑ ↓), kaldır (×) ve her turun soru sayısını seç. Bir tura tıklayınca altında o turun kategorileri, sağda zorluk preseti ve altın soru anahtarı açılır (altın soru yalnızca son Klasik/Eğlenceli turun son sorusunda geçerli). Her Klasik, Eğlenceli ve Sayı tahmini turunda süre ayrı seçilebilir.
