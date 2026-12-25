@@ -80,16 +80,6 @@
     ]
   },
   {
-    "id": "majority-9",
-    "text": "Çayın yanına en çok ne yakışır?",
-    "options": [
-      "Simit",
-      "Poğaça",
-      "Kurabiye",
-      "Açma"
-    ]
-  },
-  {
     "id": "majority-10",
     "text": "Hangi diziyi baştan izlemekten bıkılmaz?",
     "options": [
@@ -120,18 +110,8 @@
     ]
   },
   {
-    "id": "majority-13",
-    "text": "Tatlıların kralı hangisi?",
-    "options": [
-      "Baklava",
-      "Künefe",
-      "Fırın sütlaç",
-      "Profiterol"
-    ]
-  },
-  {
     "id": "majority-14",
-    "text": "Lahmacunun içine ne konur?",
+    "text": "Lahmacun nasıl yenir?",
     "options": [
       "Bol maydanoz ve limon",
       "Soğan salatası",
@@ -200,26 +180,6 @@
     ]
   },
   {
-    "id": "majority-21",
-    "text": "Patates kızartmasının yanına hangisi?",
-    "options": [
-      "Ketçap",
-      "Mayonez",
-      "İkisi karışık",
-      "Barbekü sosu"
-    ]
-  },
-  {
-    "id": "majority-22",
-    "text": "Film gecesinin atıştırmalığı hangisi?",
-    "options": [
-      "Patlamış mısır",
-      "Çekirdek",
-      "Cips",
-      "Çikolata"
-    ]
-  },
-  {
     "id": "majority-23",
     "text": "Yılbaşı gecesi oynanacak oyun?",
     "options": [
@@ -230,16 +190,6 @@
     ]
   },
   {
-    "id": "majority-24",
-    "text": "Pizzada ilk tercih hangisi?",
-    "options": [
-      "Karışık",
-      "Margarita",
-      "Sucuklu",
-      "Bol peynirli"
-    ]
-  },
-  {
     "id": "majority-25",
     "text": "Yemekleriyle en iddialı şehir hangisi?",
     "options": [
@@ -247,16 +197,6 @@
       "Hatay",
       "Adana",
       "İzmir"
-    ]
-  },
-  {
-    "id": "majority-26",
-    "text": "Dondurmada ilk tercih hangi top?",
-    "options": [
-      "Çikolata",
-      "Vanilya",
-      "Antep fıstığı",
-      "Maraş usulü sade"
     ]
   },
   {
@@ -310,16 +250,6 @@
     ]
   },
   {
-    "id": "majority-32",
-    "text": "Günün kahvesi hangisi olmalı?",
-    "options": [
-      "Türk kahvesi",
-      "Filtre kahve",
-      "Latte",
-      "Espresso"
-    ]
-  },
-  {
     "id": "majority-33",
     "text": "Döner en güzel nasıl yenir?",
     "options": [
@@ -327,16 +257,6 @@
       "Ekmek arası",
       "İskender",
       "Pilav üstü"
-    ]
-  },
-  {
-    "id": "majority-34",
-    "text": "Sokakta yenen en iyi şey hangisi?",
-    "options": [
-      "Balık ekmek",
-      "Midye dolma",
-      "Kokoreç",
-      "Islak hamburger"
     ]
   },
   {
@@ -357,16 +277,6 @@
       "Hazır bir çalma listesi",
       "Klasik bir film",
       "Hiçbir şey, sohbet yeter"
-    ]
-  },
-  {
-    "id": "majority-37",
-    "text": "Pidenin en iyisi hangisi?",
-    "options": [
-      "Kıymalı",
-      "Kuşbaşılı",
-      "Kaşarlı",
-      "Karışık"
     ]
   },
   {
@@ -420,16 +330,6 @@
     ]
   },
   {
-    "id": "majority-43",
-    "text": "Börekte en iyi iç hangisi?",
-    "options": [
-      "Peynirli",
-      "Kıymalı",
-      "Patatesli",
-      "Ispanaklı"
-    ]
-  },
-  {
     "id": "majority-44",
     "text": "Gece yarısı acıkınca ilk ne yapılır?",
     "options": [
@@ -437,16 +337,6 @@
       "Hazır erişte",
       "Sipariş verilir",
       "Dolapta ne varsa"
-    ]
-  },
-  {
-    "id": "majority-45",
-    "text": "Kebapçıda ilk sipariş hangisi?",
-    "options": [
-      "Adana",
-      "Urfa",
-      "İskender",
-      "Beyti"
     ]
   },
   {
@@ -520,36 +410,6 @@
     ]
   },
   {
-    "id": "majority-53",
-    "text": "Mantının üstüne en çok ne yakışır?",
-    "options": [
-      "Bol sarımsaklı yoğurt",
-      "Tereyağında pul biber",
-      "Sumak ve kuru nane",
-      "Domates sosu"
-    ]
-  },
-  {
-    "id": "majority-54",
-    "text": "Yılbaşında hangi film açılır?",
-    "options": [
-      "Evde Tek Başına",
-      "Aşk Her Yerde",
-      "Grinch",
-      "Kutup Ekspresi"
-    ]
-  },
-  {
-    "id": "majority-55",
-    "text": "Menemene soğan girer mi?",
-    "options": [
-      "Tabii ki girer",
-      "Asla, menemen bozulur",
-      "Az, belli olmayacak kadar",
-      "Kim yapıyorsa o karar verir"
-    ]
-  },
-  {
     "id": "majority-56",
     "text": "Serpme kahvaltıda ilk el nereye gider?",
     "options": [
@@ -617,16 +477,6 @@
       "Midye dolma",
       "Karpuz ve peynir",
       "Kaşarlı tost"
-    ]
-  },
-  {
-    "id": "majority-63",
-    "text": "Tostun en iyisi hangisi?",
-    "options": [
-      "Sade kaşarlı",
-      "Karışık",
-      "Sucuklu kaşarlı",
-      "Ayvalık tostu"
     ]
   },
   {
@@ -730,16 +580,6 @@
     ]
   },
   {
-    "id": "majority-74",
-    "text": "Market rafının en iyi çikolatası?",
-    "options": [
-      "Albeni",
-      "Metro",
-      "Kinder Bueno",
-      "Snickers"
-    ]
-  },
-  {
     "id": "majority-75",
     "text": "Yılbaşı mesajı ne zaman atılır?",
     "options": [
@@ -797,6 +637,166 @@
       "Yüzüklerin Efendisi",
       "Star Wars",
       "Marvel"
+    ]
+  },
+  {
+    "id": "majority-81",
+    "text": "Okunmamış bildirimin normali kaçtır?",
+    "options": [
+      "Hep sıfır",
+      "Birkaç tane",
+      "Yüzlerce, umursamam",
+      "Bildirimler zaten kapalı"
+    ]
+  },
+  {
+    "id": "majority-82",
+    "text": "Yılbaşında masada hangi oyun döner?",
+    "options": [
+      "Tombala",
+      "Tabu",
+      "Okey",
+      "Pişti"
+    ]
+  },
+  {
+    "id": "majority-83",
+    "text": "Arabada müziği kim seçer?",
+    "options": [
+      "Arabayı kullanan",
+      "Ön koltuktaki",
+      "Telefonu bağlayan",
+      "Sırayla herkes"
+    ]
+  },
+  {
+    "id": "majority-84",
+    "text": "Telefonun sesi nasıl durur?",
+    "options": [
+      "Hep sessizde",
+      "Sadece titreşim",
+      "Sesi tam açık",
+      "Saate göre değişir"
+    ]
+  },
+  {
+    "id": "majority-85",
+    "text": "Arkadaş buluşmasında kaç dakika gecikme normal sayılır?",
+    "options": [
+      "Hiç, tam saatinde",
+      "10 dakikaya kadar",
+      "Yarım saate kadar",
+      "Saat zaten sembolik"
+    ]
+  },
+  {
+    "id": "majority-86",
+    "text": "Grupta plan yaparken en büyük kriz ne?",
+    "options": [
+      "Tarihte anlaşamamak",
+      "Mekân seçememek",
+      "Kimin geleceği belirsiz",
+      "Plan yapılıp iptal olması"
+    ]
+  },
+  {
+    "id": "majority-87",
+    "text": "Sesli mesaj en fazla kaç saniye olmalı?",
+    "options": [
+      "15 saniye",
+      "30 saniye",
+      "1 dakika",
+      "Sesli mesaj atılmaz zaten"
+    ]
+  },
+  {
+    "id": "majority-88",
+    "text": "Mesajın sonuna konan nokta ne anlatır?",
+    "options": [
+      "Hiçbir şey, sadece nokta",
+      "Kızgın olduğunu",
+      "Konunun kapandığını",
+      "Ciddi bir şey olduğunu"
+    ]
+  },
+  {
+    "id": "majority-89",
+    "text": "\"Müsait misin?\" mesajına ne cevap verilir?",
+    "options": [
+      "Evet, söyle",
+      "Ne oldu?",
+      "Önce konuyu yaz",
+      "Görüp bir saat beklemek"
+    ]
+  },
+  {
+    "id": "majority-90",
+    "text": "Tatile varınca ilk iş ne yapılır?",
+    "options": [
+      "Hemen denize koşmak",
+      "Odaya girip uyumak",
+      "Çevreyi keşfetmek",
+      "Fotoğraf çekip paylaşmak"
+    ]
+  },
+  {
+    "id": "majority-91",
+    "text": "Arkadaşlarla tatilde plan nasıl olmalı?",
+    "options": [
+      "Saat saat program",
+      "Birkaç ana plan yeter",
+      "Hiç plan, akışına",
+      "Biri planlasın, ben gelirim"
+    ]
+  },
+  {
+    "id": "majority-92",
+    "text": "Tatil dönüşü bavul ne zaman boşaltılır?",
+    "options": [
+      "Eve girer girmez",
+      "Ertesi gün",
+      "Hafta içinde bir ara",
+      "Bir sonraki tatile kadar"
+    ]
+  },
+  {
+    "id": "majority-93",
+    "text": "Tuvalet kâğıdı nasıl takılır?",
+    "options": [
+      "Ucu önden sarkacak",
+      "Ucu arkadan sarkacak",
+      "Fark etmez",
+      "Rafa konur, takılmaz"
+    ]
+  },
+  {
+    "id": "majority-94",
+    "text": "Misafirlikte ayakkabı çıkarılır mı?",
+    "options": [
+      "Kapıda hemen çıkarılır",
+      "Misafir çıkarmaz",
+      "Ev sahibine sorulur",
+      "Terlik verilirse çıkarılır"
+    ]
+  },
+  {
+    "id": "majority-95",
+    "text": "Buluşma yerine kim karar verir?",
+    "options": [
+      "Grubun planlıcısı",
+      "En son konuşan",
+      "Ankete dökülür",
+      "Kimse, plan iptal olur"
+    ]
+  },
+  {
+    "id": "majority-96",
+    "text": "Ortak fotoğraflar gruba ne zaman atılır?",
+    "options": [
+      "Daha o akşam",
+      "Ertesi gün",
+      "Biri hatırlatınca",
+      "Hiçbir zaman"
     ]
   }
 ]
