@@ -334,36 +334,6 @@
     "answerIndex": 3
   },
   {
-    "id": "turk-pop-132",
-    "category": "turk-pop",
-    "type": "mcq",
-    "question": "Bengü asıl çıkışını 2005'te hangi ikinci albümüyle yaptı?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Beng%C3%BC",
-    "options": [
-      "Bağlasan Durmam",
-      "Hoş Geldin",
-      "Dört Dörtlük",
-      "Anlatacaklarım Var"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": "turk-pop-133",
-    "category": "turk-pop",
-    "type": "mcq",
-    "question": "Google verilerine göre 2011'in en çok aranan şarkısı olan Bengü hiti hangisidir?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Beng%C3%BC",
-    "options": [
-      "Yaralı",
-      "Sahici",
-      "Feveran",
-      "Aşkım"
-    ],
-    "answerIndex": 3
-  },
-  {
     "id": "turk-pop-134",
     "category": "turk-pop",
     "type": "mcq",

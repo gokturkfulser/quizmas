@@ -491,22 +491,6 @@
     "explanation": "S dalgaları sıvılarda yayılamaz; bu, dış çekirdeğin hâlini gösterir."
   },
   {
-    "id": "genel-bilim-124",
-    "category": "genel-bilim",
-    "type": "mcq",
-    "question": "Dünya'nın manyetik alanındaki tersinmeleri kaydeden kayaçlar hangileridir?",
-    "options": [
-      "Bazaltlar",
-      "Granitler",
-      "Kireç taşları",
-      "Kuvarsitler"
-    ],
-    "answerIndex": 0,
-    "difficulty": "hard",
-    "explanation": "Soğuyan bazalt, oluştuğu dönemin manyetik yönünü kaydeder.",
-    "source": "https://tr.wikipedia.org/wiki/Bazalt"
-  },
-  {
     "id": "genel-bilim-125",
     "category": "genel-bilim",
     "type": "mcq",
