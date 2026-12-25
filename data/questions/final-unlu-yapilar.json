@@ -82,5 +82,18 @@
     "category": "final-unlu-yapilar",
     "source": "https://tr.wikipedia.org/wiki/Elhamra_Saray%C4%B1",
     "id": "final-unlu-yapilar-108"
+  },
+  {
+    "id": "final-unlu-yapilar-109",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Chrysler_Building",
+    "answer": "Chrysler Binası",
+    "aliases": [
+      "Chrysler Building",
+      "Chrysler"
+    ]
   }
 ]

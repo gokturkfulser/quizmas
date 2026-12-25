@@ -186,14 +186,14 @@ export class Dedupe {
     }
     // Emoji: aynı eseri iki kez sorma
     if (q.type === 'emoji') {
-      const ans = normalize(q.options[q.answerIndex] ?? '');
+      const ans = normalize(q.options?.[q.answerIndex] ?? '');
       if (this.items.some((s) => s.type === 'emoji' && s.ans === ans)) return 'aynı eser (emoji)';
     }
     return null;
   }
   add(q: { question: string; options: string[]; answerIndex: number; type?: string; flag?: string; emoji?: string }) {
     const key = this.keyOf(q);
-    this.items.push({ key, norm: normalize(key) + (q.emoji ?? ''), w: words(key), ans: normalize(q.options[q.answerIndex] ?? ''), type: q.type ?? 'mcq' });
+    this.items.push({ key, norm: normalize(key) + (q.emoji ?? ''), w: words(key), ans: normalize(q.options?.[q.answerIndex] ?? ''), type: q.type ?? 'mcq' });
   }
 }
 

@@ -95,5 +95,42 @@
     "category": "final-futbol-efsaneleri",
     "source": "https://tr.wikipedia.org/wiki/Gheorghe_Hagi",
     "id": "final-futbol-efsaneleri-111"
+  },
+  {
+    "id": "final-futbol-efsaneleri-112",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "2018-2024 arasında Liberya devlet başkanlığı yapan eski futbol yıldızı kimdir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/George_Weah",
+    "answer": "Weah",
+    "aliases": [
+      "George Weah"
+    ]
+  },
+  {
+    "id": "final-futbol-efsaneleri-113",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "2006 Calciopoli skandalı sonrası Juventus'la Serie B'de oynamayı kabul eden kaleci?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Gianluigi_Buffon",
+    "answer": "Buffon",
+    "aliases": [
+      "Gianluigi Buffon",
+      "Gigi Buffon"
+    ]
+  },
+  {
+    "id": "final-futbol-efsaneleri-114",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Kardeşi Brian ile FIFA 100 listesine giren Danimarkalı efsane futbolcu kimdir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Michael_Laudrup",
+    "answer": "Michael Laudrup",
+    "aliases": [
+      "Laudrup"
+    ]
   }
 ]

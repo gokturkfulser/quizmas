@@ -314,5 +314,80 @@
     "category": "futbol-magazin",
     "source": "https://tr.wikipedia.org/wiki/Kerem_Akt%C3%BCrko%C4%9Flu",
     "id": "futbol-magazin-128"
+  },
+  {
+    "id": "futbol-magazin-129",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Ümit Karan 2004-05 sezonunda Galatasaray'da hangi hocayla anlaşmazlık yaşadı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%9Cmit_Karan",
+    "options": [
+      "Fatih Terim",
+      "Eric Gerets",
+      "Gheorghe Hagi",
+      "Mircea Lucescu"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "futbol-magazin-130",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "İspanya'da ırkçılığa uğrayan Eto'o'ya 'Hepimiz Eto'o'yuz' pankartıyla kim destek verdi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Samuel_Eto'o",
+    "options": [
+      "ultrAslan",
+      "Vamos Bien",
+      "Genç Fenerbahçeliler",
+      "Çarşı"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "futbol-magazin-131",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Barcelona'daki Eto'o ırkçı saldırılar yüzünden hangi deplasmanda sahayı terk etti?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Samuel_Eto'o",
+    "options": [
+      "Espanyol",
+      "Atlético Madrid",
+      "Real Zaragoza",
+      "Real Betis"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "futbol-magazin-132",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Roberto Carlos 2005'te İspanyol vatandaşı olunca Real hangi Brezilyalıyı alabildi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Roberto_Carlos",
+    "options": [
+      "Kaká",
+      "Adriano",
+      "Ronaldinho",
+      "Robinho"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "futbol-magazin-133",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Ümit Karan, 2006-07'de hangi deplasmanda attığı 2 golle Şampiyonlar Ligi'nde parladı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%9Cmit_Karan",
+    "options": [
+      "Liverpool",
+      "Bordeaux",
+      "Juventus",
+      "PSV Eindhoven"
+    ],
+    "answerIndex": 0
   }
 ]

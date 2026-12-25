@@ -311,5 +311,80 @@
     "category": "dizi-karakteri",
     "source": "https://tr.wikipedia.org/wiki/Ulan_%C4%B0stanbul",
     "id": "dizi-karakteri-133"
+  },
+  {
+    "id": "dizi-karakteri-134",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Yalan Dünya'da damat Selahattin'in eşini aldattığı, pavyonda tanıştığı kadın kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Yalan_D%C3%BCnya_(dizi%2C_2012)",
+    "options": [
+      "Açılay",
+      "Eylem",
+      "Nurhayat",
+      "Tülay"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "dizi-karakteri-135",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Kardeş Payı'nda borla çalışan motorun asıl mucidi kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Karde%C5%9F_Pay%C4%B1",
+    "options": [
+      "Yiğit",
+      "Ali",
+      "Metin",
+      "Tahsin"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "dizi-karakteri-136",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da 2013'te 'Herkese Benden Çay' mini dizisiyle ekrana gelen karakter kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)",
+    "options": [
+      "Mecnun",
+      "Erdal Bakkal",
+      "Yavuz",
+      "İsmail Abi"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "dizi-karakteri-137",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Behzat Ç.'de Harun'la Kafes adlı mekânda birbirlerine açılan karakter kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi",
+    "options": [
+      "Şule",
+      "Ayşegül",
+      "Berna",
+      "Eda"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "dizi-karakteri-138",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "How I Met Your Mother'da yaratıcı Carter Bays'ten esinlenilerek yazılan karakter kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/How_I_Met_Your_Mother",
+    "options": [
+      "Ted Mosby",
+      "Barney Stinson",
+      "Marshall Eriksen",
+      "Robin Scherbatsky"
+    ],
+    "answerIndex": 0
   }
 ]
