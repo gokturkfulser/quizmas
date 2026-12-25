@@ -63,7 +63,7 @@ describe('Host geri bildirimleri', () => {
   });
 
   it('puan süreye bakmaz; eşitlikte doğru, sonra zor doğru belirler', () => {
-    expect(questionPoints(true, 'hard', false)).toBe(2000);
+    expect(questionPoints(true, 'hard', false)).toBe(600);
     const a = { score: 3000, correct: 2, hardCorrect: 1, timeMs: 999 };
     expect(compareStandings(a, { ...a, correct: 1, hardCorrect: 2 })).toBeLessThan(0);
     expect(compareStandings(a, { ...a, hardCorrect: 0 })).toBeLessThan(0);

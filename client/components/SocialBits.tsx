@@ -1,6 +1,7 @@
 // Sosyal turlar (Kim Yazdı? · Çoğunluk Kazanır): host sahnesi, telefon soru/cevap/sonuç ekranları ve kişisel soru formu.
 // Tema bağımsız: ortak sınıflar (glass, btn-gold, field, eyebrow) iki temada da çalışır; stüdyoda yalnız renkler değişir.
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { choiceFromKey, useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 import { WHOSE_ANSWER_MAX, questionLabel, type HostView, type PlayerView, type QuestionPublic, type SocialLobby, type WhoseMe } from '../../shared/protocol';
 import { Avatar } from './Avatar';
 import { CountUp } from './CountUp';
@@ -178,6 +179,14 @@ export function SocialQuestionPhone({ view, q, onAnswer }: { view: Extract<Playe
   const people = choicesOf(q);
   const whose = q.social?.kind === 'whose' ? q.social : null;
   const n = q.options.length;
+  const fine = useFinePointer();
+  const list = useRef<HTMLDivElement>(null);
+  // Klavye: A–F ya da 1–6; ok tuşları + Enter
+  useKeys((e) => {
+    const i = choiceFromKey(e, n);
+    if (i !== null) return onAnswer(i), true;
+  });
+  useArrowNav(list, true, 1);
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 py-2">
       {view.me.mine && (
@@ -187,7 +196,7 @@ export function SocialQuestionPhone({ view, q, onAnswer }: { view: Extract<Playe
       )}
       <h1 className="anim-rise line-clamp-3 font-display text-[clamp(1.3rem,6vw,1.7rem)] leading-tight font-semibold text-balance">{q.text}</h1>
       {whose && <blockquote className="anim-pop line-clamp-3 rounded-2xl bg-white/8 px-4 py-3 text-center text-xl font-bold ring-1 ring-white/12">“{whose.answer}”</blockquote>}
-      <div className="social-choices grid min-h-0 flex-1 gap-2.5" style={{ gridTemplateRows: `repeat(${n}, minmax(0, 1fr))` }}>
+      <div ref={list} className="social-choices grid min-h-0 flex-1 gap-2.5" style={{ gridTemplateRows: `repeat(${n}, minmax(0, 1fr))` }}>
         {q.options.map((opt, i) => {
           const person = people?.[i];
           const a = !person ? ANSWERS[i % 4]! : null;
@@ -196,7 +205,12 @@ export function SocialQuestionPhone({ view, q, onAnswer }: { view: Extract<Playe
               key={i}
               type="button"
               onPointerDown={(e) => (e.pointerType !== 'mouse' || e.button === 0) && onAnswer(i)}
-              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onAnswer(i)}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+                  e.preventDefault();
+                  onAnswer(i);
+                }
+              }}
               className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 text-left text-lg font-bold active:scale-[0.97] ${person ? 'bg-white/8 ring-1 ring-white/14' : ''}`}
               style={a ? { background: `linear-gradient(160deg, ${a.color}, color-mix(in oklab, ${a.color} 82%, black))`, color: a.ink } : undefined}
             >
@@ -206,6 +220,7 @@ export function SocialQuestionPhone({ view, q, onAnswer }: { view: Extract<Playe
           );
         })}
       </div>
+      {fine && <p className="kbd-hint text-center text-xs font-semibold text-ink-400" data-kbd-hint>Klavye: {n <= 4 ? 'A B C D' : 'A–F'} ya da 1–{n}, ok tuşları ve Enter</p>}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 // Tur girişi, fotoğraf/şarkı sözü soruları, sayı tahmini (tuş takımı + sayı doğrusu).
 // Animasyonlar yalnızca transform/opacity.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useFinePointer, useKeys } from '../lib/keys';
 import type { NumberKind, NumberReveal, RoundIntro as RoundIntroInfo, RoundKind } from '../../shared/protocol';
 import { formatScore } from '../lib/format';
 import { Avatar } from './Avatar';
@@ -22,8 +23,8 @@ export const ROUND_STYLE: Record<RoundKind, { emoji: string; ray: string; text: 
 export const roundLabel = (r: { no: number; of: number; kind: RoundKind; name: string }) => (r.kind === 'final' ? 'Final' : `${r.no}. tur · ${r.name}`);
 
 /** Gösterişli tur giriş ekranı (host ve telefon). */
-export function RoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
-  if (studio) return <StudioRoundIntro round={round} compact={compact} />;
+export function RoundIntro({ round, compact = false, quip }: { round: RoundIntroInfo; compact?: boolean; quip?: string }) {
+  if (studio) return <StudioRoundIntro round={round} compact={compact} quip={quip} />;
   const st = ROUND_STYLE[round.kind];
   const final = round.kind === 'final';
   return (
@@ -108,7 +109,9 @@ export function preloadImage(url: string | undefined) {
 export function QuestionImage({ src, focus, className = '' }: { src: string; focus?: string; className?: string }) {
   return (
     <span className={`relative block overflow-hidden rounded-[1.6rem] bg-white/5 ${className}`} style={{ boxShadow: '0 0 0 1px rgb(255 255 255 / .18), 0 30px 60px -30px rgb(0 0 0 / .9)' }}>
-      <img src={src} alt="Soru fotoğrafı" draggable={false} decoding="async" className="block size-full object-cover" style={{ objectPosition: focus ?? 'center' }} />
+      {/* Fotoğraf kesilmez (contain); boş kalan kenarları aynı fotoğrafın bulanık hali doldurur */}
+      <img src={src} alt="" aria-hidden draggable={false} decoding="async" className="q-image-fill absolute inset-0 size-full scale-110 object-cover opacity-55 blur-2xl" />
+      <img src={src} alt="Soru fotoğrafı" draggable={false} decoding="async" data-q-image className="relative block size-full object-contain" style={{ objectPosition: focus ?? 'center' }} />
     </span>
   );
 }
@@ -153,6 +156,15 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
   };
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
   const shown = value ? formatNumber(Number(value), kind) : '';
+  const fine = useFinePointer();
+  // Klavye: rakamlar, Backspace/Delete, Enter gönderir. Nokta binlik ayırıcı gibi yazılabilir (yok sayılır);
+  // tahminler tam sayı olduğundan virgül de yok sayılır (bankada ondalık cevap yok).
+  useKeys((e) => {
+    if (/^[0-9]$/.test(e.key)) return press(e.key), true;
+    if (e.key === 'Backspace' || e.key === 'Delete') return press('⌫'), true;
+    if (e.key === 'Enter' || e.key === 'NumpadEnter') return press('✓'), true;
+    if (e.key === ',' || e.key === '.' || e.key === 'Decimal') return true;
+  }, !disabled);
   return (
     <div className="flex flex-col gap-3">
       <div className="kp-display glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
@@ -172,7 +184,14 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
               onPointerDown={(e) => {
                 if (e.pointerType !== 'mouse' || e.button === 0) press(k);
               }}
-              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && press(k)}
+              onKeyDown={(e) => {
+                // odaklı tuşta Enter/Boşluk o tuşa basar (pencere kısayolu ayrıca çalışmasın)
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!e.repeat) press(k);
+                }
+              }}
               className={`kp-key grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
                 ok ? 'bg-gradient-to-b from-gold-200 to-gold-400 text-night-950' : action ? 'bg-white/8 text-ink-300 ring-1 ring-white/10' : 'bg-white/10 text-silver-200 ring-1 ring-white/12'
               }`}
@@ -183,6 +202,7 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
           );
         })}
       </div>
+      {fine && !disabled && <p className="kbd-hint text-center text-xs font-semibold text-ink-400" data-kbd-hint>Klavye: rakamlar, ⌫ silme, Enter gönder</p>}
     </div>
   );
 }

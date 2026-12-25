@@ -19,7 +19,6 @@ import {
   QUESTION_COUNTS,
   ROUND_META,
   SOCIAL_MIN_PLAYERS,
-  SOCIAL_POINTS,
   WHOSE_PROMPTS,
   isSocialKind,
   type Difficulty,
@@ -50,6 +49,8 @@ import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.
 import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, isValidGuess, pickerFor, revealOrder, scoreNumber, type NumberResult } from './final.js';
 import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuffleOptions, type Question, type QuestionBank, type Rng } from './questionBank.js';
 import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
+import { POINTS } from '../../shared/points.js';
+import { QUIPS, QuipDeck, fillName, numberQuipKind, revealQuipKind, standingsQuipKind, type TvQuipKind } from '../../shared/quips.js';
 import { assignRanks, compareStandings, multiplierFor, questionPoints, streakBonus } from './scoring.js';
 import { nullStats, type StatsSink } from './stats.js';
 import { EMPTY_SOCIAL, TEST_SOCIAL, amongChoiceSets, cleanAnswer, contentReady, majorityMix, pickFresh, pickWhoseItems, roundStatus, scoreMajority, scoreWhose, testModeOn, whoseChoices, type SocialContent } from './social.js';
@@ -209,6 +210,9 @@ export class Room {
   private numberResult: NumberResult | null = null;
   /** Sayı açılışının adımı (yalnız sayı sorusunun reveal fazında). */
   private numberStage: NumberStage | null = null;
+  /** Eğlenceli yazılar: oyun boyunca tekrarsız seçim; adım başına tek yazı (önbellek). */
+  private quipDeck: QuipDeck | null = null;
+  private quipCache: { step: number; text: string | null } | null = null;
   private numberCountAt = 0;
   private final: FinalState | null = null;
   private finalTie = false;
@@ -434,6 +438,8 @@ export class Room {
   start(): void {
     this.touch();
     if (this.phase !== 'lobby') throw new RoomError('wrong_phase');
+    this.quipDeck = new QuipDeck(this.rng);
+    this.quipCache = null;
     if (!this.players.size) throw new RoomError('no_players');
     if (this.settings.mode === 'rounds') return this.startRounds();
     if (!this.settings.categories.length) throw new RoomError('no_categories');
@@ -826,6 +832,7 @@ export class Room {
       const correct = !!a && a.choice === q.answerIndex;
       if (correct) correctCount++;
       const points = questionPoints(correct, q.difficulty, golden, type);
+      const broken = !correct && p.streak >= 3 ? p.streak : 0;
       p.streak = correct ? p.streak + 1 : 0;
       const bonus = correct ? streakBonus(p.streak) : 0;
       p.score += points + bonus;
@@ -833,7 +840,7 @@ export class Room {
         p.correct++;
         if (q.difficulty === 'hard') p.hardCorrect++;
       }
-      p.last = { choice: a?.choice ?? null, correct, points, bonus, gained: points + bonus, multiplier, difficulty: q.difficulty, tf: type === 'tf', golden };
+      p.last = { choice: a?.choice ?? null, correct, points, bonus, gained: points + bonus, multiplier, difficulty: q.difficulty, tf: type === 'tf', golden, ...(broken ? { brokenStreak: broken } : {}) };
     }
     this.recomputeRanks(true);
     this.recordStats(q.id, correctCount);
@@ -864,11 +871,11 @@ export class Room {
         points,
         bonus: 0,
         gained: points,
-        multiplier: (winner && res.exact ? 2 : 1) * DIFFICULTY_MULTIPLIER[q.difficulty],
+        multiplier: points / 1000,
         difficulty: q.difficulty,
         tf: false,
         golden: false,
-        number: { guess: a?.choice ?? null, diff: a ? Math.abs(a.choice - answer) : null, winner, exact: winner && res.exact, winnerDiff: res.winnerDiff },
+        number: { guess: a?.choice ?? null, diff: a ? Math.abs(a.choice - answer) : null, winner, exact: winner && res.exact, ...(winner && res.bullseye ? { bullseye: true } : {}), winnerDiff: res.winnerDiff },
       };
     }
     this.recomputeRanks(true);
@@ -897,7 +904,7 @@ export class Room {
       for (const p of this.players.values()) {
         const mine = p.id === s.ownerId;
         const correct = res.correct.includes(p.id);
-        const points = correct || (mine && res.mystery) ? SOCIAL_POINTS : 0;
+        const points = correct ? POINTS.whose.correct : mine && res.mystery ? POINTS.whose.mystery : 0;
         p.score += points;
         if (correct) p.correct++;
         p.last = last(p, correct, points, { kind: 'whose', ...(mine ? { mine: true } : {}), ...(res.mystery ? { mystery: true } : {}), ...(s.skipped ? { skipped: true } : {}) });
@@ -1393,7 +1400,7 @@ export class Room {
     const missing = this.ranked().filter((p) => !this.answers.has(p.id) && (!eligible || eligible.has(p.id))).map((p) => p.nickname);
     const base = { stage, kind, guesses, missing, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}) };
     if (!open) return base;
-    return { ...base, answer, exact: !!res?.exact, points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
+    return { ...base, answer, exact: !!res?.exact, ...(res?.bullseye ? { bullseye: true } : {}), points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
   }
 
   private finalView(): FinalView {
@@ -1429,7 +1436,8 @@ export class Room {
    */
   view(full = false): RoomView {
     const owner = this.remoteId && this.players.get(this.remoteId);
-    const base = { code: this.code, players: this.players.size, stepId: this.stepId, remote: owner ? { id: owner.id, nickname: owner.nickname } : null };
+    const quip = this.quipNow();
+    const base = { code: this.code, players: this.players.size, stepId: this.stepId, remote: owner ? { id: owner.id, nickname: owner.nickname } : null, ...(quip ? { quip } : {}) };
     const q = this.questions[this.index];
     const round = q?.public.round ? { round: q.public.round } : {};
     switch (this.phase) {
@@ -1533,6 +1541,45 @@ export class Room {
     }
   }
 
+  /** Bu adımın TV yazısı (yoksa undefined). Aynı adımda hep aynı yazı döner. */
+  private quipNow(): string | undefined {
+    if (!this.quipDeck) return undefined;
+    if (this.quipCache?.step === this.stepId) return this.quipCache.text ?? undefined;
+    // sayı sahnesinde yazı sonuç belli olunca (sayaç adımı) seçilir; tahmin adımında yok
+    if (this.phase === 'reveal' && this.numberStage === 'guesses') return undefined;
+    const pick = (kind: TvQuipKind, name?: string) => fillName(this.quipDeck!.pick(kind, QUIPS.tv[kind]), name);
+    let text: string | null = null;
+    const q = this.questions[this.index];
+    if (this.phase === 'reveal' && q && !q.social && !q.public.tiebreak) {
+      if (q.number) {
+        const res = this.numberResult;
+        const kind = numberQuipKind(!!res?.bullseye, [...this.answers.values()].map((a) => a.choice), q.number.answer);
+        if (kind) text = pick(kind);
+      } else {
+        const counts = new Array<number>(q.public.options.length).fill(0);
+        const correct: string[] = [];
+        for (const [id, a] of this.answers) {
+          const pl = this.players.get(id);
+          if (!pl) continue;
+          counts[a.choice]!++;
+          if (a.choice === q.answerIndex) correct.push(pl.nickname);
+        }
+        const r = revealQuipKind({ answered: correct.length + counts.reduce((x, y) => x + y, 0) - correct.length, players: this.players.size, correct, counts, answerIndex: q.answerIndex });
+        text = pick(r.kind, r.name);
+      }
+    } else if (this.phase === 'leaderboard' && q && !q.social) {
+      const r = standingsQuipKind(this.ranked().map((p) => ({ nickname: p.nickname, rank: p.rank, prevRank: p.prevRank })));
+      if (r) text = pick(r.kind, r.name);
+    } else if (this.phase === 'round' && this.plan[this.roundIdx]?.setting.kind === 'final') {
+      text = pick('finalStart');
+    } else if (this.phase === 'podium') {
+      const champ = this.podiumRows()[0];
+      if (champ) text = pick('champion', champ.nickname);
+    }
+    this.quipCache = { step: this.stepId, text };
+    return text ?? undefined;
+  }
+
   private recapAnswer(q: LiveQuestion): string {
     if (q.number) return `${q.number.kind === 'year' ? String(q.number.answer) : q.number.answer.toLocaleString('tr-TR')}${q.number.unit ? ` ${q.number.unit}` : ''}`;
     const s = q.social;
@@ -1556,6 +1603,7 @@ export class Room {
       score: p.score,
       rank: p.rank,
       streak: p.streak,
+      prevRank: p.prevRank,
       answered: !isNumber ? (mine?.choice ?? null) : null,
       ...(isNumber && this.phase === 'question' ? { guess: mine?.choice ?? null } : {}),
       // Sayı açılışının tahmin adımında sonuç yok (puan henüz hesaplanmadı; önceki sorunun sonucu da gösterilmez)

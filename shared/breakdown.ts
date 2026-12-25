@@ -1,18 +1,14 @@
-// Reveal'deki tek satırlık puan dökümü (istemci gösterir, testler doğrular).
-import { DIFFICULTY_MULTIPLIER, TF_MULTIPLIER, type Difficulty, type LastResult } from './protocol.js';
-
-const STARS: Record<Difficulty, string> = { easy: '⭐', medium: '⭐⭐', hard: '⭐⭐⭐' };
-const num = (n: number) => String(n).replace('.', ',');
-const int = (n: number) => Math.round(n).toLocaleString('tr-TR');
+// Reveal'deki tek satırlık puan dökümü (istemci gösterir, testler doğrular). Puanlar shared/points.ts'den.
+import type { LastResult } from './protocol.js';
+import { pts, questionValue } from './points.js';
 
 /**
  * Yalnız doğru cevapta anlamlı.
- * Örn. "1.000 × ⭐⭐ 1,5 + Seri 200" · "1.000 × Altın 3" · "1.000 × ⭐ 1 × D/Y 0,75".
+ * Örn. "450 puan + seri 100" · "Altın soru 900 puan" · "200 puan".
  */
 export function breakdown(last: Pick<LastResult, 'difficulty' | 'golden' | 'tf' | 'bonus'>): string {
-  const parts = ['1.000'];
-  parts.push(last.golden ? '× Altın 3' : `× ${STARS[last.difficulty]} ${num(DIFFICULTY_MULTIPLIER[last.difficulty])}`);
-  if (last.tf) parts.push(`× D/Y ${num(TF_MULTIPLIER)}`);
-  if (last.bonus > 0) parts.push(`+ Seri ${int(last.bonus)}`);
+  const base = questionValue(last.difficulty, last.golden, last.tf ? 'tf' : 'mcq');
+  const parts = [`${last.golden ? 'Altın soru ' : ''}${pts(base)} puan`];
+  if (last.bonus > 0) parts.push(`+ seri ${pts(last.bonus)}`);
   return parts.join(' ');
 }

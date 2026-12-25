@@ -18,12 +18,7 @@ export const GAME_TIMINGS: Required<GameTimings> = {
   revealMs: 5_000,
 };
 
-// ------------------------------------------------------------------ puanlama ayarları (kolay değişsin)
-/** Final: 1. deneme FINAL_BASE, sonraki her deneme FINAL_STEP eksik (1000 / 900 / 800 / 700). */
-export const FINAL_BASE = 1000;
-export const FINAL_STEP = 100;
-/** Sayı tahmini (kind=quantity): doğru cevabın ±%1'i tam isabet sayılır. year: tam yıl. */
-export const NUMBER_EXACT_TOLERANCE = 0.01;
+// ------------------------------------------------------------------ oyun ayarları (puanların hepsi shared/points.ts içinde)
 /** Sayı tahmini sorularında cevap süresi (tuş takımıyla yazmak zaman alır). Zor soruda +5 sn yine eklenir. */
 export const NUMBER_DURATION_MS = 30_000;
 /** Final kategorisi (tahta) sayısı. */

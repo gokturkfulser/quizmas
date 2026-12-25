@@ -107,7 +107,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel, soci
             </InfoCard>
           ) : cur.kind === 'number' ? (
             <InfoCard emoji="hash" title="Sayı tahmini">
-              Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.
+              Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin 500, %1 içinde kıl payı 750, tam isabet 1000 puan. Hız puanı yok, seri etkilenmez.
             </InfoCard>
           ) : (
             <InfoCard emoji="crown" title="Final">

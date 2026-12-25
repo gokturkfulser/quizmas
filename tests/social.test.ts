@@ -1,6 +1,7 @@
 // Sosyal turlar: Kim Yazdı? (cevap toplama, oynanış, puan, gizlilik) ve Çoğunluk Kazanır (puan, eşitlik, isim şıkları).
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ROUND_COUNTS, SOCIAL_POINTS, type RoundSetting } from '../shared/protocol.js';
+import { ROUND_COUNTS, type RoundSetting } from '../shared/protocol.js';
+import { POINTS } from '../shared/points.js';
 import type { GameTimings } from '../server/config.js';
 import { Room, RoomError } from '../server/game/room.js';
 import { defaultRounds } from '../server/game/rounds.js';
@@ -185,7 +186,7 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     expect(ctx.sink.lastState(`p:${owner}`).me.mine).toBe(true);
   });
 
-  it('doğru tahmin 1000; sahibinin seçimi sayılmaz; seri değişmez', () => {
+  it('doğru tahmin 300; sahibinin seçimi sayılmaz; seri değişmez', () => {
     const ctx = setup({ rounds: [R('whose', 5)] });
     writeAll(ctx);
     ctx.room.start();
@@ -200,8 +201,8 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     ctx.room.answer(others[2]!.id, live(ctx).public.index, right);
     expect(ctx.room.phase).toBe('reveal');
     const score = (id: string) => I(ctx).players.get(id).score;
-    expect(score(others[0]!.id)).toBe(SOCIAL_POINTS);
-    expect(score(others[2]!.id)).toBe(SOCIAL_POINTS);
+    expect(score(others[0]!.id)).toBe(POINTS.whose.correct);
+    expect(score(others[2]!.id)).toBe(300);
     expect(score(others[1]!.id)).toBe(0);
     expect(score(owner)).toBe(0);
     expect(ctx.players.map((p) => I(ctx).players.get(p.id).streak)).toEqual(streaks);
@@ -212,7 +213,7 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     expect(rv.answerIndex).toBe(right);
   });
 
-  it('kimse bilemezse sahibi 1000 gizem bonusu alır', () => {
+  it('kimse bilemezse sahibi 300 gizem bonusu alır', () => {
     const ctx = setup({ rounds: [R('whose', 5)] });
     writeAll(ctx);
     ctx.room.start();
@@ -221,7 +222,7 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
     const right = optionOf(ctx, owner);
     const wrong = (right + 1) % live(ctx).public.options.length;
     for (const p of ctx.players) ctx.room.answer(p.id, live(ctx).public.index, wrong);
-    expect(I(ctx).players.get(owner).score).toBe(SOCIAL_POINTS);
+    expect(I(ctx).players.get(owner).score).toBe(POINTS.whose.mystery);
     expect(ctx.sink.lastState('host').social.mystery).toBe(true);
     expect(ctx.sink.lastState(`p:${owner}`).me.last.social).toMatchObject({ mine: true, mystery: true });
   });
@@ -373,9 +374,9 @@ describe('Kim Yazdı?: oynanış ve puan', () => {
 });
 
 describe('Çoğunluk Kazanır', () => {
-  it('puan: tek zirve 1000, zirvede eşitlik 500, herkes farklıysa 0', () => {
-    expect(scoreMajority(new Map([['a', 0], ['b', 0], ['c', 1], ['d', 2]]))).toEqual({ winners: [0], points: 1000 });
-    expect(scoreMajority(new Map([['a', 0], ['b', 0], ['c', 1], ['d', 1]]))).toEqual({ winners: [0, 1], points: 500 });
+  it('puan: tek zirve 300, zirvede eşitlik 150, herkes farklıysa 0', () => {
+    expect(scoreMajority(new Map([['a', 0], ['b', 0], ['c', 1], ['d', 2]]))).toEqual({ winners: [0], points: 300 });
+    expect(scoreMajority(new Map([['a', 0], ['b', 0], ['c', 1], ['d', 1]]))).toEqual({ winners: [0, 1], points: 150 });
     expect(scoreMajority(new Map([['a', 0], ['b', 1], ['c', 2], ['d', 3]]))).toEqual({ winners: [], points: 0 });
     expect(scoreMajority(new Map())).toEqual({ winners: [], points: 0 });
     expect(scoreWhose(new Map([['o', 1]]), 'o', 1)).toEqual({ correct: [], mystery: false });
@@ -395,7 +396,7 @@ describe('Çoğunluk Kazanır', () => {
     expect(rv.social.winners).toEqual([1, 2]);
     expect(rv.social.groups[1].map((p: { id: string }) => p.id).sort()).toEqual([a!.id, b!.id].sort());
     expect(rv.answerIndex).toBe(-1);
-    for (const p of ctx.players) expect(I(ctx).players.get(p.id).score).toBe(500);
+    for (const p of ctx.players) expect(I(ctx).players.get(p.id).score).toBe(150);
     expect(ctx.sink.lastState(`p:${a!.id}`).me.last.social).toMatchObject({ kind: 'majority', tie: true });
   });
 

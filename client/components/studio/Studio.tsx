@@ -1,5 +1,7 @@
 // QTV stüdyo teması: yapısı klasikten farklı ekran parçaları. Yalnızca görünüm; oyun mantığına dokunmaz.
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { Quip } from '../Quip';
+import { POINTS, pts } from '../../../shared/points';
 import type { RankRow, RoundIntro as RoundIntroInfo, RoundKind } from '../../../shared/protocol';
 import { formatScore } from '../../lib/format';
 import { Glyph, type GlyphName } from '../Glyph';
@@ -123,7 +125,7 @@ export function StudioLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown', whose: 'pencil', majority: 'target' };
 
-export function StudioRoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
+export function StudioRoundIntro({ round, compact = false, quip }: { round: RoundIntroInfo; compact?: boolean; quip?: string }) {
   const final = round.kind === 'final';
   return (
     <div className="st-intro">
@@ -156,6 +158,7 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
           <p className={`st-intro-line mx-auto font-semibold text-[var(--p-board-sub)] ${compact ? 'mt-3 text-[1rem]' : 'mt-[1.5vh] max-w-4xl text-[min(1.8rem,2.8vh)]'}`} style={{ animationDelay: '1150ms' }}>
             {round.rule}
           </p>
+          {quip && !compact && <Quip text={quip} size="lg" delayMs={1500} className="mx-auto mt-[2vh] w-fit" />}
         </div>
       </div>
       {!final && (
@@ -197,7 +200,7 @@ export function StudioCountdown({ left, label, category, golden, compact = false
       <p className={`anim-rise mt-4 font-display font-black text-[var(--p-mustard)] ${compact ? 'text-3xl' : 'text-[3.4rem]'}`} style={{ fontStretch: '118%' }}>
         {category}
       </p>
-      {golden && <span className={`anim-pop st-plate st-plate-gold mt-3 ${compact ? 'text-sm' : 'text-[1.4rem]'}`}>Altın soru · ×3 puan</span>}
+      {golden && <span className={`anim-pop st-plate st-plate-gold mt-3 ${compact ? 'text-sm' : 'text-[1.4rem]'}`}>Altın soru · {pts(POINTS.golden)} puan</span>}
       <div className={`st-leader mt-8 ${compact ? 'size-44' : 'size-[min(46vh,22rem)]'}`}>
         <span className="sweep" aria-hidden />
         <span key={left} className={`num anim-pop ${compact ? 'text-[5.5rem]' : 'text-[min(26vh,12rem)]'}`}>
@@ -231,9 +234,9 @@ export function StudioGolden({ index, total, compact = false }: { index: number;
           </h1>
         </div>
       </div>
-      <span className={`anim-golden-x2 st-plate st-plate-gold mt-8 ${compact ? 'text-2xl' : 'text-[3.4rem]'}`}>×3 puan</span>
+      <span className={`anim-golden-x2 st-plate st-plate-gold mt-8 ${compact ? 'text-2xl' : 'text-[3.4rem]'}`}>{pts(POINTS.golden)} puan</span>
       <p className={`anim-rise mt-6 text-ink-300 ${compact ? 'max-w-xs text-sm' : 'text-[1.6rem]'}`} style={{ animationDelay: '900ms' }}>
-        Zorluk ne olursa olsun üç kat puan. Her şey bu soruda değişebilir.
+        Zorluk ne olursa olsun {pts(POINTS.golden)} puan. Her şey bu soruda değişebilir.
       </p>
     </div>
   );

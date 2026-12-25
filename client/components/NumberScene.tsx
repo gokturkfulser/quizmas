@@ -247,7 +247,7 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
           <div className="nsc-spot-card anim-pop flex flex-col items-center text-center">
             {reveal.exact && (
               <Fit className="nsc-exact">
-                {winners.every((w) => w.value === reveal.answer) ? 'TAM İSABET · ×2' : winners.some((w) => w.value === reveal.answer) ? 'TAM İSABET + KIL PAYI · ×2' : 'KIL PAYI · ×2'}
+                {reveal.bullseye ? 'TAM İSABET' : 'KIL PAYI'} · {formatScore(reveal.points ?? 0)}
               </Fit>
             )}
             {winners.length > 1 ? (
@@ -311,10 +311,9 @@ export function NumberPhoneResult({ reveal, meId, gained }: { reveal: NumberReve
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center" data-number-phone="result">
       <h1 className={`anim-rise font-display font-bold ${won ? 'text-4xl text-[#3ddc97]' : 'text-3xl'}`}>
-        {!mine ? 'Tahmin yok' : won ? (reveal.exact ? (mine.value === reveal.answer ? 'TAM İSABET!' : 'KIL PAYI!') : reveal.tiebreak ? 'Finaldesin!' : 'En yakın sensin!') : `${place}. en yakın`}
+        {!mine ? 'Tahmin yok' : won ? (reveal.exact ? (reveal.bullseye ? 'TAM İSABET!' : 'KIL PAYI!') : reveal.tiebreak ? 'Finaldesin!' : 'En yakın sensin!') : `${place}. en yakın`}
       </h1>
       {won && !reveal.tiebreak && gained > 0 && <p className="anim-pop mt-2 font-display text-5xl font-black gold-text tabular-nums">{formatScore(gained, { sign: true })}</p>}
-      {won && reveal.exact && <span className="mt-1 text-sm font-bold text-[#9ff0c9]">×2 puan</span>}
       <div className="mt-6 grid w-full grid-cols-2 gap-2.5 text-left">
         <Fact label="Senin tahminin" value={mine ? fmt(mine.value) : '—'} />
         <Fact label="Doğru cevap" value={fmt(reveal.answer!)} gold />

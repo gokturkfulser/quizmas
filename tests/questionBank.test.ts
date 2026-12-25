@@ -90,7 +90,7 @@ describe('soru doğrulama', () => {
     expect(withTest.categories.filter((c) => c.test && !c.parent).map((c) => c.id)).toEqual(['test', 'test-eglence-turu', 'test-final']);
     expect(withTest.byCategory.get('test-sorulari')).toHaveLength(25);
     expect(withTest.numbers?.get('test-sorulari')).toHaveLength(6);
-    expect(withTest.byCategory.get('test-eglence')).toHaveLength(12);
+    expect(withTest.byCategory.get('test-eglence')).toHaveLength(13);
     expect(withTest.categories.filter((c) => c.test && c.round === 'final' && c.parent).map((c) => c.count)).toEqual(new Array(10).fill(2));
   });
 });

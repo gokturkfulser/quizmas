@@ -587,12 +587,16 @@ html:not(.tv) .st-tree {
   background: var(--p-ink);
   transform-origin: left;
 }
+/* Cevap açılışı: kürsüler yerinden ve boyundan oynamaz (transform yok).
+   0–0,5 sn: hepsi kararır · 0,5 sn: doğru şıkka spot (ampuller, parlak renk, gölgeyle öne çıkar) · 0,9 sn: oy sayıları. */
 .st-desk.dim {
-  transform: translateY(8px) scale(0.985);
+  transform: none;
 }
 .st-desk.dim .st-desk-front {
   background: color-mix(in oklab, var(--tone) 38%, var(--p-deep));
+  /* yanlış şık koyu, yazısı net okunur */
   color: var(--p-text);
+  animation: st-dark-in 420ms ease both;
   box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--hi) 40%, var(--p-deep)), inset 0 -10px 0 color-mix(in oklab, var(--shade) 40%, var(--p-deep));
 }
 .st-desk.dim .st-desk-top {
@@ -602,18 +606,86 @@ html:not(.tv) .st-tree {
   color: color-mix(in oklab, var(--tone) 70%, var(--p-text));
 }
 .st-desk.win {
-  transform: translateY(-8px) scale(1.025);
+  transform: none;
   z-index: 1;
 }
 .st-desk.win .st-desk-front {
   box-shadow:
     inset 0 0 0 3px var(--hi),
     inset 0 -10px 0 var(--shade),
-    0 0 0 5px var(--p-cream);
+    0 0 0 5px var(--p-cream),
+    0 18px 40px -8px rgb(0 0 0 / 0.65),
+    0 0 46px 6px color-mix(in oklab, var(--tone) 70%, white);
+  animation: st-spot 1100ms ease both;
+}
+/* kenarda yanan ampuller */
+.st-desk.win .st-desk-front::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 7px dotted var(--p-mustard-hi, #ffd96a);
+  border-radius: 6px;
+  filter: drop-shadow(0 0 6px var(--p-mustard-hi, #ffd96a));
+  pointer-events: none;
+  animation: st-bulbs 1100ms ease both, st-bulbs-blink 900ms steps(2) 1100ms 2;
+}
+@keyframes st-dark-in {
+  from { background: var(--tone); color: var(--ink); }
+}
+@keyframes st-spot {
+  0% { filter: brightness(0.42) saturate(0.6); box-shadow: inset 0 0 0 3px var(--hi), inset 0 -10px 0 var(--shade); }
+  45% { filter: brightness(0.42) saturate(0.6); box-shadow: inset 0 0 0 3px var(--hi), inset 0 -10px 0 var(--shade); }
+  62% { filter: brightness(1.28) saturate(1.2); }
+  100% { filter: brightness(1.1) saturate(1.1); }
+}
+@keyframes st-bulbs {
+  0%, 45% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes st-bulbs-blink {
+  50% { opacity: 0.55; }
+}
+.st-count-in {
+  animation: anim-count-in 320ms var(--ease-spring) both;
+}
+@keyframes anim-count-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+.st-tag-in {
+  animation: st-tag-in 320ms var(--ease-spring) 520ms both;
+}
+@keyframes st-tag-in {
+  from { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+/* soru ve fotoğraf açılışta hafif kararır, okunur kalır */
+[data-stage-phase] .st-marquee,
+[data-stage-phase] .q-image,
+[data-stage-phase] [data-q-image] {
+  transition: filter 450ms ease;
+}
+[data-stage-phase='reveal'] .st-marquee,
+[data-stage-phase='reveal'] [data-q-image] {
+  filter: brightness(0.8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-desk.dim .st-desk-front,
+  .st-desk.win .st-desk-front,
+  .st-desk.win .st-desk-front::after,
+  .st-count-in,
+  .st-tag-in {
+    animation: none !important;
+  }
+  .st-desk-bar > span,
+  [data-stage-phase] .st-marquee,
+  [data-stage-phase] [data-q-image] {
+    transition: none !important;
+  }
 }
 .st-win-tag {
   position: absolute;
-  top: -1.1rem;
+  top: 0;
+  z-index: 2;
   left: 50%;
   transform: translateX(-50%);
   background: var(--p-cream);
@@ -1256,4 +1328,10 @@ html.tv[data-theme='studio'] .lobby-settings {
 }
 .st-stacked .st-desk {
   min-height: 0;
+}
+/* sıkışık kürsüde DOĞRU etiketi üst bantta kalır, şık yazısına inmez */
+.st-win-tag.st-win-tag-sm {
+  font-size: 0.78rem;
+  line-height: 1;
+  padding: 0.18em 0.55em;
 }

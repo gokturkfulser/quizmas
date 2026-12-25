@@ -2,7 +2,8 @@
 import { studio } from '../lib/theme';
 import { Glyph } from './Glyph';
 import { StudioGolden } from './studio/Studio';
-import { DIFFICULTY_MULTIPLIER, GOLDEN_MULTIPLIER, flagUrl, type Difficulty, type QuestionType } from '../../shared/protocol';
+import { flagUrl, type Difficulty, type QuestionType } from '../../shared/protocol';
+import { POINTS, pts, questionValue } from '../../shared/points';
 
 /**
  * Şık indeksi → renk/şekil indeksi. D/Y sorularında 2 şık, mevcut sistemden mavi elmas (Doğru)
@@ -43,20 +44,21 @@ export function EmojiLine({ text, className = '' }: { text: string; className?: 
 const STARS: Record<Difficulty, string> = { easy: '⭐', medium: '⭐⭐', hard: '⭐⭐⭐' };
 const STAR_N: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 const DIFF_NAME: Record<Difficulty, string> = { easy: 'Kolay', medium: 'Orta', hard: 'Zor' };
-const fmtMult = (m: number) => `×${String(m).replace('.', ',')}`;
+
 
 /** Küçük zorluk rozeti: ⭐ / ⭐⭐ / ⭐⭐⭐ (+ çarpan). Altın soruda altın pill. */
-export function DifficultyBadge({ difficulty, golden = false, size = 'md' }: { difficulty: Difficulty; golden?: boolean; size?: 'sm' | 'md' }) {
+export function DifficultyBadge({ difficulty, golden = false, size = 'md', type = 'mcq' }: { difficulty: Difficulty; golden?: boolean; size?: 'sm' | 'md'; type?: QuestionType }) {
   const sm = size === 'sm';
+  const value = questionValue(difficulty, false, type);
   return (
-    <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, puan ${fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}${golden ? `, altın soru ${fmtMult(GOLDEN_MULTIPLIER)}` : ''}`}>
+    <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, ${golden ? `altın soru ${pts(POINTS.golden)}` : pts(value)} puan`}>
       <span className={`inline-flex items-center gap-1 rounded-full bg-white/7 font-bold tracking-normal text-silver-200 ring-1 ring-white/10 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>
         {studio ? <span className="flex gap-0.5 text-[var(--p-mustard)]" aria-hidden>{Array.from({ length: STAR_N[difficulty] }, (_, i) => <svg key={i} viewBox="0 0 24 24" style={{ width: '0.95em', height: '0.95em' }} fill="currentColor"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.4l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" /></svg>)}</span> : <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>}
-        {/* Altın soruda zorluk çarpanı uygulanmaz (yerine sabit ×3) */}
-        {!golden && <span className="text-ink-300">{fmtMult(DIFFICULTY_MULTIPLIER[difficulty])}</span>}
+        {/* Altın soruda zorluk puanı uygulanmaz (yerine sabit altın puanı) */}
+        {!golden && <span className="text-ink-300">{pts(value)} puan</span>}
       </span>
       {golden && (
-        <span className={`rounded-full bg-gradient-to-b from-gold-200 to-gold-400 font-black tracking-wide text-night-950 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>ALTIN {fmtMult(GOLDEN_MULTIPLIER)}</span>
+        <span className={`rounded-full bg-gradient-to-b from-gold-200 to-gold-400 font-black tracking-wide text-night-950 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>ALTIN · {pts(POINTS.golden)} PUAN</span>
       )}
     </span>
   );
@@ -91,11 +93,11 @@ export function GoldenIntro({ compact = false, index, total }: { compact?: boole
       </div>
       <div className="anim-golden-x2 relative mt-6 flex items-center gap-3">
         <span className={`rounded-full bg-gradient-to-b from-gold-200 via-gold-300 to-gold-600 font-display font-black text-night-950 shadow-[0_20px_60px_-15px_rgba(242,210,122,.8)] ${compact ? 'px-5 py-2 text-3xl' : 'px-8 py-3 text-6xl'}`}>
-          {fmtMult(GOLDEN_MULTIPLIER)} puan
+          {pts(POINTS.golden)} puan
         </span>
       </div>
       <p className={`anim-rise relative mt-6 text-ink-300 ${compact ? 'max-w-xs text-sm' : 'text-xl'}`} style={{ animationDelay: '900ms' }}>
-        Zorluk ne olursa olsun üç kat puan. Her şey bu soruda değişebilir.
+        Zorluk ne olursa olsun {pts(POINTS.golden)} puan. Her şey bu soruda değişebilir.
       </p>
     </div>
   );
