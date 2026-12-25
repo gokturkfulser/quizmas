@@ -65,5 +65,47 @@
     "category": "final-turk-sinemasi",
     "source": "https://tr.wikipedia.org/wiki/%C5%9Eener_%C5%9Een",
     "id": "final-turk-sinemasi-110"
+  },
+  {
+    "id": "final-turk-sinemasi-111",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Arabesk’in çekimlerini hasta yatağından görüntüleri izleyerek yöneten yönetmen kimdi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Arabesk_(film)",
+    "answer": "Ertem Eğilmez",
+    "aliases": []
+  },
+  {
+    "id": "final-turk-sinemasi-112",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Gönül Yarası'yla Altın Portakal'da en iyi yardımcı erkek oyuncu ödülünü alan kimdir?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/G%C3%B6n%C3%BCl_Yaras%C4%B1",
+    "answer": "Timuçin Esen",
+    "aliases": []
+  },
+  {
+    "id": "final-turk-sinemasi-113",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Dedemin İnsanları'nda dedenin mübadeleyle İzmir'e göç edip geldiği ada hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Dedemin_%C4%B0nsanlar%C4%B1",
+    "answer": "Girit",
+    "aliases": [
+      "Girit Adası"
+    ]
+  },
+  {
+    "id": "final-turk-sinemasi-114",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Eşkıya'da Uğur Yücel'in karakteri adını babasının hayranı olduğu hangi filmden alır?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/E%C5%9Fk%C4%B1ya_(film)",
+    "answer": "İnce Cumali",
+    "aliases": []
   }
 ]

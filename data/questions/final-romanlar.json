@@ -88,5 +88,40 @@
     "category": "final-romanlar",
     "source": "https://tr.wikipedia.org/wiki/Sava%C5%9F_ve_Bar%C4%B1%C5%9F",
     "id": "final-romanlar-113"
+  },
+  {
+    "id": "final-romanlar-114",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Sabahattin Ali'nin 1931'de Aydın cezaevinde tanıştığı bir mahkûmdan esinlendiği roman?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kuyucakl%C4%B1_Yusuf",
+    "answer": "Kuyucaklı Yusuf",
+    "aliases": []
+  },
+  {
+    "id": "final-romanlar-115",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Adını 12. yüzyıldan bir Benedikten keşişin dizesinden alan Umberto Eco romanı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/The_Name_of_the_Rose",
+    "answer": "Gülün Adı",
+    "aliases": [
+      "Il nome della rosa",
+      "The Name of the Rose"
+    ]
+  },
+  {
+    "id": "final-romanlar-116",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Hakan Günday'ın 2000'de çıkan, yeraltı edebiyatı örneği sayılan ilk romanı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kinyas_ve_Kayra",
+    "answer": "Kinyas ve Kayra",
+    "aliases": [
+      "Kinyas"
+    ]
   }
 ]

@@ -1,0 +1,400 @@
+[
+  {
+    "id": "dizi-karakteri-136",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Leyla ile Mecnun'da 2013'te 'Herkese Benden Çay' mini dizisiyle ekrana gelen karakter kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)",
+    "options": [
+      "Mecnun",
+      "Erdal Bakkal",
+      "Yavuz",
+      "İsmail Abi"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-turk-sinemasi-114",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Eşkıya'da Uğur Yücel'in karakteri adını babasının hayranı olduğu hangi filmden alır?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/E%C5%9Fk%C4%B1ya_(film)",
+    "answer": "İnce Cumali",
+    "aliases": []
+  },
+  {
+    "id": "turk-tarihi-121",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı padişahı II. Mahmud hangi mahlasla da anılır?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/II._Mahmud",
+    "options": [
+      "Muhibbî",
+      "Avnî",
+      "Bahtî",
+      "Adlî"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-bilim-insanlari-113",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "TÜBİTAK Bilim Ödülü'nü alırken 'Bilim insanının amacı anlamaktır' diyen matematikçi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Cahit_Arf",
+    "answer": "Cahit Arf",
+    "aliases": [
+      "Arf"
+    ]
+  },
+  {
+    "id": "turk-pop-134",
+    "category": "turk-pop",
+    "type": "mcq",
+    "question": "Nil Karaibrahimgil'in ilk albümü Nil Dünyası'nın ilk klip şarkısı hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Nil_Karaibrahimgil",
+    "options": [
+      "XL",
+      "Kek",
+      "Rüzgâr",
+      "Gitme Yoksa"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "final-unlu-yapilar-109",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Chrysler_Building",
+    "answer": "Chrysler Binası",
+    "aliases": [
+      "Chrysler Building",
+      "Chrysler"
+    ]
+  },
+  {
+    "id": "final-yilbasi-115",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Arthur Christmas'ı Sony ile birlikte üreten, Flushed Away'i de yapan stüdyo hangisi?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Arthur_Christmas",
+    "answer": "Aardman",
+    "aliases": [
+      "Aardman Features",
+      "Aardman Animations"
+    ]
+  },
+  {
+    "id": "futbol-magazin-133",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Ümit Karan, 2006-07'de hangi deplasmanda attığı 2 golle Şampiyonlar Ligi'nde parladı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C3%9Cmit_Karan",
+    "options": [
+      "Liverpool",
+      "Bordeaux",
+      "Juventus",
+      "PSV Eindhoven"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "futbol-magazin-132",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Roberto Carlos 2005'te İspanyol vatandaşı olunca Real hangi Brezilyalıyı alabildi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Roberto_Carlos",
+    "options": [
+      "Kaká",
+      "Adriano",
+      "Ronaldinho",
+      "Robinho"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-117",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Mustafa Kemal, Sivas Kongresi delegelerinin nerede kalmasını yasaklamıştı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sivas_Kongresi",
+    "options": [
+      "Kışlalarda",
+      "Hanlarda",
+      "Medreselerde",
+      "Otellerde"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "futbol-magazin-130",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "İspanya'da ırkçılığa uğrayan Eto'o'ya 'Hepimiz Eto'o'yuz' pankartıyla kim destek verdi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Samuel_Eto'o",
+    "options": [
+      "ultrAslan",
+      "Vamos Bien",
+      "Genç Fenerbahçeliler",
+      "Çarşı"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-yilbasi-114",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Eve kömür ve 'black bun' keki getirilen İskoç yeni yıl kutlamasının adı nedir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hogmanay",
+    "answer": "Hogmanay",
+    "aliases": []
+  },
+  {
+    "id": "final-romanlar-114",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Sabahattin Ali'nin 1931'de Aydın cezaevinde tanıştığı bir mahkûmdan esinlendiği roman?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Kuyucakl%C4%B1_Yusuf",
+    "answer": "Kuyucaklı Yusuf",
+    "aliases": []
+  },
+  {
+    "id": "final-turk-sinemasi-111",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Arabesk’in çekimlerini hasta yatağından görüntüleri izleyerek yöneten yönetmen kimdi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Arabesk_(film)",
+    "answer": "Ertem Eğilmez",
+    "aliases": []
+  },
+  {
+    "id": "final-romanlar-115",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Adını 12. yüzyıldan bir Benedikten keşişin dizesinden alan Umberto Eco romanı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/The_Name_of_the_Rose",
+    "answer": "Gülün Adı",
+    "aliases": [
+      "Il nome della rosa",
+      "The Name of the Rose"
+    ]
+  },
+  {
+    "id": "final-bilim-insanlari-111",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Heisenberg'e akıl hocalığı yapan, hafniyum elementinin varlığını öngören fizikçi kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Niels_Bohr",
+    "answer": "Niels Bohr",
+    "aliases": [
+      "Bohr",
+      "Niels Henrik David Bohr"
+    ]
+  },
+  {
+    "id": "final-futbol-efsaneleri-114",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Kardeşi Brian ile FIFA 100 listesine giren Danimarkalı efsane futbolcu kimdir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Michael_Laudrup",
+    "answer": "Michael Laudrup",
+    "aliases": [
+      "Laudrup"
+    ]
+  },
+  {
+    "id": "final-yilbasi-116",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Japonya'da yeni yılda turunçla süslenip iki yuvarlağı üst üste konan pirinç keki?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Kagami_mochi",
+    "answer": "Mochi",
+    "aliases": [
+      "Kagami mochi"
+    ]
+  },
+  {
+    "id": "turk-pop-131",
+    "category": "turk-pop",
+    "type": "mcq",
+    "question": "Şarkı sözleri Türk Dil Kurumu'nca takdir edilen Tarkan albümü hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Tarkan",
+    "options": [
+      "Karma",
+      "Dudu",
+      "Ölürüm Sana",
+      "Metamorfoz"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-pop-133",
+    "category": "turk-pop",
+    "type": "mcq",
+    "question": "Google verilerine göre 2011'in en çok aranan şarkısı olan Bengü hiti hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Beng%C3%BC",
+    "options": [
+      "Yaralı",
+      "Sahici",
+      "Feveran",
+      "Aşkım"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-bilim-insanlari-112",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Remziye Hisar'ın ilk çocuğu olarak 1921'de İstanbul'da doğan Türk fizikçi kimdir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Feza_G%C3%BCrsey",
+    "answer": "Feza Gürsey",
+    "aliases": [
+      "Gürsey"
+    ]
+  },
+  {
+    "id": "final-turk-sinemasi-112",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Gönül Yarası'yla Altın Portakal'da en iyi yardımcı erkek oyuncu ödülünü alan kimdir?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/G%C3%B6n%C3%BCl_Yaras%C4%B1",
+    "answer": "Timuçin Esen",
+    "aliases": []
+  },
+  {
+    "id": "dizi-karakteri-137",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Behzat Ç.'de Harun'la Kafes adlı mekânda birbirlerine açılan karakter kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Behzat_%C3%87._Bir_Ankara_Polisiyesi",
+    "options": [
+      "Şule",
+      "Ayşegül",
+      "Berna",
+      "Eda"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-futbol-efsaneleri-113",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "2006 Calciopoli skandalı sonrası Juventus'la Serie B'de oynamayı kabul eden kaleci?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Gianluigi_Buffon",
+    "answer": "Buffon",
+    "aliases": [
+      "Gianluigi Buffon",
+      "Gigi Buffon"
+    ]
+  },
+  {
+    "id": "final-yemekler-110",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Dışı nohut ve patates ezmesi, içi soğan ve tahinden oluşan Ermeni mezesi hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Topik",
+    "answer": "Topik",
+    "aliases": [
+      "Thopik"
+    ]
+  },
+  {
+    "id": "final-yemekler-111",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Kızartılmış pide parçalarıyla turp, salatalık ve domatesin karıştığı Levant salatası?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Fattoush",
+    "answer": "Fattuş",
+    "aliases": [
+      "Fettuş",
+      "Fattoush",
+      "Fatuş",
+      "Fattush"
+    ]
+  },
+  {
+    "id": "turk-pop-132",
+    "category": "turk-pop",
+    "type": "mcq",
+    "question": "Bengü asıl çıkışını 2005'te hangi ikinci albümüyle yaptı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Beng%C3%BC",
+    "options": [
+      "Bağlasan Durmam",
+      "Hoş Geldin",
+      "Dört Dörtlük",
+      "Anlatacaklarım Var"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "turk-tarihi-119",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "1923 İzmir İktisat Kongresi'nin başkanlığına kim seçilmiştir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0zmir_%C4%B0ktisat_Kongresi",
+    "options": [
+      "Mahmut Esat Bozkurt",
+      "Celal Bayar",
+      "Fevzi Çakmak",
+      "Kazım Karabekir"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-118",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Mudanya görüşmeleri sırasında Yunan delegeler nerede beklemiştir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Mudanya_Ate%C5%9Fkes_Antla%C5%9Fmas%C4%B1",
+    "options": [
+      "Bursa'daki bir otelde",
+      "Edirne'deki karargâhta",
+      "İstanbul'daki elçilikte",
+      "Bir İngiliz gemisinde"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "final-bilim-insanlari-110",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Alan Shepard ve John Glenn'in uçuşları için yörünge hesaplarını yapan NASA matematikçisi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Katherine_Johnson",
+    "answer": "Katherine Johnson",
+    "aliases": [
+      "Johnson",
+      "Katherine Coleman"
+    ]
+  }
+]

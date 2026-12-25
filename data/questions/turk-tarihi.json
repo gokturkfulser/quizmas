@@ -508,5 +508,80 @@
     "category": "turk-tarihi",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/An%C4%B1tkabir"
+  },
+  {
+    "id": "turk-tarihi-117",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Mustafa Kemal, Sivas Kongresi delegelerinin nerede kalmasını yasaklamıştı?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Sivas_Kongresi",
+    "options": [
+      "Kışlalarda",
+      "Hanlarda",
+      "Medreselerde",
+      "Otellerde"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-118",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Mudanya görüşmeleri sırasında Yunan delegeler nerede beklemiştir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Mudanya_Ate%C5%9Fkes_Antla%C5%9Fmas%C4%B1",
+    "options": [
+      "Bursa'daki bir otelde",
+      "Edirne'deki karargâhta",
+      "İstanbul'daki elçilikte",
+      "Bir İngiliz gemisinde"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-119",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "1923 İzmir İktisat Kongresi'nin başkanlığına kim seçilmiştir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/%C4%B0zmir_%C4%B0ktisat_Kongresi",
+    "options": [
+      "Mahmut Esat Bozkurt",
+      "Celal Bayar",
+      "Fevzi Çakmak",
+      "Kazım Karabekir"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-120",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "\"Lale Devri\" adlandırması ilk kez hangi şairin bir sohbetteki tanımıyla doğmuştur?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Lale_Devri",
+    "options": [
+      "Nedim",
+      "Ahmet Haşim",
+      "Tevfik Fikret",
+      "Yahya Kemal"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "turk-tarihi-121",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı padişahı II. Mahmud hangi mahlasla da anılır?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/II._Mahmud",
+    "options": [
+      "Muhibbî",
+      "Avnî",
+      "Bahtî",
+      "Adlî"
+    ],
+    "answerIndex": 3
   }
 ]

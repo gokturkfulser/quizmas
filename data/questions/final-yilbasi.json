@@ -107,5 +107,40 @@
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/Noel",
     "id": "final-yilbasi-113"
+  },
+  {
+    "id": "final-yilbasi-114",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Eve kömür ve 'black bun' keki getirilen İskoç yeni yıl kutlamasının adı nedir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Hogmanay",
+    "answer": "Hogmanay",
+    "aliases": []
+  },
+  {
+    "id": "final-yilbasi-115",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Arthur Christmas'ı Sony ile birlikte üreten, Flushed Away'i de yapan stüdyo hangisi?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Arthur_Christmas",
+    "answer": "Aardman",
+    "aliases": [
+      "Aardman Features",
+      "Aardman Animations"
+    ]
+  },
+  {
+    "id": "final-yilbasi-116",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Japonya'da yeni yılda turunçla süslenip iki yuvarlağı üst üste konan pirinç keki?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Kagami_mochi",
+    "answer": "Mochi",
+    "aliases": [
+      "Kagami mochi"
+    ]
   }
 ]

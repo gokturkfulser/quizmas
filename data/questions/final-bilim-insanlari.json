@@ -78,5 +78,55 @@
     "category": "final-bilim-insanlari",
     "source": "https://tr.wikipedia.org/wiki/Hulusi_Beh%C3%A7et",
     "id": "final-bilim-insanlari-109"
+  },
+  {
+    "id": "final-bilim-insanlari-110",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Alan Shepard ve John Glenn'in uçuşları için yörünge hesaplarını yapan NASA matematikçisi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Katherine_Johnson",
+    "answer": "Katherine Johnson",
+    "aliases": [
+      "Johnson",
+      "Katherine Coleman"
+    ]
+  },
+  {
+    "id": "final-bilim-insanlari-111",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Heisenberg'e akıl hocalığı yapan, hafniyum elementinin varlığını öngören fizikçi kim?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Niels_Bohr",
+    "answer": "Niels Bohr",
+    "aliases": [
+      "Bohr",
+      "Niels Henrik David Bohr"
+    ]
+  },
+  {
+    "id": "final-bilim-insanlari-112",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Remziye Hisar'ın ilk çocuğu olarak 1921'de İstanbul'da doğan Türk fizikçi kimdir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Feza_G%C3%BCrsey",
+    "answer": "Feza Gürsey",
+    "aliases": [
+      "Gürsey"
+    ]
+  },
+  {
+    "id": "final-bilim-insanlari-113",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "TÜBİTAK Bilim Ödülü'nü alırken 'Bilim insanının amacı anlamaktır' diyen matematikçi?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Cahit_Arf",
+    "answer": "Cahit Arf",
+    "aliases": [
+      "Arf"
+    ]
   }
 ]

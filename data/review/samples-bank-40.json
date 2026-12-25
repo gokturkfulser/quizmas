@@ -1,0 +1,618 @@
+[
+  {
+    "id": "video-oyunlari-149",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Atari 2600 oyun konsolunun ilk adı neydi?",
+    "options": [
+      "Atari 5200",
+      "Atari VCS",
+      "Atari Lynx",
+      "Atari Jaguar"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Konsol, daha sonra Atari 2600 adını aldı.",
+    "source": "https://tr.wikipedia.org/wiki/Atari_2600"
+  },
+  {
+    "id": "turk-tarihi-121",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı padişahı II. Mahmud hangi mahlasla da anılır?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/II._Mahmud",
+    "options": [
+      "Muhibbî",
+      "Avnî",
+      "Bahtî",
+      "Adlî"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "genel-bilim-124",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Dünya'nın manyetik alanındaki tersinmeleri kaydeden kayaçlar hangileridir?",
+    "options": [
+      "Bazaltlar",
+      "Granitler",
+      "Kireç taşları",
+      "Kuvarsitler"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Soğuyan bazalt, oluştuğu dönemin manyetik yönünü kaydeder.",
+    "source": "https://tr.wikipedia.org/wiki/Bazalt"
+  },
+  {
+    "id": "nostalji-2000-129",
+    "category": "2000ler-cocuklugu",
+    "type": "mcq",
+    "question": "2000'lerdeki Yabancı Damat dizisinde Nazlı'nın Yunan sevgilisini kim oynadı?",
+    "options": [
+      "Özgür Çevik",
+      "Nejat İşler",
+      "Bülent İnal",
+      "Kıvanç Tatlıtuğ"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Özgür Çevik, dizide Niko karakteriyle tanındı.",
+    "source": "https://tr.wikipedia.org/wiki/Yabancı_Damat"
+  },
+  {
+    "id": "sanat-114",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "“Dört Mevsim” keman konçertolarını kim bestelemiştir?",
+    "options": [
+      "Georg Friedrich Händel",
+      "Antonio Vivaldi",
+      "Joseph Haydn",
+      "Franz Schubert"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Eser, her biri üç bölümden oluşan dört konçertoluk bir dizidir.",
+    "source": "https://tr.wikipedia.org/wiki/D%C3%B6rt_Mevsim_(Vivaldi)"
+  },
+  {
+    "id": "uzay-129",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Bir yıldızın tayfında görülen karanlık çizgiler neyi gösterir?",
+    "options": [
+      "Yüzey sıcaklığını",
+      "Soğurulan dalga boylarını",
+      "Dönme eksenini",
+      "Yıldızın yaşını"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Elementler, belirli dalga boylarındaki ışığı soğurur."
+  },
+  {
+    "id": "dunya-tarihi-109",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Rosetta Taşı'ndaki hiyeroglifleri çözümleyen bilim insanı kimdir?",
+    "options": [
+      "Champollion",
+      "Thomas Young",
+      "Howard Carter",
+      "Flinders Petrie"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Taş, 1799'da Napolyon'un Mısır seferi sırasında bulunmuştur.",
+    "source": "https://tr.wikipedia.org/wiki/Rosetta_Taşı"
+  },
+  {
+    "type": "mcq",
+    "question": "Enes Batur'a 2017'de verilip sonradan geri alınan ödül hangisidir?",
+    "options": [
+      "Altın Kelebek",
+      "Altın Portakal",
+      "Altın Palmiye",
+      "Altın Koza"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ödül, o yıl ilk kez dağıtılan En İyi YouTuber kategorisindeydi.",
+    "id": "yayincilar-106",
+    "category": "yayincilar",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Enes_Batur"
+  },
+  {
+    "id": "spor-030",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbolda hücum süresi kaç saniyedir?",
+    "options": [
+      "35",
+      "30",
+      "24",
+      "20"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "nostalji-2000-110",
+    "category": "2000ler-cocuklugu",
+    "type": "mcq",
+    "question": "2004'te kurulan sosyal ağ Facebook'un kurucusu kimdir?",
+    "options": [
+      "Jack Dorsey",
+      "Tom Anderson",
+      "Mark Zuckerberg",
+      "Evan Williams"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Facebook ilk olarak Harvard öğrencilerine açıldı.",
+    "source": "https://en.wikipedia.org/wiki/Mark_Zuckerberg"
+  },
+  {
+    "id": "turk-tarihi-114",
+    "category": "turk-tarihi",
+    "type": "mcq",
+    "question": "Osmanlı'nın 1533 İstanbul Antlaşması'nı imzaladığı Avusturya hükümdarı kimdi?",
+    "options": [
+      "I. Ferdinand",
+      "V. Karl",
+      "II. Rudolf",
+      "I. Maximilian"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Antlaşmayla Ferdinand, Osmanlı üstünlüğünü kabul etti.",
+    "source": "https://tr.wikipedia.org/wiki/İstanbul_Antlaşması_(1533)"
+  },
+  {
+    "id": "yemek-161",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Tayland mutfağında kullanılan galangal hangi bitki ailesindendir?",
+    "options": [
+      "Zencefilgiller",
+      "Maydanozgiller",
+      "Lahanagiller",
+      "Baklagiller"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Galangal, zencefile benzeyen aromatik bir köksaptır.",
+    "source": "https://en.wikipedia.org/wiki/Galangal"
+  },
+  {
+    "type": "final",
+    "question": "Manyetik akı yoğunluğunun SI birimine adı verilen Sırp-Amerikalı mucit kimdir?",
+    "answer": "Tesla",
+    "aliases": [
+      "Nikola Tesla"
+    ],
+    "difficulty": "easy",
+    "explanation": "1884 yılında Amerika Birleşik Devletleri'ne göç etmiştir.",
+    "category": "final-bilim-insanlari",
+    "source": "https://tr.wikipedia.org/wiki/Nikola_Tesla",
+    "id": "final-bilim-insanlari-107"
+  },
+  {
+    "id": "video-oyunlari-128",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Angry Birds oyunlarında kuşların hedef aldığı hayvanlar hangisidir?",
+    "options": [
+      "Koyunlar",
+      "Domuzlar",
+      "Tavuklar",
+      "Keçiler"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Oyunun temelinde kuşları sapanla fırlatmak yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/Angry_Birds"
+  },
+  {
+    "id": "uzay-113",
+    "category": "uzay",
+    "type": "mcq",
+    "question": "Düzenli radyo atımları yayan, hızla dönen nötron yıldızına ne denir?",
+    "options": [
+      "Kuazar",
+      "Süpernova",
+      "Pulsar",
+      "Bulutsu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Atımlar, yıldızın dönüşüyle belirli aralıklarla gözlenir.",
+    "source": "https://tr.wikipedia.org/wiki/Pulsar"
+  },
+  {
+    "id": "spor-037",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Olimpiyatlarda altın madalya kazanan ilk Türk sporcu kimdir?",
+    "options": [
+      "Naim Süleymanoğlu",
+      "Hamit Kaplan",
+      "Yaşar Erkan",
+      "Hamza Yerlikaya"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "id": "dunya-cografyasi-122",
+    "category": "dunya-cografyasi",
+    "type": "mcq",
+    "question": "Angel Şelalesi hangi ülkededir?",
+    "options": [
+      "Kolombiya",
+      "Brezilya",
+      "Venezuela",
+      "Ekvador"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Şelale, Canaima Ulusal Parkı'ndaki Auyán-tepui'den dökülür.",
+    "source": "https://tr.wikipedia.org/wiki/Angel_Şelalesi"
+  },
+  {
+    "id": "edebiyat-111",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "James Joyce'un \"Ulysses\" romanı hangi şehirde geçer?",
+    "options": [
+      "Londra",
+      "Dublin",
+      "Paris",
+      "Trieste"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Roman, Leopold Bloom'un 16 Haziran 1904'teki tek bir gününü anlatır.",
+    "source": "https://tr.wikipedia.org/wiki/Ulysses_(roman)"
+  },
+  {
+    "type": "mcq",
+    "question": "2009 Eurovision'da \"Düm Tek Tek\" ile Türkiye'yi temsil eden sanatçı kimdir?",
+    "options": [
+      "Gülşen",
+      "Hande Yener",
+      "Hadise",
+      "Sezen Aksu"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Yarışma 16 Mayıs 2009'da Moskova'da düzenlendi.",
+    "category": "turk-pop",
+    "source": "https://tr.wikipedia.org/wiki/Hadise",
+    "id": "turk-pop-129"
+  },
+  {
+    "type": "mcq",
+    "question": "Mustafa Sandal 2019'da \"Mod\" şarkısında hangi sanatçıyla düet yaptı?",
+    "options": [
+      "Gülben Ergen",
+      "Zeynep Bastık",
+      "Yonca Evcimik",
+      "Ferda Anıl Yarkın"
+    ],
+    "answerIndex": 1,
+    "explanation": "Şarkı 2019'da müzik listelerinde 1 numaraya yükseldi.",
+    "id": "turk-pop-111",
+    "category": "turk-pop",
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Mustafa_Sandal"
+  },
+  {
+    "id": "yilbasi-114",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel'den nefret eden Grinch karakterini yaratan yazar kimdir?",
+    "options": [
+      "Roald Dahl",
+      "Maurice Sendak",
+      "Shel Silverstein",
+      "Dr. Seuss"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Grinch'in hikâyesini anlatan kitap ilk kez 1957'de yayımlandı.",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
+  },
+  {
+    "id": "turkiye-129",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
+    "options": [
+      "Bafra, Alaçam, 19 Mayıs",
+      "Çarşamba, Terme, Salıpazarı",
+      "Vezirköprü, Havza, Ladik",
+      "Tekkeköy, Canik, Atakum"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Delta, Karadeniz kıyısında geniş sulak alanlar barındırır.",
+    "source": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak_Deltas%C4%B1"
+  },
+  {
+    "id": "sanat-edebiyat-019",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Sistine Şapeli'nin tavan fresklerini kim yapmıştır?",
+    "options": [
+      "Leonardo da Vinci",
+      "Botticelli",
+      "Michelangelo",
+      "Rafael"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "eglence-002",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Friends\" dizisindeki kafenin adı nedir?",
+    "options": [
+      "Monk's Café",
+      "Central Perk",
+      "MacLaren's",
+      "The Max"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Central_Perk"
+  },
+  {
+    "id": "bilim-doga-028",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "İki farklı bilim dalında Nobel kazanan kadın bilim insanı kimdir?",
+    "options": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Lise Meitner",
+      "Ada Lovelace"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy"
+  },
+  {
+    "id": "basketbol-103",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "NBA'de 'Sky Hook' atışıyla özdeşleşen efsane pivot kimdir?",
+    "options": [
+      "Bill Russell",
+      "Kareem Abdul-Jabbar",
+      "Wilt Chamberlain",
+      "Shaquille O'Neal"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Bu atış, onun kariyerinin simgelerinden biri oldu.",
+    "source": "https://tr.wikipedia.org/wiki/Kareem_Abdul-Jabbar"
+  },
+  {
+    "id": "yabanci-muzik-134",
+    "category": "yabanci-muzik",
+    "type": "mcq",
+    "question": "\"Pet Sounds\" albümü hangi gruba aittir?",
+    "options": [
+      "The Beach Boys",
+      "The Byrds",
+      "The Zombies",
+      "The Lovin' Spoonful"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "1966 tarihli albümün yapımcılığını grubun lideri Brian Wilson üstlendi.",
+    "source": "https://tr.wikipedia.org/wiki/Pet_Sounds"
+  },
+  {
+    "id": "yemek-106",
+    "category": "yemek",
+    "type": "mcq",
+    "question": "Japon mutfağında çorba ve soslara lezzet veren fermente soya fasulyesi ezmesi hangisidir?",
+    "options": [
+      "Tempeh",
+      "Miso",
+      "Tofu",
+      "Natto"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Miso, çorba dışında sos ve ezmelerde de kullanılır.",
+    "source": "https://tr.wikipedia.org/wiki/Miso"
+  },
+  {
+    "id": "edebiyat-118",
+    "category": "edebiyat",
+    "type": "mcq",
+    "question": "Hangi şair Garip akımının kurucuları arasında yer alır?",
+    "options": [
+      "Cahit Sıtkı Tarancı",
+      "Necip Fazıl Kısakürek",
+      "Ziya Osman Saba",
+      "Oktay Rifat"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Akım, adını 1941'de yayımlanan ortak Garip kitabından alır.",
+    "source": "https://tr.wikipedia.org/wiki/Garip_akımı"
+  },
+  {
+    "type": "mcq",
+    "question": "2024’te “Her günün en güzel anı” sloganlı reklamda hangi oyuncu rol aldı?",
+    "options": [
+      "Afra Saraçoğlu",
+      "Demet Özdemir",
+      "Hande Erçel",
+      "Beren Saat"
+    ],
+    "answerIndex": 0,
+    "id": "reklamlar-markalar-114",
+    "category": "reklamlar-markalar",
+    "difficulty": "medium",
+    "source": "https://www.dha.com.tr/kurumsal/ulker-cikolatanin-yeni-reklam-yuzu-afra-saracoglu-oldu-2393281"
+  },
+  {
+    "id": "basketbol-137",
+    "category": "basketbol",
+    "type": "mcq",
+    "question": "Basketbol Süper Ligi kulübü Beşiktaş hangi şehrin takımıdır?",
+    "options": [
+      "Ankara",
+      "İzmir",
+      "İstanbul",
+      "Bursa"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Kulüp 1903 yılında İstanbul'da kuruldu."
+  },
+  {
+    "id": "diziler-130",
+    "category": "diziler",
+    "type": "mcq",
+    "question": "\"Leyla ile Mecnun\" dizisinde Mecnun'un soyadı nedir?",
+    "options": [
+      "Mecnun Yılmaz",
+      "Mecnun Kaya",
+      "Mecnun Çınar",
+      "Mecnun Demir"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)"
+  },
+  {
+    "id": "turkiye-122",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Türkiye'nin en yüksek ikinci dağı olan Cilo Dağı hangi ilimizdedir?",
+    "options": [
+      "Hakkâri",
+      "Van",
+      "Şırnak",
+      "Bitlis"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Cilo Dağları, Güneydoğu Toroslar'ın doğu uzantısındadır.",
+    "source": "https://tr.wikipedia.org/wiki/Hakk%C3%A2ri"
+  },
+  {
+    "id": "genel-bilim-106",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Atom numarası 6 olan element hangisidir?",
+    "options": [
+      "Azot",
+      "Oksijen",
+      "Karbon",
+      "Bor"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Karbon atomunun çekirdeğinde altı proton bulunur.",
+    "source": "https://tr.wikipedia.org/wiki/Karbon"
+  },
+  {
+    "id": "eglence-022",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "\"Baba\" (1972) filminde Vito Corleone'yi kim oynadı?",
+    "options": [
+      "James Caan",
+      "Robert De Niro",
+      "Marlon Brando",
+      "Al Pacino"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "hayvanlar-133",
+    "category": "hayvanlar",
+    "type": "mcq",
+    "question": "Köpek balıklarının iskeleti başlıca hangi dokudan oluşur?",
+    "options": [
+      "Kemik",
+      "Kıkırdak",
+      "Kitin",
+      "Diş minesi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Köpek balıkları kıkırdaklı balıklar sınıfında yer alır.",
+    "source": "https://tr.wikipedia.org/wiki/K%C3%B6pek_bal%C4%B1%C4%9F%C4%B1"
+  },
+  {
+    "type": "mcq",
+    "question": "Kafalar YouTube kanalı hangi video konseptiyle tanındı?",
+    "options": [
+      "Kamera Şakası",
+      "Kışkırtma",
+      "Sokak Röportajı",
+      "Kirli Çamaşırlar"
+    ],
+    "answerIndex": 1,
+    "id": "yayincilar-120",
+    "category": "yayincilar",
+    "difficulty": "easy",
+    "source": "https://tr.wikipedia.org/wiki/Kafalar"
+  },
+  {
+    "id": "yilbasi-135",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Japonya'da yılbaşı gecesi Budist tapınak çanları geleneksel olarak kaç kez çalınır?",
+    "options": [
+      "72",
+      "99",
+      "144",
+      "108"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Joya no Kane denen bu gelenek Budizm'deki 108 dünyevi arzuyu simgeler.",
+    "source": "https://en.wikipedia.org/wiki/108"
+  },
+  {
+    "id": "eglence-042",
+    "category": "turk-muzigi",
+    "type": "mcq",
+    "question": "Zeki Müren hangi lakapla anılır?",
+    "options": [
+      "Kral",
+      "Arabeskin Babası",
+      "Assolist",
+      "Sanat Güneşi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "bilim-doga-027",
+    "category": "genel-bilim",
+    "type": "mcq",
+    "question": "Ses hangi ortamda yayılamaz?",
+    "options": [
+      "Su",
+      "Boşluk (vakum)",
+      "Demir",
+      "Hava"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy"
+  }
+]

@@ -73,5 +73,46 @@
     "category": "final-yemekler",
     "source": "https://tr.wikipedia.org/wiki/Kumpir",
     "id": "final-yemekler-109"
+  },
+  {
+    "id": "final-yemekler-110",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Dışı nohut ve patates ezmesi, içi soğan ve tahinden oluşan Ermeni mezesi hangisidir?",
+    "difficulty": "hard",
+    "source": "https://tr.wikipedia.org/wiki/Topik",
+    "answer": "Topik",
+    "aliases": [
+      "Thopik"
+    ]
+  },
+  {
+    "id": "final-yemekler-111",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Kızartılmış pide parçalarıyla turp, salatalık ve domatesin karıştığı Levant salatası?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Fattoush",
+    "answer": "Fattuş",
+    "aliases": [
+      "Fettuş",
+      "Fattoush",
+      "Fatuş",
+      "Fattush"
+    ]
+  },
+  {
+    "id": "final-yemekler-112",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Adı Cezayir Arapçasında 'karışım' demek olan, sosta pişen yumurtalı Mağrip yemeği?",
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Shakshouka",
+    "answer": "Şakşuka",
+    "aliases": [
+      "Shakshuka",
+      "Shakshouka",
+      "Chakchouka"
+    ]
   }
 ]
