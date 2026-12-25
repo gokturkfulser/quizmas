@@ -133,6 +133,11 @@ for (let guard = 0; guard < 2000 && done.size < Object.keys(CASES).length; guard
   bots.forEach((b, k) => { try { r.answer(b, q.public.index, k < 2 ? q.answerIndex : (q.answerIndex + k) % n); } catch {} });
   await emit('host:close-answers', { stepId: r.view().stepId });
   const t0 = Date.now();
+  // FRAMES=1: video için açılışın 2,6 sn'si ~12 kare/sn
+  if (process.env.FRAMES && (tag === 'foto-yatay' || tag === 'uzun-sik')) {
+    mkdirSync(join(out, 'frames', tag), { recursive: true });
+    for (let k = 0; Date.now() - t0 < 2600; k++) await host.screenshot({ path: join(out, 'frames', tag, `${String(k).padStart(3, '0')}-${Date.now() - t0}.png`) });
+  }
   const shots: Array<[number, string]> = [[150, 'a'], [600, 'b'], [1200, 'c'], [2200, 'd']];
   const frames: any[] = [];
   for (const [ms, s] of shots) {
