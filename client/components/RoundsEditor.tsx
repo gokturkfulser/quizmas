@@ -50,7 +50,7 @@ function withTestness(cats: CategoryInfo[], rounds: RoundSetting[], changed: num
   });
 }
 
-export function RoundsEditor({ categories, settings, onChange, sel, setSel, social, players = 0 }: { categories: CategoryInfo[]; settings: Settings; onChange: (p: Partial<Settings>) => void; sel: number; setSel: (i: number) => void; social?: SocialLobby; players?: number }) {
+export function RoundsEditor({ categories, settings, onChange, sel, setSel, social, players = 0, detail = 'inline' }: { categories: CategoryInfo[]; settings: Settings; onChange: (p: Partial<Settings>) => void; sel: number; setSel: (i: number) => void; social?: SocialLobby; players?: number; detail?: 'inline' | 'only' }) {
   const rounds = settings.rounds;
   useEffect(() => {
     if (sel >= rounds.length) setSel(Math.max(0, rounds.length - 1));
@@ -86,13 +86,46 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel, soci
     set(p.categories ? withTestness(categories, next, i) : next);
   };
 
+  function renderDetail() {
+    if (!cur) return null;
+    return (
+        <div className="re-detail -mr-2 min-h-0 flex-1 overflow-y-auto border-t border-white/8 pt-4 pr-2">
+          {normal(cur.kind) ? (
+            <CategoryTree
+              title={`${Math.min(sel, rounds.length - 1) + 1}. tur · ${ROUND_META[cur.kind].name} kategorileri`}
+              categories={categories.filter((c) => poolOf(c) === cur.kind)}
+              selected={cur.categories}
+              onChange={(cats) => patchRound(Math.min(sel, rounds.length - 1), { categories: cats })}
+            />
+          ) : cur.kind === 'whose' ? (
+            <InfoCard emoji="pencil" title="Kim Yazdı?">
+              Lobide herkesin telefonuna aynı 3 kişisel soru gelir; cevaplar tur gelene kadar yazılabilir. Ekranda bir cevap çıkar, herkes kimin yazdığını seçer. Doğru tahmin 1000; kimse bilemezse sahibi 1000 gizem bonusu alır. Cevaplar ekranda hiç görünmez, oda kapanınca silinir.
+            </InfoCard>
+          ) : cur.kind === 'majority' ? (
+            <InfoCard emoji="target" title="Çoğunluk Kazanır">
+              Doğru cevap yok. Genel sorular ve şıkları oyuncu isimleri olan "Aramızda kim?" soruları karışık gelir. En kalabalık grup 1000, zirvede eşitlikte 500 puan.
+            </InfoCard>
+          ) : cur.kind === 'number' ? (
+            <InfoCard emoji="hash" title="Sayı tahmini">
+              Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.
+            </InfoCard>
+          ) : (
+            <InfoCard emoji="crown" title="Final">
+              İlk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan sırayla 4 kategori seçilir ({finalReady(categories, test)} kategori hazır). Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
+            </InfoCard>
+          )}
+        </div>
+    );
+  }
+  const detailBlock = cur ? renderDetail() : null;
+  if (detail === 'only') return detailBlock;
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-display text-xl font-bold">Tur akışı</h2>
         <span className="text-xs font-semibold text-ink-400">Puanlar turlar boyunca birikir</span>
       </div>
-      <ol className="flex flex-col gap-2" aria-label="Turlar">
+      <ol className="re-list -mr-2 flex min-h-[5.5rem] shrink flex-col gap-2 overflow-y-auto pr-2" aria-label="Turlar">
         {rounds.map((r, i) => {
           const on = i === sel;
           const st = ROUND_STYLE[r.kind];
@@ -150,7 +183,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel, soci
           );
         })}
       </ol>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="re-add flex shrink-0 flex-wrap gap-1.5">
         {(['classic', 'fun', 'number', 'final'] as const).map((k) => {
           const avail = kindAvailable(categories, k, test);
           const disabled = !avail || rounds.length >= MAX_ROUNDS || (k === 'final' && hasFinal);
@@ -193,34 +226,7 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel, soci
         <p className="text-sm font-semibold text-[#ff9aa9]">Sosyal turlar için en az {social.minPlayers} oyuncu gerekli · şu an {players}</p>
       )}
 
-      {cur && (
-        <div className="-mr-2 min-h-0 flex-1 overflow-y-auto border-t border-white/8 pt-4 pr-2">
-          {normal(cur.kind) ? (
-            <CategoryTree
-              title={`${Math.min(sel, rounds.length - 1) + 1}. tur · ${ROUND_META[cur.kind].name} kategorileri`}
-              categories={categories.filter((c) => poolOf(c) === cur.kind)}
-              selected={cur.categories}
-              onChange={(cats) => patchRound(Math.min(sel, rounds.length - 1), { categories: cats })}
-            />
-          ) : cur.kind === 'whose' ? (
-            <InfoCard emoji="pencil" title="Kim Yazdı?">
-              Lobide herkesin telefonuna aynı 3 kişisel soru gelir; cevaplar tur gelene kadar yazılabilir. Ekranda bir cevap çıkar, herkes kimin yazdığını seçer. Doğru tahmin 1000; kimse bilemezse sahibi 1000 gizem bonusu alır. Cevaplar ekranda hiç görünmez, oda kapanınca silinir.
-            </InfoCard>
-          ) : cur.kind === 'majority' ? (
-            <InfoCard emoji="target" title="Çoğunluk Kazanır">
-              Doğru cevap yok. Genel sorular ve şıkları oyuncu isimleri olan "Aramızda kim?" soruları karışık gelir. En kalabalık grup 1000, zirvede eşitlikte 500 puan.
-            </InfoCard>
-          ) : cur.kind === 'number' ? (
-            <InfoCard emoji="hash" title="Sayı tahmini">
-              Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.
-            </InfoCard>
-          ) : (
-            <InfoCard emoji="crown" title="Final">
-              İlk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan sırayla 4 kategori seçilir ({finalReady(categories, test)} kategori hazır). Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
-            </InfoCard>
-          )}
-        </div>
-      )}
+      {detailBlock && <div className="re-detail-inline contents">{detailBlock}</div>}
     </div>
   );
 }

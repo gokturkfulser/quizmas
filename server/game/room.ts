@@ -1533,7 +1533,7 @@ export class Room {
   }
 
   private recapAnswer(q: LiveQuestion): string {
-    if (q.number) return `${q.number.answer.toLocaleString('tr-TR')}${q.number.unit ? ` ${q.number.unit}` : ''}`;
+    if (q.number) return `${q.number.kind === 'year' ? String(q.number.answer) : q.number.answer.toLocaleString('tr-TR')}${q.number.unit ? ` ${q.number.unit}` : ''}`;
     const s = q.social;
     if (s?.kind === 'whose') return s.skipped ? 'Geçildi' : `“${s.text}” · ${s.ownerNickname}`;
     if (s?.kind === 'majority') return s.winners?.length ? s.winners.map((i) => q.public.options[i]).join(' · ') : 'Çoğunluk çıkmadı';

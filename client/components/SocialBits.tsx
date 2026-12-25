@@ -71,11 +71,12 @@ export function SocialStage({
   }
 
   return (
-    <div className="social-stage flex flex-1 flex-col" data-social={q.type}>
+    <div className="social-stage flex min-h-0 flex-1 flex-col" data-social={q.type}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-2xl font-bold tracking-[0.12em] text-ink-400 uppercase">
         {q.round && <span className="text-silver-200">{roundLabel(q.round)}</span>}
         <span>Soru {questionLabel(q)}</span>
         {q.social?.kind === 'majority' && q.social.among && <span className="text-gold-300">Aramızda kim?</span>}
+        {banner && <span className="anim-pop ml-auto rounded-2xl bg-gold-300/15 px-5 py-2 font-display text-[1.9rem] font-bold tracking-normal text-gold-200 normal-case ring-1 ring-gold-300/30" data-social-banner>{banner}</span>}
       </div>
       <div className="mt-4 flex items-start gap-8">
         <h1 key={q.index} className="anim-rise min-w-0 flex-1 font-display text-[clamp(2rem,3.4vw,3.4rem)] leading-[1.1] font-bold tracking-tight text-balance">
@@ -86,13 +87,13 @@ export function SocialStage({
         </div>
       </div>
       {whose && (
-        <blockquote key={`a${q.index}`} className="social-answer anim-pop mt-5 rounded-[1.75rem] bg-white/8 px-8 py-6 text-center font-display text-[clamp(2.2rem,4vw,4rem)] leading-tight font-bold ring-1 ring-white/15">
+        <blockquote key={`a${q.index}`} className={`social-answer anim-pop rounded-[1.75rem] bg-white/8 text-center font-display leading-tight font-bold ring-1 ring-white/15 ${reveal ? 'mt-3 px-6 py-3 text-[clamp(1.8rem,3vw,3rem)]' : 'mt-5 px-8 py-6 text-[clamp(2.2rem,4vw,4rem)]'}`}>
           “{whose.answer}”
         </blockquote>
       )}
       {!untimed && <TimerBar className="mt-5" deadline={reveal ? null : deadline} durationMs={q.durationMs} paused={reveal} />}
 
-      <div className={`mt-6 grid flex-1 content-start gap-4 ${many ? 'grid-cols-3' : 'grid-cols-2'}`}>
+      <div className={`grid min-h-0 flex-1 content-start ${reveal ? 'mt-4 gap-3' : 'mt-6 gap-4'} ${many ? 'grid-cols-3' : 'grid-cols-2'}`}>
         {q.options.map((opt, i) => {
           const person = people?.[i];
           const chosen = picks ? picks.filter((p) => p.choice === i) : (groups?.[i] ?? []);
@@ -102,7 +103,7 @@ export function SocialStage({
           return (
             <div
               key={`${q.index}-${i}`}
-              className={`anim-rise relative flex min-h-24 flex-col justify-center gap-3 rounded-[1.6rem] px-6 py-4 ${person ? 'bg-white/8 ring-1 ring-white/12' : ''}`}
+              className={`anim-rise relative flex flex-col justify-center rounded-[1.6rem] ${reveal ? 'min-h-20 gap-2 px-5 py-3' : 'min-h-24 gap-3 px-6 py-4'} ${person ? 'bg-white/8 ring-1 ring-white/12' : ''}`}
               style={{
                 animationDelay: `${i * 50}ms`,
                 ...(a ? { background: `linear-gradient(160deg, ${a.color}, color-mix(in oklab, ${a.color} 80%, black))`, color: a.ink } : {}),
@@ -114,7 +115,7 @@ export function SocialStage({
             >
               <div className="flex items-center gap-4">
                 {person ? <Avatar name={person.nickname} className="size-12 shrink-0 text-2xl" /> : <Shape i={i % 4} className="size-10 shrink-0" />}
-                <span className="min-w-0 flex-1 truncate text-[clamp(1.5rem,2vw,2.1rem)] leading-tight font-bold">{opt}</span>
+                <span className="min-w-0 flex-1 text-[clamp(1.5rem,2vw,2.1rem)] leading-tight font-bold break-words">{opt}</span>
                 {reveal && <span className="anim-pop font-display text-4xl font-black tabular-nums">{chosen.length}</span>}
                 {win && <span className="anim-pop rounded-full bg-white px-3 py-1 text-2xl font-black text-night-950">{ownerIdx === i ? 'YAZAN' : 'ÇOĞUNLUK'}</span>}
               </div>
@@ -122,7 +123,7 @@ export function SocialStage({
                 <div className="flex flex-wrap gap-2">
                   {chosen.map((p, k) => (
                     <span key={p.id} className="anim-pop inline-flex items-center gap-2 rounded-full bg-black/25 py-1 pr-3 pl-1 text-2xl font-semibold" style={{ animationDelay: `${250 + k * 70}ms` }}>
-                      <Avatar name={p.nickname} className="size-11 text-2xl" />
+                      <Avatar name={p.nickname} className="size-9 text-xl" />
                       {p.nickname}
                     </span>
                   ))}
@@ -133,7 +134,6 @@ export function SocialStage({
         })}
       </div>
 
-      {banner && <p className="anim-pop mt-5 rounded-2xl bg-gold-300/15 px-6 py-4 text-center font-display text-3xl font-bold text-gold-200 ring-1 ring-gold-300/30">{banner}</p>}
 
       {!reveal && (
       <div className="mt-5 flex items-center justify-between gap-4">
@@ -201,7 +201,7 @@ export function SocialQuestionPhone({ view, q, onAnswer }: { view: Extract<Playe
               style={a ? { background: `linear-gradient(160deg, ${a.color}, color-mix(in oklab, ${a.color} 82%, black))`, color: a.ink } : undefined}
             >
               {person ? <Avatar name={person.nickname} className="size-9 shrink-0 text-sm" /> : <Shape i={i % 4} className="size-7 shrink-0" />}
-              <span className="min-w-0 flex-1 truncate">{opt}</span>
+              <span className="min-w-0 flex-1 leading-tight break-words">{opt}</span>
             </button>
           );
         })}

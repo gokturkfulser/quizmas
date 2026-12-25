@@ -138,7 +138,7 @@ export function CategoryTree({ categories, selected, onChange, title = 'Kategori
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="min-w-0 truncate font-display text-xl font-bold">{title}</h2>
+        <h2 className="min-w-0 font-display text-xl leading-tight font-bold text-balance">{title}</h2>
         <span className="ml-auto text-xs font-semibold text-ink-400 tabular-nums">Görülmemiş / toplam · {pickedCount} soru seçili</span>
         <button className="text-sm font-semibold text-gold-300" onClick={() => onChange(allReal ? [] : applySelection(categories, selected, realPlayable, []))}>
           {allReal ? 'Hiçbiri' : 'Tümü'}

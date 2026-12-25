@@ -588,9 +588,18 @@ html:not(.tv) .st-tree {
   transform-origin: left;
 }
 .st-desk.dim {
-  opacity: 0.78;
-  filter: saturate(0.3) brightness(0.82);
   transform: translateY(8px) scale(0.985);
+}
+.st-desk.dim .st-desk-front {
+  background: color-mix(in oklab, var(--tone) 38%, var(--p-deep));
+  color: var(--p-text);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--hi) 40%, var(--p-deep)), inset 0 -10px 0 color-mix(in oklab, var(--shade) 40%, var(--p-deep));
+}
+.st-desk.dim .st-desk-top {
+  background: color-mix(in oklab, var(--hi) 38%, var(--p-deep));
+}
+.st-desk.dim .st-desk-id {
+  color: color-mix(in oklab, var(--tone) 70%, var(--p-text));
 }
 .st-desk.win {
   transform: translateY(-8px) scale(1.025);
@@ -970,9 +979,14 @@ html:not(.tv) .st-tree {
 }
 
 /* ------------------------------------------------------------- TV ölçeği: 1920×1080'de hiçbir yazı 24px'in altında değil */
+@media (min-width: 1280px) {
+  html.tv[data-theme='studio'] {
+    font-size: clamp(12px, 1.85vh, 20px);
+  }
+}
 @media (min-width: 1800px) {
   html.tv[data-theme='studio'] {
-    font-size: 20px;
+    font-size: clamp(14px, 1.85vh, 20px);
   }
   html.tv[data-theme='studio'] body {
     font-size: 1.2rem;
@@ -991,35 +1005,35 @@ html:not(.tv) .st-tree {
   }
 }
 
-/* ------------------------------------------------------------- lobi (TV): üç sütun, oyuncular ortada alt satırda, hiçbir şey ekran dışına taşmaz */
-@media (min-width: 1800px) {
+/* ------------------------------------------------------------- lobi (geniş ekran ≥1280: TV ve laptop)
+   QR + oda kodu | tur listesi (üst) + oyuncular (alt) | ayarlar + seçili turun kategorileri.
+   Lobi görünür alana kilitli; uzun listeler kendi panelinde kayar, hiçbir şey ekran dışına taşmaz. */
+@media (min-width: 1280px) {
   html.tv[data-theme='studio'] .lobby-grid {
-    grid-template-columns: minmax(0, 2.9fr) minmax(0, 6.5fr) minmax(0, 5.6fr);
-    grid-template-rows: auto auto;
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+    padding-bottom: 0.75rem;
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 6.3fr) minmax(0, 5fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     align-items: stretch;
-    gap: 1.1rem;
+    gap: 1rem;
   }
   html.tv[data-theme='studio'] .lobby-qr {
     grid-column: 1;
     grid-row: 1 / span 2;
+    min-height: 0;
+    padding: 1rem 0.9rem;
+  }
+  html.tv[data-theme='studio'] .lobby-qr img {
+    width: min(240px, 26vh, 100%);
+    height: auto;
   }
   html.tv[data-theme='studio'] .lobby-rounds {
     grid-column: 2;
     grid-row: 1;
-    max-height: calc(100dvh - 27.5rem);
-  }
-  html.tv[data-theme='studio'] .lobby-qr .st-code {
-    width: 3.9rem;
-    height: 5rem;
-    font-size: 3.2rem;
-  }
-  html.tv[data-theme='studio'] .lobby-players li .truncate {
-    max-width: 13ch;
-  }
-  html.tv[data-theme='studio'] .lobby-players li button[title$='kumandayı ver'] {
-    font-size: 0;
-    gap: 0;
-    padding-inline: 0.45rem;
+    max-height: none;
+    min-height: 0;
   }
   html.tv[data-theme='studio'] .lobby-side {
     display: contents;
@@ -1027,16 +1041,78 @@ html:not(.tv) .st-tree {
   html.tv[data-theme='studio'] .lobby-settings {
     grid-column: 3;
     grid-row: 1 / span 2;
-    max-height: calc(100dvh - 7rem);
+    min-height: 0;
     overflow-y: auto;
   }
   html.tv[data-theme='studio'] .lobby-players {
     grid-column: 2;
     grid-row: 2;
+    min-height: 0;
+    max-height: 40vh;
+    padding: 0.8rem 1rem;
   }
-  html.tv[data-theme='studio'] .lobby-players ul {
-    max-height: 9.6rem;
+  html.tv[data-theme='studio'] .lobby-whose {
+    margin-top: 0.4rem;
   }
+  html.tv[data-theme='studio'] .lobby-whose > p {
+    padding: 0.3rem 0.8rem;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    margin-top: 0.5rem;
+    gap: 0.35rem;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list > li {
+    min-width: 0;
+  }
+  html.tv[data-theme='studio'] .lobby-player-list .player-chip-name {
+    max-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html.tv[data-theme='studio'] .lobby-mode-inline {
+    display: none;
+  }
+  html.tv[data-theme='studio'] .lobby-mode-side {
+    display: block;
+  }
+  html.tv[data-theme='studio'] .lobby-players .lobby-player-list {
+    max-height: none;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  html.tv[data-theme='studio'] .lobby-players .btn-gold {
+    margin-top: 0.75rem;
+    flex: none;
+  }
+  /* seçili turun kategorileri ayarlar sütununda; orta sütunda yalnız tur listesi */
+  html.tv[data-theme='studio'] .re-detail-inline {
+    display: none;
+  }
+  html.tv[data-theme='studio'] .lobby-detail-side {
+    display: block;
+  }
+  html.tv[data-theme='studio'] .lobby-detail-side .re-detail {
+    overflow: visible;
+    max-height: none;
+  }
+  html.tv[data-theme='studio'] .lobby-players li button[title$='kumandayı ver'] {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 0.45rem;
+  }
+}
+/* oda kodu: tek plaka, panel genişliğine sığar, rakamlarda çizgi yok */
+[data-theme='studio'] .lobby-code {
+  font-size: clamp(2.6rem, 4.4vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  background: var(--p-ink) !important;
+  color: var(--p-mustard-hi) !important;
+  -webkit-text-fill-color: var(--p-mustard-hi);
+  border: 3px solid var(--p-line);
+  box-shadow: 0 5px 0 var(--p-shadow);
 }
 /* segmentli seçim: kayan gösterge yerine seçili tuş yanar; dar sütunda satır kırılır */
 [data-theme='studio'] [role='radiogroup'] {
@@ -1111,4 +1187,12 @@ html:not(.tv) .st-tree {
     opacity: 1;
     transform: none;
   }
+}
+
+/* fotoğraf sorusunda alt alta şıklar görünür yüksekliğe sığar */
+.st-stacked .st-desk-compact .st-desk-front {
+  min-height: 0;
+}
+.st-stacked .st-desk {
+  min-height: 0;
 }

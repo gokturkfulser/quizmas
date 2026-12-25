@@ -97,3 +97,22 @@ describe('sayı açılışı', () => {
     expect(s2.room.playerView(s2.players[0]!.id).me.score).toBeGreaterThan(0);
   });
 });
+
+describe('sıralama üstündeki cevap özeti', () => {
+  it('yıl binlik ayırıcısız, miktar ayırıcılı', () => {
+    for (const kind of ['year', 'quantity'] as const) {
+      const clock = new FakeClock();
+      const bank = makeRoundsBank({ numbers: [{ answer: kind === 'year' ? 1976 : 48151, kind, ...(kind === 'quantity' ? { unit: 'adet' } : {}) }] });
+      const room = new Room('1234', bank, new RecordingSink(), clock, T, seeded(1));
+      const p = room.join('A').player;
+      room.updateSettings({ mode: 'rounds', rounds: [R('number', 3)] });
+      room.start();
+      for (let i = 0; i < 6 && room.phase !== 'question'; i++) step({ room, clock });
+      const q = (room as any).questions[(room as any).index];
+      room.guess(p.id, q.public.index, q.number.answer);
+      for (let i = 0; i < 5 && room.phase !== 'leaderboard'; i++) step({ room, clock });
+      const recap = (room.hostView() as any).recap.answer as string;
+      expect(recap).toBe(kind === 'year' ? '1976' : '48.151 adet');
+    }
+  });
+});
