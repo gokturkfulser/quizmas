@@ -30,6 +30,8 @@ import {
   type Me,
   type NumberKind,
   type NumberReveal,
+  type NumberStage,
+  NUMBER_ANIM_MS,
   type Phase,
   type PlayerPublic,
   type PlayerView,
@@ -69,7 +71,7 @@ export const realClock: Clock = {
 export interface RoomSink {
   toHost(event: 'state', payload: HostView): void;
   toHost(event: 'roster', payload: PlayerPublic[]): void;
-  toHost(event: 'answered', payload: { count: number; total: number }): void;
+  toHost(event: 'answered', payload: { count: number; total: number; ids?: string[] }): void;
   toPlayer(playerId: string, event: 'state', payload: PlayerView): void;
   toPlayers(event: 'roster', payload: PlayerPublic[]): void;
   toPlayers(event: 'answered', payload: { count: number; total: number }): void;
@@ -205,6 +207,9 @@ export class Room {
   private plan: PlannedRound[] = [];
   private roundIdx = -1;
   private numberResult: NumberResult | null = null;
+  /** Sayı açılışının adımı (yalnız sayı sorusunun reveal fazında). */
+  private numberStage: NumberStage | null = null;
+  private numberCountAt = 0;
   private final: FinalState | null = null;
   private finalTie = false;
   private finalistTiebreakDone = false;
@@ -660,7 +665,8 @@ export class Room {
   /** Host "devam": mevcut fazı erken bitirir. Kategori seçimi ve yazma beklemesi atlanamaz. */
   skip(): void {
     this.touch();
-    if (this.phase === 'question' || this.phase === 'countdown' || this.phase === 'golden' || this.phase === 'reveal') throw new RoomError('wrong_phase');
+    const numberReveal = this.phase === 'reveal' && !!this.numberStage;
+    if (this.phase === 'question' || this.phase === 'countdown' || this.phase === 'golden' || (this.phase === 'reveal' && !numberReveal)) throw new RoomError('wrong_phase');
     const fn = this.then;
     if (!fn) throw new RoomError('wrong_phase');
     if (this.timer) this.clock.clearTimeout(this.timer);
@@ -679,6 +685,8 @@ export class Room {
     this.touch();
     if (this.phase === 'lobby' || this.phase === 'podium') throw new RoomError('wrong_phase');
     if (this.phase === 'question') this.scoreQuestion();
+    if (this.phase === 'reveal' && this.numberStage === 'guesses') this.scoreNumberQuestion(this.questions[this.index]!);
+    this.numberStage = null;
     this.toPodium();
   }
 
@@ -786,6 +794,13 @@ export class Room {
 
   private endQuestion(): void {
     if (this.phase !== 'question') return;
+    const q = this.questions[this.index];
+    if (q?.number) {
+      // Sayı: önce yalnız tahminler; puan ve doğru cevap host "Devam" deyince (sayaç adımı)
+      this.numberResult = null;
+      this.numberStage = 'guesses';
+      return this.setPhase('reveal', 0, () => this.numberStep());
+    }
     this.scoreQuestion();
     const ms = this.timings.revealMs ?? GAME_TIMINGS.revealMs;
     this.setPhase('reveal', ms, () => this.afterReveal(), ms);
@@ -1043,6 +1058,23 @@ export class Room {
     } catch (e) {
       console.warn('[quizmas] istatistik kaydı atlandı:', (e as Error).message);
     }
+  }
+
+  /** Sayı açılışı: tahminler → sayaç (puanlanır) → [animasyon sürerken Devam: sonuç] → sıralama. */
+  private numberStep(): void {
+    const q = this.questions[this.index]!;
+    if (this.numberStage === 'guesses') {
+      this.scoreNumberQuestion(q);
+      this.numberStage = 'count';
+      this.numberCountAt = this.clock.now();
+      return this.setPhase('reveal', 0, () => this.numberStep());
+    }
+    if (this.numberStage === 'count' && this.clock.now() - this.numberCountAt < NUMBER_ANIM_MS) {
+      this.numberStage = 'result';
+      return this.setPhase('reveal', 0, () => this.numberStep());
+    }
+    this.numberStage = null;
+    this.afterReveal();
   }
 
   private afterReveal(): void {
@@ -1345,12 +1377,18 @@ export class Room {
 
   private numberReveal(q: LiveQuestion): NumberReveal {
     const { answer, kind, unit } = q.number!;
+    const stage = this.numberStage ?? 'result';
+    const open = stage !== 'guesses';
     const res = this.numberResult;
+    const eligible = q.public.tiebreak ? new Set(q.public.tiebreak) : null;
     const guesses = [...this.answers]
       .filter(([id]) => this.players.has(id))
-      .map(([id, a]) => ({ id, nickname: this.players.get(id)!.nickname, value: a.choice, diff: Math.abs(a.choice - answer), winner: !!res?.winners.includes(id) }))
-      .sort((a, b) => a.value - b.value);
-    return { answer, kind, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}), exact: !!res?.exact, points: res?.points ?? 0, guesses };
+      .map(([id, a]) => ({ id, nickname: this.players.get(id)!.nickname, value: a.choice, ...(open ? { diff: Math.abs(a.choice - answer), winner: !!res?.winners.includes(id) } : {}) }))
+      .sort((a, b) => a.value - b.value || a.nickname.localeCompare(b.nickname, 'tr'));
+    const missing = this.ranked().filter((p) => !this.answers.has(p.id) && (!eligible || eligible.has(p.id))).map((p) => p.nickname);
+    const base = { stage, kind, guesses, missing, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}) };
+    if (!open) return base;
+    return { ...base, answer, exact: !!res?.exact, points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
   }
 
   private finalView(): FinalView {
@@ -1436,6 +1474,7 @@ export class Room {
           remainingMs: this.remaining(),
           answered: this.connectedAnswerers().filter((p) => this.answers.has(p.id)).length,
           eligible: this.connectedAnswerers().length,
+          ...(q!.number ? { guessed: this.connectedAnswerers().filter((p) => this.answers.has(p.id)).map((p) => p.id) } : {}),
         };
       case 'reveal': {
         const counts = new Array<number>(q!.public.options.length).fill(0);
@@ -1514,7 +1553,8 @@ export class Room {
       streak: p.streak,
       answered: !isNumber ? (mine?.choice ?? null) : null,
       ...(isNumber && this.phase === 'question' ? { guess: mine?.choice ?? null } : {}),
-      last: !this.questions[this.index]?.public.tiebreak && (this.phase === 'reveal' || this.phase === 'leaderboard') ? p.last : null,
+      // Sayı açılışının tahmin adımında sonuç yok (puan henüz hesaplanmadı; önceki sorunun sonucu da gösterilmez)
+      last: !this.questions[this.index]?.public.tiebreak && !(this.phase === 'reveal' && this.numberStage === 'guesses') && (this.phase === 'reveal' || this.phase === 'leaderboard') ? p.last : null,
     };
     const q = this.questions[this.index];
     // Cevabın sahibi yalnızca kendi telefonunda bilir
@@ -1538,7 +1578,9 @@ export class Room {
   private emitAnswered(): void {
     const connected = this.connectedAnswerers();
     const payload = { count: connected.filter((p) => this.answers.has(p.id)).length, total: connected.length };
-    this.sink.toHost('answered', payload);
+    // Sayı: host kartlarında ampul yanar (yalnız kimin gönderdiği; değer gitmez)
+    const q = this.questions[this.index];
+    this.sink.toHost('answered', q?.number ? { ...payload, ids: connected.filter((p) => this.answers.has(p.id)).map((p) => p.id) } : payload);
     this.sink.toPlayers('answered', payload);
   }
 

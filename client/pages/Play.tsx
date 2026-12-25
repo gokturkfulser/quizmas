@@ -25,6 +25,7 @@ import { studio } from '../lib/theme';
 import { Glyph, GlyphText } from '../components/Glyph';
 import { STUDIO_PODIUM_FIRST_MS, StudioCountdown, StudioPodium } from '../components/studio/Studio';
 import { SocialAnswered, SocialQuestionPhone, SocialRevealPhone, WhoseForm, isSocialQ } from '../components/SocialBits';
+import { NumberPhoneResult } from '../components/NumberScene';
 
 export default function Play() {
   const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, whoseAnswer, whoseSwap, remoteSkip, leave, reset } = usePlayer();
@@ -658,56 +659,10 @@ function Guessed({ s }: { s: PlayerState }) {
 }
 
 function NumberRevealPhone({ view }: { view: Extract<PlayerView, { phase: 'reveal' }> }) {
-  const r = view.number!;
-  if (r.tiebreak) return <div className="flex flex-1 flex-col">
-    <Header view={view} />
-    <div className="my-auto grid gap-4 text-center">
-      <h1 className="font-display text-3xl font-bold">Final elemesi</h1>
-      <p>Doğru cevap: <strong className="text-gold-200">{withUnit(r.answer, r.kind, r.unit)}</strong></p>
-      {r.guesses.find((g) => g.id === view.me.id) && <p>Tahminin: {withUnit(r.guesses.find((g) => g.id === view.me.id)!.value, r.kind, r.unit)}</p>}
-      <p className="text-ink-300">Puanlar değişmedi.</p>
-    </div>
-  </div>;
-  const mine = view.me.last?.number;
-  const won = !!mine?.winner;
-  const none = !mine || mine.guess === null;
-  const tone = won ? { bg: 'from-[#22b07d]/35', title: mine!.exact ? 'TAM İSABET!' : 'En yakın sensin!', emoji: mine!.exact ? ('target' as const) : ('trophy' as const), ring: 'bg-[#22b07d]' } : none ? { bg: 'from-white/10', title: 'Tahmin yok', emoji: 'stopwatch' as const, ring: 'bg-ink-500' } : { bg: 'from-[#4c7dff]/25', title: 'Bu sefer olmadı', emoji: 'ruler' as const, ring: 'bg-[#4c7dff]' };
-  const extra = !none && !won && mine!.diff !== null && mine!.winnerDiff !== null ? mine!.diff - mine!.winnerDiff : null;
   return (
     <div className="flex flex-1 flex-col">
-      <div className={`pointer-events-none fixed inset-0 -z-1 bg-gradient-to-b ${tone.bg} to-transparent anim-fade`} />
       <Header view={view} />
-      <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className={`anim-pop relative grid size-24 place-items-center rounded-full text-5xl ${tone.ring}`}>
-          <Glyph name={tone.emoji} />
-        </div>
-        <h1 className={`anim-rise mt-5 font-display font-bold tracking-tight ${mine?.exact ? 'text-5xl text-[#3ddc97]' : 'text-4xl'}`}>{tone.title}</h1>
-        {won && <CountUp value={view.me.last!.gained} from={0} sign className="anim-rise mt-2 font-display text-5xl font-black gold-text" />}
-        {mine?.exact && <span className="anim-pop mt-1 text-sm font-bold text-[#9ff0c9]">×2 puan</span>}
-        <div className="anim-rise mt-6 grid w-full grid-cols-2 gap-2.5 text-left" style={{ animationDelay: '150ms' }} data-number-phone>
-          <Fact label="Senin tahminin" value={none ? '—' : withUnit(mine!.guess!, r.kind, r.unit)} />
-          <Fact label="Doğru cevap" value={withUnit(r.answer, r.kind, r.unit)} gold />
-          <Fact label="Senin farkın" value={none ? '—' : formatNumber(mine!.diff!, r.kind === 'year' ? 'quantity' : r.kind)} />
-          {won ? (
-            // Kazanan kendi farkını zaten görür: sayı yok, yalnızca ünvan (eşitlikte ortak kazanan)
-            <div className="flex items-center rounded-2xl bg-[#22b07d]/18 px-3.5 py-2.5 ring-1 ring-[#3ddc97]/50" data-winner-box>
-              <span className="font-display text-[15px] leading-tight font-bold text-[#9ff0c9]"><GlyphText name="trophy">{r.guesses.filter((g) => g.winner).length > 1 ? 'Kazananlardan birisin' : 'Kazanan sensin'}</GlyphText></span>
-            </div>
-          ) : (
-            <Fact label="Kazananın farkı" value={mine?.winnerDiff === null || mine?.winnerDiff === undefined ? '—' : formatNumber(mine.winnerDiff, r.kind === 'year' ? 'quantity' : r.kind)} />
-          )}
-        </div>
-        {extra !== null && extra > 0 && (
-          <p className="anim-rise mt-4 text-sm font-semibold text-ink-300" style={{ animationDelay: '260ms' }}>
-            Kazanandan <span className="font-bold text-silver-200">{formatNumber(extra, 'quantity')}</span> daha uzaktaydın
-          </p>
-        )}
-      </div>
-      <div className="anim-rise glass grid grid-cols-3 divide-x divide-white/8 rounded-3xl py-4 text-center" style={{ animationDelay: '320ms' }}>
-        <Stat label="Sıran" value={`#${view.me.rank}`} />
-        <Stat label="Puan" value={<CountUp value={view.me.score} from={view.me.score - (view.me.last?.gained ?? 0)} />} />
-        <Stat label="Seri" value={view.me.streak ? <GlyphText name="fire">{view.me.streak}</GlyphText> : '—'} />
-      </div>
+      <NumberPhoneResult reveal={view.number!} meId={view.me.id} gained={view.me.last?.gained ?? 0} />
     </div>
   );
 }
