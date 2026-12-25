@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { phoneQuip } from '../lib/phoneQuips';
-import { QUIPS, phoneRevealKind, phoneStandingKind } from '../../shared/quips';
+import { QUIPS, phoneStandingKind } from '../../shared/quips';
 import { Quip } from '../components/Quip';
 import { choiceFromKey, keyOf, useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 import { POINTS, pts } from '../../shared/points';
@@ -415,7 +415,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span className="shrink-0">{questionLabel(q)}</span>
           <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
-          <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
+          <DifficultyBadge difficulty={q.difficulty} golden={q.golden} type={q.type} social={q.social} size="sm" />
         </div>
         {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>
@@ -556,7 +556,6 @@ function RevealResult({ s, view }: { s: PlayerState; view: Extract<PlayerView, {
           <div className={`anim-pop relative grid size-28 place-items-center rounded-full text-5xl font-black text-white ${tone.ring}`}>{tone.emoji}</div>
         </div>
         <h1 className="anim-rise mt-6 font-display text-5xl font-bold tracking-tight">{tone.title}</h1>
-        <Quip size="phone" delayMs={250} className="mt-3 max-w-xs" text={phoneQuip(view.code, view.stepId, phoneRevealKind({ status, streak: view.me.streak, brokenStreak: last?.brokenStreak }))} />
         {status === 'right' && last ? (
           <div className="anim-rise mt-4 flex flex-col items-center" style={{ animationDelay: '120ms' }}>
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
@@ -686,7 +685,7 @@ function NumberScreen({ s, onGuess }: { s: PlayerState; onGuess: (v: number) => 
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span className="shrink-0">{questionLabel(q)}</span>
           <span className="min-w-0 truncate text-gold-300">Sayı tahmini</span>
-          <DifficultyBadge difficulty={q.difficulty} size="sm" />
+          <DifficultyBadge difficulty={q.difficulty} type={q.type} size="sm" />
         </div>
         {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>

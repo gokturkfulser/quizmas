@@ -608,6 +608,32 @@ describe('final', () => {
     expect(ctx.sink.lastState('host').finalTie).toBeUndefined();
   });
 
+  it('podyum: kaybeden finalist, puanı ona eşit (ve sıralama kuralında önde) başka oyuncu olsa da 2. olur; telefon sırası da aynı', () => {
+    const { ctx, L, S, X } = toFinal({ scores: [5000, 3000, 2000] });
+    for (let t = 0; t < 4; t++) {
+      ctx.room.finalPick(fv(ctx).picker, fv(ctx).board.find((c: any) => !c.taken).id);
+      ctx.room.finalAnswer(fv(ctx).attempter, answerOf(ctx));
+      step(ctx); // final-judge → final-reveal
+      if (t === 3) {
+        // podyumdan önce: finalist dışı oyuncu kaybeden finalistle eşit puana gelir, doğru sayısında önde
+        const s = I(ctx).players.get(S.id);
+        Object.assign(I(ctx).players.get(X!.id), { score: s.score, correct: s.correct + 20, hardCorrect: s.hardCorrect + 5 });
+      }
+      step(ctx);
+    }
+    expect(ctx.room.phase).toBe('podium');
+    const v = ctx.sink.lastState('host');
+    const [w, l] = [L, S].sort((a, b) => I(ctx).players.get(b.id).score - I(ctx).players.get(a.id).score);
+    expect(v.ranking.slice(0, 3).map((r: any) => [r.id, r.rank])).toEqual([
+      [w!.id, 1],
+      [l!.id, 2],
+      [X!.id, 3],
+    ]);
+    // telefon ve sıralama aynı sırayı görür
+    expect(I(ctx).players.get(l!.id).rank).toBe(2);
+    expect(I(ctx).players.get(X!.id).rank).toBe(3);
+  });
+
   it('2. sırada eşitlik: sıralama kuralı (doğru sayısı, sonra zor doğru) bozar', () => {
     const ctx = setup({ n: 3, rounds: [R('classic', 5, ['k1']), R('final', 4)] });
     ctx.room.start();

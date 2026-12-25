@@ -53,3 +53,17 @@ describe('puan tablosu (shared/points.ts)', () => {
     expect(scoreMajority(new Map([['a', 0], ['b', 0], ['c', 1], ['d', 1]])).points).toBe(150);
   });
 });
+
+describe('soru üstündeki puan etiketi gerçek puanla aynı', async () => {
+  const { pointsLabel, POINTS, finalValue, questionValue } = await import('../shared/points.js');
+  it('sayı 500-1.000; Kim Yazdı? 300; Çoğunluk 150-300; D/Y ve şıklı zorluğa göre; altın 900', () => {
+    expect(pointsLabel({ difficulty: 'easy', type: 'number' })).toBe('500-1.000');
+    expect(pointsLabel({ difficulty: 'hard', type: 'number' })).toBe('500-1.000');
+    expect(pointsLabel({ difficulty: 'easy', type: 'mcq', social: { kind: 'whose' } })).toBe(String(POINTS.whose.correct));
+    expect(pointsLabel({ difficulty: 'easy', type: 'mcq', social: { kind: 'majority' } })).toBe(`${POINTS.majority.tie}-${POINTS.majority.top}`);
+    expect(pointsLabel({ difficulty: 'medium', type: 'tf' })).toBe(String(questionValue('medium', false, 'tf')));
+    expect(pointsLabel({ difficulty: 'hard', type: 'mcq' })).toBe('600');
+    expect(pointsLabel({ difficulty: 'easy', type: 'mcq', golden: true })).toBe('900');
+    expect([0, 1, 2, 3].map(finalValue)).toEqual([1000, 900, 800, 700]);
+  });
+});

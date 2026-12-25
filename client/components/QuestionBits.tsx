@@ -3,7 +3,7 @@ import { studio } from '../lib/theme';
 import { Glyph } from './Glyph';
 import { StudioGolden } from './studio/Studio';
 import { flagUrl, type Difficulty, type QuestionType } from '../../shared/protocol';
-import { POINTS, pts, questionValue } from '../../shared/points';
+import { POINTS, pointsLabel, pts } from '../../shared/points';
 
 /**
  * Şık indeksi → renk/şekil indeksi. D/Y sorularında 2 şık, mevcut sistemden mavi elmas (Doğru)
@@ -47,15 +47,15 @@ const DIFF_NAME: Record<Difficulty, string> = { easy: 'Kolay', medium: 'Orta', h
 
 
 /** Küçük zorluk rozeti: ⭐ / ⭐⭐ / ⭐⭐⭐ (+ çarpan). Altın soruda altın pill. */
-export function DifficultyBadge({ difficulty, golden = false, size = 'md', type = 'mcq' }: { difficulty: Difficulty; golden?: boolean; size?: 'sm' | 'md'; type?: QuestionType }) {
+export function DifficultyBadge({ difficulty, golden = false, size = 'md', type = 'mcq', social }: { difficulty: Difficulty; golden?: boolean; size?: 'sm' | 'md'; type?: QuestionType; social?: { kind: 'whose' | 'majority' } }) {
   const sm = size === 'sm';
-  const value = questionValue(difficulty, false, type);
+  const label = pointsLabel({ difficulty, type, social });
   return (
-    <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, ${golden ? `altın soru ${pts(POINTS.golden)}` : pts(value)} puan`}>
+    <span className="inline-flex items-center gap-1.5 normal-case" aria-label={`${DIFF_NAME[difficulty]} soru, ${golden ? `altın soru ${pts(POINTS.golden)}` : label} puan`}>
       <span className={`inline-flex items-center gap-1 rounded-full bg-white/7 font-bold tracking-normal text-silver-200 ring-1 ring-white/10 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>
         {studio ? <span className="flex gap-0.5 text-[var(--p-mustard)]" aria-hidden>{Array.from({ length: STAR_N[difficulty] }, (_, i) => <svg key={i} viewBox="0 0 24 24" style={{ width: '0.95em', height: '0.95em' }} fill="currentColor"><path d="m12 2.5 2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.4l-6 3.4 1.3-6.7-5-4.6 6.8-.8z" /></svg>)}</span> : <span className="emoji-font tracking-[-0.12em]">{STARS[difficulty]}</span>}
         {/* Altın soruda zorluk puanı uygulanmaz (yerine sabit altın puanı) */}
-        {!golden && <span className="text-ink-300">{pts(value)} puan</span>}
+        {!golden && <span className="text-ink-300">{label} puan</span>}
       </span>
       {golden && (
         <span className={`rounded-full bg-gradient-to-b from-gold-200 to-gold-400 font-black tracking-wide text-night-950 ${sm ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'}`}>ALTIN · {pts(POINTS.golden)} PUAN</span>

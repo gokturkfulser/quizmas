@@ -57,6 +57,24 @@ const problems: string[] = [];
 export const AUDIT = `(() => {
   const out = [];
   const W = innerWidth, H = innerHeight;
+  // sayı turu: kazanan kartı (çerçeve halkası dahil) yandaki tahmin kartlarına binmez
+  for (const card of document.querySelectorAll('.nsc-spot-card')) {
+    const c = card.getBoundingClientRect(), ring = 6;
+    for (const o of document.querySelectorAll('.nsc-open, .nsc-card')) {
+      if (card.contains(o)) continue;
+      const b = o.getBoundingClientRect();
+      if (b.width < 2 || parseFloat(getComputedStyle(o).opacity) < 0.05 || getComputedStyle(o).visibility === 'hidden') continue;
+      const x = Math.min(c.right + ring, b.right) - Math.max(c.left - ring, b.left), y = Math.min(c.bottom + ring, b.bottom) - Math.max(c.top - ring, b.top);
+      if (x > 1 && y > 1) { out.push('kazanan kartı yandaki karta biniyor'); break; }
+    }
+  }
+  // spiker başlığı: 1920 genişlikte en az 48px, tek satır
+  for (const h of document.querySelectorAll('[data-headline]')) {
+    const fs = parseFloat(getComputedStyle(h).fontSize), lh = parseFloat(getComputedStyle(h).lineHeight) || fs * 1.2;
+    if (W >= 1900 && fs < 47.5) out.push('spiker başlığı küçük: ' + Math.round(fs) + 'px');
+    if (h.getBoundingClientRect().height > lh * 1.5) out.push('spiker başlığı iki satır');
+    if (h.scrollWidth > h.clientWidth + 1) out.push('spiker başlığı sığmıyor');
+  }
   const hiddenBy = (el) => { for (let a = el; a; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return true; } return false; };
   const skip = (el) => el.closest('[aria-hidden=true],.st-decor,.backdrop,svg,.sr-only,[data-audit-skip],canvas');
   const items = [];
