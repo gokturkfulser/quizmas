@@ -648,5 +648,53 @@
     "difficulty": "easy",
     "explanation": "İnce ve katlanabilir bu pizzanın çapı standartta 35 santimetreyi aşamaz.",
     "source": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana"
+  },
+  {
+    "id": "yemek-205",
+    "category": "yemek",
+    "type": "number",
+    "question": "IBA tarifine göre bir Cosmopolitan'da kaç mililitre limonlu votka bulunur?",
+    "answer": 40,
+    "kind": "quantity",
+    "unit": "mililitre",
+    "difficulty": "easy",
+    "explanation": "Resmi Cosmopolitan tarifinde 40 ml limonlu votka ve 30 ml kızılcık suyu vardır.",
+    "source": "https://iba-world.com/iba-cocktail/cosmopolitan/"
+  },
+  {
+    "id": "yemek-206",
+    "category": "yemek",
+    "type": "number",
+    "question": "IBA'nın Piña Colada tarifinde kaç mililitre hindistancevizi kreması var?",
+    "answer": 30,
+    "kind": "quantity",
+    "unit": "mililitre",
+    "difficulty": "medium",
+    "explanation": "Resmi Piña Colada tarifi 50 ml rom, 30 ml hindistancevizi kreması ve 50 ml ananas suyudur.",
+    "source": "https://iba-world.com/iba-cocktail/pina-colada/"
+  },
+  {
+    "id": "yemek-207",
+    "category": "yemek",
+    "type": "number",
+    "question": "Baskin-Robbins logosundaki gizli sayı kaç dondurma çeşidini temsil eder?",
+    "answer": 31,
+    "kind": "quantity",
+    "unit": "çeşit",
+    "difficulty": "easy",
+    "explanation": "BR harflerinde gizli 31 sayısı, ayın her günü için bir çeşit demektir.",
+    "source": "https://baskinrobbins.co.uk/?p=21"
+  },
+  {
+    "id": "yemek-208",
+    "category": "yemek",
+    "type": "number",
+    "question": "Dr Pepper'ın gizli tarifi kaç farklı aromanın karışımı olarak tanıtılır?",
+    "answer": 23,
+    "kind": "quantity",
+    "unit": "aroma",
+    "difficulty": "easy",
+    "explanation": "Dr Pepper 23 aromalı olduğunu söyler ama bu aromaları hiç açıklamaz.",
+    "source": "https://news.keurigdrpepper.com/2023-02-01-Dr-Pepper-Strawberries-Cream-Added-to-Popular-Beverage-Lineup"
   }
 ]

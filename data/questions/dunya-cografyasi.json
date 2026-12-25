@@ -684,5 +684,17 @@
     "difficulty": "easy",
     "explanation": "Tünelin üç ayrı geçidi de yaklaşık bu uzunluktadır.",
     "source": "https://www.eurostar.com/uk-en/travel-info/eurostar-experience/the-channel-tunnel"
+  },
+  {
+    "id": "dunya-cografyasi-151",
+    "category": "dunya-cografyasi",
+    "type": "number",
+    "question": "Özgürlük Heykeli'nin tacında kaç pencere vardır?",
+    "answer": 25,
+    "kind": "quantity",
+    "unit": "pencere",
+    "difficulty": "easy",
+    "explanation": "Taçtaki 25 pencere, yeryüzündeki değerli taşları simgeler.",
+    "source": "https://nj.gov/nj/about/resources/statue_of_liberty.shtml"
   }
 ]

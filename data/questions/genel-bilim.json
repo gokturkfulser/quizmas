@@ -607,5 +607,29 @@
     "difficulty": "easy",
     "explanation": "Ortadaki mekanizma dışında görünen parça sayısı 26’dır.",
     "source": "https://mathworld.wolfram.com/RubiksCube.html"
+  },
+  {
+    "id": "genel-bilim-137",
+    "category": "genel-bilim",
+    "type": "number",
+    "question": "50 avroluk banknotun uzun kenarı kaç milimetredir?",
+    "answer": 140,
+    "kind": "quantity",
+    "unit": "milimetre",
+    "difficulty": "easy",
+    "explanation": "Turuncu 50 avroluk banknot iki seride de 140 × 77 mm ölçüsündedir.",
+    "source": "https://www.legislation.gov.uk/eudn/2013/10/article/1/data.html"
+  },
+  {
+    "id": "genel-bilim-138",
+    "category": "genel-bilim",
+    "type": "number",
+    "question": "Golf sahasındaki deliğin çapı kaç milimetredir?",
+    "answer": 108,
+    "kind": "quantity",
+    "unit": "milimetre",
+    "difficulty": "easy",
+    "explanation": "Golf kurallarına göre delik 4¼ inç, yani 108 mm çapında olmalıdır.",
+    "source": "https://en.wikipedia.org/wiki/Golf_course"
   }
 ]

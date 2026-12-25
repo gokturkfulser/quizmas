@@ -645,5 +645,77 @@
     "difficulty": "easy",
     "explanation": "Nehir için kullanılan antik ad, “meander” terimine kaynaklık etmiştir.",
     "source": "https://science.nasa.gov/earth/earth-observatory/meandering-to-the-source-148606/"
+  },
+  {
+    "id": "turkiye-146",
+    "category": "turkiye",
+    "type": "number",
+    "question": "Sertab Erener 2003 Eurovision'u toplam kaç puanla kazandı?",
+    "answer": 167,
+    "kind": "quantity",
+    "unit": "puan",
+    "difficulty": "easy",
+    "explanation": "Riga'daki finalde Belçika 165, Rusya 164 puanla onu izledi.",
+    "source": "https://www.eurovision.com/eurovision-song-contest/riga-2003/riga-2003-final/"
+  },
+  {
+    "id": "turkiye-147",
+    "category": "turkiye",
+    "type": "number",
+    "question": "İstiklal Marşı yarışmasına toplam kaç şiir gönderildi?",
+    "answer": 724,
+    "kind": "quantity",
+    "unit": "şiir",
+    "difficulty": "medium",
+    "explanation": "Gelen şiirler beğenilmeyince Mehmet Akif'ten marşı yazması istendi.",
+    "source": "https://www.meb.gov.tr/istiklalmarsi/istiklalMarsi/Oyku"
+  },
+  {
+    "id": "turkiye-148",
+    "category": "turkiye",
+    "type": "number",
+    "question": "İş Kanunu'na göre bir işçi yılda en fazla kaç saat fazla mesai yapabilir?",
+    "answer": 270,
+    "kind": "quantity",
+    "unit": "saat",
+    "difficulty": "medium",
+    "explanation": "4857 sayılı İş Kanunu'nun 41. maddesi yıllık sınırı 270 saat koyar.",
+    "source": "https://www.kazimceylan.av.tr/md/iscinin-270-saat-ustu-fazla-mesai"
+  },
+  {
+    "id": "turkiye-149",
+    "category": "turkiye",
+    "type": "number",
+    "question": "Anıtkabir'deki Aslanlı Yol kaç metre uzunluğundadır?",
+    "answer": 262,
+    "kind": "quantity",
+    "unit": "metre",
+    "difficulty": "easy",
+    "explanation": "Yolun iki yanında oturur durumda 24 aslan heykeli bulunur.",
+    "source": "https://www.ktb.gov.tr/EN-104010/anitkabir.html"
+  },
+  {
+    "id": "turkiye-150",
+    "category": "turkiye",
+    "type": "number",
+    "question": "Bir yılda kaç ceza puanı dolduran sürücünün ehliyeti 2 ay geri alınır?",
+    "answer": 100,
+    "kind": "quantity",
+    "unit": "ceza puanı",
+    "difficulty": "easy",
+    "explanation": "Karayolları Trafik Kanunu 118. madde: 100 puan dolarsa ehliyet 2 ay alınır.",
+    "source": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.htm"
+  },
+  {
+    "id": "turkiye-151",
+    "category": "turkiye",
+    "type": "number",
+    "question": "İş Kanunu'na göre 15 yıllık işçinin yıllık izni en az kaç gündür?",
+    "answer": 26,
+    "kind": "quantity",
+    "unit": "gün",
+    "difficulty": "medium",
+    "explanation": "İş Kanunu 53. madde: 15 yıl ve üzeri kıdemde izin 26 günden az olamaz.",
+    "source": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4857.htm"
   }
 ]

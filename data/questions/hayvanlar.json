@@ -604,5 +604,53 @@
     "answerIndex": 1,
     "difficulty": "medium",
     "explanation": "Dişsiz ağızlarını uzun ve yapışkan dilleri tamamlar."
+  },
+  {
+    "id": "hayvanlar-159",
+    "category": "hayvanlar",
+    "type": "number",
+    "question": "Yavru bir köpeğin ağzında toplam kaç süt dişi bulunur?",
+    "answer": 28,
+    "kind": "quantity",
+    "unit": "diş",
+    "difficulty": "easy",
+    "explanation": "Yavru köpeğin 28 süt dişi var, sonra bunların yerini 42 kalıcı diş alıyor.",
+    "source": "https://www.msdvetmanual.com/en/dog-owners/digestive-disorders-of-dogs/dental-development-of-dogs"
+  },
+  {
+    "id": "hayvanlar-160",
+    "category": "hayvanlar",
+    "type": "number",
+    "question": "Üst çenesinde ön dişi olmayan yetişkin bir ineğin toplam kaç kalıcı dişi vardır?",
+    "answer": 32,
+    "kind": "quantity",
+    "unit": "diş",
+    "difficulty": "easy",
+    "explanation": "İneğin üst ön dişi yok ama yine de insan kadar, 32 dişi var.",
+    "source": "https://a-z-animals.com/animals/cows/do-cows-have-upper-teeth/"
+  },
+  {
+    "id": "hayvanlar-161",
+    "category": "hayvanlar",
+    "type": "number",
+    "question": "Yılbaşı sofralarının yıldızı hindinin yumurtası kuluçkada kaç günde çatlar?",
+    "answer": 28,
+    "kind": "quantity",
+    "unit": "gün",
+    "difficulty": "medium",
+    "explanation": "Hindi yumurtasının çatlaması tavuğunkinden bir hafta uzun sürüyor: 28 gün.",
+    "source": "https://extension.msstate.edu/agriculture/livestock/poultry/incubation-duration-periods"
+  },
+  {
+    "id": "hayvanlar-162",
+    "category": "hayvanlar",
+    "type": "number",
+    "question": "Kuluçkaya yatırılan bir tavuk yumurtası kaç günde civciv çıkarır?",
+    "answer": 21,
+    "kind": "quantity",
+    "unit": "gün",
+    "difficulty": "easy",
+    "explanation": "Tavuk yumurtasından civciv tam üç haftada, 21 günde çıkıyor.",
+    "source": "https://extension.msstate.edu/agriculture/livestock/poultry/incubation-duration-periods"
   }
 ]

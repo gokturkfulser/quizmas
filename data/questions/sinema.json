@@ -758,5 +758,53 @@
     "difficulty": "hard",
     "explanation": "Film, sifonun çekildiği ilk sinema filmi olarak anılır.",
     "source": "https://time.com/3907090/original-review-1960-psycho/"
+  },
+  {
+    "id": "sinema-138",
+    "category": "sinema",
+    "type": "number",
+    "question": "The Beatles, ABD Billboard Hot 100'de kaç şarkıyla 1 numaraya çıktı?",
+    "answer": 20,
+    "kind": "quantity",
+    "unit": "şarkı",
+    "difficulty": "easy",
+    "explanation": "Beatles 1964-1970 arasında Hot 100'ün zirvesine tam 20 kez çıktı.",
+    "source": "https://www.guinnessworldrecords.com/world-records/70015-most-no-1-singles-on-us-chart"
+  },
+  {
+    "id": "sinema-139",
+    "category": "sinema",
+    "type": "number",
+    "question": "Michael Jackson'ın Thriller albümü Billboard 200'de toplam kaç hafta 1 numara kaldı?",
+    "answer": 37,
+    "kind": "quantity",
+    "unit": "hafta",
+    "difficulty": "medium",
+    "explanation": "Thriller 1983-84'te Billboard 200 listesinin zirvesinde toplam 37 hafta kaldı.",
+    "source": "https://grammy.com/news/michael-jackson-thriller-reaches-billboard-chart-milestone"
+  },
+  {
+    "id": "sinema-140",
+    "category": "sinema",
+    "type": "number",
+    "question": "Taylor Swift'in The Eras Tour'u 2023-2024'te toplam kaç konserden oluştu?",
+    "answer": 149,
+    "kind": "quantity",
+    "unit": "konser",
+    "difficulty": "easy",
+    "explanation": "Turne Mart 2023'ten Aralık 2024'e kadar 149 konser sürdü.",
+    "source": "https://www.guinnessworldrecords.com/world-records/69631-highest-grossing-music-tour"
+  },
+  {
+    "id": "sinema-141",
+    "category": "sinema",
+    "type": "number",
+    "question": "Beyoncé, 2025 Grammy töreni sonunda kariyerinde toplam kaç Grammy kazanmıştı?",
+    "answer": 35,
+    "kind": "quantity",
+    "unit": "Grammy ödülü",
+    "difficulty": "easy",
+    "explanation": "2025'te 3 ödül daha alınca toplamı 35'e çıktı, Grammy tarihinin zirvesi.",
+    "source": "https://www.grammy.com/news/beyonce-grammys-facts-renaissance-songs-albums-jay-z-kids-blue-ivy-destinys-child-collaborators-halo-queen-bey/"
   }
 ]

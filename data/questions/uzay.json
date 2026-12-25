@@ -630,5 +630,29 @@
     "difficulty": "easy",
     "explanation": "Ay'a iniş ve dönüş, sekiz günden biraz uzun sürdü.",
     "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_PAOMissionReport.html"
+  },
+  {
+    "id": "uzay-143",
+    "category": "uzay",
+    "type": "number",
+    "question": "1968-1972 arasındaki Apollo uçuşlarında toplam kaç farklı astronot Ay'a gitti?",
+    "answer": 24,
+    "kind": "quantity",
+    "unit": "astronot",
+    "difficulty": "medium",
+    "explanation": "Ay'a 24 kişi gitti ama yalnızca 12'si yüzeyde yürüdü.",
+    "source": "https://science.nasa.gov/moon/moon-walkers"
+  },
+  {
+    "id": "uzay-144",
+    "category": "uzay",
+    "type": "number",
+    "question": "Scott Kelly'nin 2015-2016'daki \"Uzayda Bir Yıl\" görevi kaç gün sürdü?",
+    "answer": 340,
+    "kind": "quantity",
+    "unit": "gün",
+    "difficulty": "easy",
+    "explanation": "Adı \"bir yıl\" olsa da görev ISS'te 340 gün sürdü.",
+    "source": "https://www.nasa.gov/news-release/nasa-astronaut-scott-kelly-returns-safely-to-earth-after-one-year-mission"
   }
 ]
