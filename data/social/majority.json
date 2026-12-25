@@ -1,0 +1,802 @@
+[
+  {
+    "id": "majority-1",
+    "text": "Mantının yanında olmazsa olmaz hangisi?",
+    "options": [
+      "Bol sarımsaklı yoğurt",
+      "Kızgın tereyağlı sos",
+      "Sumak ve kuru nane",
+      "Domates sosu"
+    ]
+  },
+  {
+    "id": "majority-2",
+    "text": "En iyi yılbaşı filmi hangisi?",
+    "options": [
+      "Evde Tek Başına",
+      "Aşk Her Yerde",
+      "Grinch",
+      "Die Hard"
+    ]
+  },
+  {
+    "id": "majority-3",
+    "text": "Yılbaşı sofrasının yıldızı ne olmalı?",
+    "options": [
+      "Fırında hindi",
+      "İç pilavlı tavuk",
+      "Kuzu tandır",
+      "Bol çeşit meze"
+    ]
+  },
+  {
+    "id": "majority-4",
+    "text": "Yılbaşı gecesi için en iyi plan hangisi?",
+    "options": [
+      "Evde arkadaşlarla",
+      "Kalabalık bir mekan",
+      "Sokakta geri sayım",
+      "Dağ evinde küçük grup"
+    ]
+  },
+  {
+    "id": "majority-5",
+    "text": "Saat 00.00 olunca ilk ne yapılır?",
+    "options": [
+      "Sarılma turu",
+      "Havai fişek izlemek",
+      "Fotoğraf, video çekmek",
+      "Mesajlara cevap vermek"
+    ]
+  },
+  {
+    "id": "majority-6",
+    "text": "Kahvaltının asıl yıldızı hangisi?",
+    "options": [
+      "Menemen",
+      "Sucuklu yumurta",
+      "Sıcak simit",
+      "Börek"
+    ]
+  },
+  {
+    "id": "majority-7",
+    "text": "Menemen nasıl olmalı?",
+    "options": [
+      "Soğanlı",
+      "Soğansız",
+      "Kaşarlı",
+      "Sucuklu"
+    ]
+  },
+  {
+    "id": "majority-8",
+    "text": "Gecenin son durağı hangisi olmalı?",
+    "options": [
+      "Kokoreç",
+      "Midye dolma",
+      "Tavuk dürüm",
+      "Islak hamburger"
+    ]
+  },
+  {
+    "id": "majority-9",
+    "text": "Çayın yanına en çok ne yakışır?",
+    "options": [
+      "Simit",
+      "Poğaça",
+      "Kurabiye",
+      "Açma"
+    ]
+  },
+  {
+    "id": "majority-10",
+    "text": "Hangi diziyi baştan izlemekten bıkılmaz?",
+    "options": [
+      "Avrupa Yakası",
+      "Leyla ile Mecnun",
+      "Ezel",
+      "Behzat Ç."
+    ]
+  },
+  {
+    "id": "majority-11",
+    "text": "Uzun yolda en iyi giden müzik hangisi?",
+    "options": [
+      "90'lar Türkçe pop",
+      "Arabesk",
+      "Rock",
+      "Rap"
+    ]
+  },
+  {
+    "id": "majority-12",
+    "text": "Karaokede ilk açılması gereken şarkı?",
+    "options": [
+      "Tarkan – Kuzu Kuzu",
+      "Mustafa Sandal – Araba",
+      "Sertab – Everyway That I Can",
+      "Sezen Aksu – Firuze"
+    ]
+  },
+  {
+    "id": "majority-13",
+    "text": "Tatlıların kralı hangisi?",
+    "options": [
+      "Baklava",
+      "Künefe",
+      "Fırın sütlaç",
+      "Profiterol"
+    ]
+  },
+  {
+    "id": "majority-14",
+    "text": "Lahmacunun içine ne konur?",
+    "options": [
+      "Bol maydanoz ve limon",
+      "Soğan salatası",
+      "Hiçbir şey, sade",
+      "Acı biber turşusu"
+    ]
+  },
+  {
+    "id": "majority-15",
+    "text": "En güzel mevsim hangisi?",
+    "options": [
+      "İlkbahar",
+      "Yaz",
+      "Sonbahar",
+      "Kış"
+    ]
+  },
+  {
+    "id": "majority-16",
+    "text": "Bir haftalık tatil için ilk tercih?",
+    "options": [
+      "Ege kasabası",
+      "Karadeniz yaylası",
+      "Kapadokya",
+      "Yurt dışı şehir turu"
+    ]
+  },
+  {
+    "id": "majority-17",
+    "text": "İdeal pazar sabahı nasıl geçer?",
+    "options": [
+      "Dışarıda serpme kahvaltı",
+      "Evde uzun kahvaltı",
+      "Öğlene kadar uyumak",
+      "Erkenden yürüyüş"
+    ]
+  },
+  {
+    "id": "majority-18",
+    "text": "Tek bir süper güç seçecek olsan?",
+    "options": [
+      "Görünmezlik",
+      "Işınlanma",
+      "Zihin okuma",
+      "Zamanı durdurma"
+    ]
+  },
+  {
+    "id": "majority-19",
+    "text": "En güzel yılbaşı hediyesi hangisi?",
+    "options": [
+      "Bir deneyim hediyesi",
+      "El yapımı bir şey",
+      "İyi bir kitap",
+      "Kokulu mum"
+    ]
+  },
+  {
+    "id": "majority-20",
+    "text": "Yeni yıl için en çok verilen karar?",
+    "options": [
+      "Spora başlamak",
+      "Yeni dil öğrenmek",
+      "Daha çok kitap okumak",
+      "Telefonu az kullanmak"
+    ]
+  },
+  {
+    "id": "majority-21",
+    "text": "Patates kızartmasının yanına hangisi?",
+    "options": [
+      "Ketçap",
+      "Mayonez",
+      "İkisi karışık",
+      "Barbekü sosu"
+    ]
+  },
+  {
+    "id": "majority-22",
+    "text": "Film gecesinin atıştırmalığı hangisi?",
+    "options": [
+      "Patlamış mısır",
+      "Çekirdek",
+      "Cips",
+      "Çikolata"
+    ]
+  },
+  {
+    "id": "majority-23",
+    "text": "Yılbaşı gecesi oynanacak oyun?",
+    "options": [
+      "Tombala",
+      "Tabu",
+      "Uno",
+      "Monopoly"
+    ]
+  },
+  {
+    "id": "majority-24",
+    "text": "Pizzada ilk tercih hangisi?",
+    "options": [
+      "Karışık",
+      "Margarita",
+      "Sucuklu",
+      "Bol peynirli"
+    ]
+  },
+  {
+    "id": "majority-25",
+    "text": "Yemekleriyle en iddialı şehir hangisi?",
+    "options": [
+      "Gaziantep",
+      "Hatay",
+      "Adana",
+      "İzmir"
+    ]
+  },
+  {
+    "id": "majority-26",
+    "text": "Dondurmada ilk tercih hangi top?",
+    "options": [
+      "Çikolata",
+      "Vanilya",
+      "Antep fıstığı",
+      "Maraş usulü sade"
+    ]
+  },
+  {
+    "id": "majority-27",
+    "text": "Bir ay tek uygulama kullanabilsen?",
+    "options": [
+      "WhatsApp",
+      "Instagram",
+      "YouTube",
+      "Spotify"
+    ]
+  },
+  {
+    "id": "majority-28",
+    "text": "Kış akşamının içeceği hangisi?",
+    "options": [
+      "Sahlep",
+      "Sıcak çikolata",
+      "Boza",
+      "Ihlamur"
+    ]
+  },
+  {
+    "id": "majority-29",
+    "text": "En iyi Türk komedi filmi hangisi?",
+    "options": [
+      "Hababam Sınıfı",
+      "G.O.R.A.",
+      "Vizontele",
+      "Eyyvah Eyvah"
+    ]
+  },
+  {
+    "id": "majority-30",
+    "text": "Yılbaşı ağacı ne zaman kurulmalı?",
+    "options": [
+      "Kasım sonunda",
+      "Aralık başında",
+      "Yılbaşına bir hafta kala",
+      "Son gün, aceleyle"
+    ]
+  },
+  {
+    "id": "majority-31",
+    "text": "Yeni bir diziyi nasıl izlersin?",
+    "options": [
+      "Bir gecede bitirmek",
+      "Günde bir bölüm",
+      "Haftalık bekleyerek",
+      "Arka planda açık"
+    ]
+  },
+  {
+    "id": "majority-32",
+    "text": "Günün kahvesi hangisi olmalı?",
+    "options": [
+      "Türk kahvesi",
+      "Filtre kahve",
+      "Latte",
+      "Espresso"
+    ]
+  },
+  {
+    "id": "majority-33",
+    "text": "Döner en güzel nasıl yenir?",
+    "options": [
+      "Dürüm",
+      "Ekmek arası",
+      "İskender",
+      "Pilav üstü"
+    ]
+  },
+  {
+    "id": "majority-34",
+    "text": "Sokakta yenen en iyi şey hangisi?",
+    "options": [
+      "Balık ekmek",
+      "Midye dolma",
+      "Kokoreç",
+      "Islak hamburger"
+    ]
+  },
+  {
+    "id": "majority-35",
+    "text": "Evi bir anda yılbaşı gibi yapan ne?",
+    "options": [
+      "Yılbaşı ağacı",
+      "Peri ışıkları",
+      "Mandalina kokusu",
+      "Kapıda çelenk"
+    ]
+  },
+  {
+    "id": "majority-36",
+    "text": "Yılbaşı gecesi arka planda ne açık olur?",
+    "options": [
+      "Yılbaşı şovu",
+      "Hazır bir çalma listesi",
+      "Klasik bir film",
+      "Hiçbir şey, sohbet yeter"
+    ]
+  },
+  {
+    "id": "majority-37",
+    "text": "Pidenin en iyisi hangisi?",
+    "options": [
+      "Kıymalı",
+      "Kuşbaşılı",
+      "Kaşarlı",
+      "Karışık"
+    ]
+  },
+  {
+    "id": "majority-38",
+    "text": "Pilavın yanına en iyi ne gider?",
+    "options": [
+      "Kuru fasulye",
+      "Nohut",
+      "Tavuk sote",
+      "Cacık"
+    ]
+  },
+  {
+    "id": "majority-39",
+    "text": "Hangi dizinin finali insanı en çok kızdırdı?",
+    "options": [
+      "Game of Thrones",
+      "How I Met Your Mother",
+      "Lost",
+      "Dexter"
+    ]
+  },
+  {
+    "id": "majority-40",
+    "text": "Hüzünlü bir akşamda kim açılır?",
+    "options": [
+      "Müslüm Gürses",
+      "Sezen Aksu",
+      "Duman",
+      "Teoman"
+    ]
+  },
+  {
+    "id": "majority-41",
+    "text": "Şarj yüzde kaça inince panik başlar?",
+    "options": [
+      "%50",
+      "%20",
+      "%10",
+      "%1'e kadar sakinim"
+    ]
+  },
+  {
+    "id": "majority-42",
+    "text": "Uzun bir olay anlatılacaksa nasıl?",
+    "options": [
+      "Sesli mesaj",
+      "Upuzun bir yazı",
+      "Direkt arama",
+      "Buluşunca anlatırım"
+    ]
+  },
+  {
+    "id": "majority-43",
+    "text": "Börekte en iyi iç hangisi?",
+    "options": [
+      "Peynirli",
+      "Kıymalı",
+      "Patatesli",
+      "Ispanaklı"
+    ]
+  },
+  {
+    "id": "majority-44",
+    "text": "Gece yarısı acıkınca ilk ne yapılır?",
+    "options": [
+      "Tost yapılır",
+      "Hazır erişte",
+      "Sipariş verilir",
+      "Dolapta ne varsa"
+    ]
+  },
+  {
+    "id": "majority-45",
+    "text": "Kebapçıda ilk sipariş hangisi?",
+    "options": [
+      "Adana",
+      "Urfa",
+      "İskender",
+      "Beyti"
+    ]
+  },
+  {
+    "id": "majority-46",
+    "text": "Yılbaşı gecesi ne giyilir?",
+    "options": [
+      "Şık bir kıyafet",
+      "Pijama",
+      "Mutlaka kırmızı bir şey",
+      "Yılbaşı kazağı"
+    ]
+  },
+  {
+    "id": "majority-47",
+    "text": "Yılbaşı gecesi ne zaman biter?",
+    "options": [
+      "Saat 1 gibi",
+      "Saat 3 gibi",
+      "Sabaha karşı",
+      "Kahvaltıyla"
+    ]
+  },
+  {
+    "id": "majority-48",
+    "text": "Hayalindeki yılbaşı nerede geçer?",
+    "options": [
+      "Karlı bir dağ evinde",
+      "Avrupa'da bir meydanda",
+      "İstanbul'da bir terasta",
+      "Sıcak bir ülkede"
+    ]
+  },
+  {
+    "id": "majority-49",
+    "text": "Kar yağınca ilk ne yapılır?",
+    "options": [
+      "Fotoğraf çekilir",
+      "Hemen dışarı çıkılır",
+      "Kardan adam yapılır",
+      "Battaniyeye girilir"
+    ]
+  },
+  {
+    "id": "majority-50",
+    "text": "Türk kahvesinin yanında ne olmalı?",
+    "options": [
+      "Lokum",
+      "Çikolata",
+      "Kurabiye",
+      "Sadece su"
+    ]
+  },
+  {
+    "id": "majority-51",
+    "text": "Friends'in en iyi karakteri kim?",
+    "options": [
+      "Chandler",
+      "Joey",
+      "Phoebe",
+      "Monica"
+    ]
+  },
+  {
+    "id": "majority-52",
+    "text": "Yolculukta hangi koltuk alınır?",
+    "options": [
+      "Cam kenarı",
+      "Koridor",
+      "En ön",
+      "En arka"
+    ]
+  },
+  {
+    "id": "majority-53",
+    "text": "Mantının üstüne en çok ne yakışır?",
+    "options": [
+      "Bol sarımsaklı yoğurt",
+      "Tereyağında pul biber",
+      "Sumak ve kuru nane",
+      "Domates sosu"
+    ]
+  },
+  {
+    "id": "majority-54",
+    "text": "Yılbaşında hangi film açılır?",
+    "options": [
+      "Evde Tek Başına",
+      "Aşk Her Yerde",
+      "Grinch",
+      "Kutup Ekspresi"
+    ]
+  },
+  {
+    "id": "majority-55",
+    "text": "Menemene soğan girer mi?",
+    "options": [
+      "Tabii ki girer",
+      "Asla, menemen bozulur",
+      "Az, belli olmayacak kadar",
+      "Kim yapıyorsa o karar verir"
+    ]
+  },
+  {
+    "id": "majority-56",
+    "text": "Serpme kahvaltıda ilk el nereye gider?",
+    "options": [
+      "Kaymak ve bal",
+      "Sigara böreği",
+      "Sucuk",
+      "Peynir tabağı"
+    ]
+  },
+  {
+    "id": "majority-57",
+    "text": "Dizinin jeneriği atlanır mı?",
+    "options": [
+      "Her seferinde atlanır",
+      "Asla, jenerik kutsaldır",
+      "Sadece güzelse dinlenir",
+      "Bir kez dinlenir, sonra geç"
+    ]
+  },
+  {
+    "id": "majority-58",
+    "text": "En efsane dizi jeneriği hangisi?",
+    "options": [
+      "Game of Thrones",
+      "Avrupa Yakası",
+      "Ezel",
+      "Behzat Ç."
+    ]
+  },
+  {
+    "id": "majority-59",
+    "text": "Hababam Sınıfı'nın gönüllerdeki birincisi?",
+    "options": [
+      "Mahmut Hoca",
+      "İnek Şaban",
+      "Damat Ferit",
+      "Güdük Necmi"
+    ]
+  },
+  {
+    "id": "majority-60",
+    "text": "Avrupa Yakası'nda en çok kim güldürür?",
+    "options": [
+      "Burhan Altıntop",
+      "Şahika",
+      "Volkan",
+      "Tahsin"
+    ]
+  },
+  {
+    "id": "majority-61",
+    "text": "Türk rock'ında bir numaralı grup?",
+    "options": [
+      "Duman",
+      "maNga",
+      "Mor ve Ötesi",
+      "MFÖ"
+    ]
+  },
+  {
+    "id": "majority-62",
+    "text": "Plajda denizden çıkınca ne yenir?",
+    "options": [
+      "Haşlanmış mısır",
+      "Midye dolma",
+      "Karpuz ve peynir",
+      "Kaşarlı tost"
+    ]
+  },
+  {
+    "id": "majority-63",
+    "text": "Tostun en iyisi hangisi?",
+    "options": [
+      "Sade kaşarlı",
+      "Karışık",
+      "Sucuklu kaşarlı",
+      "Ayvalık tostu"
+    ]
+  },
+  {
+    "id": "majority-64",
+    "text": "Mangal yanınca ızgaraya ilk ne konur?",
+    "options": [
+      "Köfte",
+      "Tavuk kanat",
+      "Sucuk ve ekmek",
+      "Pirzola"
+    ]
+  },
+  {
+    "id": "majority-65",
+    "text": "Mercimek çorbasına ne eklenir?",
+    "options": [
+      "Bol limon",
+      "Pul biberli yağ",
+      "Kuru nane",
+      "Kıtır ekmek"
+    ]
+  },
+  {
+    "id": "majority-66",
+    "text": "Sütlacın üstüne ne serpilir?",
+    "options": [
+      "Tarçın",
+      "Fındık",
+      "Hindistan cevizi",
+      "Hiçbir şey, sade iyidir"
+    ]
+  },
+  {
+    "id": "majority-67",
+    "text": "Gelen mesaja ne zaman dönülür?",
+    "options": [
+      "Anında",
+      "Beş dakika içinde",
+      "Birkaç saat sonra",
+      "Aklına geldiğinde"
+    ]
+  },
+  {
+    "id": "majority-68",
+    "text": "Tanımadığın numara arayınca ne yapılır?",
+    "options": [
+      "Hemen açılır",
+      "Çalsın, bakılmaz",
+      "Sonra Google'da aratılır",
+      "Mesaj atsın diye beklenir"
+    ]
+  },
+  {
+    "id": "majority-69",
+    "text": "Valiz ne zaman hazırlanır?",
+    "options": [
+      "Bir hafta önceden",
+      "Bir gün önce akşam",
+      "Gece yarısı son dakika",
+      "Çıkmadan on dakika önce"
+    ]
+  },
+  {
+    "id": "majority-70",
+    "text": "Tabak makineye girmeden önce ne olur?",
+    "options": [
+      "Güzelce durulanır",
+      "Sadece artıklar sıyrılır",
+      "Olduğu gibi atılır",
+      "Neredeyse elde yıkanır"
+    ]
+  },
+  {
+    "id": "majority-71",
+    "text": "Uyumadan önce son yapılan şey?",
+    "options": [
+      "Telefonda takılmak",
+      "Bir bölüm dizi",
+      "Birkaç sayfa kitap",
+      "Podcast açıp dalmak"
+    ]
+  },
+  {
+    "id": "majority-72",
+    "text": "Kışın hafta sonu kaçamak nereye?",
+    "options": [
+      "Uludağ",
+      "Kapadokya",
+      "Abant",
+      "Sarıkamış"
+    ]
+  },
+  {
+    "id": "majority-73",
+    "text": "İstanbul'a gelen arkadaşı ilk nereye götürürsün?",
+    "options": [
+      "Kadıköy",
+      "Beşiktaş",
+      "Sultanahmet",
+      "Balat"
+    ]
+  },
+  {
+    "id": "majority-74",
+    "text": "Market rafının en iyi çikolatası?",
+    "options": [
+      "Albeni",
+      "Metro",
+      "Kinder Bueno",
+      "Snickers"
+    ]
+  },
+  {
+    "id": "majority-75",
+    "text": "Yılbaşı mesajı ne zaman atılır?",
+    "options": [
+      "Tam 00:00'da",
+      "Akşamdan, önceden",
+      "Ertesi gün öğlen",
+      "Sadece gelene cevap verilir"
+    ]
+  },
+  {
+    "id": "majority-76",
+    "text": "Kumpire ilk ne konur?",
+    "options": [
+      "Mısır",
+      "Rus salatası",
+      "Sosis",
+      "Turşu"
+    ]
+  },
+  {
+    "id": "majority-77",
+    "text": "Kokoreç en güzel nasıl yenir?",
+    "options": [
+      "Yarım ekmek",
+      "Çeyrek ekmek",
+      "Dürüm",
+      "Tabakta porsiyon"
+    ]
+  },
+  {
+    "id": "majority-78",
+    "text": "Masaya ilk gelmesi gereken meze?",
+    "options": [
+      "Haydari",
+      "Acılı ezme",
+      "Fava",
+      "Humus"
+    ]
+  },
+  {
+    "id": "majority-79",
+    "text": "90'ların bir numaralı şarkısı hangisi?",
+    "options": [
+      "Şımarık",
+      "Hadi Bakalım",
+      "Aya Benzer",
+      "Abone"
+    ]
+  },
+  {
+    "id": "majority-80",
+    "text": "Tüm zamanların en iyi film serisi?",
+    "options": [
+      "Harry Potter",
+      "Yüzüklerin Efendisi",
+      "Star Wars",
+      "Marvel"
+    ]
+  }
+]

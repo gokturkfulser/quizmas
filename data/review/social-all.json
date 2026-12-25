@@ -1,0 +1,1288 @@
+{
+  "personal": [
+    {
+      "id": "personal-1",
+      "text": "Çocukken inandığın en saçma şey neydi?"
+    },
+    {
+      "id": "personal-2",
+      "text": "Telefonunda en çok utandığın uygulama hangisi?"
+    },
+    {
+      "id": "personal-3",
+      "text": "Gizlice bayıldığın ama kimseye söylemediğin şarkı?"
+    },
+    {
+      "id": "personal-4",
+      "text": "Hayatında yediğin en tuhaf yemek kombinasyonu?"
+    },
+    {
+      "id": "personal-5",
+      "text": "Bir süper gücün olsa ama tamamen işe yaramaz olsa, ne olurdu?"
+    },
+    {
+      "id": "personal-6",
+      "text": "Duşta en çok söylediğin şarkı?"
+    },
+    {
+      "id": "personal-7",
+      "text": "Hâlâ korktuğun en saçma şey ne?"
+    },
+    {
+      "id": "personal-8",
+      "text": "Kimsenin bilmediği gereksiz bir yeteneğin?"
+    },
+    {
+      "id": "personal-9",
+      "text": "En son ağladığın film ya da dizi?"
+    },
+    {
+      "id": "personal-10",
+      "text": "Telefonunda en çok kullandığın emoji?"
+    },
+    {
+      "id": "personal-11",
+      "text": "Bir günlüğüne hayvan olsan ne olurdun?"
+    },
+    {
+      "id": "personal-12",
+      "text": "Hayatının filmi çekilse adı ne olurdu?"
+    },
+    {
+      "id": "personal-13",
+      "text": "Bir ıssız adaya götüreceğin tek saçma eşya?"
+    },
+    {
+      "id": "personal-14",
+      "text": "Gizli suçluluk zevkin olan dizi ya da program?"
+    },
+    {
+      "id": "personal-15",
+      "text": "Hiç anlamadığın ama herkesin sevdiği şey?"
+    },
+    {
+      "id": "personal-16",
+      "text": "Karaokede asla vazgeçmeyeceğin şarkı?"
+    },
+    {
+      "id": "personal-17",
+      "text": "En son kendi kendine güldüğün şey?"
+    },
+    {
+      "id": "personal-18",
+      "text": "Asla yemem dediğin ama sonra bayıldığın yiyecek?"
+    },
+    {
+      "id": "personal-19",
+      "text": "Sonsuza kadar tek bir yemek yiyecek olsan, hangisi?"
+    },
+    {
+      "id": "personal-20",
+      "text": "Uykunda yaptığın en garip şey ne?"
+    },
+    {
+      "id": "personal-21",
+      "text": "Evde kimse yokken yaptığın en tuhaf şey?"
+    },
+    {
+      "id": "personal-22",
+      "text": "Hayatta en çok sinir olduğun küçük şey?"
+    },
+    {
+      "id": "personal-23",
+      "text": "Ünlü olsan ne için ünlü olurdun?"
+    },
+    {
+      "id": "personal-24",
+      "text": "Zaman makinen olsa ilk hangi yıla giderdin?"
+    },
+    {
+      "id": "personal-25",
+      "text": "Bu yıl verdiğin ama tutmadığın söz?"
+    },
+    {
+      "id": "personal-26",
+      "text": "Çocukken en çok istediğin ama alınmayan oyuncak?"
+    },
+    {
+      "id": "personal-27",
+      "text": "Markette sepetine hep giren ama aslında gereksiz olan şey ne?"
+    },
+    {
+      "id": "personal-28",
+      "text": "Yıllarca yanlış söylediğin bir kelime hangisi?"
+    },
+    {
+      "id": "personal-29",
+      "text": "Wi-Fi adını değiştirsen ne koyardın?"
+    },
+    {
+      "id": "personal-30",
+      "text": "Rüyanda gördüğün en saçma şey neydi?"
+    },
+    {
+      "id": "personal-31",
+      "text": "Bir dükkân açsan adı ne olurdu?"
+    },
+    {
+      "id": "personal-32",
+      "text": "Rapçi olsan sahne adın ne olurdu?"
+    },
+    {
+      "id": "personal-33",
+      "text": "Ölümüne savunduğun saçma bir fikir ne?"
+    },
+    {
+      "id": "personal-34",
+      "text": "2027'de denemek istediğin en saçma şey ne?"
+    },
+    {
+      "id": "personal-35",
+      "text": "Türkçeye eklemek istediğin uydurma bir kelime ve anlamı?"
+    },
+    {
+      "id": "personal-36",
+      "text": "Pizzaya koyduğun en tartışmalı malzeme ne?"
+    },
+    {
+      "id": "personal-37",
+      "text": "Bir yarışma programına katılsan sana hangi lakabı takarlardı?"
+    },
+    {
+      "id": "personal-38",
+      "text": "Arkadaşlarına attığın en anlamsız mesaj neydi?"
+    },
+    {
+      "id": "personal-39",
+      "text": "Odandaki bir eşya konuşabilse sana ilk ne derdi?"
+    },
+    {
+      "id": "personal-40",
+      "text": "Herkesin bildiği ama senin daha yeni öğrendiğin bir şey?"
+    },
+    {
+      "id": "personal-41",
+      "text": "Çocukken yaptığın en büyük 'icat' neydi?"
+    },
+    {
+      "id": "personal-42",
+      "text": "Evcil hayvanın olsa adını ne koyardın?"
+    },
+    {
+      "id": "personal-43",
+      "text": "Süper kahraman olsan zayıf noktan ne olurdu?"
+    },
+    {
+      "id": "personal-44",
+      "text": "En çok kullandığın bahane ne?"
+    },
+    {
+      "id": "personal-45",
+      "text": "Bir günlüğüne her şeyi sen yönetsen koyacağın en saçma yasak ne olurdu?"
+    },
+    {
+      "id": "personal-46",
+      "text": "Dünyadan tamamen silmek istediğin ev işi hangisi?"
+    },
+    {
+      "id": "personal-47",
+      "text": "Masa oyunlarında en kötü huyun ne?"
+    },
+    {
+      "id": "personal-48",
+      "text": "Hep yanında taşıdığın gereksiz bir eşya ne?"
+    },
+    {
+      "id": "personal-49",
+      "text": "Bir partide seni genelde nerede bulurlar?"
+    },
+    {
+      "id": "personal-50",
+      "text": "Seni bir saniyede mutlu eden küçük şey ne?"
+    },
+    {
+      "id": "personal-51",
+      "text": "Gece 3'te aklına takılan en saçma soru neydi?"
+    },
+    {
+      "id": "personal-52",
+      "text": "Bir anda gaza gelip bir haftada bıraktığın hobi neydi?"
+    },
+    {
+      "id": "personal-53",
+      "text": "Mutfakta gerçekten iyi yaptığın tek şey ne?"
+    },
+    {
+      "id": "personal-54",
+      "text": "Uykulu kafayla yaptığın en saçma hata neydi?"
+    },
+    {
+      "id": "personal-55",
+      "text": "Kafanda boşuna yer kaplayan en gereksiz bilgi ne?"
+    },
+    {
+      "id": "personal-56",
+      "text": "Çocukken yanlış bildiğin bir şarkı sözü?"
+    },
+    {
+      "id": "personal-57",
+      "text": "Bir filmin içine girebilsen hangisini seçerdin?"
+    },
+    {
+      "id": "personal-58",
+      "text": "Herkesin tuhaf bulduğu ama senin bayıldığın yemek ikilisi?"
+    },
+    {
+      "id": "personal-59",
+      "text": "Kırdığın en saçma kişisel rekor ne?"
+    },
+    {
+      "id": "personal-60",
+      "text": "Bir hayvanla konuşabilsen ona ilk ne sorardın?"
+    }
+  ],
+  "majority": [
+    {
+      "id": "majority-1",
+      "text": "Mantının yanında olmazsa olmaz hangisi?",
+      "options": [
+        "Bol sarımsaklı yoğurt",
+        "Kızgın tereyağlı sos",
+        "Sumak ve kuru nane",
+        "Domates sosu"
+      ]
+    },
+    {
+      "id": "majority-2",
+      "text": "En iyi yılbaşı filmi hangisi?",
+      "options": [
+        "Evde Tek Başına",
+        "Aşk Her Yerde",
+        "Grinch",
+        "Die Hard"
+      ]
+    },
+    {
+      "id": "majority-3",
+      "text": "Yılbaşı sofrasının yıldızı ne olmalı?",
+      "options": [
+        "Fırında hindi",
+        "İç pilavlı tavuk",
+        "Kuzu tandır",
+        "Bol çeşit meze"
+      ]
+    },
+    {
+      "id": "majority-4",
+      "text": "Yılbaşı gecesi için en iyi plan hangisi?",
+      "options": [
+        "Evde arkadaşlarla",
+        "Kalabalık bir mekan",
+        "Sokakta geri sayım",
+        "Dağ evinde küçük grup"
+      ]
+    },
+    {
+      "id": "majority-5",
+      "text": "Saat 00.00 olunca ilk ne yapılır?",
+      "options": [
+        "Sarılma turu",
+        "Havai fişek izlemek",
+        "Fotoğraf, video çekmek",
+        "Mesajlara cevap vermek"
+      ]
+    },
+    {
+      "id": "majority-6",
+      "text": "Kahvaltının asıl yıldızı hangisi?",
+      "options": [
+        "Menemen",
+        "Sucuklu yumurta",
+        "Sıcak simit",
+        "Börek"
+      ]
+    },
+    {
+      "id": "majority-7",
+      "text": "Menemen nasıl olmalı?",
+      "options": [
+        "Soğanlı",
+        "Soğansız",
+        "Kaşarlı",
+        "Sucuklu"
+      ]
+    },
+    {
+      "id": "majority-8",
+      "text": "Gecenin son durağı hangisi olmalı?",
+      "options": [
+        "Kokoreç",
+        "Midye dolma",
+        "Tavuk dürüm",
+        "Islak hamburger"
+      ]
+    },
+    {
+      "id": "majority-9",
+      "text": "Çayın yanına en çok ne yakışır?",
+      "options": [
+        "Simit",
+        "Poğaça",
+        "Kurabiye",
+        "Açma"
+      ]
+    },
+    {
+      "id": "majority-10",
+      "text": "Hangi diziyi baştan izlemekten bıkılmaz?",
+      "options": [
+        "Avrupa Yakası",
+        "Leyla ile Mecnun",
+        "Ezel",
+        "Behzat Ç."
+      ]
+    },
+    {
+      "id": "majority-11",
+      "text": "Uzun yolda en iyi giden müzik hangisi?",
+      "options": [
+        "90'lar Türkçe pop",
+        "Arabesk",
+        "Rock",
+        "Rap"
+      ]
+    },
+    {
+      "id": "majority-12",
+      "text": "Karaokede ilk açılması gereken şarkı?",
+      "options": [
+        "Tarkan – Kuzu Kuzu",
+        "Mustafa Sandal – Araba",
+        "Sertab – Everyway That I Can",
+        "Sezen Aksu – Firuze"
+      ]
+    },
+    {
+      "id": "majority-13",
+      "text": "Tatlıların kralı hangisi?",
+      "options": [
+        "Baklava",
+        "Künefe",
+        "Fırın sütlaç",
+        "Profiterol"
+      ]
+    },
+    {
+      "id": "majority-14",
+      "text": "Lahmacunun içine ne konur?",
+      "options": [
+        "Bol maydanoz ve limon",
+        "Soğan salatası",
+        "Hiçbir şey, sade",
+        "Acı biber turşusu"
+      ]
+    },
+    {
+      "id": "majority-15",
+      "text": "En güzel mevsim hangisi?",
+      "options": [
+        "İlkbahar",
+        "Yaz",
+        "Sonbahar",
+        "Kış"
+      ]
+    },
+    {
+      "id": "majority-16",
+      "text": "Bir haftalık tatil için ilk tercih?",
+      "options": [
+        "Ege kasabası",
+        "Karadeniz yaylası",
+        "Kapadokya",
+        "Yurt dışı şehir turu"
+      ]
+    },
+    {
+      "id": "majority-17",
+      "text": "İdeal pazar sabahı nasıl geçer?",
+      "options": [
+        "Dışarıda serpme kahvaltı",
+        "Evde uzun kahvaltı",
+        "Öğlene kadar uyumak",
+        "Erkenden yürüyüş"
+      ]
+    },
+    {
+      "id": "majority-18",
+      "text": "Tek bir süper güç seçecek olsan?",
+      "options": [
+        "Görünmezlik",
+        "Işınlanma",
+        "Zihin okuma",
+        "Zamanı durdurma"
+      ]
+    },
+    {
+      "id": "majority-19",
+      "text": "En güzel yılbaşı hediyesi hangisi?",
+      "options": [
+        "Bir deneyim hediyesi",
+        "El yapımı bir şey",
+        "İyi bir kitap",
+        "Kokulu mum"
+      ]
+    },
+    {
+      "id": "majority-20",
+      "text": "Yeni yıl için en çok verilen karar?",
+      "options": [
+        "Spora başlamak",
+        "Yeni dil öğrenmek",
+        "Daha çok kitap okumak",
+        "Telefonu az kullanmak"
+      ]
+    },
+    {
+      "id": "majority-21",
+      "text": "Patates kızartmasının yanına hangisi?",
+      "options": [
+        "Ketçap",
+        "Mayonez",
+        "İkisi karışık",
+        "Barbekü sosu"
+      ]
+    },
+    {
+      "id": "majority-22",
+      "text": "Film gecesinin atıştırmalığı hangisi?",
+      "options": [
+        "Patlamış mısır",
+        "Çekirdek",
+        "Cips",
+        "Çikolata"
+      ]
+    },
+    {
+      "id": "majority-23",
+      "text": "Yılbaşı gecesi oynanacak oyun?",
+      "options": [
+        "Tombala",
+        "Tabu",
+        "Uno",
+        "Monopoly"
+      ]
+    },
+    {
+      "id": "majority-24",
+      "text": "Pizzada ilk tercih hangisi?",
+      "options": [
+        "Karışık",
+        "Margarita",
+        "Sucuklu",
+        "Bol peynirli"
+      ]
+    },
+    {
+      "id": "majority-25",
+      "text": "Yemekleriyle en iddialı şehir hangisi?",
+      "options": [
+        "Gaziantep",
+        "Hatay",
+        "Adana",
+        "İzmir"
+      ]
+    },
+    {
+      "id": "majority-26",
+      "text": "Dondurmada ilk tercih hangi top?",
+      "options": [
+        "Çikolata",
+        "Vanilya",
+        "Antep fıstığı",
+        "Maraş usulü sade"
+      ]
+    },
+    {
+      "id": "majority-27",
+      "text": "Bir ay tek uygulama kullanabilsen?",
+      "options": [
+        "WhatsApp",
+        "Instagram",
+        "YouTube",
+        "Spotify"
+      ]
+    },
+    {
+      "id": "majority-28",
+      "text": "Kış akşamının içeceği hangisi?",
+      "options": [
+        "Sahlep",
+        "Sıcak çikolata",
+        "Boza",
+        "Ihlamur"
+      ]
+    },
+    {
+      "id": "majority-29",
+      "text": "En iyi Türk komedi filmi hangisi?",
+      "options": [
+        "Hababam Sınıfı",
+        "G.O.R.A.",
+        "Vizontele",
+        "Eyyvah Eyvah"
+      ]
+    },
+    {
+      "id": "majority-30",
+      "text": "Yılbaşı ağacı ne zaman kurulmalı?",
+      "options": [
+        "Kasım sonunda",
+        "Aralık başında",
+        "Yılbaşına bir hafta kala",
+        "Son gün, aceleyle"
+      ]
+    },
+    {
+      "id": "majority-31",
+      "text": "Yeni bir diziyi nasıl izlersin?",
+      "options": [
+        "Bir gecede bitirmek",
+        "Günde bir bölüm",
+        "Haftalık bekleyerek",
+        "Arka planda açık"
+      ]
+    },
+    {
+      "id": "majority-32",
+      "text": "Günün kahvesi hangisi olmalı?",
+      "options": [
+        "Türk kahvesi",
+        "Filtre kahve",
+        "Latte",
+        "Espresso"
+      ]
+    },
+    {
+      "id": "majority-33",
+      "text": "Döner en güzel nasıl yenir?",
+      "options": [
+        "Dürüm",
+        "Ekmek arası",
+        "İskender",
+        "Pilav üstü"
+      ]
+    },
+    {
+      "id": "majority-34",
+      "text": "Sokakta yenen en iyi şey hangisi?",
+      "options": [
+        "Balık ekmek",
+        "Midye dolma",
+        "Kokoreç",
+        "Islak hamburger"
+      ]
+    },
+    {
+      "id": "majority-35",
+      "text": "Evi bir anda yılbaşı gibi yapan ne?",
+      "options": [
+        "Yılbaşı ağacı",
+        "Peri ışıkları",
+        "Mandalina kokusu",
+        "Kapıda çelenk"
+      ]
+    },
+    {
+      "id": "majority-36",
+      "text": "Yılbaşı gecesi arka planda ne açık olur?",
+      "options": [
+        "Yılbaşı şovu",
+        "Hazır bir çalma listesi",
+        "Klasik bir film",
+        "Hiçbir şey, sohbet yeter"
+      ]
+    },
+    {
+      "id": "majority-37",
+      "text": "Pidenin en iyisi hangisi?",
+      "options": [
+        "Kıymalı",
+        "Kuşbaşılı",
+        "Kaşarlı",
+        "Karışık"
+      ]
+    },
+    {
+      "id": "majority-38",
+      "text": "Pilavın yanına en iyi ne gider?",
+      "options": [
+        "Kuru fasulye",
+        "Nohut",
+        "Tavuk sote",
+        "Cacık"
+      ]
+    },
+    {
+      "id": "majority-39",
+      "text": "Hangi dizinin finali insanı en çok kızdırdı?",
+      "options": [
+        "Game of Thrones",
+        "How I Met Your Mother",
+        "Lost",
+        "Dexter"
+      ]
+    },
+    {
+      "id": "majority-40",
+      "text": "Hüzünlü bir akşamda kim açılır?",
+      "options": [
+        "Müslüm Gürses",
+        "Sezen Aksu",
+        "Duman",
+        "Teoman"
+      ]
+    },
+    {
+      "id": "majority-41",
+      "text": "Şarj yüzde kaça inince panik başlar?",
+      "options": [
+        "%50",
+        "%20",
+        "%10",
+        "%1'e kadar sakinim"
+      ]
+    },
+    {
+      "id": "majority-42",
+      "text": "Uzun bir olay anlatılacaksa nasıl?",
+      "options": [
+        "Sesli mesaj",
+        "Upuzun bir yazı",
+        "Direkt arama",
+        "Buluşunca anlatırım"
+      ]
+    },
+    {
+      "id": "majority-43",
+      "text": "Börekte en iyi iç hangisi?",
+      "options": [
+        "Peynirli",
+        "Kıymalı",
+        "Patatesli",
+        "Ispanaklı"
+      ]
+    },
+    {
+      "id": "majority-44",
+      "text": "Gece yarısı acıkınca ilk ne yapılır?",
+      "options": [
+        "Tost yapılır",
+        "Hazır erişte",
+        "Sipariş verilir",
+        "Dolapta ne varsa"
+      ]
+    },
+    {
+      "id": "majority-45",
+      "text": "Kebapçıda ilk sipariş hangisi?",
+      "options": [
+        "Adana",
+        "Urfa",
+        "İskender",
+        "Beyti"
+      ]
+    },
+    {
+      "id": "majority-46",
+      "text": "Yılbaşı gecesi ne giyilir?",
+      "options": [
+        "Şık bir kıyafet",
+        "Pijama",
+        "Mutlaka kırmızı bir şey",
+        "Yılbaşı kazağı"
+      ]
+    },
+    {
+      "id": "majority-47",
+      "text": "Yılbaşı gecesi ne zaman biter?",
+      "options": [
+        "Saat 1 gibi",
+        "Saat 3 gibi",
+        "Sabaha karşı",
+        "Kahvaltıyla"
+      ]
+    },
+    {
+      "id": "majority-48",
+      "text": "Hayalindeki yılbaşı nerede geçer?",
+      "options": [
+        "Karlı bir dağ evinde",
+        "Avrupa'da bir meydanda",
+        "İstanbul'da bir terasta",
+        "Sıcak bir ülkede"
+      ]
+    },
+    {
+      "id": "majority-49",
+      "text": "Kar yağınca ilk ne yapılır?",
+      "options": [
+        "Fotoğraf çekilir",
+        "Hemen dışarı çıkılır",
+        "Kardan adam yapılır",
+        "Battaniyeye girilir"
+      ]
+    },
+    {
+      "id": "majority-50",
+      "text": "Türk kahvesinin yanında ne olmalı?",
+      "options": [
+        "Lokum",
+        "Çikolata",
+        "Kurabiye",
+        "Sadece su"
+      ]
+    },
+    {
+      "id": "majority-51",
+      "text": "Friends'in en iyi karakteri kim?",
+      "options": [
+        "Chandler",
+        "Joey",
+        "Phoebe",
+        "Monica"
+      ]
+    },
+    {
+      "id": "majority-52",
+      "text": "Yolculukta hangi koltuk alınır?",
+      "options": [
+        "Cam kenarı",
+        "Koridor",
+        "En ön",
+        "En arka"
+      ]
+    },
+    {
+      "id": "majority-53",
+      "text": "Mantının üstüne en çok ne yakışır?",
+      "options": [
+        "Bol sarımsaklı yoğurt",
+        "Tereyağında pul biber",
+        "Sumak ve kuru nane",
+        "Domates sosu"
+      ]
+    },
+    {
+      "id": "majority-54",
+      "text": "Yılbaşında hangi film açılır?",
+      "options": [
+        "Evde Tek Başına",
+        "Aşk Her Yerde",
+        "Grinch",
+        "Kutup Ekspresi"
+      ]
+    },
+    {
+      "id": "majority-55",
+      "text": "Menemene soğan girer mi?",
+      "options": [
+        "Tabii ki girer",
+        "Asla, menemen bozulur",
+        "Az, belli olmayacak kadar",
+        "Kim yapıyorsa o karar verir"
+      ]
+    },
+    {
+      "id": "majority-56",
+      "text": "Serpme kahvaltıda ilk el nereye gider?",
+      "options": [
+        "Kaymak ve bal",
+        "Sigara böreği",
+        "Sucuk",
+        "Peynir tabağı"
+      ]
+    },
+    {
+      "id": "majority-57",
+      "text": "Dizinin jeneriği atlanır mı?",
+      "options": [
+        "Her seferinde atlanır",
+        "Asla, jenerik kutsaldır",
+        "Sadece güzelse dinlenir",
+        "Bir kez dinlenir, sonra geç"
+      ]
+    },
+    {
+      "id": "majority-58",
+      "text": "En efsane dizi jeneriği hangisi?",
+      "options": [
+        "Game of Thrones",
+        "Avrupa Yakası",
+        "Ezel",
+        "Behzat Ç."
+      ]
+    },
+    {
+      "id": "majority-59",
+      "text": "Hababam Sınıfı'nın gönüllerdeki birincisi?",
+      "options": [
+        "Mahmut Hoca",
+        "İnek Şaban",
+        "Damat Ferit",
+        "Güdük Necmi"
+      ]
+    },
+    {
+      "id": "majority-60",
+      "text": "Avrupa Yakası'nda en çok kim güldürür?",
+      "options": [
+        "Burhan Altıntop",
+        "Şahika",
+        "Volkan",
+        "Tahsin"
+      ]
+    },
+    {
+      "id": "majority-61",
+      "text": "Türk rock'ında bir numaralı grup?",
+      "options": [
+        "Duman",
+        "maNga",
+        "Mor ve Ötesi",
+        "MFÖ"
+      ]
+    },
+    {
+      "id": "majority-62",
+      "text": "Plajda denizden çıkınca ne yenir?",
+      "options": [
+        "Haşlanmış mısır",
+        "Midye dolma",
+        "Karpuz ve peynir",
+        "Kaşarlı tost"
+      ]
+    },
+    {
+      "id": "majority-63",
+      "text": "Tostun en iyisi hangisi?",
+      "options": [
+        "Sade kaşarlı",
+        "Karışık",
+        "Sucuklu kaşarlı",
+        "Ayvalık tostu"
+      ]
+    },
+    {
+      "id": "majority-64",
+      "text": "Mangal yanınca ızgaraya ilk ne konur?",
+      "options": [
+        "Köfte",
+        "Tavuk kanat",
+        "Sucuk ve ekmek",
+        "Pirzola"
+      ]
+    },
+    {
+      "id": "majority-65",
+      "text": "Mercimek çorbasına ne eklenir?",
+      "options": [
+        "Bol limon",
+        "Pul biberli yağ",
+        "Kuru nane",
+        "Kıtır ekmek"
+      ]
+    },
+    {
+      "id": "majority-66",
+      "text": "Sütlacın üstüne ne serpilir?",
+      "options": [
+        "Tarçın",
+        "Fındık",
+        "Hindistan cevizi",
+        "Hiçbir şey, sade iyidir"
+      ]
+    },
+    {
+      "id": "majority-67",
+      "text": "Gelen mesaja ne zaman dönülür?",
+      "options": [
+        "Anında",
+        "Beş dakika içinde",
+        "Birkaç saat sonra",
+        "Aklına geldiğinde"
+      ]
+    },
+    {
+      "id": "majority-68",
+      "text": "Tanımadığın numara arayınca ne yapılır?",
+      "options": [
+        "Hemen açılır",
+        "Çalsın, bakılmaz",
+        "Sonra Google'da aratılır",
+        "Mesaj atsın diye beklenir"
+      ]
+    },
+    {
+      "id": "majority-69",
+      "text": "Valiz ne zaman hazırlanır?",
+      "options": [
+        "Bir hafta önceden",
+        "Bir gün önce akşam",
+        "Gece yarısı son dakika",
+        "Çıkmadan on dakika önce"
+      ]
+    },
+    {
+      "id": "majority-70",
+      "text": "Tabak makineye girmeden önce ne olur?",
+      "options": [
+        "Güzelce durulanır",
+        "Sadece artıklar sıyrılır",
+        "Olduğu gibi atılır",
+        "Neredeyse elde yıkanır"
+      ]
+    },
+    {
+      "id": "majority-71",
+      "text": "Uyumadan önce son yapılan şey?",
+      "options": [
+        "Telefonda takılmak",
+        "Bir bölüm dizi",
+        "Birkaç sayfa kitap",
+        "Podcast açıp dalmak"
+      ]
+    },
+    {
+      "id": "majority-72",
+      "text": "Kışın hafta sonu kaçamak nereye?",
+      "options": [
+        "Uludağ",
+        "Kapadokya",
+        "Abant",
+        "Sarıkamış"
+      ]
+    },
+    {
+      "id": "majority-73",
+      "text": "İstanbul'a gelen arkadaşı ilk nereye götürürsün?",
+      "options": [
+        "Kadıköy",
+        "Beşiktaş",
+        "Sultanahmet",
+        "Balat"
+      ]
+    },
+    {
+      "id": "majority-74",
+      "text": "Market rafının en iyi çikolatası?",
+      "options": [
+        "Albeni",
+        "Metro",
+        "Kinder Bueno",
+        "Snickers"
+      ]
+    },
+    {
+      "id": "majority-75",
+      "text": "Yılbaşı mesajı ne zaman atılır?",
+      "options": [
+        "Tam 00:00'da",
+        "Akşamdan, önceden",
+        "Ertesi gün öğlen",
+        "Sadece gelene cevap verilir"
+      ]
+    },
+    {
+      "id": "majority-76",
+      "text": "Kumpire ilk ne konur?",
+      "options": [
+        "Mısır",
+        "Rus salatası",
+        "Sosis",
+        "Turşu"
+      ]
+    },
+    {
+      "id": "majority-77",
+      "text": "Kokoreç en güzel nasıl yenir?",
+      "options": [
+        "Yarım ekmek",
+        "Çeyrek ekmek",
+        "Dürüm",
+        "Tabakta porsiyon"
+      ]
+    },
+    {
+      "id": "majority-78",
+      "text": "Masaya ilk gelmesi gereken meze?",
+      "options": [
+        "Haydari",
+        "Acılı ezme",
+        "Fava",
+        "Humus"
+      ]
+    },
+    {
+      "id": "majority-79",
+      "text": "90'ların bir numaralı şarkısı hangisi?",
+      "options": [
+        "Şımarık",
+        "Hadi Bakalım",
+        "Aya Benzer",
+        "Abone"
+      ]
+    },
+    {
+      "id": "majority-80",
+      "text": "Tüm zamanların en iyi film serisi?",
+      "options": [
+        "Harry Potter",
+        "Yüzüklerin Efendisi",
+        "Star Wars",
+        "Marvel"
+      ]
+    }
+  ],
+  "among": [
+    {
+      "id": "among-1",
+      "text": "Zombi istilasında ilk kim gider?"
+    },
+    {
+      "id": "among-2",
+      "text": "Gece 3'te seni kim arar?"
+    },
+    {
+      "id": "among-3",
+      "text": "Aramızda kim yılbaşı hediyesini son dakika benzinlikten alır?"
+    },
+    {
+      "id": "among-4",
+      "text": "Geri sayımı kim kaçırır?"
+    },
+    {
+      "id": "among-5",
+      "text": "Aramızda kim gruba atılan mesajı üç gün sonra görür?"
+    },
+    {
+      "id": "among-6",
+      "text": "Bir yarışma programında milyonluk soruya kadar kim çıkar?"
+    },
+    {
+      "id": "among-7",
+      "text": "Aramızda kim kaybolup sonra 'Ben de sizi arıyordum' der?"
+    },
+    {
+      "id": "among-8",
+      "text": "Issız bir adada en uzun kim hayatta kalır?"
+    },
+    {
+      "id": "among-9",
+      "text": "Aramızda kim 'Beş dakikaya oradayım' deyip bir saat sonra gelir?"
+    },
+    {
+      "id": "among-10",
+      "text": "Karaokede mikrofonu kim bırakmaz?"
+    },
+    {
+      "id": "among-11",
+      "text": "Aramızda kim bir dizinin finalini herkese spoiler verir?"
+    },
+    {
+      "id": "among-12",
+      "text": "Aramızda kim bir gün ünlü olup bizi tanımazdan gelir?"
+    },
+    {
+      "id": "among-13",
+      "text": "Uzaylılar gelse onlarla ilk kim arkadaş olur?"
+    },
+    {
+      "id": "among-14",
+      "text": "Aramızda kim telefonunu elindeyken arar?"
+    },
+    {
+      "id": "among-15",
+      "text": "Aramızda kim yemek siparişinde yarım saat karar veremez?"
+    },
+    {
+      "id": "among-16",
+      "text": "Bir korku filminde 'Ben bir bakayım' deyip bodruma kim iner?"
+    },
+    {
+      "id": "among-17",
+      "text": "Aramızda kim sabah alarmını on kez erteler?"
+    },
+    {
+      "id": "among-18",
+      "text": "Aramızda kim bir tartışmayı kaybetse bile asla kabul etmez?"
+    },
+    {
+      "id": "among-19",
+      "text": "Aramızda kim gidilen her yerde garsonla kanka olur?"
+    },
+    {
+      "id": "among-20",
+      "text": "Aramızda kim bir sokak kedisi için evini kedi oteline çevirir?"
+    },
+    {
+      "id": "among-21",
+      "text": "Bir realite şovunda ilk hafta kim elenir?"
+    },
+    {
+      "id": "among-22",
+      "text": "Aramızda kim navigasyon açıkken bile yolu kaybeder?"
+    },
+    {
+      "id": "among-23",
+      "text": "Gizli ajan olsa en geç kim fark edilir?"
+    },
+    {
+      "id": "among-24",
+      "text": "Aramızda kim 'Bu son tur' deyip en son kalkar?"
+    },
+    {
+      "id": "among-25",
+      "text": "Aramızda kim emekli olunca bahçede domates yetiştirir?"
+    },
+    {
+      "id": "among-26",
+      "text": "Ortak çalma listesini kim bozar?"
+    },
+    {
+      "id": "among-27",
+      "text": "Aramızda kim yılbaşı kararlarını 2 Ocak'ta unutur?"
+    },
+    {
+      "id": "among-28",
+      "text": "Aramızda kim kendi doğum gününü unutur?"
+    },
+    {
+      "id": "among-29",
+      "text": "Kıyamet sonrası grubun lideri kim olur?"
+    },
+    {
+      "id": "among-30",
+      "text": "Aramızda kim markete gidip istediği hiçbir şeyi almadan döner?"
+    },
+    {
+      "id": "among-31",
+      "text": "Eve hırsız girse ona çay kim demler?"
+    },
+    {
+      "id": "among-32",
+      "text": "Aramızda kim tavlada yenilince zarı suçlar?"
+    },
+    {
+      "id": "among-33",
+      "text": "Aramızda kim kahve siparişini beş dakika anlatır?"
+    },
+    {
+      "id": "among-34",
+      "text": "Bir Orta Çağ filminde kral kim olur?"
+    },
+    {
+      "id": "among-35",
+      "text": "Aramızda kim saksıdaki çiçekle dertleşir?"
+    },
+    {
+      "id": "among-36",
+      "text": "Aramızda kim filmin ilk on dakikasında uyuyakalır?"
+    },
+    {
+      "id": "among-37",
+      "text": "Uzay gemisinde yanlış düğmeye kim basar?"
+    },
+    {
+      "id": "among-38",
+      "text": "Aramızda kim beş dakikalık sesli mesaj atar?"
+    },
+    {
+      "id": "among-39",
+      "text": "Aramızda kim her cevaptan sonra 'Aslında bunu biliyordum' der?"
+    },
+    {
+      "id": "among-40",
+      "text": "Aramızda kim mobilyayı kılavuza bakmadan kurup elinde vida artırır?"
+    },
+    {
+      "id": "among-41",
+      "text": "Zaman makinesini bulup tarihi ilk kim bozar?"
+    },
+    {
+      "id": "among-42",
+      "text": "Aramızda kim hayvanlarla konuşabilse sabaha kadar dedikodu yapar?"
+    },
+    {
+      "id": "among-43",
+      "text": "Aramızda kim sokaktaki her köpeğe selam verir?"
+    },
+    {
+      "id": "among-44",
+      "text": "Bir dedektif dizisinde katili ilk kim bulur?"
+    },
+    {
+      "id": "among-45",
+      "text": "Aramızda kim emojileri hep yanlış anlamda kullanır?"
+    },
+    {
+      "id": "among-46",
+      "text": "Aramızda kim şarkı sözlerini kendisi uydurur?"
+    },
+    {
+      "id": "among-47",
+      "text": "Aramızda kim kar yağınca ilk dışarı fırlar?"
+    },
+    {
+      "id": "among-48",
+      "text": "Masa oyununa kuralları okumadan kim başlar?"
+    },
+    {
+      "id": "among-49",
+      "text": "Aramızda kim yeni bir hobiye başlayıp bir hafta sonra bırakır?"
+    },
+    {
+      "id": "among-50",
+      "text": "Hava durumunu en dramatik kim sunar?"
+    },
+    {
+      "id": "among-51",
+      "text": "Aramızda kim çay demlemek için bile tarif açar?"
+    },
+    {
+      "id": "among-52",
+      "text": "Bir çizgi filmde kötü karakteri kim seslendirir?"
+    },
+    {
+      "id": "among-53",
+      "text": "Aramızda kim yeni telefonunun kutusunu yıllarca saklar?"
+    },
+    {
+      "id": "among-54",
+      "text": "Aramızda kim tatlıyı yemekten önce yer?"
+    },
+    {
+      "id": "among-55",
+      "text": "Aramızda kim boş evde bile 'Bir ses duydum' der?"
+    },
+    {
+      "id": "among-56",
+      "text": "Kamp ateşini kim bir türlü yakamaz?"
+    },
+    {
+      "id": "among-57",
+      "text": "Ödül töreninde en uzun teşekkür konuşmasını kim yapar?"
+    },
+    {
+      "id": "among-58",
+      "text": "Aramızda kim grubun adını her hafta değiştirir?"
+    },
+    {
+      "id": "among-59",
+      "text": "Aramızda kim 'Ben hallederim' deyip gizlice YouTube'dan öğrenir?"
+    },
+    {
+      "id": "among-60",
+      "text": "Aramızda kim tatilde bin fotoğraf çekip hiçbirine bakmaz?"
+    }
+  ]
+}
