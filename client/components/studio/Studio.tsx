@@ -136,30 +136,30 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
       <span className="st-curtain l" aria-hidden />
       <span className="st-curtain r" aria-hidden />
       <div className={`st-intro-card st-marquee chase ${compact ? 'st-marquee-sm w-full' : 'w-[min(72rem,86vw)]'}`}>
-        <div className={`st-board text-center ${compact ? 'px-4 pt-0 pb-4' : 'px-14 pb-10'}`}>
-          <div className={`st-board-slate ${compact ? '-mx-4 mb-3 px-3 py-2 text-[0.78rem]' : '-mx-14 mb-6 px-8 py-3 text-[1.3rem]'}`}>
+        <div className={`st-board text-center ${compact ? 'px-4 pt-0 pb-4' : 'px-14 pb-[3vh]'}`}>
+          <div className={`st-board-slate ${compact ? '-mx-4 mb-3 px-3 py-2 text-[0.78rem]' : '-mx-14 mb-[2vh] px-8 py-[1vh] text-[1.3rem]'}`}>
             <span>QTV · Yılbaşı özel</span>
             <b>{final ? 'Büyük final' : `Tur ${round.no} / ${round.of}`}</b>
           </div>
-          <Glyph name={ROUND_GLYPH[round.kind]} className={`st-intro-line mx-auto text-[var(--p-red-deep)] ${compact ? 'text-5xl' : 'text-[6rem]'}`} />
+          <Glyph name={ROUND_GLYPH[round.kind]} className={`st-intro-line mx-auto text-[var(--p-red-deep)] ${compact ? 'text-5xl' : 'text-[min(6rem,8vh)]'}`} />
           <h1
-            className={`st-intro-line mt-2 font-display leading-none font-black ${compact ? 'text-[2.6rem]' : 'text-[clamp(5rem,8vw,8.5rem)]'}`}
+            className={`st-intro-line mt-2 font-display leading-none font-black ${compact ? 'text-[2.6rem]' : 'text-[clamp(3.6rem,min(8vw,11vh),8.5rem)]'}`}
             style={{ fontStretch: '125%', letterSpacing: '-0.03em', animationDelay: '900ms' }}
           >
             {round.title ?? round.name}
           </h1>
           {round.tagline && (
-            <p className={`st-intro-line font-display font-extrabold text-[var(--p-red-deep)] ${compact ? 'mt-2 text-[1.15rem]' : 'mt-4 text-[2.4rem]'}`} style={{ animationDelay: '1050ms' }}>
+            <p className={`st-intro-line font-display font-extrabold text-[var(--p-red-deep)] ${compact ? 'mt-2 text-[1.15rem]' : 'mt-[1.5vh] text-[min(2.4rem,3.6vh)]'}`} style={{ animationDelay: '1050ms' }}>
               {round.tagline}
             </p>
           )}
-          <p className={`st-intro-line mx-auto font-semibold text-[var(--p-board-sub)] ${compact ? 'mt-3 text-[1rem]' : 'mt-5 max-w-4xl text-[1.8rem]'}`} style={{ animationDelay: '1150ms' }}>
+          <p className={`st-intro-line mx-auto font-semibold text-[var(--p-board-sub)] ${compact ? 'mt-3 text-[1rem]' : 'mt-[1.5vh] max-w-4xl text-[min(1.8rem,2.8vh)]'}`} style={{ animationDelay: '1150ms' }}>
             {round.rule}
           </p>
         </div>
       </div>
       {!final && (
-        <span className={`st-intro-line st-plate st-plate-gold relative ${compact ? 'mt-6 text-lg' : 'mt-10 text-[2rem]'}`} style={{ animationDelay: '1400ms' }}>
+        <span className={`st-intro-line st-plate st-plate-gold relative ${compact ? 'mt-6 text-lg' : 'mt-[3vh] text-[min(2rem,3vh)]'}`} style={{ animationDelay: '1400ms' }}>
           {round.count} soru
         </span>
       )}
@@ -176,7 +176,7 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
           ))}
         </div>
       )}
-      <div className={`relative flex items-center gap-2 ${compact ? 'mt-5' : 'mt-8'}`} aria-hidden>
+      <div className={`relative flex items-center gap-2 ${compact ? 'mt-5' : 'mt-[2.5vh]'}`} aria-hidden>
         {Array.from({ length: round.of }, (_, i) => (
           <span key={i} className={`st-round block ${compact ? 'size-3' : 'size-5'} ${i + 1 === round.no ? 'bg-[var(--p-mustard)]' : i + 1 < round.no ? 'bg-[var(--p-mustard-deep)]' : 'bg-[var(--p-deep)]'}`} style={{ boxShadow: 'inset 0 0 0 2px var(--p-ink)' }} />
         ))}
@@ -349,7 +349,7 @@ export function StudioPodium({ ranking, compact = false }: { ranking: RankRow[];
             {tier === 0 && show && <Trophy className={`st-trophy ${compact ? 'mb-1 h-16' : 'mb-2 h-[min(10vh,6rem)]'}`} />}
             <div className="anim-fade w-full" style={{ animationDelay: `${DELAY[pos]! + 560}ms`, animationDuration: '500ms' }}>
               <div className="flex min-h-[2.4em] flex-col items-center justify-center border-[3px] border-b-0 bg-[var(--p-deep)] px-2 py-1" style={{ borderColor: st.block }}>
-                <span className={`block max-w-full truncate font-display font-black ${compact ? 'text-[0.85rem]' : 'text-[1.75rem]'}`} style={{ fontStretch: compact ? '100%' : '108%' }} title={r.nickname}>
+                <span className={`block max-w-full font-display leading-tight font-black ${compact ? 'text-center text-[0.85rem] break-words' : 'truncate text-[1.75rem]'}`} style={{ fontStretch: compact ? '100%' : '108%' }} title={r.nickname}>
                   {r.nickname}
                 </span>
                 <CountUp value={r.score} from={0} duration={1400} className={`font-mono font-bold text-[var(--p-text)] ${compact ? 'text-xs' : 'text-[1.3rem]'}`} />
@@ -360,7 +360,7 @@ export function StudioPodium({ ranking, compact = false }: { ranking: RankRow[];
                 className={`st-step anim-slide-up grid w-full place-items-center ${compact ? st.hc : st.h}`}
                 style={{ '--block': st.block, '--blockdark': st.dark, animationDelay: `${DELAY[pos]}ms`, animationDuration: '560ms' } as CSSProperties}
               >
-                <b className={`font-display font-black ${compact ? 'text-4xl' : tier === 0 ? 'text-[5rem]' : tier === 1 ? 'text-[3.6rem]' : 'text-[3rem]'}`}>{r.rank}</b>
+                <b className={`font-display leading-none font-black ${compact ? 'text-4xl' : tier === 0 ? 'text-[5rem]' : tier === 1 ? 'text-[3.6rem]' : 'text-[3rem]'}`}>{r.rank}</b>
               </div>
             </div>
           </div>

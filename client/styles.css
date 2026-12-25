@@ -746,6 +746,9 @@ main[data-remote] .q-image {
   60% { transform: rotateY(-12deg); }
   100% { transform: none; }
 }
+.nsc-spot-card .nsc-fit {
+  transform-origin: center;
+}
 .nsc-fit {
   display: inline-block;
   max-width: none;
@@ -764,8 +767,18 @@ main[data-remote] .q-image {
 }
 .nsc-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.45em;
+  justify-content: space-between;
+  column-gap: 18em;
+  row-gap: 0;
+  min-width: 0;
+}
+.nsc-row > .nsc-fit {
+  max-width: 100%;
+}
+.nsc-open.gone {
+  opacity: 0;
 }
 .nsc-value {
   font-family: var(--font-display);
@@ -775,6 +788,8 @@ main[data-remote] .q-image {
   white-space: nowrap;
 }
 .nsc-diff {
+  margin-left: auto;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 24em;
   font-weight: 800;
@@ -838,10 +853,11 @@ main[data-remote] .q-image {
   pointer-events: none;
 }
 .nsc-spot-card {
+  max-width: 100%;
   animation: nsc-spot-in 520ms cubic-bezier(0.3, 1.4, 0.5, 1) both !important;
   gap: 0.2em;
   max-width: 92%;
-  padding: 22em 44em;
+  padding: 14em 36em;
   background: var(--nsc-card);
   color: var(--nsc-card-ink);
   border: 5px solid var(--nsc-edge);
@@ -850,21 +866,29 @@ main[data-remote] .q-image {
 }
 .nsc-exact {
   white-space: nowrap;
+  text-align: center;
+  line-height: 1.05;
   font-family: var(--font-display);
-  font-size: 50em;
+  font-size: 46em;
   font-weight: 900;
   color: var(--nsc-red);
   letter-spacing: 0.04em;
 }
 .nsc-spot-name {
   font-family: var(--font-display);
-  font-size: 64em;
+  font-size: 56em;
   font-weight: 900;
   line-height: 1.05;
 }
 .nsc-spot-line {
-  font-size: 32em;
+  font-size: 30em;
   font-weight: 700;
+}
+.nsc-spot.many .nsc-spot-name {
+  font-size: 40em;
+}
+.nsc-spot.many .nsc-spot-line {
+  font-size: 26em;
 }
 .nsc-spot-points {
   margin-top: 0.2em;
@@ -888,15 +912,16 @@ main[data-remote] .q-image {
 /* (a) kapalı kartlar */
 .nsc-closed {
   position: relative;
-  min-height: 6.2rem;
-  padding: 0.8rem 1.1rem 0.8rem 3.2rem;
+  min-height: 4.4rem;
+  padding: 0.45rem 1rem 0.45rem 3rem;
   background: var(--nsc-back);
   color: var(--nsc-back-ink);
   border: 3px solid var(--nsc-edge);
   transition: background 300ms ease;
 }
 .nsc-closed .nsc-name {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
+  line-height: 1.15;
 }
 .nsc-sub {
   font-size: 1.2rem;

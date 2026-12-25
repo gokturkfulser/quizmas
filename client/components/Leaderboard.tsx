@@ -35,7 +35,7 @@ export function Leaderboard({ rows, highlight, size = 'lg' }: { rows: RankRow[];
         return (
           <li
             key={r.id}
-            className={`absolute inset-x-0 flex items-center gap-4 rounded-2xl px-5 ${me ? 'bg-gold-300/14 ring-1 ring-gold-300/50' : 'glass'}`}
+            className={`absolute inset-x-0 flex items-center gap-3 rounded-2xl px-4 ${me ? 'bg-gold-300/14 ring-1 ring-gold-300/50' : 'glass'}`}
             style={{
               height: rowH,
               transform: `translate3d(0, ${i * (rowH + gap)}px, 0)`,
@@ -51,10 +51,11 @@ export function Leaderboard({ rows, highlight, size = 'lg' }: { rows: RankRow[];
                 <GlyphText name="fire">{r.streak}</GlyphText>
               </span>
             )}
-            {r.gained > 0 && (
-              <span className={`shrink-0 font-bold tabular-nums text-[#3ddc97] ${size === 'lg' ? 'text-base' : 'text-xs'} ${up ? 'anim-pop' : 'anim-fade'}`}>{formatScore(r.gained, { sign: true })}</span>
-            )}
-            <CountUp value={r.score} from={r.score - r.gained} className={`w-24 shrink-0 text-right font-display font-bold ${size === 'lg' ? 'text-2xl' : 'text-lg'}`} />
+            {/* puan ve kazanç alt alta: isim için yer kalır */}
+            <span className="flex shrink-0 flex-col items-end leading-tight">
+              <CountUp value={r.score} from={r.score - r.gained} className={`text-right font-display font-bold ${size === 'lg' ? 'text-2xl' : 'text-lg'}`} />
+              {r.gained > 0 && <span className={`font-bold tabular-nums text-[#3ddc97] ${size === 'lg' ? 'text-base' : 'text-xs'} ${up ? 'anim-pop' : 'anim-fade'}`}>{formatScore(r.gained, { sign: true })}</span>}
+            </span>
           </li>
         );
       })}

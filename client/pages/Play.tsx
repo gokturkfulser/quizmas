@@ -567,8 +567,10 @@ function Standing({ view }: { view: Extract<PlayerView, { phase: 'leaderboard' }
             <span className="flex-1 truncate font-display text-lg font-semibold">
               Sen <span className="text-sm font-medium text-ink-400">· {view.me.nickname}</span>
             </span>
-            {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">{formatScore(view.me.last.gained, { sign: true })}</span>}
-            <span className="font-display text-lg font-bold tabular-nums">{formatScore(view.me.score)}</span>
+            <span className="flex shrink-0 flex-col items-end leading-tight">
+              <span className="font-display text-lg font-bold tabular-nums">{formatScore(view.me.score)}</span>
+              {view.me.last && view.me.last.gained > 0 && <span className="text-xs font-bold text-[#3ddc97] tabular-nums">{formatScore(view.me.last.gained, { sign: true })}</span>}
+            </span>
           </div>
         </>
       ) : null}

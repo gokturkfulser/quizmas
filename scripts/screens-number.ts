@@ -35,6 +35,8 @@ const SPEC: { answer: number; kind: 'year' | 'quantity'; unit?: string }[] = [
   { answer: 250, kind: 'quantity', unit: 'adet' },
   { answer: 8100000000, kind: 'quantity', unit: 'kişi' },
   { answer: 206, kind: 'quantity', unit: 'kemik' },
+  { answer: 73400000, kind: 'quantity', unit: 'ton' },
+  { answer: 2350, kind: 'quantity', unit: 'km' },
 ];
 const sub = cats.find((c) => c.parent && !c.id.includes('final'))!.id;
 const synth: Question[] = SPEC.map((s, i) => ({ id: `test-num-${i + 1}`, category: sub, type: 'number', question: `Test sayı sorusu ${i + 1}`, options: [], answerIndex: -1, difficulty: 'medium', answer: s.answer, kind: s.kind, ...(s.unit ? { unit: s.unit } : {}) }) as unknown as Question);
@@ -134,11 +136,20 @@ for (const name of NAMES) {
   bots.push({ name, s, id: j.playerId });
 }
 const phoneId = (room().roster() as any[]).find((p) => p.nickname === 'Noel Baba').id;
-const set = await emit(ctl, 'host:settings', { mode: 'rounds', durationSec: 30, rounds: [{ kind: 'classic', count: 5, categories: ['test-sorulari'], preset: 'balanced', golden: false }, { kind: 'number', count: 8, categories: [], preset: 'balanced', golden: false }] });
+const set = await emit(ctl, 'host:settings', { mode: 'rounds', durationSec: 30, rounds: [{ kind: 'classic', count: 5, categories: ['test-sorulari'], preset: 'balanced', golden: false }, { kind: 'number', count: 10, categories: [], preset: 'balanced', golden: false }] });
 if (!set.ok) throw new Error(set.message);
 { const st = await emit(ctl, 'host:start'); if (!st.ok) throw new Error('start: ' + st.message); }
 
-const SCEN = ['15-yakin', 'tek-uclu', 'herkes-az', 'herkes-cok', 'tam-isabet', 'esitlik', 'tek-oyuncu', 'tahmin-yok'];
+const SCEN = ['15-yakin', 'tek-uclu', 'herkes-az', 'herkes-cok', 'tam-isabet', 'esitlik', 'tek-oyuncu', 'tahmin-yok', 'kil-payi', 'buyuk-sayi'];
+const done = new Set<number>();
+// soru sırası rastgele: senaryo, cevaba uygun ilk kalan senaryo (büyük sayı ≥ 1 milyon, kıl payı miktar sorusu)
+function pickScenario(A: number, year: boolean): number {
+  const ok = (i: number) => (i === 9 ? A >= 1e6 : i === 8 ? !year && A >= 300 && A < 1e6 : A < 1e6);
+  const order = [9, 8, 0, 1, 4, 2, 3, 5, 6, 7];
+  const i = order.find((k) => !done.has(k) && ok(k)) ?? order.find((k) => !done.has(k))!;
+  done.add(i);
+  return i;
+}
 function guesses(i: number, A: number, year: boolean): (number | null)[] {
   const n = 15;
   const step = year ? 1 : Math.max(1, Math.round(A * 0.004));
@@ -151,11 +162,15 @@ function guesses(i: number, A: number, year: boolean): (number | null)[] {
     case 4: return Array.from({ length: n }, (_, k) => (k === 4 ? A : r((k - 7) * 4 + (k > 7 ? 3 : -3))));
     case 5: return Array.from({ length: n }, (_, k) => (k === 2 ? r(-5) : k === 9 ? r(5) : r((k < 7 ? -1 : 1) * (12 + k * 3))));
     case 6: return Array.from({ length: n }, (_, k) => (k === 0 ? r(-17) : null));
+    // kıl payı: biri %1 içinde ama tam değil, diğerleri uzak
+    case 8: return Array.from({ length: n }, (_, k) => (k === 3 ? Math.round(A * 1.006) : Math.round(A * (k < 7 ? 0.8 - k * 0.02 : 1.15 + k * 0.03))));
+    // büyük sayı: 6–10 haneli tahminler
+    case 9: return Array.from({ length: n }, (_, k) => Math.min(9_999_999_999, Math.round([123456, 2500000, 48000000, 99000000, 350000000, 1200000000, 7300000000, 8000000000, 8400000000, 9100000000, 760000, 64000000, 5000000000, 815000000, 2222222222][k]! * (A >= 1e9 ? 1 : 0.1))));
     default: return Array.from({ length: n }, () => null);
   }
 }
 
-for (let i = 0; i < 8; i++) {
+for (let qi = 0; qi < 10; qi++) {
   for (let g = 0; g < 400; g++) {
     const ph = room().phase;
     const cur = room().questions[room().index];
@@ -167,6 +182,7 @@ for (let i = 0; i < 8; i++) {
   const q = room().questions[room().index];
   if (!q?.number) throw new Error('faz ' + room().phase + ' ' + JSON.stringify(q?.public ?? null).slice(0, 80));
   const A = q.number.answer as number;
+  const i = pickScenario(A, q.number.kind === 'year');
   const vals = guesses(i, A, q.number.kind === 'year');
   const skip = ONLY !== null && ONLY !== i;
   const tag = `${i + 1}-${SCEN[i]}`;
@@ -208,7 +224,7 @@ for (let i = 0; i < 8; i++) {
     await sleep(3000);
     break;
   }
-  if (room().phase === 'leaderboard' && i < 7) await next();
+  if (room().phase === 'leaderboard' && qi < 9) await next();
 }
 ctl.disconnect();
 bots.forEach((b) => b.s.disconnect());

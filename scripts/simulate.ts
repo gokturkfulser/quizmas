@@ -124,7 +124,6 @@ const secret = () => {
   for (const q of room().questions) if (q.number) out.add(String(q.number.answer));
   return out;
 };
-const finalSecrets = () => [...room().bank.byCategory.entries()].filter(([c]: [string, unknown]) => c.startsWith(REAL ? 'final-' : 'test-final-')).flatMap(([, qs]: [string, any[]]) => qs.map((q) => q.answer as string));
 
 function leakCheck(bot: Bot, v: any) {
   // stepId/remote yeni alanlar: taramaya dahil edilmez (sayı cevabıyla yanlış eşleşme olmasın)
@@ -137,7 +136,9 @@ function leakCheck(bot: Bot, v: any) {
     if (v.final.answer !== undefined) bot.leaks.push(`${v.phase}: final answer alanı`);
     // Oyuncunun yazdığı metin (typed/tries) kendi cevabıdır; sızıntı taraması dışında
     const scan = JSON.stringify({ ...v, stepId: undefined, remote: undefined, final: { ...v.final, typed: undefined, tries: undefined } });
-    for (const a of finalSecrets()) if (scan.includes(a)) bot.leaks.push(`${v.phase}: final cevabı`);
+    // yalnız o anki final sorusunun cevabı aranır (bankadaki başka bir cevap oyuncu adı ya da soru metninde geçebilir)
+    const current = room()['final']?.q?.answer as string | undefined;
+    if (current && scan.toLocaleLowerCase('tr').includes(current.toLocaleLowerCase('tr'))) bot.leaks.push(`${v.phase}: final cevabı`);
     if (v.final.question && v.final.attempt === 0 && v.final.hint) bot.leaks.push(`${v.phase}: 1. denemede harf uzunluğu`);
     if (v.final.hint && v.final.hint.filter((c: any) => c.box && c.ch).length !== Math.max(0, v.final.attempt - 1)) bot.leaks.push(`${v.phase}: açılan harf sayısı ${v.final.attempt}. denemede yanlış`);
   }

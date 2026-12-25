@@ -2,7 +2,7 @@
 // Adımlar sunucudan gelir (guesses → count → result); count adımında zaman çizelgesi elapsedMs'ten sürdürülür.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { NUMBER_TIMELINE, type NumberReveal, type PlayerPublic } from '../../shared/protocol';
-import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter } from '../lib/numberTimeline';
+import { buildTimeline, counterAt, decimalsOf, diffLabel, formatCard, formatCounter, shortNumber } from '../lib/numberTimeline';
 import { formatScore } from '../lib/format';
 import { Confetti } from './Confetti';
 
@@ -70,7 +70,7 @@ export function NumberWaiting({ roster, guessed }: { roster: PlayerPublic[]; gue
   const set = new Set(guessed);
   const many = roster.length > 10;
   return (
-    <div className="nsc-wait mt-6 grid flex-1 content-center gap-4" style={{ gridTemplateColumns: `repeat(${many ? 5 : Math.min(5, Math.max(3, roster.length))}, minmax(0, 1fr))` }} data-number-waiting>
+    <div className="nsc-wait mt-3 grid min-h-0 flex-1 content-center gap-3" style={{ gridTemplateColumns: `repeat(${many ? 5 : Math.min(5, Math.max(3, roster.length))}, minmax(0, 1fr))` }} data-number-waiting>
       {roster.map((p) => {
         const on = set.has(p.id);
         return (
@@ -98,7 +98,8 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
     () => (open ? buildTimeline(guesses.map((g) => ({ id: g.id, value: g.value, diff: g.diff ?? 0, winner: !!g.winner })), reveal.answer!, reveal.kind) : null),
     [open, guesses, reveal.answer, reveal.kind],
   );
-  const s = Math.max(0.62, Math.min(1.1, W / 1800));
+  // ölçek genişlik ve yüksekliğe göre (laptopta da kartlar sahneye sığar)
+  const s = Math.max(0.45, Math.min(1.1, W / 1800, H / 640));
   const missingText = reveal.missing.join(' · ');
   const missingH = reveal.missing.length ? (missingText.length > 95 ? 84 : 48) * s : 0;
   const headH = open ? 56 * s : 0;
@@ -106,7 +107,8 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
 
   // kart ölçüsü: tek tarafta 15 kart da sığar (gerekirse iki sütun)
   const sideW = W * 0.34;
-  const sideCols = n > 7 ? 2 : 1;
+  const colsFor = (k: number) => (k > 10 ? 3 : k > 7 ? 2 : 1);
+  const sideCols = colsFor(n);
   const sideRows = Math.max(1, Math.ceil(n / sideCols));
   const zoneH = H - missingH - headH;
   const cardH = Math.max(80 * s, Math.min(112 * s, (zoneH - (sideRows - 1) * gap) / sideRows));
@@ -118,10 +120,22 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
   const gW = Math.min(360 * s, (W - (gCols - 1) * gap) / Math.max(1, gCols));
   const gH = Math.min(150 * s, (zoneH - (gRows - 1) * gap) / gRows);
 
-  const side = (id: string) => {
+  const answeredEarly = tl ? t >= tl.answerAt : false;
+  const winnersEarly = tl ? t >= tl.winnerAt : false;
+  const boardW = W - 2 * sideW - 2 * gap * 2;
+  // kazanan çıkınca pano küçülür (doğru cevap üstte büyük kalır), kazanan altında
+  const boardH = winnersEarly && guesses.some((g) => g.winner) ? Math.min(zoneH * 0.42, 360 * s) : Math.min(zoneH, 520 * s);
+  // tam bilen (fark 0): sayaç ona gelince ortaya geçer
+  const side = (id: string): 'left' | 'right' | 'center' => {
+    const g = guesses.find((x) => x.id === id);
+    if (answeredEarly && g && g.value === reveal.answer) return 'center';
     const p = tl?.passAt.get(id);
     return p !== null && p !== undefined && t >= p + 380 ? 'left' : 'right';
   };
+  const lefts = open ? guesses.filter((g) => side(g.id) === 'left') : [];
+  const rights = open ? guesses.filter((g) => side(g.id) === 'right') : [];
+  const centers = open ? guesses.filter((g) => side(g.id) === 'center') : [];
+  
   const pos = (id: string, i: number) => {
     if (!open) {
       const r = Math.floor(i / gCols), c = i % gCols;
@@ -130,20 +144,37 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
       const y0 = (zoneH - (gRows * gH + (gRows - 1) * gap)) / 2;
       return { x: x0 + c * (gW + gap), y: y0 + r * (gH + gap), w: gW, h: gH };
     }
-    // sabit yuva: kart sırası (küçükten büyüğe) her iki tarafta aynı satır → kart yalnız yatay kayar, kimse yer değiştirmez
-    const l = side(id) === 'left';
-    const r = i % sideRows, c = Math.floor(i / sideRows);
-    const x = l ? c * (cardW + gap) : W - sideW + c * (cardW + gap);
-    return { x, y: headH + r * (cardH + gap), w: cardW, h: cardH };
+    const sd = side(id);
+    if (sd === 'center') {
+      // pano altında, ortada
+      const k = centers.findIndex((g) => g.id === id);
+      const w = Math.min(boardW, cardW * 1.15);
+      return { x: sideW + gap * 2 + (boardW - w) / 2, y: headH + boardH + gap + k * (cardH + gap), w, h: cardH };
+    }
+    const l = sd === 'left';
+    if (!answeredEarly) {
+      // sayaç çalışırken sabit yuva: kart sırası her iki tarafta aynı satır → yalnız yatay kayar
+      const r = i % sideRows, c = Math.floor(i / sideRows);
+      const x = l ? c * (cardW + gap) : W - sideW + c * (cardW + gap);
+      return { x, y: headH + r * (cardH + gap), w: cardW, h: cardH };
+    }
+    // sayaç durunca: taraflar boşluksuz toplanır; 7 ve altı tek sütun
+    const list = l ? lefts : rights;
+    const k = list.findIndex((g) => g.id === id);
+    const cols = colsFor(list.length);
+    const rows = Math.max(1, Math.ceil(list.length / cols));
+    const w = (sideW - (cols - 1) * gap) / cols;
+    const h = Math.min(cardH, (zoneH - (rows - 1) * gap) / rows);
+    const r = k % rows, c = Math.floor(k / rows);
+    return { x: (l ? 0 : W - sideW) + c * (w + gap), y: headH + r * (h + gap), w, h };
   };
 
-  const answered = tl ? t >= tl.answerAt : false;
+  const answered = answeredEarly;
   const winnersOn = tl ? t >= tl.winnerAt : false;
   const value = tl ? counterAt(tl, t) : 0;
   const winners = guesses.filter((g) => g.winner);
   const counterText = tl ? formatCounter(value, reveal.kind, dec) : '';
-  const boardW = W - 2 * sideW - 2 * gap * 2;
-  const counterFont = Math.min(200 * s, (boardW - 60) / Math.max(4, counterText.length * 0.62));
+  const counterFont = Math.min(200 * s, boardH * 0.42, (boardW - 60) / Math.max(4, counterText.length * 0.62));
   const [fire, setFire] = useState(0);
   useEffect(() => {
     if (winnersOn && reveal.exact && Number.isFinite(t)) setFire(Date.now());
@@ -157,13 +188,13 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
           <div className="nsc-zone-title absolute left-0 flex items-center justify-center" style={{ width: sideW, height: headH - 10 * s }}>
             AZ DEDİ
           </div>
-          <div className="nsc-zone-title absolute right-0 flex items-center justify-center" style={{ width: sideW, height: headH - 10 * s }}>
-            ÇOK DEDİ
+          <div className="nsc-zone-title absolute right-0 flex items-center justify-center" style={{ width: sideW, height: headH - 10 * s }} data-zone-right>
+            {answered ? 'ÇOK DEDİ' : 'SIRADA'}
           </div>
           {/* (c) ampullü dev pano */}
           <div
             className={`nsc-board absolute z-10 flex flex-col items-center justify-center ${studio ? 'st-marquee' : ''} ${answered ? (studio ? 'chase-loop lit' : 'lit') : ''}`}
-            style={{ left: sideW + gap * 2, width: boardW, top: headH, height: Math.min(zoneH, 520 * s) }}
+            style={{ left: sideW + gap * 2, width: boardW, top: headH, height: boardH, transition: 'height 500ms ease' }}
             data-number-board
           >
             <div className="nsc-board-face flex h-full w-full flex-col items-center justify-center">
@@ -183,46 +214,65 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
         const glowing = passAt !== null && passAt !== undefined && t >= passAt && t < passAt + 700;
         const out = tl ? (tl.outAt.get(g.id) ?? Infinity) <= t : false;
         const win = winnersOn && !!g.winner;
+        const hidden = winnersOn && side(g.id) === 'center';
         return (
           <div
             key={g.id}
-            className={`nsc-card nsc-open absolute ${glowing ? 'pass' : ''} ${out ? 'out' : ''} ${win ? 'win' : ''}`}
+            className={`nsc-card nsc-open absolute ${glowing ? 'pass' : ''} ${out ? 'out' : ''} ${win ? 'win' : ''} ${hidden ? 'gone' : ''}`}
             style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, width: p.w, height: p.h, left: 0, top: 0 }}
             data-card={g.id}
             data-side={open ? side(g.id) : 'grid'}
           >
             <div className="nsc-flip" style={{ animationDelay: open ? '0ms' : `${200 + i * 110}ms` }}>
               <Fit className="nsc-name" style={{ fontStretch: stretchFor(g.nickname) }}>{g.nickname}</Fit>
-              <Fit className="nsc-row">
-                <span className="nsc-value tabular-nums">{formatCard(g.value, reveal.kind, dec)}</span>
+              {/* tahmin solda, fark sağda; sığmazsa fark alt satıra iner */}
+              <span className="nsc-row">
+                <Fit className="nsc-value tabular-nums">{formatCard(g.value, reveal.kind, dec)}</Fit>
                 {answered && <span className={`nsc-diff ${g.value === reveal.answer ? 'exact' : ''}`}>{diffLabel(g.value, reveal.answer!, reveal.kind, dec)}</span>}
-              </Fit>
+              </span>
             </div>
           </div>
         );
       })}
 
       {!n && (
-        <p className="nsc-empty absolute inset-x-0 text-center" style={{ top: open ? headH + Math.min(zoneH, 520 * s) + 20 * s : zoneH / 2 - 30 * s }}>
+        <p className="nsc-empty absolute inset-x-0 text-center" style={{ top: open ? headH + boardH + 20 * s : zoneH / 2 - 30 * s }}>
           Kimse tahmin göndermedi
         </p>
       )}
 
       {/* (e) kazanan(lar) spot ışığında */}
       {winnersOn && winners.length > 0 && (
-        <div className="nsc-spot absolute inset-y-0 z-20 grid place-items-center" style={{ left: sideW + gap, width: W - 2 * (sideW + gap) }} data-number-winner>
+        <div className={`nsc-spot absolute z-20 grid place-items-center ${winners.length > 1 ? 'many' : ''}`} style={{ left: sideW + gap, width: W - 2 * (sideW + gap), top: headH + boardH + gap, height: Math.max(0, zoneH - boardH - gap) }} data-number-winner>
           <div className="nsc-spot-card anim-pop flex flex-col items-center text-center">
-            {reveal.exact && <span className="nsc-exact">TAM İSABET · ×2</span>}
-            <div className="flex flex-wrap justify-center gap-x-10 gap-y-3">
-              {winners.map((w) => (
-                <div key={w.id} className="flex flex-col items-center">
-                  <span className="nsc-spot-name">{w.nickname}</span>
-                  <span className="nsc-spot-line tabular-nums">
-                    Tahmin {formatCard(w.value, reveal.kind, dec)} · {w.value === reveal.answer ? 'tam!' : `fark ${formatCounter(w.diff ?? 0, reveal.kind === 'year' ? 'quantity' : reveal.kind, dec)}`}
-                  </span>
+            {reveal.exact && (
+              <Fit className="nsc-exact">
+                {winners.every((w) => w.value === reveal.answer) ? 'TAM İSABET · ×2' : winners.some((w) => w.value === reveal.answer) ? 'TAM İSABET + KIL PAYI · ×2' : 'KIL PAYI · ×2'}
+              </Fit>
+            )}
+            {winners.length > 1 ? (
+              // eşitlik: her kazanan tek satır, fark bir kez
+              <div className="flex w-full flex-col items-center gap-y-0.5">
+                {winners.map((w) => (
+                  <Fit key={w.id} className="nsc-spot-line">
+                    <b className="font-display font-black">{w.nickname}</b> · {formatCard(w.value, reveal.kind, dec)}
+                    {w.value === reveal.answer ? ' · tam!' : ''}
+                  </Fit>
+                ))}
+                {winners.some((w) => w.value !== reveal.answer) && (
+                  <span className="nsc-spot-line opacity-80">{reveal.exact ? 'kıl payı · ' : ''}fark {shortNumber(winners.find((w) => w.value !== reveal.answer)!.diff ?? 0, dec, true)}</span>
+                )}
+              </div>
+            ) : (
+              winners.map((w) => (
+                <div key={w.id} className="flex w-full flex-col items-center">
+                  <Fit className="nsc-spot-name">{w.nickname}</Fit>
+                  <Fit className="nsc-spot-line tabular-nums">
+                    Tahmin {formatCard(w.value, reveal.kind, dec)} · {w.value === reveal.answer ? 'tam!' : `${reveal.exact ? 'kıl payı · ' : ''}fark ${shortNumber(w.diff ?? 0, dec, true)}`}
+                  </Fit>
                 </div>
-              ))}
-            </div>
+              ))
+            )}
             <span className="nsc-spot-points tabular-nums">{reveal.tiebreak ? (winners.length > 1 ? 'Finale kalanlar' : 'Finale kalan') : `${formatScore(reveal.points ?? 0, { sign: true })} puan`}</span>
           </div>
         </div>
@@ -261,7 +311,7 @@ export function NumberPhoneResult({ reveal, meId, gained }: { reveal: NumberReve
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center" data-number-phone="result">
       <h1 className={`anim-rise font-display font-bold ${won ? 'text-4xl text-[#3ddc97]' : 'text-3xl'}`}>
-        {!mine ? 'Tahmin yok' : won ? (reveal.exact ? 'TAM İSABET!' : reveal.tiebreak ? 'Finaldesin!' : 'En yakın sensin!') : `${place}. en yakın`}
+        {!mine ? 'Tahmin yok' : won ? (reveal.exact ? (mine.value === reveal.answer ? 'TAM İSABET!' : 'KIL PAYI!') : reveal.tiebreak ? 'Finaldesin!' : 'En yakın sensin!') : `${place}. en yakın`}
       </h1>
       {won && !reveal.tiebreak && gained > 0 && <p className="anim-pop mt-2 font-display text-5xl font-black gold-text tabular-nums">{formatScore(gained, { sign: true })}</p>}
       {won && reveal.exact && <span className="mt-1 text-sm font-bold text-[#9ff0c9]">×2 puan</span>}
