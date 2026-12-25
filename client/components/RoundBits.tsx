@@ -1,6 +1,7 @@
 // Tur girişi, fotoğraf/şarkı sözü soruları, sayı tahmini (tuş takımı + sayı doğrusu).
 // Animasyonlar yalnızca transform/opacity.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useFinePointer, useKeys } from '../lib/keys';
 import type { NumberKind, NumberReveal, RoundIntro as RoundIntroInfo, RoundKind } from '../../shared/protocol';
 import { formatScore } from '../lib/format';
 import { Avatar } from './Avatar';
@@ -153,6 +154,15 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
   };
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
   const shown = value ? formatNumber(Number(value), kind) : '';
+  const fine = useFinePointer();
+  // Klavye: rakamlar, Backspace/Delete, Enter gönderir. Nokta binlik ayırıcı gibi yazılabilir (yok sayılır);
+  // tahminler tam sayı olduğundan virgül de yok sayılır (bankada ondalık cevap yok).
+  useKeys((e) => {
+    if (/^[0-9]$/.test(e.key)) return press(e.key), true;
+    if (e.key === 'Backspace' || e.key === 'Delete') return press('⌫'), true;
+    if (e.key === 'Enter' || e.key === 'NumpadEnter') return press('✓'), true;
+    if (e.key === ',' || e.key === '.' || e.key === 'Decimal') return true;
+  }, !disabled);
   return (
     <div className="flex flex-col gap-3">
       <div className="kp-display glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
@@ -172,7 +182,14 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
               onPointerDown={(e) => {
                 if (e.pointerType !== 'mouse' || e.button === 0) press(k);
               }}
-              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && press(k)}
+              onKeyDown={(e) => {
+                // odaklı tuşta Enter/Boşluk o tuşa basar (pencere kısayolu ayrıca çalışmasın)
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!e.repeat) press(k);
+                }
+              }}
               className={`kp-key grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
                 ok ? 'bg-gradient-to-b from-gold-200 to-gold-400 text-night-950' : action ? 'bg-white/8 text-ink-300 ring-1 ring-white/10' : 'bg-white/10 text-silver-200 ring-1 ring-white/12'
               }`}
@@ -183,6 +200,7 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
           );
         })}
       </div>
+      {fine && !disabled && <p className="kbd-hint text-center text-xs font-semibold text-ink-400" data-kbd-hint>Klavye: rakamlar, ⌫ silme, Enter gönder</p>}
     </div>
   );
 }

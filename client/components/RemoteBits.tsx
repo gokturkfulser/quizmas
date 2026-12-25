@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { HostView, Phase, PlayerPublic, PlayerView } from '../../shared/protocol';
 import { Avatar } from './Avatar';
+import { useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 
 /** Host'un (ve kumandanın) elle ilerletebildiği fazlar. final-board ve final-say ilerletilemez. */
 export const ADVANCE_PHASES: readonly Phase[] = ['round', 'leaderboard', 'final-judge', 'final-reveal', 'final-tie'];
@@ -333,7 +334,17 @@ export function PhoneRemoteBar({
   onSkip?: (stepId: number) => void;
 }) {
   const owner = view.remote;
-  if (!owner || owner.id !== view.me.id) return null;
+  const mine = !!owner && owner.id === view.me.id;
+  const bar = useRef<HTMLDivElement>(null);
+  const fine = useFinePointer();
+  const advanceOk = mine && canAdvance(view) && connected;
+  // Kumanda bendeyse Boşluk = "Devam" (yazı yazarken çalışmaz: useKeys yazı alanını yok sayar)
+  useKeys((e) => {
+    if (e.key === ' ' || e.code === 'Space') return onNext(view.stepId), true;
+  }, advanceOk);
+  // Onay (kabul/reddet) ve Devam butonları arasında ok tuşları + Enter
+  useArrowNav(bar, mine);
+  if (!mine) return null;
   const phase = view.phase;
   const judging = phase === 'final-say' || phase === 'final-judge';
   const finalView = 'final' in view ? view.final : null;
@@ -345,7 +356,7 @@ export function PhoneRemoteBar({
   const showSkip = !!onSkip && phase === 'question' && view.question.social?.kind === 'whose';
   return (
     <div data-remote-bar role="region" aria-label="Kumanda çubuğu" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pt-1 pb-[max(env(safe-area-inset-bottom),0.55rem)]">
-      <div className="glass pointer-events-auto mx-auto flex max-w-md items-center gap-2 rounded-2xl border-white/12 px-2.5 py-2 shadow-[0_-18px_44px_-18px_rgba(0,0,0,.95)]">
+      <div ref={bar} className="glass pointer-events-auto mx-auto flex max-w-md items-center gap-2 rounded-2xl border-white/12 px-2.5 py-2 shadow-[0_-18px_44px_-18px_rgba(0,0,0,.95)]">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold-300/14 text-gold-300 ring-1 ring-gold-300/30" title="Kumanda sende" aria-hidden>
           <GamepadIcon className="size-5" />
         </span>
@@ -367,6 +378,7 @@ export function PhoneRemoteBar({
             className={`btn-gold h-11 rounded-xl text-base font-bold ${showOverride ? 'shrink-0 px-4' : 'min-w-0 flex-1 px-5'}`}
           >
             {advanceLabel()}
+            {fine && <kbd className="ml-2 rounded bg-black/15 px-1.5 text-[11px] font-bold" data-kbd-hint>Boşluk</kbd>}
           </button>
         )}
         {showSkip && (

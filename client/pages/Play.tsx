@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { choiceFromKey, keyOf, useArrowNav, useFinePointer, useKeys } from '../lib/keys';
 import { POINTS, pts } from '../../shared/points';
 import { questionLabel, type PlayerView } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
@@ -374,6 +375,21 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
   const view = s.view as Extract<PlayerView, { phase: 'question' }>;
   const q = view.question;
   const tf = q.type === 'tf';
+  const fine = useFinePointer();
+  const grid = useRef<HTMLDivElement>(null);
+  // Klavye: şıklarda A/B/C/D ve 1/2/3/4; doğru-yanlışta D ve Y. Dokunmayla aynı işlev (onAnswer).
+  const tfIndex = (word: string) => q.options.findIndex((o) => o.toLocaleLowerCase('tr').startsWith(word));
+  useKeys((e) => {
+    if (tf) {
+      const k = keyOf(e);
+      const i = k === 'd' ? tfIndex('doğru') : k === 'y' ? tfIndex('yanlış') : -1;
+      if (i >= 0) return onAnswer(i), true;
+      return;
+    }
+    const i = choiceFromKey(e, q.options.length);
+    if (i !== null) return onAnswer(i), true;
+  });
+  useArrowNav(grid);
   const visual = q.type === 'flag' || q.type === 'emoji' || q.type === 'image' || q.type === 'lyric';
   return (
     <div className="flex flex-1 flex-col">
@@ -406,11 +422,12 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
           {q.text}
         </h1>
       </div>
-      <div className={`answer-grid grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
+      <div ref={grid} className={`answer-grid grid shrink-0 gap-3 ${tf ? 'h-[min(44dvh,22rem)] grid-cols-1 grid-rows-2' : `grid-cols-2 grid-rows-2 ${visual ? 'h-[min(42dvh,21rem)]' : 'h-[min(50dvh,25rem)]'}`}`}>
         {q.options.map((opt, i) => (
           <AnswerButton key={i} i={visualIndex(q.type, i)} label={opt} big={tf} onPress={() => onAnswer(i)} />
         ))}
       </div>
+      {fine && <p className="kbd-hint mt-2 text-center text-xs font-semibold text-ink-400" data-kbd-hint>{tf ? 'Klavye: D doğru · Y yanlış' : 'Klavye: A B C D ya da 1 2 3 4'}</p>}
       {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
     </div>
   );
@@ -426,7 +443,12 @@ function AnswerButton({ i, label, onPress, state = 'idle', big = false }: { i: n
         // pointerdown: dokunur dokunmaz kayıt (click gecikmesi yok)
         if (e.pointerType !== 'mouse' || e.button === 0) onPress?.();
       }}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPress?.()}
+      onKeyDown={(e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+          e.preventDefault();
+          onPress?.();
+        }
+      }}
       aria-label={`${a.name}: ${label}`}
       className={`answer-key st-tone-${i} group relative flex h-full min-h-0 overflow-hidden rounded-3xl p-4 active:scale-[0.96] ${big ? 'flex-row items-center justify-center gap-4 text-center' : 'flex-col items-start justify-between text-left'}`}
       style={{
@@ -715,7 +737,9 @@ function FinalPhone({ s, view, actions }: { s: PlayerState; view: Extract<Player
       {picking ? (
         <div className="flex flex-1 flex-col justify-center gap-4 py-4">
           <h1 className="anim-rise text-center font-display text-2xl font-bold">{f.picker === me ? <GlyphText name="target">Kategorini seç!</GlyphText> : `${finalName(f, f.picker)} kategori seçiyor…`}</h1>
-          <FinalBoard final={f} compact onPick={f.picker === me ? (id) => void actions.onPick(id) : undefined} />
+          <PickBoard enabled={f.picker === me}>
+            <FinalBoard final={f} compact onPick={f.picker === me ? (id) => void actions.onPick(id) : undefined} />
+          </PickBoard>
           {!finalist && <p className="text-center text-xs text-ink-400">Finali izliyorsun. Sıradaki: {finalName(f, f.picker)}</p>}
         </div>
       ) : myTurnToType ? (
@@ -747,6 +771,19 @@ function FinalPhone({ s, view, actions }: { s: PlayerState; view: Extract<Player
         </div>
       )}
       {s.notice && <p className="mt-2 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+    </div>
+  );
+}
+
+/** Final kategori seçimi: ok tuşları ve Enter (yalnız seçme sırası bendeyken). */
+function PickBoard({ enabled, children }: { enabled: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const fine = useFinePointer();
+  useArrowNav(ref, enabled);
+  return (
+    <div ref={ref}>
+      {children}
+      {enabled && fine && <p className="kbd-hint mt-2 text-center text-xs font-semibold text-ink-400" data-kbd-hint>Klavye: ok tuşları ile seç, Enter</p>}
     </div>
   );
 }
