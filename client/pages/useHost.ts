@@ -189,6 +189,7 @@ export function useHost() {
     start: () => act('host:start'),
     next: (stepId: number) => act('host:next', { stepId }),
     closeAnswers: (stepId: number) => act('host:close-answers', { stepId }),
+    skipItem: (stepId: number) => act('host:skip-item', { stepId }),
     end: () => act('host:end'),
     again: (restart: boolean) => act('host:again', { restart }),
     kick: (playerId: string) => act('host:kick', { playerId }),

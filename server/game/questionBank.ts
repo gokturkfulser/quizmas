@@ -73,6 +73,8 @@ export interface QuestionBank {
   /** Alt kategori → sayı tahmini soruları (Sayı tahmini turu). */
   numbers?: Map<string, Question[]>;
   byId: Map<string, Question>;
+  /** Sosyal turların içeriği (data/social). */
+  social?: import('./social.js').SocialContent;
 }
 
 export const optionCount = (type: QuestionType) => (type === 'tf' ? TF_CHOICE_COUNT : CHOICE_COUNT);

@@ -322,11 +322,13 @@ export function PhoneRemoteBar({
   connected,
   onNext,
   onOverride,
+  onSkip,
 }: {
   view: PlayerView;
   connected: boolean;
   onNext: (stepId: number) => void;
   onOverride: (accept: boolean, stepId: number) => void;
+  onSkip?: (stepId: number) => void;
 }) {
   const owner = view.remote;
   if (!owner || owner.id !== view.me.id) return null;
@@ -337,6 +339,8 @@ export function PhoneRemoteBar({
   const showOverride = judging && !finalist;
   const showAdvance = canAdvance(phase);
   const answered = phase === 'final-judge' && finalView?.typed !== undefined;
+  // Kim Yazdı?: soru sırasında "Bu cevabı geç"
+  const showSkip = !!onSkip && phase === 'question' && view.question.social?.kind === 'whose';
   return (
     <div data-remote-bar role="region" aria-label="Kumanda çubuğu" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pt-1 pb-[max(env(safe-area-inset-bottom),0.55rem)]">
       <div className="glass pointer-events-auto mx-auto flex max-w-md items-center gap-2 rounded-2xl border-white/12 px-2.5 py-2 shadow-[0_-18px_44px_-18px_rgba(0,0,0,.95)]">
@@ -363,7 +367,12 @@ export function PhoneRemoteBar({
             {advanceLabel()}
           </button>
         )}
-        {!showOverride && !showAdvance && <span className="min-w-0 flex-1 truncate px-1 text-right text-xs font-semibold text-ink-300">{idleNote(phase, finalist)}</span>}
+        {showSkip && (
+          <button type="button" disabled={!connected} onClick={() => onSkip!(view.stepId)} className="btn-ghost h-11 min-w-0 flex-1 rounded-xl px-4 text-base font-bold">
+            Bu cevabı geç
+          </button>
+        )}
+        {!showOverride && !showAdvance && !showSkip && <span className="min-w-0 flex-1 truncate px-1 text-right text-xs font-semibold text-ink-300">{idleNote(phase, finalist)}</span>}
       </div>
     </div>
   );

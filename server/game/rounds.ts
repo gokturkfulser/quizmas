@@ -25,6 +25,7 @@ export function finalBoard(bank: QuestionBank, test: boolean): CategoryInfo[] {
 export function roundAvailable(bank: QuestionBank, kind: RoundKind, test: boolean): boolean {
   if (kind === 'number') return numberPool(bank, numberSubs(bank, test)).length > 0;
   if (kind === 'final') return finalBoard(bank, test).filter((c) => c.count > 0).length >= FINAL_TURNS;
+  if (kind !== 'classic' && kind !== 'fun') return false; // sosyal turlar: içerik Room'da denetlenir
   return poolSubs(bank, kind, test).some((c) => c.playable);
 }
 

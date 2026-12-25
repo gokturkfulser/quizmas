@@ -14,6 +14,8 @@ export const ROUND_STYLE: Record<RoundKind, { emoji: string; ray: string; text: 
   fun: { emoji: '🎉', ray: 'rgb(255 120 190 / .14)', text: 'from-[#ffd1ec] via-[#ff8ccf] to-[#b44cff]', ring: 'ring-[#ff8ccf]/40' },
   number: { emoji: '🔢', ray: 'rgb(110 200 255 / .14)', text: 'from-[#d7f2ff] via-[#7cd0ff] to-[#3b7bff]', ring: 'ring-[#7cd0ff]/40' },
   final: { emoji: '👑', ray: 'rgb(242 210 122 / .2)', text: 'from-gold-200 via-gold-300 to-gold-600', ring: 'ring-gold-300/50' },
+  whose: { emoji: '🕵️', ray: 'rgb(170 140 255 / .16)', text: 'from-[#e9e0ff] via-[#b9a2ff] to-[#7a5cff]', ring: 'ring-[#b9a2ff]/40' },
+  majority: { emoji: '👥', ray: 'rgb(120 230 170 / .14)', text: 'from-[#dcffe9] via-[#7fe3ae] to-[#22a86a]', ring: 'ring-[#7fe3ae]/40' },
 };
 
 /** "1. tur" · "Final" kısa etiketi. */
@@ -51,9 +53,14 @@ export function RoundIntro({ round, compact = false }: { round: RoundIntroInfo; 
         className={`anim-intro-in relative bg-gradient-to-b bg-clip-text font-display leading-none font-black tracking-tight text-transparent ${st.text} ${compact ? 'mt-2 text-6xl' : 'mt-4 text-[clamp(6rem,11vw,10rem)]'}`}
         style={{ animationDelay: '200ms' }}
       >
-        {round.name}
+        {round.title ?? round.name}
       </h1>
-      <p className={`anim-rise relative text-ink-300 ${compact ? 'mt-4 max-w-xs text-[15px]' : 'mt-6 max-w-3xl text-2xl'}`} style={{ animationDelay: '650ms' }}>
+      {round.tagline && (
+        <p className={`anim-rise relative font-display font-bold text-gold-200 ${compact ? 'mt-3 text-lg' : 'mt-5 text-4xl'}`} style={{ animationDelay: '500ms' }}>
+          {round.tagline}
+        </p>
+      )}
+      <p className={`anim-rise relative text-ink-300 ${compact ? 'mt-3 max-w-xs text-[15px]' : 'mt-4 max-w-3xl text-2xl'}`} style={{ animationDelay: '650ms' }}>
         {round.rule}
       </p>
       {!final && (

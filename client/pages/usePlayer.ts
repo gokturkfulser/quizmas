@@ -223,6 +223,23 @@ export function usePlayer() {
     if (!r.ok) patch({ notice: r.error === 'unauthorized' ? 'Bu kararı kumandayla veremezsin.' : r.message });
   }, []);
 
+  /** Kim Yazdı?: kişisel cevap (boş = sil) ve soru değiştirme. */
+  const whoseAnswer = useCallback(async (slot: number, text: string) => {
+    const r = await call(sock.current!, 'player:whose-answer', { slot, text });
+    if (!r.ok) patch({ notice: r.message });
+    return r.ok;
+  }, []);
+  const whoseSwap = useCallback(async (slot: number) => {
+    const r = await call(sock.current!, 'player:whose-swap', { slot });
+    if (!r.ok) patch({ notice: r.message });
+    return r.ok;
+  }, []);
+  /** Kumanda: "Bu cevabı geç". */
+  const remoteSkip = useCallback(async (stepId: number) => {
+    const r = await call(sock.current!, 'player:remote-skip', { stepId });
+    if (!r.ok) patch({ notice: r.error === 'unauthorized' ? 'Kumanda artık sende değil.' : r.message });
+  }, []);
+
   const leave = useCallback(async () => {
     await call(sock.current!, 'player:leave');
     store.del(PLAYER_KEY);
@@ -231,5 +248,5 @@ export function usePlayer() {
 
   const reset = useCallback(() => setS({ ...initial, status: 'form', connected: sock.current?.connected ?? false }), []);
 
-  return { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset };
+  return { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, whoseAnswer, whoseSwap, remoteSkip, leave, reset };
 }

@@ -4,6 +4,8 @@
 //   Turun son sorusundan sonraki leaderboard "genel sıralama"dır (roundEnd); sonra sıradaki tur girişi.
 //   Final: round → (final-board → (final-say → final-judge)×≤4 → final-reveal)×4 → (final-tie) → podium
 // Altın soru açıksa son sorudan önce: leaderboard → golden (giriş ekranı) → countdown → question …
+// Sosyal turlar (whose / majority) aynı soru akışını kullanır; soruları tur girişinde oluşturulur (oyuncu cevapları ve isimleri o an alınır).
+//   Kim Yazdı? cevapları yalnızca bellekte (this.whose) durur: log, istatistik ve geçmiş dosyasına yazılmaz; oda kapanınca silinir.
 
 import { randomBytes, randomUUID } from 'node:crypto';
 import {
@@ -16,6 +18,10 @@ import {
   PRESETS,
   QUESTION_COUNTS,
   ROUND_META,
+  SOCIAL_MIN_PLAYERS,
+  SOCIAL_POINTS,
+  WHOSE_PROMPTS,
+  isSocialKind,
   type Difficulty,
   type ErrorCode,
   type FinalView,
@@ -33,6 +39,10 @@ import {
   type RoundSetting,
   type RoundTag,
   type Settings,
+  type SocialKind,
+  type SocialLobby,
+  type SocialReveal,
+  type WhoseMe,
 } from '../../shared/protocol.js';
 import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.js';
 import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, isValidGuess, pickerFor, revealOrder, scoreNumber, type NumberResult } from './final.js';
@@ -40,6 +50,7 @@ import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuff
 import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
 import { assignRanks, compareStandings, multiplierFor, questionPoints, streakBonus } from './scoring.js';
 import { nullStats, type StatsSink } from './stats.js';
+import { EMPTY_SOCIAL, TEST_SOCIAL, amongChoiceSets, cleanAnswer, contentReady, majorityMix, pickFresh, pickWhoseItems, roundStatus, scoreMajority, scoreWhose, testModeOn, whoseChoices, type SocialContent } from './social.js';
 
 export interface Clock {
   /** Monoton milisaniye (performance.now()). Duvar saati değil, istemci saati hiç değil. */
@@ -98,6 +109,21 @@ interface LiveQuestion {
   round: number;
   /** type=number: doğru cevap (yalnızca sunucuda). */
   number?: { answer: number; kind: NumberKind; unit?: string };
+  /** Sosyal tur sorusu (sahip kimliği yalnızca sunucuda; reveal'e kadar istemciye gitmez). */
+  social?:
+    | { kind: 'whose'; ownerId: string; ownerNickname: string; text: string; skipped?: boolean; mystery?: boolean }
+    | { kind: 'majority'; among: boolean; winners?: number[]; points?: number };
+  /** Sosyal tur yer tutucusu: soru tur girişinde oluşturulur. */
+  placeholder?: SocialKind;
+  /** Oynanmayacak (cevap yetmedi ya da cevabın sahibi odadan çıktı). */
+  dropped?: boolean;
+}
+
+interface WhoseEntry {
+  /** Bu oyuncunun 3 kişisel sorusu (içerik id'leri; "değiştir" ile değişebilir). */
+  prompts: string[];
+  answers: (string | null)[];
+  swapped: boolean[];
 }
 
 interface Answer {
@@ -182,6 +208,12 @@ export class Room {
   private final: FinalState | null = null;
   private finalTie = false;
   private finalistTiebreakDone = false;
+  /** Kim Yazdı?: herkese aynı gelen 3 kişisel soru (id). */
+  private whosePrompts: string[] = [];
+  /** Kim Yazdı? cevapları — YALNIZCA bellekte. */
+  private whose = new Map<string, WhoseEntry>();
+  /** Kim Yazdı? turu başladı: cevaplar kilitlendi. */
+  private whoseLocked = false;
 
   constructor(
     code: string,
@@ -275,8 +307,10 @@ export class Room {
     this.players.delete(playerId);
     this.tokens.delete(p.token);
     this.answers.delete(playerId);
+    this.whose.delete(playerId);
     this.recomputeRanks(false);
     this.emitRoster();
+    if (this.phase === 'lobby' && this.hasWhoseRound()) this.broadcast();
     if (this.phase === 'question') {
       this.emitAnswered();
       this.maybeEndEarly();
@@ -338,6 +372,7 @@ export class Room {
     if (patch.rounds !== undefined) {
       const r = sanitizeRounds(this.bank, patch.rounds);
       if (typeof r === 'string') throw new RoomError(r);
+      this.checkSocialRounds(r, next);
       next.rounds = r;
     }
     if (patch.categories !== undefined) {
@@ -375,8 +410,18 @@ export class Room {
       next.recordGame = patch.recordGame;
     }
     this.settings = next;
+    if (this.hasWhoseRound()) this.ensurePrompts();
     if (this.phase === 'lobby') this.broadcast();
     return next;
+  }
+
+  /** Sosyal tur ancak env "on" ise ve içeriği varsa eklenebilir. */
+  private checkSocialRounds(rounds: readonly RoundSetting[], settings: Settings = this.settings): void {
+    for (const r of rounds) {
+      if (!isSocialKind(r.kind)) continue;
+      if (roundStatus(r.kind) !== 'on') throw new RoomError('round_soon');
+      if (!contentReady(this.socialContent(settings), r.kind)) throw new RoomError('round_unavailable');
+    }
   }
 
   // ---------------------------------------------------------------- oyun akışı
@@ -404,6 +449,10 @@ export class Room {
   private startRounds(): void {
     const rounds = this.settings.rounds;
     if (!rounds.length) throw new RoomError('no_categories');
+    if (rounds.some((r) => isSocialKind(r.kind))) {
+      this.checkSocialRounds(rounds);
+      if (this.players.size < SOCIAL_MIN_PLAYERS) throw new RoomError('not_enough_players');
+    }
     const test = roundsAreTest(this.bank, rounds);
     const lastNormal = lastNormalIndex(rounds);
     const avoid = new Set(this.askedIds);
@@ -420,6 +469,10 @@ export class Room {
         golden = picked.golden;
       } else if (setting.kind === 'number') {
         qs = pickNumbers(numberPool(this.bank, numberSubs(this.bank, test)), setting.count, avoid, this.rng, seen);
+      } else if (isSocialKind(setting.kind)) {
+        perRound.push([]);
+        goldenRound.push(false);
+        continue;
       } else if (!roundAvailable(this.bank, 'final', test)) throw new RoomError('round_unavailable');
       if (setting.kind !== 'final' && !qs.length) throw new RoomError('round_unavailable');
       qs.forEach((q) => avoid.add(q.id));
@@ -427,10 +480,16 @@ export class Room {
       goldenRound.push(golden);
     }
     this.testGame = test;
-    this.plan = rounds.map((setting, r) => ({ setting, count: perRound[r]!.length }));
-    const total = perRound.reduce((s, l) => s + l.length, 0);
+    const sizeOf = (r: number) => (isSocialKind(rounds[r]!.kind) ? rounds[r]!.count : perRound[r]!.length);
+    this.plan = rounds.map((setting, r) => ({ setting, count: sizeOf(r) }));
+    const total = rounds.reduce((s, _, r) => s + sizeOf(r), 0);
     this.questions = [];
-    perRound.forEach((qs, r) => qs.forEach((q, k) => this.questions.push(this.live(q, this.questions.length, total, goldenRound[r]! && k === qs.length - 1, r, k, qs.length))));
+    perRound.forEach((qs, r) => {
+      const kind = rounds[r]!.kind;
+      // Sosyal tur: yer tutucular (sorular tur girişinde oluşur)
+      if (isSocialKind(kind)) for (let k = 0; k < rounds[r]!.count; k++) this.questions.push(this.placeholderQ(kind, this.questions.length, total, r));
+      else qs.forEach((q, k) => this.questions.push(this.live(q, this.questions.length, total, goldenRound[r]! && k === qs.length - 1, r, k, qs.length)));
+    });
     this.beginGame();
     this.roundIdx = -1;
     this.nextRound();
@@ -470,6 +529,107 @@ export class Room {
       ...(q.explanation ? { explanation: q.explanation } : {}),
       ...(isNumber ? { number: { answer: q.answer as number, kind: q.kind!, ...(q.unit ? { unit: q.unit } : {}) } } : {}),
     };
+  }
+
+  private placeholderQ(kind: SocialKind, i: number, total: number, round: number): LiveQuestion {
+    return {
+      id: `social-${round}-${i}`,
+      answerIndex: -1,
+      difficulty: 'easy',
+      round,
+      placeholder: kind,
+      public: { index: i, total, category: 'social', categoryName: ROUND_META[kind].name, type: kind, difficulty: 'easy', golden: false, text: '', options: [], durationMs: 0 },
+    };
+  }
+
+  /** Sosyal soru: hız puanı, zorluk çarpanı ve altın soru yok; süre turun süresi. */
+  private socialQ(kind: SocialKind, id: string, i: number, r: number, k: number, n: number, text: string, options: string[], answerIndex: number, pubSocial: QuestionPublic['social'], social: LiveQuestion['social']): LiveQuestion {
+    const duration = this.settings.rounds[r]?.durationSec ?? this.settings.durationSec;
+    return {
+      id,
+      answerIndex,
+      difficulty: 'easy',
+      round: r,
+      social,
+      public: {
+        index: i,
+        total: this.questions.length,
+        category: 'social',
+        categoryName: ROUND_META[kind].name,
+        type: kind,
+        difficulty: 'easy',
+        golden: false,
+        text,
+        options,
+        durationMs: duration * 1000,
+        social: pubSocial,
+        round: this.roundTag(r, k, n),
+      },
+    };
+  }
+
+  /** Tur girişinde sosyal turun sorularını oluşturur; oynanabilir soru sayısını döndürür. */
+  private materializeSocial(r: number): number {
+    const slots = this.questions.map((q, i) => ({ q, i })).filter(({ q }) => q.round === r && q.placeholder);
+    if (!slots.length) return this.questions.filter((q) => q.round === r && !q.dropped).length;
+    const kind = slots[0]!.q.placeholder!;
+    const players = [...this.players.values()].sort((a, b) => a.joinOrder - b.joinOrder).map((p) => ({ id: p.id, nickname: p.nickname }));
+    const content = this.socialContent();
+    const built: LiveQuestion[] = [];
+    if (kind === 'whose') {
+      this.whoseLocked = true;
+      const entries = players.map((p) => {
+        const e = this.whose.get(p.id);
+        const answers = e ? e.answers.flatMap((a, slot) => (a ? [{ prompt: this.promptText(e.prompts[slot]!), text: a }] : [])) : [];
+        return { ownerId: p.id, nickname: p.nickname, answers };
+      });
+      const items = pickWhoseItems(entries, slots.length, this.rng);
+      items.forEach((it, k) => {
+        const choices = whoseChoices(players, it.ownerId, this.rng);
+        const owner = players.find((p) => p.id === it.ownerId)!;
+        built.push(
+          this.socialQ('whose', `whose-${r}-${k}`, slots[k]!.i, r, k, items.length, it.prompt, choices.map((c) => c.nickname), choices.findIndex((c) => c.id === it.ownerId), { kind: 'whose', answer: it.text, choices }, { kind: 'whose', ownerId: it.ownerId, ownerNickname: owner.nickname, text: it.text }),
+        );
+      });
+    } else {
+      const seen = this.testGame ? undefined : this.seen();
+      const mix = majorityMix(content.majority.length, content.among.length, slots.length, this.rng);
+      const general = pickFresh(content.majority, mix.filter((m) => m === 'g').length, this.askedIds, this.rng, seen);
+      const among = pickFresh(content.among, mix.filter((m) => m === 'a').length, this.askedIds, this.rng, seen);
+      const sets = amongChoiceSets(players, among.length, this.rng);
+      let g = 0;
+      let a = 0;
+      mix.forEach((m, k) => {
+        if (m === 'g') {
+          const q = general[g++]!;
+          const options = shuffle(q.options, this.rng);
+          built.push(this.socialQ('majority', q.id, slots[k]!.i, r, k, mix.length, q.text, options, -1, { kind: 'majority', among: false }, { kind: 'majority', among: false }));
+        } else {
+          const q = among[a]!;
+          const choices = sets[a++]!;
+          built.push(this.socialQ('majority', q.id, slots[k]!.i, r, k, mix.length, q.text, choices.map((c) => c.nickname), -1, { kind: 'majority', among: true, choices }, { kind: 'majority', among: true }));
+        }
+      });
+    }
+    slots.forEach(({ i }, k) => {
+      this.questions[i] = built[k] ?? { ...this.questions[i]!, placeholder: undefined, dropped: true };
+    });
+    this.plan[r]!.count = built.length;
+    return built.length;
+  }
+
+  /** i'den sonraki oynanacak soru (yoksa questions.length). */
+  private nextLive(i: number): number {
+    let j = i + 1;
+    while (j < this.questions.length && this.questions[j]!.dropped) j++;
+    return j;
+  }
+
+  /** Cevabın sahibi odadan çıktıysa o cevap oynanmaz. */
+  private shouldDrop(q: LiveQuestion | undefined): boolean {
+    if (!q) return false;
+    if (q.social?.kind === 'whose' && !this.players.has(q.social.ownerId)) q.dropped = true;
+    return !!q.dropped;
   }
 
   /** qOf: turun gerçekten seçilen soru sayısı (havuz yetmediyse istenenden az olabilir). */
@@ -535,6 +695,8 @@ export class Room {
     this.final = null;
     this.finalTie = false;
     this.index = -1;
+    this.clearWhose();
+    if (this.hasWhoseRound()) this.ensurePrompts();
     this.setPhase('lobby', 0);
   }
 
@@ -581,6 +743,13 @@ export class Room {
 
   private nextQuestion(): void {
     this.index++;
+    while (this.shouldDrop(this.questions[this.index])) {
+      const cur = this.questions[this.index]!;
+      const nxt = this.questions[this.index + 1];
+      // Turun kalan soruları düştüyse sıradaki tura geç
+      if (!nxt || nxt.round !== cur.round) return this.plan.length ? this.nextRound() : this.toPodium();
+      this.index++;
+    }
     if (this.index >= this.questions.length) return this.plan.length ? this.nextRound() : this.toPodium();
     this.answers.clear();
     if (this.questions[this.index]!.public.golden) {
@@ -625,6 +794,7 @@ export class Room {
   private scoreQuestion(): void {
     const q = this.questions[this.index];
     if (!q) return;
+    if (q.social) return this.scoreSocial(q);
     if (q.number) return this.scoreNumberQuestion(q);
     const golden = q.public.golden;
     const type = q.public.type;
@@ -684,6 +854,180 @@ export class Room {
     this.recordStats(q.id, res.winners.length);
   }
 
+  /** Sosyal tur puanı: hız, zorluk çarpanı ve seri yok (seri ne bozulur ne artar). İstatistik yazılmaz. */
+  private scoreSocial(q: LiveQuestion): void {
+    const s = q.social!;
+    const guesses = new Map([...this.answers].filter(([id]) => this.players.has(id)).map(([id, a]) => [id, a.choice] as const));
+    const last = (p: Player, correct: boolean, points: number, social: LastResult['social']): LastResult => ({
+      choice: guesses.get(p.id) ?? null,
+      correct,
+      points,
+      bonus: 0,
+      gained: points,
+      multiplier: 1,
+      difficulty: 'easy',
+      tf: false,
+      golden: false,
+      social,
+    });
+    if (s.kind === 'whose') {
+      const res = s.skipped ? { correct: [] as string[], mystery: false } : scoreWhose(guesses, s.ownerId, q.answerIndex);
+      s.mystery = res.mystery;
+      for (const p of this.players.values()) {
+        const mine = p.id === s.ownerId;
+        const correct = res.correct.includes(p.id);
+        const points = correct || (mine && res.mystery) ? SOCIAL_POINTS : 0;
+        p.score += points;
+        if (correct) p.correct++;
+        p.last = last(p, correct, points, { kind: 'whose', ...(mine ? { mine: true } : {}), ...(res.mystery ? { mystery: true } : {}), ...(s.skipped ? { skipped: true } : {}) });
+      }
+    } else {
+      const res = scoreMajority(guesses);
+      s.winners = res.winners;
+      s.points = res.points;
+      for (const p of this.players.values()) {
+        const c = guesses.get(p.id);
+        const win = c !== undefined && res.winners.includes(c);
+        const points = win ? res.points : 0;
+        p.score += points;
+        if (win) p.correct++;
+        p.last = last(p, win, points, { kind: 'majority', ...(res.winners.length > 1 ? { tie: true } : {}) });
+      }
+    }
+    this.recomputeRanks(true);
+  }
+
+  /** "Bu cevabı geç" (host ya da kumanda): kimse puan almaz, cevabın sahibi açıklanmaz. */
+  skipItem(stepId: unknown, playerId?: string): void {
+    this.touch();
+    this.checkRemote(playerId);
+    if (!this.isCurrentStep(stepId)) return;
+    const q = this.questions[this.index];
+    if ((this.phase !== 'question' && this.phase !== 'countdown') || q?.social?.kind !== 'whose') throw new RoomError('wrong_phase');
+    q.social.skipped = true;
+    this.answers.clear();
+    this.scoreQuestion();
+    const ms = this.timings.revealMs ?? GAME_TIMINGS.revealMs;
+    this.setPhase('reveal', ms, () => this.afterReveal(), ms);
+  }
+
+  // ---------------------------------------------------------------- Kim Yazdı? cevap toplama
+
+  private hasWhoseRound(): boolean {
+    return this.settings.mode === 'rounds' && this.settings.rounds.some((r) => r.kind === 'whose');
+  }
+
+  /** Cevaplar tur gelene kadar (lobide ve oyun sırasında) yazılıp değiştirilebilir. */
+  private whoseOpen(): boolean {
+    return this.hasWhoseRound() && !this.whoseLocked && this.phase !== 'podium';
+  }
+
+  /** İçerik: test oyunlarında test soruları; TEST_MODE'da gerçek içerik yoksa test soruları. */
+  private socialContent(settings: Settings = this.settings): SocialContent {
+    const real = this.bank.social ?? EMPTY_SOCIAL;
+    if (this.testGame || roundsAreTest(this.bank, settings.rounds)) return TEST_SOCIAL;
+    if (!testModeOn()) return real;
+    return {
+      personal: contentReady(real, 'whose') ? real.personal : TEST_SOCIAL.personal,
+      ...(contentReady(real, 'majority') ? { majority: real.majority, among: real.among } : { majority: TEST_SOCIAL.majority, among: TEST_SOCIAL.among }),
+    };
+  }
+
+  private promptText(id: string): string {
+    return (this.socialContent().personal.find((p) => p.id === id) ?? TEST_SOCIAL.personal.find((p) => p.id === id) ?? this.bank.social?.personal.find((p) => p.id === id))?.text ?? '';
+  }
+
+  private ensurePrompts(): void {
+    if (this.whosePrompts.length) return;
+    this.whosePrompts = shuffle(this.socialContent().personal, this.rng).slice(0, WHOSE_PROMPTS).map((p) => p.id);
+  }
+
+  private whoseEntry(playerId: string): WhoseEntry {
+    this.ensurePrompts();
+    let e = this.whose.get(playerId);
+    if (!e) {
+      e = { prompts: [...this.whosePrompts], answers: this.whosePrompts.map(() => null), swapped: this.whosePrompts.map(() => false) };
+      this.whose.set(playerId, e);
+    }
+    return e;
+  }
+
+  private whoseSlot(playerId: string, slot: unknown): WhoseEntry {
+    this.touch();
+    if (!this.players.has(playerId)) throw new RoomError('invalid_token');
+    if (!this.whoseOpen()) throw new RoomError('wrong_phase');
+    const e = this.whoseEntry(playerId);
+    if (!Number.isInteger(slot) || (slot as number) < 0 || (slot as number) >= e.prompts.length) throw new RoomError('bad_request');
+    return e;
+  }
+
+  /** Kişisel soruya cevap (boş = sil). Host'a yalnızca "kaç kişi yazdı" gider. */
+  whoseAnswer(playerId: string, slot: unknown, text: unknown): void {
+    const e = this.whoseSlot(playerId, slot);
+    const t = cleanAnswer(text);
+    if (t === undefined) throw new RoomError('bad_request');
+    e.answers[slot as number] = t;
+    this.whoseChanged(playerId);
+  }
+
+  /** Soruyu bir kez değiştir: o sorunun cevabı silinir. */
+  whoseSwap(playerId: string, slot: unknown): string {
+    const e = this.whoseSlot(playerId, slot);
+    const i = slot as number;
+    if (e.swapped[i]) throw new RoomError('bad_request');
+    const pool = this.socialContent().personal.filter((p) => !e.prompts.includes(p.id) && !this.whosePrompts.includes(p.id));
+    if (!pool.length) throw new RoomError('round_unavailable');
+    const next = pool[Math.floor(this.rng() * pool.length)]!;
+    e.prompts[i] = next.id;
+    e.answers[i] = null;
+    e.swapped[i] = true;
+    this.whoseChanged(playerId);
+    return next.text;
+  }
+
+  private whoseChanged(playerId: string): void {
+    if (this.phase === 'lobby') this.broadcast();
+    else this.sink.toPlayer(playerId, 'state', this.playerView(playerId, false));
+  }
+
+  private whoseMe(playerId: string): WhoseMe | undefined {
+    if (!this.hasWhoseRound() || this.whoseLocked || this.phase === 'podium') return undefined;
+    const e = this.whoseEntry(playerId);
+    return { open: true, prompts: e.prompts.map((id, slot) => ({ slot, text: this.promptText(id), answer: e.answers[slot] ?? null, swapped: e.swapped[slot]! })) };
+  }
+
+  private clearWhose(): void {
+    this.whose.clear();
+    this.whosePrompts = [];
+    this.whoseLocked = false;
+  }
+
+  private socialLobby(): SocialLobby {
+    const content = this.socialContent();
+    return {
+      status: { whose: roundStatus('whose'), majority: roundStatus('majority') },
+      ready: { whose: contentReady(content, 'whose'), majority: contentReady(content, 'majority') },
+      minPlayers: SOCIAL_MIN_PLAYERS,
+      ...(this.hasWhoseRound()
+        ? { whose: { written: [...this.players.keys()].filter((id) => this.whose.get(id)?.answers.some((a) => a)).length, of: this.players.size } }
+        : {}),
+    };
+  }
+
+  private socialReveal(q: LiveQuestion): SocialReveal {
+    const s = q.social!;
+    const picks = [...this.answers]
+      .filter(([id]) => this.players.has(id) && !(s.kind === 'whose' && id === s.ownerId))
+      .map(([id, a]) => ({ id, nickname: this.players.get(id)!.nickname, choice: a.choice }));
+    if (s.kind === 'whose') {
+      return s.skipped
+        ? { kind: 'whose', skipped: true, ownerId: null, ownerNickname: null, mystery: false, picks: [] }
+        : { kind: 'whose', skipped: false, ownerId: s.ownerId, ownerNickname: s.ownerNickname, mystery: !!s.mystery, picks };
+    }
+    const groups = q.public.options.map((_, i) => picks.filter((p) => p.choice === i).map(({ id, nickname }) => ({ id, nickname })));
+    return { kind: 'majority', groups, winners: s.winners ?? [], points: s.points ?? 0 };
+  }
+
   /** İstatistik satırı. Test oyunları yazılmaz; yazma hatası oyunu asla durdurmaz. */
   private recordStats(questionId: string, correct: number): void {
     if (this.settings.recordGame === false || this.testGame || isTestCategory(this.bank, this.bank.byId.get(questionId)?.category ?? '')) return;
@@ -710,7 +1054,7 @@ export class Room {
 
   private isLastInRound(): boolean {
     const cur = this.questions[this.index];
-    const nxt = this.questions[this.index + 1];
+    const nxt = this.questions[this.nextLive(this.index)];
     return !!cur && (!nxt || nxt.round !== cur.round);
   }
 
@@ -722,6 +1066,12 @@ export class Room {
       const tied = this.cutoffTie();
       if (tied.length && !this.finalistTiebreakDone && this.beginFinalistTiebreak(tied)) return;
       return this.openFinalRound();
+    }
+    if (isSocialKind(r.setting.kind) && this.materializeSocial(this.roundIdx) === 0) {
+      // Bu tur için soru çıkmadı (ör. kimse cevap yazmadı): tur atlanır
+      const last = this.questions.reduce((m, q, i) => (q.round === this.roundIdx ? i : m), this.index);
+      this.index = last;
+      return this.nextRound();
     }
     this.setPhase('round', 0, () => this.nextQuestion());
   }
@@ -1041,7 +1391,7 @@ export class Room {
     const round = q?.public.round ? { round: q.public.round } : {};
     switch (this.phase) {
       case 'lobby':
-        return { ...base, phase: 'lobby', settings: this.settings, roster: this.roster() };
+        return { ...base, phase: 'lobby', settings: this.settings, roster: this.roster(), social: this.socialLobby() };
       case 'round': {
         const s = this.plan[this.roundIdx]!.setting;
         const f = this.final;
@@ -1054,6 +1404,8 @@ export class Room {
             kind: s.kind,
             name: ROUND_META[s.kind].name,
             rule: ROUND_META[s.kind].rule,
+            title: ROUND_META[s.kind].title,
+            tagline: ROUND_META[s.kind].tagline,
             count: s.kind === 'final' ? FINAL_TURNS : this.plan[this.roundIdx]!.count,
             ...(s.kind === 'final' && f ? { finalists: f.finalists.map((id) => ({ id, nickname: this.players.get(id)?.nickname ?? f.names[id]!, score: this.players.get(id)?.score ?? 0 })) } : {}),
           },
@@ -1087,19 +1439,22 @@ export class Room {
         };
       case 'reveal': {
         const counts = new Array<number>(q!.public.options.length).fill(0);
-        if (!q!.number) for (const a of this.answers.values()) counts[a.choice]!++;
+        const owner = q!.social?.kind === 'whose' ? q!.social.ownerId : null;
+        // Kim Yazdı?: sahibinin seçimi sonuçlara katılmaz
+        if (!q!.number) for (const [id, a] of this.answers) if (id !== owner && this.players.has(id)) counts[a.choice]!++;
         return {
           ...base,
           phase: 'reveal',
           index: this.index,
           total: this.questions.length,
-          answerIndex: q!.answerIndex,
+          answerIndex: q!.social?.kind === 'whose' && q!.social.skipped ? -1 : q!.answerIndex,
           counts,
           ...(q!.explanation ? { explanation: q!.explanation } : {}),
           remainingMs: this.remaining(),
           ...(full ? { question: q!.public } : {}),
           ...round,
           ...(q!.number ? { number: this.numberReveal(q!) } : {}),
+          ...(q!.social ? { social: this.socialReveal(q!) } : {}),
         };
       }
       case 'leaderboard': {
@@ -1107,8 +1462,8 @@ export class Room {
         const nextFinal = roundEnd && this.plan[this.roundIdx + 1]?.setting.kind === 'final';
         const tie = nextFinal && this.cutoffTie().length > 0 && numberPool(this.bank, numberSubs(this.bank, this.testGame)).length > 0;
         const { text, flag, image, emoji, lyric } = q!.public;
-        const recap = { text, flag, image, emoji, lyric, answer: q!.number ? `${q!.number.answer.toLocaleString('tr-TR')}${q!.number.unit ? ` ${q!.number.unit}` : ''}` : q!.public.options[q!.answerIndex]! };
-        const next = q!.public.tiebreak ? 'round' : tie ? 'tiebreak' : roundEnd && this.plan[this.roundIdx + 1] ? 'round' : this.index === this.questions.length - 1 ? 'podium' : 'question';
+        const recap = { text, flag, image, emoji, lyric, answer: this.recapAnswer(q!) };
+        const next = q!.public.tiebreak ? 'round' : tie ? 'tiebreak' : roundEnd && this.plan[this.roundIdx + 1] ? 'round' : this.nextLive(this.index) >= this.questions.length ? 'podium' : 'question';
         return {
           ...base,
           phase: 'leaderboard',
@@ -1134,6 +1489,14 @@ export class Room {
     }
   }
 
+  private recapAnswer(q: LiveQuestion): string {
+    if (q.number) return `${q.number.answer.toLocaleString('tr-TR')}${q.number.unit ? ` ${q.number.unit}` : ''}`;
+    const s = q.social;
+    if (s?.kind === 'whose') return s.skipped ? 'Geçildi' : `“${s.text}” · ${s.ownerNickname}`;
+    if (s?.kind === 'majority') return s.winners?.length ? s.winners.map((i) => q.public.options[i]).join(' · ') : 'Çoğunluk çıkmadı';
+    return q.public.options[q.answerIndex]!;
+  }
+
   hostView(full = true): HostView {
     return this.view(full);
   }
@@ -1153,6 +1516,11 @@ export class Room {
       ...(isNumber && this.phase === 'question' ? { guess: mine?.choice ?? null } : {}),
       last: !this.questions[this.index]?.public.tiebreak && (this.phase === 'reveal' || this.phase === 'leaderboard') ? p.last : null,
     };
+    const q = this.questions[this.index];
+    // Cevabın sahibi yalnızca kendi telefonunda bilir
+    if ((this.phase === 'countdown' || this.phase === 'question') && q?.social?.kind === 'whose' && q.social.ownerId === p.id) me.mine = true;
+    const whose = this.whoseMe(p.id);
+    if (whose) me.whose = whose;
     return { ...this.view(full), me };
   }
 
@@ -1179,13 +1547,14 @@ export class Room {
   }
 
   private noteShown(id: string): void {
-    if (this.testGame || isTestCategory(this.bank, this.bank.byId.get(id)?.category ?? '')) return;
+    if (this.testGame || id.startsWith('whose-') || id.startsWith('test-') || isTestCategory(this.bank, this.bank.byId.get(id)?.category ?? '')) return;
     this.askedIds.add(id);
     this.sink.shown?.(id);
   }
 
   visibleQuestionId(): string | undefined {
     const q = this.questions[this.index];
+    if (q?.social || q?.placeholder) return undefined;
     return this.testGame ? undefined : this.phase.startsWith('final-') ? this.final?.q?.id : this.phase === 'question' || this.phase === 'reveal' || this.phase === 'leaderboard' ? q?.id : undefined;
   }
 
@@ -1195,6 +1564,7 @@ export class Room {
 
   dispose(): void {
     this.disposed = true;
+    this.clearWhose();
     if (this.timer) this.clock.clearTimeout(this.timer);
     this.timer = null;
   }

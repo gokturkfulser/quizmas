@@ -24,6 +24,7 @@ import {
   type GameTimings,
 } from './config.js';
 import { isTestCategory, loadQuestionBank, type QuestionBank } from './game/questionBank.js';
+import { loadSocialContent } from './game/social.js';
 import { RoomError, realClock, type Clock, type RoomSink } from './game/room.js';
 import { RoomManager } from './game/roomManager.js';
 import { JsonlStats, nullStats, type StatsSink } from './game/stats.js';
@@ -80,6 +81,8 @@ export function createServer(opts: ServerOptions): QuizServer {
   const { config } = opts;
   const clock = opts.clock ?? realClock;
   const bank = opts.bank ?? loadQuestionBank(join(config.root, 'data'), { testMode: config.testMode });
+  // Sosyal turların soru içeriği (oyuncu cevapları değil; onlar yalnızca oda belleğinde durur)
+  bank.social ??= loadSocialContent(join(config.root, 'data'));
   const profiles = opts.profiles ?? new HostProfiles(config.profilesFile, opts.now);
   const stats = opts.recordGames === false ? nullStats : opts.stats ?? (config.statsFile ? new JsonlStats(config.statsFile) : nullStats);
   const app = express();
@@ -470,6 +473,26 @@ export function createServer(opts: ServerOptions): QuizServer {
         return { ok: true };
       }),
     );
+    // Kim Yazdı?: kişisel cevaplar (içerik loglanmaz) ve "Bu cevabı geç"
+    socket.on('player:whose-answer', (p, ack) =>
+      guard(ack, () => {
+        const { room, playerId } = playerRoom(socket);
+        room.whoseAnswer(playerId, p?.slot, p?.text);
+        return { ok: true };
+      }),
+    );
+    socket.on('player:whose-swap', (p, ack) =>
+      guard(ack, () => {
+        const { room, playerId } = playerRoom(socket);
+        return { ok: true, text: room.whoseSwap(playerId, p?.slot) };
+      }),
+    );
+    socket.on('host:skip-item', (p, ack) => guard(ack, () => (hostRoom(socket).skipItem(p?.stepId), { ok: true })));
+    socket.on('player:remote-skip', (p, ack) => guard(ack, () => {
+      const { room, playerId } = playerRoom(socket);
+      room.skipItem(p?.stepId, playerId);
+      return { ok: true };
+    }));
     socket.on('host:kick', (p, ack) =>
       guard(ack, () => {
         const room = hostRoom(socket);

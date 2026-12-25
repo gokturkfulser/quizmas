@@ -125,7 +125,7 @@ export function StudioLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 // ------------------------------------------------------------------ tur girişi (program jeneriği)
 
-export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown' };
+export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown', whose: 'pencil', majority: 'target' };
 
 export function StudioRoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
   const final = round.kind === 'final';
@@ -150,8 +150,13 @@ export function StudioRoundIntro({ round, compact = false }: { round: RoundIntro
             className={`st-intro-line mt-2 font-display leading-none font-black ${compact ? 'text-[2.6rem]' : 'text-[clamp(5rem,8vw,8.5rem)]'}`}
             style={{ fontStretch: '125%', letterSpacing: '-0.03em', animationDelay: '900ms' }}
           >
-            {round.name}
+            {round.title ?? round.name}
           </h1>
+          {round.tagline && (
+            <p className={`st-intro-line font-display font-extrabold text-[#9a3f2d] ${compact ? 'mt-2 text-[1.15rem]' : 'mt-4 text-[2.4rem]'}`} style={{ animationDelay: '1050ms' }}>
+              {round.tagline}
+            </p>
+          )}
           <p className={`st-intro-line mx-auto font-semibold text-[#533123] ${compact ? 'mt-3 text-[1rem]' : 'mt-5 max-w-4xl text-[1.8rem]'}`} style={{ animationDelay: '1150ms' }}>
             {round.rule}
           </p>
