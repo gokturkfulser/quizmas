@@ -641,6 +641,41 @@
   animation: slide-x 520ms var(--ease-out-expo) both;
 }
 
+/* Kumanda sahibi telefonu: sabit kumanda çubuğu kısa ekranlarda şıkları örtmesin */
+main[data-remote] .answer-grid {
+  height: min(36dvh, 19rem) !important;
+  min-height: 0 !important;
+}
+main[data-remote] .q-lyric {
+  padding-top: 0.6rem !important;
+  padding-bottom: 1.6rem !important;
+}
+main[data-remote] .q-image {
+  height: min(17dvh, 9.5rem) !important;
+}
+
+/* Küçük telefon (iPhone SE 1. nesil, 568px) + kumanda çubuğu: içerik çubuğun üstünde kalsın */
+@media (max-height: 640px) {
+  main[data-remote] .answer-grid {
+    height: min(28dvh, 14rem) !important;
+  }
+  main[data-remote] .q-lyric blockquote {
+    font-size: 1.1rem;
+  }
+  main[data-remote] .kp-key {
+    height: 6.6dvh !important;
+  }
+  main[data-remote] .kp-display {
+    height: 3.6rem;
+  }
+}
+/* Klavye açıkken (görünür alan çok kısa) final formunda yalnızca cevap alanı ve gönder butonu kalır */
+@media (max-height: 430px) {
+  [data-type-answer] .ta-context {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *:not(.timer-fill),
   *::before,

@@ -150,9 +150,9 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
   const shown = value ? formatNumber(Number(value), kind) : '';
   return (
     <div className="flex flex-col gap-3">
-      <div className="glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
-        <span className={`truncate font-display font-black tabular-nums ${shown.length > 11 ? 'text-3xl' : 'text-[2.6rem]'} ${shown ? 'text-silver-200' : 'text-ink-500'}`}>{shown || (kind === 'year' ? 'yıl' : '0')}</span>
-        {unit && <span className="shrink-0 pt-2 text-lg font-semibold text-ink-400">{unit}</span>}
+      <div className="kp-display glass flex h-20 items-center justify-center gap-2 rounded-3xl px-4" aria-live="polite" data-keypad-display>
+        <span style={{ fontStretch: shown.length > 10 ? '100%' : undefined }} className={`min-w-0 truncate font-display font-black tabular-nums ${shown.length > 13 ? (unit ? 'text-[1.35rem]' : 'text-[1.6rem]') : shown.length > 10 ? (unit ? 'text-[1.7rem]' : 'text-[2rem]') : 'text-[2.6rem]'} ${shown ? 'text-silver-200' : 'text-ink-500'}`}>{shown || (kind === 'year' ? 'yıl' : '0')}</span>
+        {unit && <span className={`shrink-0 pt-1 font-semibold text-ink-400 ${shown.length > 10 ? 'text-sm' : 'text-lg'}`}>{unit}</span>}
       </div>
       <div className="grid grid-cols-3 gap-2.5">
         {keys.map((k) => {
@@ -168,7 +168,7 @@ export function Keypad({ value, onChange, onSubmit, kind, unit, disabled = false
                 if (e.pointerType !== 'mouse' || e.button === 0) press(k);
               }}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && press(k)}
-              className={`grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
+              className={`kp-key grid h-[min(8.4dvh,4.4rem)] place-items-center rounded-2xl font-display text-3xl font-bold active:scale-[0.95] disabled:opacity-35 ${
                 ok ? 'bg-gradient-to-b from-gold-200 to-gold-400 text-night-950' : action ? 'bg-white/8 text-ink-300 ring-1 ring-white/10' : 'bg-white/10 text-silver-200 ring-1 ring-white/12'
               }`}
               style={{ transition: 'transform 120ms var(--ease-out-expo)', touchAction: 'manipulation' }}

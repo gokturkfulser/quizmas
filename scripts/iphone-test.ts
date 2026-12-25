@@ -260,8 +260,15 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
         case 'countdown':
         case 'golden':
           if (!shots.has(view.phase)) {
-            await page.getByText(view.phase === 'countdown' ? /Hazır ol ·/ : /Altın soru/i).first().waitFor();
-            await shot(view.phase);
+            // Tema bağımsız: klasikte "Hazır ol · 3", stüdyoda "Hazır ol"; altın soru başlığı her iki temada
+            const seen = await page
+              .getByText(view.phase === 'countdown' ? /Hazır ol/ : /Altın soru|ALTIN SORU/)
+              .first()
+              .waitFor({ timeout: 2500 })
+              .then(() => true, () => false);
+            // Kısa test zamanlamalarında faz ekrana gelmeden geçebilir: geçtiyse hata sayılmaz
+            if (seen) await shot(view.phase);
+            else assert(room.hostView().stepId !== view.stepId, `${view.phase} ekranı görünmedi`);
           }
           await until(() => room.hostView().stepId !== view.stepId, `${view.phase} advance`);
           break;
@@ -389,7 +396,8 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
   } finally {
     // Only transport failures intentionally induced by the offline probe are expected.
     for (const e of errors) {
-      const expected = e.networkProbe && e.type === 'console' && /WebSocket|network connection was lost|offline/i.test(e.message);
+      // Safari, Android için bilerek bırakılan interactive-widget viewport anahtarını tanımaz: zararsız uyarı
+      const expected = (e.networkProbe && e.type === 'console' && /WebSocket|network connection was lost|offline/i.test(e.message)) || (e.type === 'console' && /"interactive-widget" not recognized/.test(e.message));
       if (!expected) failures.push(`${e.phase}: ${e.type}: ${e.message}`);
     }
     await writeFile(join(out, 'report.json'), JSON.stringify({ device: name, viewport: device.viewport, theme: process.env.UI_THEME ?? null, observations, errors, failures, screenshots: [...shots] }, null, 2));

@@ -32,7 +32,9 @@ export default function Play() {
   useWakeLock(s.status === 'in');
   useKeepSubmitVisible();
   // Kumanda sahibi: sabit kumanda çubuğu görünür, içerik altta çubuk kadar boşluk bırakır
-  const remoteBar = !!s.view && s.view.remote?.id === s.view.me.id;
+  // Kendi final cevabını yazarken kumanda çubuğu gizlenir: klavyeyle birlikte gönder butonunu örtmesin
+  const typing = s.view?.phase === 'final-say' && 'final' in s.view && s.view.final.attempter === s.view.me.id;
+  const remoteBar = !!s.view && s.view.remote?.id === s.view.me.id && !typing;
 
   let body;
   if (s.status === 'boot') body = <Spinner label="Bağlanıyor…" />;
@@ -58,6 +60,7 @@ export default function Play() {
 
   return (
     <main
+      data-remote={remoteBar ? '' : undefined}
       className={`mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] ${
         remoteBar ? 'pb-[calc(max(env(safe-area-inset-bottom),1rem)+4.75rem)]' : 'pb-[max(env(safe-area-inset-bottom),1rem)]'
       }`}
@@ -346,9 +349,9 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 py-3">
         {q.type === 'flag' && q.flag && <Flag key={`f${q.index}`} code={q.flag} className="anim-pop h-[min(17dvh,8.5rem)]" />}
         {q.type === 'emoji' && q.emoji && <EmojiLine key={`e${q.index}`} text={q.emoji} className="anim-pop text-[min(13vw,3.6rem)]" />}
-        {q.type === 'image' && q.image && <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="anim-pop h-[min(25dvh,13rem)] w-full shrink-0" />}
+        {q.type === 'image' && q.image && <QuestionImage key={`i${q.index}`} src={q.image} focus={q.imageFocus} className="q-image anim-pop h-[min(25dvh,13rem)] w-full shrink-0" />}
         {q.type === 'lyric' && q.lyric && (
-          <div key={`l${q.index}`} className="w-full pt-5 pb-9">
+          <div key={`l${q.index}`} className="q-lyric w-full pt-5 pb-9">
             <LyricQuote text={q.lyric} compact />
           </div>
         )}
@@ -778,12 +781,12 @@ function TypeAnswer({ view, onSubmit }: { s: PlayerState; view: Extract<PlayerVi
   };
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-4 py-4" data-type-answer>
-      <div className="text-center">
+      <div className="ta-context text-center">
         {f.question && <p className="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">{f.question.categoryName}</p>}
         {f.question && <h1 className="mt-1 font-display text-[1.25rem] leading-snug font-semibold text-balance">{f.question.text}</h1>}
       </div>
-      {f.hint && <HintBoxes cells={f.hint} compact />}
-      <div className="flex justify-center">
+      {f.hint && <div className="ta-context"><HintBoxes cells={f.hint} compact /></div>}
+      <div className="ta-context flex justify-center">
         <AttemptLadder final={f} compact />
       </div>
       <div className="anim-say-in mt-auto rounded-3xl bg-gold-300/10 p-4 ring-1 ring-gold-300/40">
