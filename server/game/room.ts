@@ -1079,6 +1079,7 @@ export class Room {
       this.stats.record({
         questionId,
         shown: this.players.size,
+        answered: times.length,
         correct,
         avgMs: times.length ? Math.round(times.reduce((s, t) => s + t, 0) / times.length) : null,
         ts: new Date().toISOString(),
