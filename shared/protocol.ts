@@ -41,9 +41,6 @@ export const SOCIAL_MIN_PLAYERS = 4;
 /** Kim Yazdı?: oyuncu başına kişisel soru, cevap uzunluğu, en fazla isim şıkkı. */
 export const WHOSE_PROMPTS = 3;
 export const WHOSE_ANSWER_MAX = 80;
-export const WHOSE_MAX_CHOICES = 6;
-/** Çoğunluk: "Aramızda kim?" sorularında en fazla isim şıkkı. */
-export const AMONG_MAX_CHOICES = 6;
 /** Kategori havuzu: üst kategorinin hangi turda kullanıldığı (categories.json → round). */
 export type CategoryPool = 'classic' | 'fun' | 'final';
 /** Tur başına seçilebilen soru sayıları (final: her finalist 2 kez seçer = 4 tur). */
@@ -322,6 +319,8 @@ export interface RankRow {
   prevRank: number | null;
   gained: number;
   streak: number;
+  /** Bağlantısı kopan oyuncu listede soluk görünür (kaybolmaz). */
+  connected?: boolean;
 }
 
 export interface LastResult {

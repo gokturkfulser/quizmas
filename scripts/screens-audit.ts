@@ -18,7 +18,10 @@ const VW = Number(process.env.VW ?? 1920);
 const VH = Number(process.env.VH ?? 1080);
 const root = findRoot();
 const theme = parseUiTheme(process.env.UI_THEME ?? 'studio');
-const out = resolve(process.argv[2] ?? join(root, 'artifacts', `audit-${theme}-${VW}x${VH}`));
+// PLAYERS: oyuncu sayısı (telefon dahil, varsayılan 15) · VOTE: mixed | same | diff (kişi sorularında oy dağılımı)
+const PLAYERS = Number(process.env.PLAYERS ?? 15);
+const VOTE = process.env.VOTE ?? 'mixed';
+const out = resolve(process.argv[2] ?? join(root, 'artifacts', PLAYERS === 15 && VOTE === 'mixed' ? `audit-${theme}-${VW}x${VH}` : `audit-${theme}-${VW}x${VH}-p${PLAYERS}-${VOTE}`));
 mkdirSync(out, { recursive: true });
 const INVITE = 'davet-' + Math.random().toString(36).slice(2);
 const tmp = mkdtempSync(join(tmpdir(), 'qm-audit-'));
@@ -103,7 +106,9 @@ export const AUDIT = `(() => {
     }
   }
   // üst üste binme: iç içe olmayan yazı/buton çiftleri
-  const leafs = items.filter((i) => (i.own || i.ctl) && !i.hiddenInScroller);
+  // hareket hâlindeki öğe (kayan kart vb.) anlık çakışma sayılmaz; animasyon bitince yerine oturur
+  const moving = (el) => { for (let a = el, d = 0; a && d < 5; a = a.parentElement, d++) if (a.getAnimations && a.getAnimations().some((x) => x.playState === 'running' && x.effect && x.effect.getKeyframes().some((k) => k.transform || k.translate || k.left || k.top))) return true; const t = getComputedStyle(el.closest('[style*="transition"]') || el).transitionProperty; return false; };
+  const leafs = items.filter((i) => (i.own || i.ctl) && !i.hiddenInScroller && !moving(i.el));
   for (let i = 0; i < leafs.length; i++) for (let j = i + 1; j < leafs.length; j++) {
     const a = leafs[i], b = leafs[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
@@ -149,8 +154,10 @@ const set = await emit(ctl, 'host:settings', {
   rounds: [
     { kind: 'classic', count: 5, categories: ['test-sorulari'], preset: 'balanced', golden: false },
     { kind: 'fun', count: 5, categories: ['test-eglence'], preset: 'balanced', golden: false },
-    { kind: 'whose', count: 5, categories: [], preset: 'balanced', golden: false },
-    { kind: 'majority', count: 5, categories: [], preset: 'balanced', golden: false },
+    ...(PLAYERS >= 4 ? [
+      { kind: 'whose', count: 5, categories: [], preset: 'balanced', golden: false },
+      { kind: 'majority', count: 5, categories: [], preset: 'balanced', golden: false },
+    ] : []),
     { kind: 'number', count: 3, categories: [], preset: 'balanced', golden: false },
     { kind: 'final', count: 4, categories: [], preset: 'balanced', golden: false },
   ],
@@ -159,18 +166,23 @@ if (!set.ok) throw new Error('ayar ' + set.message);
 await phone.goto(`${url}/?code=${code}`);
 await phone.fill('input[autocomplete=nickname]', 'Noel Baba');
 await phone.click('button:has-text("Katıl")');
-await phone.waitForSelector('[data-whose-form]');
-const NAMES = ['Mehmetcan Akyol', 'Ayşegül Işıkçı', 'Bora', 'Cem', 'Deniz Yıldız', 'Şükrü Öztürk', 'İrem', 'Gizem Çağlar', 'Hakan', 'Zeynep Ünal', 'Kaan', 'Özge Şahin', 'Ufuk', 'Ece'];
+if (PLAYERS >= 4) await phone.waitForSelector('[data-whose-form]');
+else await phone.waitForTimeout(1500);
+const BASE_NAMES = ['Mehmetcan Akyol', 'Ayşegül Işıkçı', 'Bora', 'Cem', 'Deniz Yıldız', 'Şükrü Öztürk', 'İrem', 'Gizem Çağlar', 'Hakan', 'Zeynep Ünal', 'Kaan', 'Özge Şahin', 'Ufuk', 'Ece', 'Abdurrahman Çeli', 'Gülşen Karaağaçl', 'Ozan', 'Leyla Nur Öztürk', 'Tuna', 'Çağrı Barışoğlu'];
+const NAMES = Array.from({ length: Math.max(1, PLAYERS - 1) }, (_, k) => BASE_NAMES[k] ?? `Oyuncu${String(k + 1).padStart(2, '0')} Uzunad`);
 const bots: Socket[] = [];
 for (const [i, n] of NAMES.entries()) {
   const s = connect(url, { transports: ['websocket'], forceNew: true });
   await new Promise<void>((r) => s.on('connect', () => r()));
   await emit(s, 'player:join', { code, nickname: n });
-  for (const slot of [0, 1]) await emit(s, 'player:whose-answer', { slot, text: `Test cevap ${i + 1}-${slot + 1}` });
+  // her dördüncü bot Kim Yazdı? cevabı yazmaz (yine de aday olur)
+  if (PLAYERS >= 4 && i % 4 !== 3) for (const slot of [0, 1]) await emit(s, 'player:whose-answer', { slot, text: `Test cevap ${i + 1}-${slot + 1}` });
   bots.push(s);
 }
-await phone.locator('[data-whose-form] form').first().locator('input').fill('Test telefon cevabı');
-await phone.locator('[data-whose-form] form').first().locator('button[type=submit]').click();
+if (PLAYERS >= 4) {
+  await phone.locator('[data-whose-form] form').first().locator('input').fill('Test telefon cevabı');
+  await phone.locator('[data-whose-form] form').first().locator('button[type=submit]').click();
+}
 await shot(phone, 'p01-lobi-kisisel', 600);
 await host.locator('body').click({ position: { x: 3, y: 3 } });
 await shot(host, 't01-lobi-15-oyuncu-6-tur', 1200);
@@ -212,7 +224,12 @@ for (let guard = 0; guard < 600 && room().phase !== 'podium'; guard++) {
         await shot(phone, `p03-soru-${tag}`, 0);
       });
       for (const [k, p] of players().entries()) {
-        try { room().answer(p.id, q.public.index, social ? k % q.public.options.length : k % 3 ? q.answerIndex : (q.answerIndex + 1) % q.public.options.length); } catch {}
+        const n = q.public.options.length;
+        const people = !!q.public.social && 'choices' in q.public.social && !!q.public.social.choices;
+        const self = people ? (q.public.social as any).choices.findIndex((c: any) => c.id === p.id) : -1;
+        let c = social ? (people && VOTE === 'same' ? 0 : people && VOTE === 'diff' ? (self + 1) % n : k % n) : k % 3 ? q.answerIndex : (q.answerIndex + 1) % n;
+        if (q.social?.kind === 'whose' && c === self) c = (c + 1) % n;
+        try { room().answer(p.id, q.public.index, c); } catch {}
       }
     }
     for (let g = 0; g < 30 && room().phase === 'question'; g++) await sleep(100);

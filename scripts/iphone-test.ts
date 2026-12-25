@@ -115,7 +115,14 @@ async function run(browser: Browser, url: string, cookie: string, name: typeof n
       const barRect = bar?.getBoundingClientRect();
       return {
         viewport: { width: vv.width, height: vv.height, x: vv.offsetLeft, y: vv.offsetTop }, safe,
-        boxes: Array.from(document.querySelectorAll(selector), (e) => {
+        // kaydırılan aday listesinde yalnız listenin görünen kısmındaki butonlar denetlenir (gerisine kaydırarak ulaşılır)
+        boxes: Array.from(document.querySelectorAll(selector), (e) => e).filter((e) => {
+          const sc = e.closest('[data-candidates]') as HTMLElement | null;
+          if (!sc || sc.scrollHeight <= sc.clientHeight + 1) return true;
+          const c = sc.getBoundingClientRect();
+          const r = e.getBoundingClientRect();
+          return r.top >= c.top - 1 && r.bottom <= c.bottom + 1;
+        }).map((e) => {
           const r = e.getBoundingClientRect();
           const x = r.left + r.width / 2;
           const y = r.top + r.height / 2;

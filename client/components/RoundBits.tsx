@@ -120,7 +120,7 @@ export function QuestionImage({ src, focus, className = '' }: { src: string; foc
 export function LyricQuote({ text, compact = false }: { text: string; compact?: boolean }) {
   const lines = text.split('\n').slice(0, 2);
   return (
-    <blockquote className={`relative mx-auto w-full text-center font-display font-semibold text-silver-200 italic ${compact ? 'px-3 text-[clamp(1.25rem,5.6vw,1.6rem)] leading-snug' : 'px-14 text-[clamp(2rem,3.4vw,3.4rem)] leading-[1.18]'}`}>
+    <blockquote className={`relative mx-auto w-full text-center font-display font-semibold text-silver-200 italic ${compact ? 'px-3 text-[clamp(1.25rem,5.6vw,1.6rem)] leading-snug' : 'px-14 text-[clamp(1.5rem,min(3.4vw,5.2vh),3.4rem)] leading-[1.18]'}`}>
       <span aria-hidden className={`absolute font-serif text-gold-300/70 not-italic ${compact ? '-top-3 left-0 text-5xl' : '-top-6 left-0 text-[7rem] leading-none'}`}>
         “
       </span>

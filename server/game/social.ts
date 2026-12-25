@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { POINTS } from '../../shared/points.js';
-import { AMONG_MAX_CHOICES, WHOSE_ANSWER_MAX, WHOSE_MAX_CHOICES, type RoundStatus, type SocialKind } from '../../shared/protocol.js';
+import { WHOSE_ANSWER_MAX, type RoundStatus, type SocialKind } from '../../shared/protocol.js';
 import { shuffle, type Rng } from './questionBank.js';
 
 export interface PersonalPrompt { id: string; text: string }
@@ -136,12 +136,14 @@ export function pickWhoseItems(entries: readonly WhoseEntry[], count: number, rn
   return out;
 }
 
-/** İsim şıkları: 6 ve daha az oyuncuda herkes, fazlaysa sahibi + rastgele 5 kişi (karışık sırada). */
-export function whoseChoices<T extends { id: string }>(players: readonly T[], ownerId: string, rng: Rng): T[] {
-  if (players.length <= WHOSE_MAX_CHOICES) return shuffle(players, rng);
-  const owner = players.find((p) => p.id === ownerId);
-  const others = shuffle(players.filter((p) => p.id !== ownerId), rng).slice(0, owner ? WHOSE_MAX_CHOICES - 1 : WHOSE_MAX_CHOICES);
-  return shuffle(owner ? [owner, ...others] : others, rng);
+/** Aday sırası: Türkçe alfabeye göre (TV ve bütün telefonlarda aynı). */
+export function alphabetical<T extends { nickname: string }>(players: readonly T[]): T[] {
+  return [...players].sort((a, b) => a.nickname.localeCompare(b.nickname, 'tr', { sensitivity: 'base' }) || a.nickname.localeCompare(b.nickname, 'tr'));
+}
+
+/** Kim Yazdı? adayları: odadaki bütün oyuncular (yazmayan ve bağlantısı kopan dahil), alfabetik. */
+export function whoseChoices<T extends { id: string; nickname: string }>(players: readonly T[], _ownerId?: string, _rng?: Rng): T[] {
+  return alphabetical(players);
 }
 
 export interface WhoseScore {
@@ -177,28 +179,12 @@ export function scoreMajority(choices: ReadonlyMap<string, number>): MajoritySco
   return { winners, points: winners.length > 1 ? POINTS.majority.tie : POINTS.majority.top };
 }
 
-/**
- * Turdaki "Aramızda kim?" soruları için isim şıkları: 6 ve daha az oyuncuda herkes,
- * fazlaysa her soruda en az çıkmış 6 kişi (eşitlikte rastgele) → tur boyunca herkes yaklaşık eşit sayıda çıkar.
- */
-export function amongChoiceSets<T extends { id: string }>(players: readonly T[], questions: number, rng: Rng): T[][] {
-  const used = new Map(players.map((p) => [p.id, 0]));
-  const sets: T[][] = [];
-  for (let q = 0; q < questions; q++) {
-    if (players.length <= AMONG_MAX_CHOICES) {
-      sets.push(shuffle(players, rng));
-      continue;
-    }
-    const pick = shuffle(players, rng)
-      .sort((a, b) => used.get(a.id)! - used.get(b.id)!)
-      .slice(0, AMONG_MAX_CHOICES);
-    pick.forEach((p) => used.set(p.id, used.get(p.id)! + 1));
-    sets.push(shuffle(pick, rng));
-  }
-  return sets;
+/** "Aramızda kim?" adayları: her soruda odadaki bütün oyuncular, alfabetik. */
+export function amongChoiceSets<T extends { id: string; nickname: string }>(players: readonly T[], questions: number, _rng?: Rng): T[][] {
+  const all = alphabetical(players);
+  return Array.from({ length: questions }, () => all);
 }
 
-/** Görülmemiş sorular önce (avoid: bu odada sorulanlar · seen: host geçmişi), sonra rastgele. */
 export function pickFresh<T extends { id: string }>(pool: readonly T[], n: number, avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): T[] {
   const fresh = shuffle(pool.filter((q) => !avoid.has(q.id) && !seen?.has(q.id)), rng);
   const old = shuffle(pool.filter((q) => !avoid.has(q.id) && seen?.has(q.id)), rng).sort((a, b) => (seen!.get(a.id)! < seen!.get(b.id)! ? -1 : 1));

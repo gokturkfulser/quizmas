@@ -736,6 +736,9 @@ export class Room {
     const optCount = q?.public.options.length ?? 0;
     if (!Number.isInteger(choice) || (choice as number) < 0 || (choice as number) >= Math.max(optCount, 1)) throw new RoomError('bad_request');
     const elapsedMs = this.acceptCheck(playerId, index);
+    // Kim Yazdı?: kimse kendi adını seçemez (telefonda "Sen" diye görünür)
+    const sq = this.questions[this.index];
+    if (sq?.social?.kind === 'whose' && sq.public.social?.kind === 'whose' && sq.public.social.choices[choice as number]?.id === playerId) throw new RoomError('bad_request');
     this.answers.set(playerId, { choice: choice as number, elapsedMs });
     this.emitAnswered();
     this.maybeEndEarly();
@@ -1365,6 +1368,7 @@ export class Room {
       prevRank: p.prevRank,
       gained: p.last?.gained ?? 0,
       streak: p.streak,
+      ...(p.connected ? {} : { connected: false }),
     };
   }
 
@@ -1521,7 +1525,8 @@ export class Room {
           phase: 'leaderboard',
           index: this.index,
           total: this.questions.length,
-          top: this.ranked().slice(0, 5).map((p) => this.row(p)),
+          // bütün oyuncular (TV'de sütunlara bölünür, telefonda kaydırılır)
+          top: this.ranked().map((p) => this.row(p)),
           recap,
           next,
           remainingMs: this.remaining(),
