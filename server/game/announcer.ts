@@ -1,6 +1,6 @@
 // Sıralama spikeri: o soruda olan en ilginç olayı gerçek oyun verisinden seçer.
 // Saf fonksiyonlar (room.ts ve testler kullanır). Metinler shared/quips.ts → ANNOUNCER.
-import { ANNOUNCER, QuipDeck, type AnnouncerKind, type Headline } from '../../shared/quips.js';
+import { ANNOUNCER, NOT_FOR_LEADER, QuipDeck, type AnnouncerKind, type Headline } from '../../shared/quips.js';
 import type { Rng } from './questionBank.js';
 
 export interface PlayerSnap {
@@ -37,6 +37,8 @@ export interface AnnounceEvent {
   id?: string;
   name?: string;
   n?: number;
+  /** Olaydaki kişinin şimdiki sırası (laf seçimi için). */
+  rank?: number;
   impact: number;
 }
 
@@ -53,7 +55,7 @@ export function findEvents(players: readonly PlayerSnap[], q: QuestionSnap, rng:
     const top = Math.max(...list.map((x) => x.impact));
     const ties = list.filter((x) => x.impact === top);
     const x = ties[Math.floor(rng() * ties.length)]!;
-    out.push({ type, id: x.p.id, name: x.p.nickname, ...(x.n !== undefined ? { n: x.n } : {}), impact: x.impact });
+    out.push({ type, id: x.p.id, name: x.p.nickname, rank: x.p.rank, ...(x.n !== undefined ? { n: x.n } : {}), impact: x.impact });
   };
   const leaders = players.filter((p) => p.rank === 1);
   const sorted = [...players].sort((a, b) => b.score - a.score);
@@ -62,12 +64,12 @@ export function findEvents(players: readonly PlayerSnap[], q: QuestionSnap, rng:
   // a) tek kişi bildi (en az 4 oyuncu)
   if (choice && n >= 4 && q.correctCount === 1) {
     const p = players.find((x) => x.correctNow);
-    if (p) out.push({ type: 'oneRight', id: p.id, name: p.nickname, n: n - 1, impact: 1 });
+    if (p) out.push({ type: 'oneRight', id: p.id, name: p.nickname, rank: p.rank, n: n - 1, impact: 1 });
   }
   // b) geri dönüş: son 3 soruyu bildi, 3 soru önce alt yarıda, en az 2 sıra yükseldi
   best('comeback', players.filter((p) => p.last3Correct && p.rank3Ago !== null && p.rank3Ago > n / 2 && p.rank3Ago - p.rank >= 2).map((p) => ({ p, impact: p.rank3Ago! - p.rank })));
   // c) yeni tek lider
-  if (leaders.length === 1 && leaders[0]!.prevRank !== null && leaders[0]!.prevRank !== 1) out.push({ type: 'newLeader', id: leaders[0]!.id, name: leaders[0]!.nickname, impact: 1 });
+  if (leaders.length === 1 && leaders[0]!.prevRank !== null && leaders[0]!.prevRank !== 1) out.push({ type: 'newLeader', id: leaders[0]!.id, name: leaders[0]!.nickname, rank: 1, impact: 1 });
   // d) 4+ seri (bu soruyu da bildi)
   best('streak', players.filter((p) => p.correctNow === true && p.streak >= 4).map((p) => ({ p, impact: p.streak, n: p.streak })));
   // e) 4+ seri bozuldu
@@ -83,8 +85,8 @@ export function findEvents(players: readonly PlayerSnap[], q: QuestionSnap, rng:
   if (leaders.length === 1 && sorted.length >= 2) {
     const gap = sorted[0]!.score - sorted[1]!.score;
     const l = leaders[0]!;
-    if (gap >= 1 && gap <= 150) out.push({ type: 'closeTop', id: l.id, name: l.nickname, n: gap, impact: 1 });
-    if (gap >= 1000) out.push({ type: 'runaway', id: l.id, name: l.nickname, n: gap, impact: gap });
+    if (gap >= 1 && gap <= 150) out.push({ type: 'closeTop', id: l.id, name: l.nickname, rank: 1, n: gap, impact: 1 });
+    if (gap >= 1000) out.push({ type: 'runaway', id: l.id, name: l.nickname, rank: 1, n: gap, impact: gap });
   }
   // l) zirvede eşitlik (ilk soru hariç)
   if (q.index > 0 && leaders.length >= 2) out.push({ type: 'topTie', n: leaders.length, impact: leaders.length });
@@ -104,7 +106,10 @@ export function chooseEvent(events: readonly AnnounceEvent[], last: { type: Anno
 
 /** Olayın metni: türün grubundan, grup bitmeden tekrarsız. {isim} ve {n} istemcide yerleşir. */
 export function headlineFor(e: AnnounceEvent, deck: QuipDeck): Headline {
-  return { tpl: deck.pick(`ann:${e.type}`, ANNOUNCER[e.type]), ...(e.name ? { name: e.name } : {}), ...(e.n !== undefined ? { n: e.n } : {}) };
+  // birinciye "arkadan geliyor" denmez (o kişi için ayrı deste: grup kuralı korunur)
+  const leader = e.rank === 1;
+  const pool = leader ? ANNOUNCER[e.type].filter((t) => !NOT_FOR_LEADER.includes(t)) : ANNOUNCER[e.type];
+  return { tpl: deck.pick(`ann:${e.type}${leader ? ':lider' : ''}`, pool), ...(e.name ? { name: e.name } : {}), ...(e.n !== undefined ? { n: e.n } : {}) };
 }
 
 // ------------------------------------------------------------------ sayı turu yorumu

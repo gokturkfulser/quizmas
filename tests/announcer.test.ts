@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANNOUNCER, QUIPS, QuipDeck, fillName, headlineText, phoneStandingKind } from '../shared/quips.js';
+import { ANNOUNCER, NOT_FOR_LEADER, QUIPS, QuipDeck, fillName, headlineText, phoneStandingKind } from '../shared/quips.js';
 import { PRIORITY, chooseEvent, findEvents, headlineFor, numberComment, type PlayerSnap, type QuestionSnap } from '../server/game/announcer.js';
 import { deskClass, deskState, REVEAL_TIMING } from '../client/lib/reveal.js';
 import { seeded } from './helpers.js';
@@ -142,6 +142,40 @@ describe('spiker tekrar kuralı', () => {
     expect(headlineText({ tpl: '{isim} farkı açtı: {n} puan.', name: 'Ali', n: 1250 })).toBe('Ali farkı açtı: 1.250 puan.');
     // ek yok: {isim} hemen ardından kesme işareti gelmez
     for (const t of [...Object.values(ANNOUNCER).flat(), ...Object.values(QUIPS.tv).flat()]) expect(t).not.toMatch(/\{isim\}['’]/);
+  });
+});
+
+describe('laf ile sıra uyumu', () => {
+  it('"Üst sıralar tedirgin, {isim} geliyor." birinciye hiç söylenmez; birinci olmayana söylenebilir', () => {
+    expect(ANNOUNCER.comeback).toContain(NOT_FOR_LEADER[0]);
+    const deck = new QuipDeck(seeded(21));
+    const lead = Array.from({ length: 40 }, () => headlineFor({ type: 'comeback', id: 'a', name: 'A', rank: 1, impact: 3 }, deck).tpl);
+    expect(lead).not.toContain(NOT_FOR_LEADER[0]);
+    expect(new Set(lead).size).toBe(ANNOUNCER.comeback.length - 1);
+    const other = Array.from({ length: ANNOUNCER.comeback.length }, () => headlineFor({ type: 'comeback', id: 'a', name: 'A', rank: 3, impact: 3 }, deck).tpl);
+    expect(other).toContain(NOT_FOR_LEADER[0]);
+  });
+  it('olay üretiminde: geri dönüşle birinci olan kişiye o laf gelmez', () => {
+    const ps = calm(8);
+    ps[0] = { ...ps[0]!, last3Correct: true, rank3Ago: 7, prevRank: 2 };
+    ps[1] = { ...ps[1]!, prevRank: 1 };
+    const deck = new QuipDeck(seeded(3));
+    for (let k = 0; k < 30; k++) {
+      const e = findEvents(ps, Q(), seeded(k)).find((x) => x.type === 'comeback')!;
+      expect(e.rank).toBe(1);
+      expect(headlineFor(e, deck).tpl).not.toBe(NOT_FOR_LEADER[0]);
+    }
+  });
+  it('"önde / zirvede / lider" lafları yalnız birinciye; "geliyor / düştü / siftah" lafları birinciye uygun değilse filtreli', () => {
+    // önde olduğunu söyleyen türler yalnız sıra 1 ile üretilir (sonuncu önde gösterilmez)
+    for (let k = 0; k < 20; k++) {
+      const ps = calm(6).map((p, i) => ({ ...p, prevRank: i === 3 ? 1 : i === 0 ? 4 : p.prevRank }));
+      ps[0] = { ...ps[0]!, score: ps[1]!.score + 100 + k * 100 };
+      for (const e of findEvents(ps, Q(), seeded(k))) if (['newLeader', 'closeTop', 'runaway'].includes(e.type)) expect(e.rank).toBe(1);
+    }
+    // arkadan geldiğini söyleyen her laf NOT_FOR_LEADER'da
+    const behind = Object.values(ANNOUNCER).flat().filter((t) => /geliyor|tedirgin/.test(t));
+    expect(behind.every((t) => NOT_FOR_LEADER.includes(t))).toBe(true);
   });
 });
 

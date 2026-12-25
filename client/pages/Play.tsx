@@ -415,7 +415,7 @@ function QuestionScreen({ s, onAnswer }: { s: PlayerState; onAnswer: (i: number)
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span className="shrink-0">{questionLabel(q)}</span>
           <span className="min-w-0 truncate text-gold-300">{q.categoryName}</span>
-          <DifficultyBadge difficulty={q.difficulty} golden={q.golden} size="sm" />
+          <DifficultyBadge difficulty={q.difficulty} golden={q.golden} type={q.type} social={q.social} size="sm" />
         </div>
         {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>
@@ -685,7 +685,7 @@ function NumberScreen({ s, onGuess }: { s: PlayerState; onGuess: (v: number) => 
         <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold tracking-[0.18em] text-ink-400 uppercase">
           <span className="shrink-0">{questionLabel(q)}</span>
           <span className="min-w-0 truncate text-gold-300">Sayı tahmini</span>
-          <DifficultyBadge difficulty={q.difficulty} size="sm" />
+          <DifficultyBadge difficulty={q.difficulty} type={q.type} size="sm" />
         </div>
         {q.durationMs > 0 && <TimerBar deadline={s.deadline} durationMs={q.durationMs} />}
       </div>

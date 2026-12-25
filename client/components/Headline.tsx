@@ -22,7 +22,7 @@ export function HeadlineText({ h, nameClass = 'text-gold-300' }: { h: Headline; 
 }
 
 /**
- * Sıralama başlığı: önce "Sıralama", satırlar yerine oturunca ({delayMs}) spiker yorumu.
+ * Sıralama başlığı: yorum varsa yeri boş durur, satırlar yerine oturunca ({delayMs}) yorum gelir; yorum yoksa baştan "Sıralama".
  * Tek satır; sığmazsa yazı küçülür (en küçük minPx).
  */
 export function AnnouncerTitle({ h, fallback, delayMs = 1500, maxPx = 64, minPx = 34 }: { h?: Headline; fallback: string; delayMs?: number; maxPx?: number; minPx?: number }) {
@@ -51,12 +51,18 @@ export function AnnouncerTitle({ h, fallback, delayMs = 1500, maxPx = 64, minPx 
     <h1
       ref={box}
       className="max-w-full font-display leading-[1.2] font-bold tracking-tight whitespace-nowrap"
-      style={{ fontSize: `${px}px` }}
+      // sabit yükseklik: yazı küçülse ya da yorum gelse de altındaki liste yer değiştirmez
+      style={{ fontSize: `${px}px`, height: `${Math.round(maxPx * 1.2)}px`, lineHeight: `${Math.round(maxPx * 1.2)}px` }}
       data-headline={showH ? '' : undefined}
     >
       {showH ? (
         <span key={h!.tpl + h!.name} className="anim-rise inline-block">
           <HeadlineText h={h!} />
+        </span>
+      ) : h ? (
+        // yorum gelecek: yer boş durur (aynı yükseklik), satırlar oturunca yorum gelir
+        <span className="invisible" aria-hidden>
+          {fallback}
         </span>
       ) : (
         fallback

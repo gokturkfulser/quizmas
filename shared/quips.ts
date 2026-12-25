@@ -57,6 +57,9 @@ export const ANNOUNCER = {
   numberFar: ['En iyisi buysa yandık.'],
 } as const;
 
+/** Birinci için söylenemeyecek laflar (kişinin arkadan geldiğini söyler). */
+export const NOT_FOR_LEADER: readonly string[] = ['Üst sıralar tedirgin, {isim} geliyor.'];
+
 export type NumberCommentKind = 'numberExact' | 'numberClose' | 'numberZeros' | 'numberFar';
 export type AnnouncerKind = Exclude<keyof typeof ANNOUNCER, NumberCommentKind>;
 export type TvQuipKind = keyof typeof QUIPS.tv;

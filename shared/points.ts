@@ -39,3 +39,12 @@ export const finalValue = (attempt: number): number => POINTS.final[attempt] ?? 
 
 /** Ekran yazısı: 1450 → "1.450". */
 export const pts = (n: number): string => Math.round(n).toLocaleString('tr-TR');
+
+/** Soru üstündeki puan etiketi (gerçek puanla aynı): sayı "500-1.000", Kim Yazdı? "300", Çoğunluk "150-300", diğerleri zorluk/tipe göre. */
+export function pointsLabel(q: { difficulty: Difficulty; golden?: boolean; type: QuestionType; social?: { kind: 'whose' | 'majority' } }): string {
+  if (q.golden) return pts(POINTS.golden);
+  if (q.type === 'number') return `${pts(POINTS.number.nearest)}-${pts(POINTS.number.exact)}`;
+  if (q.social?.kind === 'whose') return pts(POINTS.whose.correct);
+  if (q.social?.kind === 'majority') return `${pts(POINTS.majority.tie)}-${pts(POINTS.majority.top)}`;
+  return pts(questionValue(q.difficulty, false, q.type));
+}

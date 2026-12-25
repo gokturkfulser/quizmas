@@ -572,7 +572,7 @@ function QuestionStage({ h, view, q }: { h: H; view: Extract<HostView, { phase: 
         {q.round && <span className="text-silver-200">{roundLabel(q.round)}</span>}
         <span>Soru {questionLabel(q)}</span>
         <span className="text-gold-300">{q.categoryName}</span>
-        <DifficultyBadge difficulty={q.difficulty} golden={q.golden} />
+        <DifficultyBadge difficulty={q.difficulty} golden={q.golden} type={q.type} social={q.social} />
       </div>
       {number && reveal ? (
         // sayı açılışı: soru tek satır, sahne tüm alanı kullanır

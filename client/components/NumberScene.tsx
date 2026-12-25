@@ -248,11 +248,12 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
 
       {/* (e) kazanan(lar) spot ışığında */}
       {winnersOn && winners.length > 0 && (
-        <div className={`nsc-spot absolute z-20 grid place-items-center ${winners.length > 1 ? 'many' : ''}`} style={{ left: sideW + gap, width: W - 2 * (sideW + gap), top: headH + boardH + gap, height: Math.max(0, zoneH - boardH - gap) }} data-number-winner>
-          <div className="nsc-spot-card anim-pop flex flex-col items-center text-center">
+        <div className={`nsc-spot absolute z-20 grid place-items-center ${winners.length > 1 ? 'many' : ''}`} style={{ left: sideW + gap, width: W - 2 * (sideW + gap), top: headH + boardH + gap, height: Math.max(0, zoneH - boardH - gap), padding: '0 18px' }} data-number-winner>
+          {/* kart orta bölgenin içinde kalır (çerçeve halkası dahil): yandaki kartların üstüne taşmaz */}
+          <div className="nsc-spot-card anim-pop flex min-w-0 flex-col items-center overflow-hidden text-center" style={{ maxWidth: '100%' }}>
             {reveal.exact && (
               <Fit className="nsc-exact">
-                {reveal.bullseye ? 'TAM İSABET' : 'KIL PAYI'} · {formatScore(reveal.points ?? 0)}
+                {reveal.bullseye ? 'TAM İSABET' : 'KIL PAYI'}
               </Fit>
             )}
             {winners.length > 1 ? (
@@ -280,9 +281,11 @@ export function NumberScene({ reveal, studio = false }: { reveal: NumberReveal; 
             )}
             <span className="nsc-spot-points tabular-nums">{reveal.tiebreak ? (winners.length > 1 ? 'Finale kalanlar' : 'Finale kalan') : `${formatScore(reveal.points ?? 0, { sign: true })} puan`}</span>
             {reveal.note && !reveal.tiebreak && (
-              <span className="nsc-note anim-rise block max-w-full truncate font-display font-bold" style={{ animationDelay: '500ms', fontSize: `${Math.max(18, 30 * s)}px` }} data-number-note>
-                <HeadlineText h={reveal.note} nameClass="text-[#b07a10]" />
-              </span>
+              <Fit className="nsc-note anim-rise font-display font-bold" style={{ animationDelay: '500ms', fontSize: `${Math.max(18, 30 * s)}px` }}>
+                <span data-number-note>
+                  <HeadlineText h={reveal.note} nameClass="text-[#b07a10]" />
+                </span>
+              </Fit>
             )}
           </div>
         </div>
