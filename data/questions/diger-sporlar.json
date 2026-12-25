@@ -478,5 +478,65 @@
     "difficulty": "easy",
     "explanation": "Kıspet geleneksel olarak manda ya da dana derisinden dikilir.",
     "source": "https://tr.wikipedia.org/wiki/Yağlı_güreş"
+  },
+  {
+    "id": "diger-sporlar-115",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "Gerçekleşen 2010 Wimbledon Isner–Mahut maçında son set kaç oyunda bitti?",
+    "answer": 138,
+    "kind": "quantity",
+    "unit": "oyun",
+    "difficulty": "easy",
+    "explanation": "Son set 70-68 bitti; tek başına maçların çoğundan uzundu.",
+    "source": "https://www.wimbledon.com/pdf/Wimbledon_Compendium_2021v3.pdf#page=196"
+  },
+  {
+    "id": "diger-sporlar-116",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Su topunda oyuncuların ellerini serbest tutmasını sağlayan tekme tekniği hangisidir?",
+    "options": [
+      "Flutter tekmesi",
+      "Kurbağa tekmesi",
+      "Yumurta çırpıcı tekmesi",
+      "Makas tekmesi"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Dönüşümlü bacak hareketi oyuncuyu suda dengede tutar.",
+    "source": "https://en.wikipedia.org/wiki/Eggbeater_kick"
+  },
+  {
+    "id": "diger-sporlar-117",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Badminton tüytopunun doğal tüylü sürümünde kaç tüy bulunur?",
+    "options": [
+      "14",
+      "18",
+      "12",
+      "16"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Kurallardaki doğal tüylü tüytop 16 tüyden oluşur.",
+    "source": "https://en.wikipedia.org/wiki/Badminton"
+  },
+  {
+    "id": "diger-sporlar-118",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Curling taşları çoğunlukla hangi kayaçtan yapılır?",
+    "options": [
+      "Granit",
+      "Mermer",
+      "Bazalt",
+      "Kireç taşı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Oyundaki ağır taşlar cilalanmış granitten üretilir.",
+    "source": "https://en.wikipedia.org/wiki/Curling"
   }
 ]

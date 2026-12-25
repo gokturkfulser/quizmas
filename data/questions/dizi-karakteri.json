@@ -386,5 +386,85 @@
       "Robin Scherbatsky"
     ],
     "answerIndex": 0
+  },
+  {
+    "id": "dizi-karakteri-139",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Grogu’nun türü, Star Wars’taki hangi tanıdık karakterle aynıdır?",
+    "options": [
+      "Yoda",
+      "Jabba",
+      "Chewbacca",
+      "Ewoklar"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Grogu, Yoda’yla aynı türden olsa da türün adı verilmez.",
+    "source": "https://en.wikipedia.org/wiki/Grogu"
+  },
+  {
+    "id": "dizi-karakteri-140",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Friends’te Phoebe’nin tek yumurta ikizi olan karakter kim?",
+    "options": [
+      "Emily",
+      "Ursula",
+      "Janice",
+      "Carol"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ursula, Phoebe’nin ikiz kardeşidir.",
+    "source": "https://en.wikipedia.org/wiki/Phoebe_Buffay"
+  },
+  {
+    "id": "dizi-karakteri-141",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "House’un ağrı kesici bağımlılığına yol açan kalıcı fiziksel durumu nedir?",
+    "options": [
+      "Görme bozukluğu",
+      "El titremesi",
+      "Topallama",
+      "İşitme kaybı"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Bacağındaki hasar kalıcı topallama ve kronik ağrı bırakır.",
+    "source": "https://en.wikipedia.org/wiki/Three_Stories_(House)"
+  },
+  {
+    "id": "dizi-karakteri-142",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Game of Thrones’ta Hodor’un adı, geçmişten gelen hangi cümleyle açıklanır?",
+    "options": [
+      "Winter is coming",
+      "Run for the wall",
+      "The king is dead",
+      "Hold the door"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Hodor’un adı, Bran’in geçmişte duyduğu cümlenin dönüşümüdür.",
+    "source": "https://en.wikipedia.org/wiki/Hodor"
+  },
+  {
+    "id": "dizi-karakteri-143",
+    "category": "dizi-karakteri",
+    "type": "mcq",
+    "question": "Wednesday’de başkarakterin oda arkadaşı Enid’in doğaüstü kimliği nedir?",
+    "options": [
+      "Kurt adam",
+      "Siren",
+      "Vampir",
+      "Gorgon"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Enid, kurt adama dönüşebilen bir öğrencidir.",
+    "source": "https://en.wikipedia.org/wiki/Wednesday_(TV_series)"
   }
 ]

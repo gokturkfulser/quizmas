@@ -583,5 +583,53 @@
     "category": "dunya-tarihi",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/RMS_Titanic"
+  },
+  {
+    "id": "dunya-tarihi-141",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "1896'daki kısa savaşta İngiltere kiminle çatıştı?",
+    "options": [
+      "Boer Cumhuriyeti",
+      "Zanzibar Sultanlığı",
+      "Madagaskar Krallığı",
+      "Etiyopya Krallığı"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Çatışma, İngiltere ile Zanzibar Sultanlığı arasında yaşandı.",
+    "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
+  },
+  {
+    "id": "dunya-tarihi-142",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Mısır'da bilinen ilk toplu iş bırakma eylemini kimler yaptı?",
+    "options": [
+      "Nil kayıkçıları",
+      "Saray muhafızları",
+      "Mezar zanaatkârları",
+      "Tapınak rahipleri"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Deir el-Medina'daki zanaatkârlar erzakları gecikince işi bıraktı.",
+    "source": "https://en.wikipedia.org/wiki/Deir_el-Medina_strikes"
+  },
+  {
+    "id": "dunya-tarihi-143",
+    "category": "dunya-tarihi",
+    "type": "mcq",
+    "question": "Kleopatra, hanedanında bilinen ilk hangi dili öğrendi?",
+    "options": [
+      "Aramice",
+      "Latince",
+      "Farsça",
+      "Mısır dili"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Kleopatra, yerli halkla iletişim için Mısır dilini öğrendi.",
+    "source": "https://en.wikipedia.org/wiki/Cleopatra"
   }
 ]

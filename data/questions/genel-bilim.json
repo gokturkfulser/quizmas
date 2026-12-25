@@ -583,5 +583,29 @@
     "difficulty": "medium",
     "explanation": "Yasa, değişen manyetik akının indüklediği emk ile ilgilidir.",
     "source": "https://tr.wikipedia.org/wiki/Faraday%27%C4%B1n_ind%C3%BCksiyon_yasas%C4%B1"
+  },
+  {
+    "id": "genel-bilim-135",
+    "category": "genel-bilim",
+    "type": "number",
+    "question": "Standart bir satranç tahtasında farklı boyutlardaki karelerin toplamı kaç tanedir?",
+    "answer": 204,
+    "kind": "quantity",
+    "unit": "kare",
+    "difficulty": "easy",
+    "explanation": "64 küçük kareye, daha büyük kareler de eklenince toplam 204 eder.",
+    "source": "https://usna.edu/Users/physics/mungan/_files/documents/Scholarship/ChessboardSquares.pdf#page=1"
+  },
+  {
+    "id": "genel-bilim-136",
+    "category": "genel-bilim",
+    "type": "number",
+    "question": "Klasik 3×3 Rubik küpünün dış yüzlerinde kaç küçük küp parçası görünür?",
+    "answer": 26,
+    "kind": "quantity",
+    "unit": "parça",
+    "difficulty": "easy",
+    "explanation": "Ortadaki mekanizma dışında görünen parça sayısı 26’dır.",
+    "source": "https://mathworld.wolfram.com/RubiksCube.html"
   }
 ]

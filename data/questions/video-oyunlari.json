@@ -562,5 +562,69 @@
     "explanation": "PlayStation 2, 150 milyonu aşan satışla en çok satılan konsol oldu.",
     "source": "https://tr.wikipedia.org/wiki/PlayStation",
     "id": "video-oyunlari-153"
+  },
+  {
+    "id": "video-oyunlari-154",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Portal 2’de GLaDOS’un kişilik modülü bir süreliğine neye bağlanır?",
+    "options": [
+      "Bir oyun konsoluna",
+      "Bir patates piline",
+      "Bir güvenlik kamerasına",
+      "Bir telsiz antenine"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Wheatley, GLaDOS’u patates piline aktarır.",
+    "source": "https://en.wikipedia.org/wiki/Portal_2"
+  },
+  {
+    "id": "video-oyunlari-155",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Tetris’in adı, “dört” anlamındaki kökün yanında hangi spora gönderme yapar?",
+    "options": [
+      "Hokeye",
+      "Satrança",
+      "Tenise",
+      "Futbola"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Oyunun adı “tetra” ile tasarımcının sevdiği tenis sporunu birleştirir.",
+    "source": "https://en.wikipedia.org/wiki/Tetris"
+  },
+  {
+    "id": "video-oyunlari-156",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "Portal’daki oyuncu, test odalarını geçerse ödül olarak ne vaat edildiğini duyar?",
+    "options": [
+      "Özgürlük bileti",
+      "Yeni bir portal",
+      "Altın bir kupa",
+      "Bir pasta"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "GLaDOS, testleri bitirirse Chell’e pasta sözü verir.",
+    "source": "https://en.wikipedia.org/wiki/Portal_%28video_game%29"
+  },
+  {
+    "id": "video-oyunlari-157",
+    "category": "video-oyunlari",
+    "type": "mcq",
+    "question": "The Sims karakterlerinin konuşmalarında kullanılan kurmaca dilin adı nedir?",
+    "options": [
+      "Simlish",
+      "Dovahzul",
+      "Klingon",
+      "Hylian"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Simlish, seri için tasarlanmış kurmaca bir dildir.",
+    "source": "https://en.wikipedia.org/wiki/Simlish"
   }
 ]

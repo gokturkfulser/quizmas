@@ -123,5 +123,45 @@
     "aliases": [
       "Kinyas"
     ]
+  },
+  {
+    "id": "final-romanlar-117",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Bir portre yaşlanırken sahibinin genç kaldığı Oscar Wilde romanı hangisidir?",
+    "answer": "Dorian Gray",
+    "difficulty": "easy",
+    "explanation": "Dorian'ın dileğiyle yaşlanma portreye geçer.",
+    "source": "https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray",
+    "aliases": [
+      "Dorian Gray'in Portresi"
+    ]
+  },
+  {
+    "id": "final-romanlar-118",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Bir kontun İngiltere'ye taşınıp kasaba halkına musallat olduğu vampir romanı hangisidir?",
+    "answer": "Drakula",
+    "aliases": [
+      "Dracula"
+    ],
+    "difficulty": "easy",
+    "explanation": "Bram Stoker'ın meşhur vampir romanıdır.",
+    "source": "https://en.wikipedia.org/wiki/Dracula"
+  },
+  {
+    "id": "final-romanlar-119",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Yaratıcısının soyadıyla anılan varlığın romanda aslında hiç adı yoktur; eser hangisidir?",
+    "answer": "Frankenstein",
+    "aliases": [
+      "Frankenstein ya da Modern Prometheus",
+      "Frankenstein; or, The Modern Prometheus"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yaratığın adı Frankenstein değil, yaratıcısının soyadıdır.",
+    "source": "https://en.wikipedia.org/wiki/Frankenstein"
   }
 ]

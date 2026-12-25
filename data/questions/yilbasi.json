@@ -409,5 +409,85 @@
     "difficulty": "medium",
     "explanation": "Köy, Kuzey Kutup Dairesi çizgisi üzerinde, Laponya bölgesinde kurulmuştur.",
     "source": "https://en.wikipedia.org/wiki/Santa_Claus_Village"
+  },
+  {
+    "id": "yilbasi-157",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Atatürk çiçeğinin adındaki Poinsett, bitkiyi hangi ülkeden ABD'ye göndermiştir?",
+    "options": [
+      "Hindistan",
+      "Meksika",
+      "İspanya",
+      "Brezilya"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Joel Roberts Poinsett, bitkiyi Meksika'dan serasına göndermişti.",
+    "source": "https://en.wikipedia.org/wiki/Poinsettia"
+  },
+  {
+    "id": "yilbasi-158",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel çorabı geleneğini açıklayan Aziz Nikolaos efsanesinde çorabın içine ne düşer?",
+    "options": [
+      "Elma",
+      "Kömür",
+      "Altın",
+      "Şeker"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Efsanede Aziz Nikolaos'un attığı altın keselerinden biri çoraba düşer.",
+    "source": "https://en.wikipedia.org/wiki/Christmas_stocking"
+  },
+  {
+    "id": "yilbasi-159",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Çin'de eski yılbaşı kutlamalarında barutlu bambu sapları ne amaçla yakılırdı?",
+    "options": [
+      "Ataları çağırmak",
+      "Bereketli yağmur dilemek",
+      "Yeni yılı hesaplamak",
+      "Kötü ruhları uzaklaştırmak"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Bambu saplarının patlamasıyla kötü ruhların kaçırıldığına inanılırdı.",
+    "source": "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  },
+  {
+    "id": "yilbasi-160",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "İspanya'da gece yarısı çanlarıyla birlikte hangi yiyecekten 12 tane yenir?",
+    "options": [
+      "Üzüm",
+      "Badem",
+      "Kiraz",
+      "Zeytin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Her çan vuruşunda bir üzüm yenir; taneler ayları temsil eder.",
+    "source": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+  },
+  {
+    "id": "yilbasi-161",
+    "category": "yilbasi",
+    "type": "mcq",
+    "question": "Noel'de kullanılan ökse otu, ağaçlardan su ve mineral aldığı için hangi gruptadır?",
+    "options": [
+      "Sarmaşık",
+      "Yarı parazit",
+      "Mantar",
+      "Etçil bitki"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Ökse otu fotosentez yapar ama gelişimi için konak bitkiden yararlanır.",
+    "source": "https://en.wikipedia.org/wiki/Mistletoe"
   }
 ]

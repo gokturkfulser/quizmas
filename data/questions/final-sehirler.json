@@ -76,5 +76,28 @@
     "category": "final-sehirler",
     "source": "https://tr.wikipedia.org/wiki/Rio_de_Janeiro",
     "id": "final-sehirler-108"
+  },
+  {
+    "id": "final-sehirler-109",
+    "category": "final-sehirler",
+    "type": "final",
+    "question": "Bir veliahtın suikastı, bu şehirde başlayıp dünya savaşına giden krizi tetikledi; neresi?",
+    "answer": "Saraybosna",
+    "aliases": [
+      "Sarajevo"
+    ],
+    "difficulty": "easy",
+    "explanation": "Franz Ferdinand suikastı burada gerçekleşti.",
+    "source": "https://en.wikipedia.org/wiki/Sarajevo"
+  },
+  {
+    "id": "final-sehirler-110",
+    "category": "final-sehirler",
+    "type": "final",
+    "question": "Bir şehrin planı kuş ya da uçak gibi görünür; Brezilya'nın başkenti hangisidir?",
+    "answer": "Brasilia",
+    "difficulty": "medium",
+    "explanation": "Başkent, planlı modernist tasarımıyla kuş biçiminde anılır.",
+    "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia"
   }
 ]

@@ -119,5 +119,19 @@
     "aliases": [
       "Kagami mochi"
     ]
+  },
+  {
+    "id": "final-yilbasi-117",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Yunanistan'da yeni yıl kekine saklanan, bulan kişiye şans getirdiğine inanılan şey nedir?",
+    "answer": "Madeni para",
+    "aliases": [
+      "para",
+      "bozuk para"
+    ],
+    "difficulty": "hard",
+    "explanation": "Kekten çıkan paranın sahibine yıl boyunca şans getirdiğine inanılır.",
+    "source": "https://portal.greekfarms.gov.gr/en/new-years-cakes-throughout-greece/"
   }
 ]

@@ -629,5 +629,21 @@
     "explanation": "Köprü, körfez geçişini 2 saatten 6 dakikaya indirdi.",
     "source": "https://tr.wikipedia.org/wiki/Osmangazi_K%C3%B6pr%C3%BCs%C3%BC",
     "id": "turkiye-144"
+  },
+  {
+    "id": "turkiye-145",
+    "category": "turkiye",
+    "type": "mcq",
+    "question": "Büyük Menderes’in kıvrımlı akışı, İngilizcede hangi terimin kökenidir?",
+    "options": [
+      "Meander",
+      "Watershed",
+      "Tributary",
+      "Estuary"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Nehir için kullanılan antik ad, “meander” terimine kaynaklık etmiştir.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/meandering-to-the-source-148606/"
   }
 ]

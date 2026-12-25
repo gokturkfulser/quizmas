@@ -116,5 +116,57 @@
     "aliases": [
       "Arf"
     ]
+  },
+  {
+    "id": "final-bilim-insanlari-114",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Güneş ışığında keşfedilip Dünya’da bulunması yıllar süren gaz hangisiydi?",
+    "answer": "Helyum",
+    "aliases": [
+      "Helium"
+    ],
+    "difficulty": "hard",
+    "explanation": "Helyum önce Güneş tayfındaki sarı çizgiden tanımlandı.",
+    "source": "https://en.wikipedia.org/wiki/Helium"
+  },
+  {
+    "id": "final-bilim-insanlari-115",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Laboratuvarda küf bulaşan bir kap, hangi antibiyotiğin keşfine yol açtı?",
+    "answer": "Penisilin",
+    "aliases": [
+      "Penicillin"
+    ],
+    "difficulty": "easy",
+    "explanation": "Küfün çevresindeki bakterilerin büyümediği fark edildi.",
+    "source": "https://en.wikipedia.org/wiki/Discovery_of_penicillin"
+  },
+  {
+    "id": "final-bilim-insanlari-116",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Cebindeki çikolatanın erimesi, radar teknisyenini hangi mutfak aletine götürdü?",
+    "answer": "Mikrodalga fırın",
+    "aliases": [
+      "Mikrodalga"
+    ],
+    "difficulty": "medium",
+    "explanation": "Radar teknisyeni Percy Spencer, eriyen çikolatadan ısınmayı fark etti.",
+    "source": "https://en.wikipedia.org/wiki/Microwave_oven"
+  },
+  {
+    "id": "final-bilim-insanlari-117",
+    "category": "final-bilim-insanlari",
+    "type": "final",
+    "question": "Urini damıtıp karanlıkta parlayan maddeyi elde eden alşimist hangi elementi keşfetti?",
+    "answer": "Fosfor",
+    "aliases": [
+      "Phosphorus"
+    ],
+    "difficulty": "hard",
+    "explanation": "İdrar kalıntısını ısıtan Hennig Brand parlayan fosforu elde etti.",
+    "source": "https://en.wikipedia.org/wiki/Phosphorus"
   }
 ]

@@ -618,5 +618,17 @@
     "difficulty": "medium",
     "explanation": "Bu ışınım, evrenin yaklaşık 380 bin yaşındaki hâlinin kalıntısıdır.",
     "source": "https://tr.wikipedia.org/wiki/Evrenin_kronolojisi"
+  },
+  {
+    "id": "uzay-142",
+    "category": "uzay",
+    "type": "number",
+    "question": "Apollo 11 görevi toplam kaç saat sürmüştür?",
+    "answer": 195,
+    "kind": "quantity",
+    "unit": "saat",
+    "difficulty": "easy",
+    "explanation": "Ay'a iniş ve dönüş, sekiz günden biraz uzun sürdü.",
+    "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_PAOMissionReport.html"
   }
 ]

@@ -64,5 +64,39 @@
     "category": "final-markalar",
     "source": "https://tr.wikipedia.org/wiki/Starbucks",
     "id": "final-markalar-109"
+  },
+  {
+    "id": "final-markalar-110",
+    "category": "final-markalar",
+    "type": "final",
+    "question": "Adı, iki bitkisel bileşeninin adlarından türetilen gazlı içecek markası hangisidir?",
+    "answer": "Coca-Cola",
+    "aliases": [
+      "Coca Cola",
+      "Koka Kola"
+    ],
+    "difficulty": "hard",
+    "explanation": "Marka adı, içeceğin temel bileşenlerinden türetildi.",
+    "source": "https://www.georgiaencyclopedia.org/articles/business-economy/coca-cola-company/"
+  },
+  {
+    "id": "final-markalar-111",
+    "category": "final-markalar",
+    "type": "final",
+    "question": "Yunan zafer tanrıçasının adını taşıyan spor markası hangisidir?",
+    "answer": "Nike",
+    "difficulty": "easy",
+    "explanation": "Markanın adı, Yunan mitolojisindeki zafer tanrıçasından gelir.",
+    "source": "https://en.wikipedia.org/wiki/Nike,_Inc."
+  },
+  {
+    "id": "final-markalar-112",
+    "category": "final-markalar",
+    "type": "final",
+    "question": "Adı Danca “iyi oyna” anlamındaki iki sözcükten gelen oyuncak markası hangisidir?",
+    "answer": "Lego",
+    "difficulty": "medium",
+    "explanation": "Markanın adı Danca “leg godt” sözlerinden gelir.",
+    "source": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history"
   }
 ]

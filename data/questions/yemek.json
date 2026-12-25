@@ -636,5 +636,17 @@
     "difficulty": "hard",
     "explanation": "Galangal, zencefile benzeyen aromatik bir köksaptır.",
     "source": "https://en.wikipedia.org/wiki/Galangal"
+  },
+  {
+    "id": "yemek-204",
+    "category": "yemek",
+    "type": "number",
+    "question": "Gerçek Napoli pizzası en fazla kaç santimetre çapında olabilir?",
+    "answer": 35,
+    "kind": "quantity",
+    "unit": "santimetre",
+    "difficulty": "easy",
+    "explanation": "İnce ve katlanabilir bu pizzanın çapı standartta 35 santimetreyi aşamaz.",
+    "source": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana"
   }
 ]

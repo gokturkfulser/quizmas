@@ -377,5 +377,53 @@
     "category": "yarisma-programlari",
     "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
     "id": "yarisma-programlari-132"
+  },
+  {
+    "id": "yarisma-programlari-133",
+    "category": "yarisma-programlari",
+    "type": "mcq",
+    "question": "The Voice seçmelerinde koçların sandalyeleri başlangıçta hangi yöne dönüktür?",
+    "options": [
+      "Yana",
+      "Jüri masasına",
+      "Sahneye",
+      "Seyirciye"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Koçlar yarışmacıyı görmeden dinleyebilmek için seyirciye döner.",
+    "source": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)"
+  },
+  {
+    "id": "yarisma-programlari-134",
+    "category": "yarisma-programlari",
+    "type": "mcq",
+    "question": "Deal or No Deal'da yarışmacı kutusunu açmadan önce hangi teklifi alır?",
+    "options": [
+      "Bankerin para teklifini",
+      "Rakibin takas teklifini",
+      "Jürinin puan teklifini",
+      "Sunucunun ödül teklifini"
+    ],
+    "answerIndex": 0,
+    "difficulty": "easy",
+    "explanation": "Banka, yarışmacıya kutusunu bırakması için para önerir.",
+    "source": "https://en.wikipedia.org/wiki/Deal_or_No_Deal"
+  },
+  {
+    "id": "yarisma-programlari-135",
+    "category": "yarisma-programlari",
+    "type": "mcq",
+    "question": "The Voice formatının ilk ortaya çıktığı ülke hangisidir?",
+    "options": [
+      "Danimarka",
+      "Hollanda",
+      "İsveç",
+      "Belçika"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Formatın ilk sürümü Hollanda'da The Voice of Holland adıyla çıktı.",
+    "source": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)"
   }
 ]

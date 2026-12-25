@@ -317,5 +317,21 @@
     "category": "reklamlar-markalar",
     "source": "https://www.pazarlamasyon.com/bankalarin-yarattigi-basarili-reklam-karakterleri",
     "id": "reklamlar-markalar-135"
+  },
+  {
+    "id": "reklamlar-markalar-136",
+    "category": "reklamlar-markalar",
+    "type": "mcq",
+    "question": "“Kirlenmek güzeldir” reklam kampanyası hangi temizlik markasınındı?",
+    "options": [
+      "Persil",
+      "Omo",
+      "Ariel",
+      "Perwoll"
+    ],
+    "answerIndex": 1,
+    "difficulty": "easy",
+    "explanation": "Omo, bu kampanyayla çocukların oyununu öne çıkardı.",
+    "source": "https://www.marketingturkiye.com.tr/haberler/en-cok-hatirlanan-10-reklam-filmi/"
   }
 ]

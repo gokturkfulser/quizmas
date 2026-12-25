@@ -95,5 +95,70 @@
       "Chrysler Building",
       "Chrysler"
     ]
+  },
+  {
+    "id": "final-unlu-yapilar-110",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Dışarıdan düzgün görünse de zemini ortada hafifçe yükselen antik tapınak hangisi?",
+    "answer": "Partenon",
+    "aliases": [
+      "Parthenon"
+    ],
+    "difficulty": "hard",
+    "explanation": "Basamak platformu ortada yaklaşık 10 santimetre yükselir.",
+    "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+    "id": "final-unlu-yapilar-111",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Bakır kaplaması havayla tepkimeye girince yeşile dönen ünlü heykel hangisi?",
+    "answer": "Özgürlük Heykeli",
+    "aliases": [
+      "Statue of Liberty"
+    ],
+    "difficulty": "easy",
+    "explanation": "Bakır yüzeyi oksitlenince yeşil bir tabaka oluştu.",
+    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  },
+  {
+    "id": "final-unlu-yapilar-112",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Tepesindeki büyük çanağın adı, aslında kuleye de yapışan ünlü lakap olan yapı hangisi?",
+    "answer": "Big Ben",
+    "aliases": [
+      "Elizabeth Tower"
+    ],
+    "difficulty": "medium",
+    "explanation": "Big Ben adı önce saat kulesindeki büyük çanağa verildi.",
+    "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "id": "final-unlu-yapilar-113",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Londra'da gemiler geçsin diye yol bölümü yukarı açılan köprü hangisi?",
+    "answer": "Tower Bridge",
+    "aliases": [
+      "Kule Köprüsü"
+    ],
+    "difficulty": "medium",
+    "explanation": "Orta bölümü, nehirdeki gemilere geçiş alanı açmak için kalkar.",
+    "source": "https://en.wikipedia.org/wiki/Tower_Bridge"
+  },
+  {
+    "id": "final-unlu-yapilar-114",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Bir dağın içine belgeler için gizli bir salon kazılması planlanan anıt hangisi?",
+    "answer": "Rushmore Dağı",
+    "aliases": [
+      "Mount Rushmore"
+    ],
+    "difficulty": "hard",
+    "explanation": "Planlanan arşiv salonu, anıtın arkasındaki kayaya oyulacaktı.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Rushmore"
   }
 ]

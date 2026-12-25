@@ -107,5 +107,25 @@
     "source": "https://tr.wikipedia.org/wiki/E%C5%9Fk%C4%B1ya_(film)",
     "answer": "İnce Cumali",
     "aliases": []
+  },
+  {
+    "id": "final-turk-sinemasi-115",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Tarkan: Viking Kanı’nda çizgi romandaki ejderhanın yerine hangi deniz canlısı kullanıldı?",
+    "answer": "Ahtapot",
+    "difficulty": "hard",
+    "explanation": "Efes Oteli’nin havuzunda çekilen sahnelerde dev bir ahtapot vardı.",
+    "source": "https://www.chip.com.tr/haber/yesilcamin-herkesin-bildigi-unlu-sahneleri-nasil-cekildi-ilginc-detaylar_88076.html"
+  },
+  {
+    "id": "final-turk-sinemasi-116",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Vizontele'de yönetmenin çocukluk anılarının geçtiği il hangisidir?",
+    "answer": "Hakkâri",
+    "difficulty": "medium",
+    "explanation": "Yılmaz Erdoğan’ın çocukluk anıları filmin çıkış noktasıdır.",
+    "source": "https://en.wikipedia.org/wiki/Vizontele"
   }
 ]

@@ -64,5 +64,31 @@
     "category": "final-90lar-2000ler",
     "source": "https://tr.wikipedia.org/wiki/ICQ",
     "id": "final-90lar-2000ler-109"
+  },
+  {
+    "id": "final-90lar-2000ler-110",
+    "category": "final-90lar-2000ler",
+    "type": "final",
+    "question": "Yeşil tepe ve bulutlu gökyüzü fotoğrafından oluşan varsayılan duvar kâğıdının adı neydi?",
+    "answer": "Bliss",
+    "aliases": [
+      "Bucolic Green Hills"
+    ],
+    "difficulty": "hard",
+    "explanation": "Fotoğrafın ilk adı Bucolic Green Hills idi.",
+    "source": "https://en.wikipedia.org/wiki/Bliss_(photograph)"
+  },
+  {
+    "id": "final-90lar-2000ler-111",
+    "category": "final-90lar-2000ler",
+    "type": "final",
+    "question": "1995’te çıkan filmde kovboy oyuncağın uzay kahramanı rakibi hangi adla tanınır?",
+    "answer": "Buzz Lightyear",
+    "aliases": [
+      "Buzz"
+    ],
+    "difficulty": "easy",
+    "explanation": "Yeni gelen aksiyon figürü, kovboy oyuncağın rakibiydi.",
+    "source": "https://en.wikipedia.org/wiki/Toy_Story"
   }
 ]

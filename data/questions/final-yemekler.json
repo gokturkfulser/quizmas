@@ -114,5 +114,48 @@
       "Shakshouka",
       "Chakchouka"
     ]
+  },
+  {
+    "id": "final-yemekler-113",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "İnce didiklenmiş tavuk etiyle yapılan sütlü Osmanlı tatlısı hangisidir?",
+    "answer": "Tavuk göğsü",
+    "aliases": [
+      "Tavukgöğsü"
+    ],
+    "difficulty": "easy",
+    "explanation": "Tatlıya ince lifler hâlinde tavuk eti katılır.",
+    "source": "https://en.wikipedia.org/wiki/Tavukg%C3%B6%C4%9Fs%C3%BC"
+  },
+  {
+    "id": "final-yemekler-114",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Kayseri usulünde tanesi nohut kadar küçültülen hamur yemeği hangisidir?",
+    "answer": "Mantı",
+    "difficulty": "easy",
+    "explanation": "Kayseri usulünün ayırt edici yanı hamur parçalarının küçüklüğüdür.",
+    "source": "https://en.wikipedia.org/wiki/Manti_%28food%29"
+  },
+  {
+    "id": "final-yemekler-115",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "İtalyan adında “beni neşelendir” anlamı taşıyan kahveli katlı tatlı hangisidir?",
+    "answer": "Tiramisu",
+    "difficulty": "medium",
+    "explanation": "Adı İtalyanca tirami su sözünden gelir.",
+    "source": "https://en.wikipedia.org/wiki/Tiramisu"
+  },
+  {
+    "id": "final-yemekler-116",
+    "category": "final-yemekler",
+    "type": "final",
+    "question": "Dışı çıtır, içi peynirli sıcak şerbetli tel hamur tatlısı hangisidir?",
+    "answer": "Künefe",
+    "difficulty": "easy",
+    "explanation": "Peynirli katmanı şerbet ve tel kadayıfla buluşur.",
+    "source": "https://en.wikipedia.org/wiki/Turkish_cuisine"
   }
 ]

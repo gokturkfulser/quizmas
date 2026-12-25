@@ -291,5 +291,133 @@
     "category": "internet-kulturu",
     "source": "https://m.haber7.com/amphtml/neler-oluyor-hayatta/haber/1111448-2013-yilinin-tik-rekoru-kiran-videolari",
     "id": "internet-kulturu-138"
+  },
+  {
+    "id": "internet-kulturu-139",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Doge görsellerindeki meşhur köpeğin adı neydi?",
+    "options": [
+      "Kabosu",
+      "Bento",
+      "Marty",
+      "Cheems"
+    ],
+    "answerIndex": 0,
+    "difficulty": "hard",
+    "explanation": "Doge görsellerinin en tanınan yüzü Kabosu adlı Shiba Inu’ydu.",
+    "source": "https://en.wikipedia.org/wiki/Doge_(meme)"
+  },
+  {
+    "id": "internet-kulturu-140",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Rickroll’dan önce 4chan’da dolaşan benzer şakanın adı neydi?",
+    "options": [
+      "Catfishing",
+      "Duckrolling",
+      "Doomscrolling",
+      "Trollposting"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Rickroll, ördek görseline yönlendiren duckroll şakasından türedi.",
+    "source": "https://en.wikipedia.org/wiki/Rickrolling"
+  },
+  {
+    "id": "internet-kulturu-141",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Gangnam Style videosu, YouTube’da hangi sıra dışı eşiğe ilk ulaşan oldu?",
+    "options": [
+      "On milyon paylaşım",
+      "Yüz milyon beğeni",
+      "Bir milyar izlenme",
+      "Bir milyon yorum"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Platformda bir milyar görüntülenmeye ulaşan ilk video oldu.",
+    "source": "https://en.wikipedia.org/wiki/Gangnam_Style"
+  },
+  {
+    "id": "internet-kulturu-142",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "“The Dress” tartışmasındaki elbise gerçekte hangi renklerdeydi?",
+    "options": [
+      "Yeşil ve mor",
+      "Beyaz ve altın",
+      "Kırmızı ve gri",
+      "Mavi ve siyah"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Fotoğraf farklı algılansa da elbisenin rengi mavi ve siyahtı.",
+    "source": "https://en.wikipedia.org/wiki/The_dress"
+  },
+  {
+    "id": "internet-kulturu-143",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "“Dikkati dağılan sevgili” memesi aslında ne tür bir görselden çıktı?",
+    "options": [
+      "Stok fotoğraf",
+      "Sokak röportajı",
+      "Reklam afişi",
+      "Dizi sahnesi"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Üçlü, Antonio Guillem’in çektiği stok fotoğrafında yer alıyordu.",
+    "source": "https://en.wikipedia.org/wiki/Distracted_boyfriend"
+  },
+  {
+    "id": "internet-kulturu-144",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Nyan Cat’in gövdesi hangi tatlının şeklindeydi?",
+    "options": [
+      "Donut",
+      "Pop-Tart",
+      "Jöle",
+      "Mochi"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Animasyondaki kedi, gövdesi Pop-Tart olan bir çizimden oluşuyordu.",
+    "source": "https://en.wikipedia.org/wiki/Nyan_Cat"
+  },
+  {
+    "id": "internet-kulturu-145",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Pepe karakteri internet memesi olmadan önce nerede yer aldı?",
+    "options": [
+      "Bir çocuk kitabında",
+      "Bir oyun reklamında",
+      "Bir web çizgi romanında",
+      "Bir animasyon dizisinde"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Matt Furie’nin Boy’s Club çizgi romanında ortaya çıktı.",
+    "source": "https://en.wikipedia.org/wiki/Pepe_the_Frog"
+  },
+  {
+    "id": "internet-kulturu-146",
+    "category": "internet-kulturu",
+    "type": "mcq",
+    "question": "Grumpy Cat’in yüzündeki somurtkan ifade hangi fiziksel özelliklerle ilişkilendirildi?",
+    "options": [
+      "Mavi göz ve uzun tüy",
+      "Kısa kuyruk ve benek",
+      "Diş eksikliği ve şaşılık",
+      "Çene yapısı ve cücelik"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Belirgin alt çenesi ve kedi cüceliği yüz ifadesini oluşturuyordu.",
+    "source": "https://en.wikipedia.org/wiki/Grumpy_Cat"
   }
 ]

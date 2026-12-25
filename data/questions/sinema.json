@@ -690,5 +690,53 @@
     "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Aile_Aras%C4%B1nda",
     "id": "sinema-133"
+  },
+  {
+    "id": "sinema-134",
+    "category": "sinema",
+    "type": "number",
+    "question": "Breaking Bad dizisinin ana serisi toplam kaç bölümden oluşur?",
+    "answer": 62,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "difficulty": "easy",
+    "explanation": "Beş sezonluk ana hikâye 62 bölümde sona erdi.",
+    "source": "https://en.wikipedia.org/wiki/Breaking_Bad"
+  },
+  {
+    "id": "sinema-135",
+    "category": "sinema",
+    "type": "number",
+    "question": "Harry Potter ve Felsefe Taşı filminin sinema sürümü kaç dakika sürer?",
+    "answer": 152,
+    "kind": "quantity",
+    "unit": "dakika",
+    "difficulty": "easy",
+    "explanation": "Hogwarts’a ilk yolculuk sinema sürümünde 152 dakika sürüyor.",
+    "source": "https://www.bfi.org.uk/film/d18fa0be-c74c-5a88-92fe-179d3d69e268/harry-potter-and-the-sorcerers-stone"
+  },
+  {
+    "id": "sinema-136",
+    "category": "sinema",
+    "type": "number",
+    "question": "The Sopranos dizisi kaç bölüm sürdü?",
+    "answer": 86,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "difficulty": "easy",
+    "explanation": "Tony Soprano'nun hikâyesi altı sezonda 86 bölüm sürdü.",
+    "source": "https://www.sky.com/watch/the-sopranos"
+  },
+  {
+    "id": "sinema-137",
+    "category": "sinema",
+    "type": "number",
+    "question": "Harry Potter ve Sırlar Odası filminin sinema sürümü kaç dakika sürer?",
+    "answer": 161,
+    "kind": "quantity",
+    "unit": "dakika",
+    "difficulty": "easy",
+    "explanation": "İkinci Hogwarts macerası ilk filmden dokuz dakika daha uzundur.",
+    "source": "https://www.classificationoffice.govt.nz/find-a-rating/quick-takes/harry-potter-and-the-chamber-of-secrets/"
   }
 ]

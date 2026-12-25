@@ -132,5 +132,72 @@
     "aliases": [
       "Laudrup"
     ]
+  },
+  {
+    "id": "final-futbol-efsaneleri-115",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "1986'da İngiltere'ye karşı elle ve kendi yarı sahasından gol atan Arjantinli kimdi?",
+    "answer": "Maradona",
+    "aliases": [
+      "Diego Maradona",
+      "Diego Armando Maradona"
+    ],
+    "difficulty": "easy",
+    "explanation": "Aynı çeyrek finaldeki iki golü futbol tarihine geçti.",
+    "source": "https://en.wikipedia.org/wiki/Diego_Maradona"
+  },
+  {
+    "id": "final-futbol-efsaneleri-116",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "1996'da kendi yarı sahasından kalecinin üzerinden gol atan İngiliz yıldız kimdi?",
+    "answer": "Beckham",
+    "aliases": [
+      "David Beckham"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bu uzak mesafeli gol onu geniş kitlelere tanıttı.",
+    "source": "https://en.wikipedia.org/wiki/David_Beckham"
+  },
+  {
+    "id": "final-futbol-efsaneleri-117",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "42 yaşında Dünya Kupası'nda gol atan Kamerunlu efsane kimdi?",
+    "answer": "Roger Milla",
+    "aliases": [
+      "Milla",
+      "Albert Roger Milla"
+    ],
+    "difficulty": "medium",
+    "explanation": "1994'te kendi yaş rekorunu golle geliştirdi.",
+    "source": "https://en.wikipedia.org/wiki/Roger_Milla"
+  },
+  {
+    "id": "final-futbol-efsaneleri-118",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "1988 Avrupa Şampiyonası finalindeki dar açıdan vole golüyle hatırlanan Hollandalı kimdi?",
+    "answer": "Van Basten",
+    "aliases": [
+      "Marco van Basten"
+    ],
+    "difficulty": "medium",
+    "explanation": "O gol, turnuvanın en unutulmaz finallerinden birine damga vurdu.",
+    "source": "https://en.wikipedia.org/wiki/Marco_van_Basten"
+  },
+  {
+    "id": "final-futbol-efsaneleri-119",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "1994 finalindeki penaltısını üst direğin üzerinden gönderen İtalyan yıldız kimdi?",
+    "answer": "Baggio",
+    "aliases": [
+      "Roberto Baggio"
+    ],
+    "difficulty": "medium",
+    "explanation": "Finalin son penaltısı, kariyeriyle özdeşleşen acı bir ana dönüştü.",
+    "source": "https://en.wikipedia.org/wiki/Roberto_Baggio"
   }
 ]
