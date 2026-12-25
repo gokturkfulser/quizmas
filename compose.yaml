@@ -15,6 +15,8 @@ services:
       TEST_MODE: ${TEST_MODE:-false}
       # Arayüz teması (yalnızca görünüm): classic | studio
       UI_THEME: ${UI_THEME:-classic}
+      ROUND_WHOSE: ${ROUND_WHOSE:-soon}
+      ROUND_MAJORITY: ${ROUND_MAJORITY:-soon}
       STATS_FILE: /data/stats.jsonl
     secrets:
       - host_password

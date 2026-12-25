@@ -32,6 +32,7 @@ export function finalReady(cats: CategoryInfo[], test: boolean) {
 export function kindAvailable(cats: CategoryInfo[], kind: RoundKind, test: boolean): boolean {
   if (kind === 'number') return numberPoolSize(cats, test) > 0;
   if (kind === 'final') return finalReady(cats, test) >= FINAL_TURNS;
+  if (kind === 'whose' || kind === 'majority') return true; // sosyal turlar: durum lobide (view.social) gelir
   return poolSubs(cats, kind, test).some((c) => c.playable);
 }
 export const roundsTest = (cats: CategoryInfo[], rounds: RoundSetting[]) => rounds.some((r) => r.categories.some((id) => cats.find((c) => c.id === id)?.test));

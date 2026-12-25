@@ -64,7 +64,7 @@ for (let g = 0; g < GAMES; g++) {
   questions.forEach((q, i) => {
     const isGolden = golden && i === questions.length - 1;
     const durationMs = DURATION_SEC * 1000 + (q.difficulty === 'hard' ? HARD_EXTRA_MS : 0);
-    mix[q.type]++;
+    mix[q.type as keyof typeof mix]++;
     mix[q.difficulty]++;
     if (isGolden) mix.golden++;
     for (const pl of players) {

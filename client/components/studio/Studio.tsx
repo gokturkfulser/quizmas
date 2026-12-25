@@ -125,7 +125,7 @@ export function StudioLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 // ------------------------------------------------------------------ tur girişi (program jeneriği)
 
-export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown' };
+export const ROUND_GLYPH: Record<RoundKind, GlyphName> = { classic: 'book', fun: 'party', number: 'hash', final: 'crown', whose: 'pencil', majority: 'target' };
 
 export function StudioRoundIntro({ round, compact = false }: { round: RoundIntroInfo; compact?: boolean }) {
   const final = round.kind === 'final';

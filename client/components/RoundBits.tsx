@@ -14,6 +14,8 @@ export const ROUND_STYLE: Record<RoundKind, { emoji: string; ray: string; text: 
   fun: { emoji: '🎉', ray: 'rgb(255 120 190 / .14)', text: 'from-[#ffd1ec] via-[#ff8ccf] to-[#b44cff]', ring: 'ring-[#ff8ccf]/40' },
   number: { emoji: '🔢', ray: 'rgb(110 200 255 / .14)', text: 'from-[#d7f2ff] via-[#7cd0ff] to-[#3b7bff]', ring: 'ring-[#7cd0ff]/40' },
   final: { emoji: '👑', ray: 'rgb(242 210 122 / .2)', text: 'from-gold-200 via-gold-300 to-gold-600', ring: 'ring-gold-300/50' },
+  whose: { emoji: '🕵️', ray: 'rgb(170 140 255 / .16)', text: 'from-[#e9e0ff] via-[#b9a2ff] to-[#7a5cff]', ring: 'ring-[#b9a2ff]/40' },
+  majority: { emoji: '👥', ray: 'rgb(120 230 170 / .14)', text: 'from-[#dcffe9] via-[#7fe3ae] to-[#22a86a]', ring: 'ring-[#7fe3ae]/40' },
 };
 
 /** "1. tur" · "Final" kısa etiketi. */

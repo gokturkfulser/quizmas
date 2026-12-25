@@ -16,7 +16,9 @@ export type QuestionCount = (typeof QUESTION_COUNTS)[number];
 export type DurationSec = (typeof DURATIONS_SEC)[number];
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
-export type QuestionType = 'mcq' | 'tf' | 'flag' | 'emoji' | 'image' | 'lyric' | 'number' | 'final';
+/** whose/majority: sosyal turların soruları (soru bankasında yer almaz). */
+export type QuestionType = 'mcq' | 'tf' | 'flag' | 'emoji' | 'image' | 'lyric' | 'number' | 'final' | 'whose' | 'majority';
+/** Soru bankasındaki tipler. */
 export const QUESTION_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji', 'image', 'lyric', 'number', 'final'];
 /** Şıklı (Klasik/Eğlenceli turlarda sorulan) tipler. number = sayı tahmini turu, final = final turu. */
 export const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'tf', 'flag', 'emoji', 'image', 'lyric'];
@@ -26,20 +28,39 @@ export const LYRIC_MAX_LINES = 2;
 export const LYRIC_LINE_MAX_CHARS = 60;
 
 // ------------------------------------------------------------------ turlar
-export type RoundKind = 'classic' | 'fun' | 'number' | 'final';
-export const ROUND_KINDS: readonly RoundKind[] = ['classic', 'fun', 'number', 'final'];
+export type RoundKind = 'classic' | 'fun' | 'number' | 'final' | 'whose' | 'majority';
+export const ROUND_KINDS: readonly RoundKind[] = ['classic', 'fun', 'number', 'final', 'whose', 'majority'];
+/** Sosyal turlar: doğru cevabı olmayan, oyuncuların kendisiyle oynanan turlar (ROUND_WHOSE / ROUND_MAJORITY ile açılır). */
+export type SocialKind = 'whose' | 'majority';
+export const SOCIAL_KINDS: readonly SocialKind[] = ['whose', 'majority'];
+export const isSocialKind = (k: RoundKind): k is SocialKind => k === 'whose' || k === 'majority';
+/** on = seçilebilir · soon = lobide "Yakında" (seçilemez) · off = hiç görünmez. */
+export type RoundStatus = 'on' | 'soon' | 'off';
+/** Sosyal turlar için gereken en az oyuncu. */
+export const SOCIAL_MIN_PLAYERS = 4;
+/** Kim Yazdı?: oyuncu başına kişisel soru, cevap uzunluğu, en fazla isim şıkkı. */
+export const WHOSE_PROMPTS = 3;
+export const WHOSE_ANSWER_MAX = 80;
+export const WHOSE_MAX_CHOICES = 6;
+/** Çoğunluk: "Aramızda kim?" sorularında en fazla isim şıkkı. */
+export const AMONG_MAX_CHOICES = 6;
+/** Sosyal turlarda doğru tahmin / çoğunluk puanı; zirvede eşitlikte yarısı. */
+export const SOCIAL_POINTS = 1000;
 /** Kategori havuzu: üst kategorinin hangi turda kullanıldığı (categories.json → round). */
 export type CategoryPool = 'classic' | 'fun' | 'final';
 /** Tur başına seçilebilen soru sayıları (final: her finalist 2 kez seçer = 4 tur). */
-export const ROUND_COUNTS: Record<RoundKind, readonly number[]> = { classic: [5, 10, 15, 20], fun: [5, 10, 15, 20], number: [3, 5, 8, 10], final: [4] };
+export const ROUND_COUNTS: Record<RoundKind, readonly number[]> = { classic: [5, 10, 15, 20], fun: [5, 10, 15, 20], number: [3, 5, 8, 10], final: [4], whose: [5, 8, 10, 15], majority: [5, 8, 10, 15] };
 export const MAX_ROUNDS = 6;
 export const FINAL_TURNS = 4;
 export const FINAL_ATTEMPTS = 4;
-export const ROUND_META: Record<RoundKind, { name: string; rule: string }> = {
-  classic: { name: 'Klasik', rule: 'Bilgi kategorileri. Doğru cevap puan getirir, art arda doğrular seri bonusu kazandırır.' },
-  fun: { name: 'Eğlenceli', rule: 'Müzik, dizi, ünlüler, internet ve nostalji. Fotoğraf, şarkı sözü ve emoji soruları.' },
-  number: { name: 'Sayı tahmini', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2.' },
-  final: { name: 'Final', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır, puan azalır.' },
+/** name: kısa etiket (tur listesi, "2. tur · …") · title: açılış sayfasındaki program adı · tagline: başlığın altındaki tek satır · rule: kural. */
+export const ROUND_META: Record<RoundKind, { name: string; title: string; tagline: string; rule: string }> = {
+  classic: { name: 'Klasik', title: 'Bilgi Yarışı', tagline: 'Doğruyu bil, seriyi yakala.', rule: 'Bilgi kategorileri. Doğru cevap puan getirir, art arda doğrular seri bonusu kazandırır.' },
+  fun: { name: 'Eğlenceli', title: 'Eğlence Kanalı', tagline: 'Şarkılar, diziler, ünlüler ve internet.', rule: 'Müzik, dizi, ünlüler, internet ve nostalji. Fotoğraf, şarkı sözü ve emoji soruları.' },
+  number: { name: 'Sayı tahmini', title: 'Tahmin Ustası', tagline: 'En yakın tahmin kazanır.', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2.' },
+  final: { name: 'Final', title: 'Büyük Final', tagline: 'İki finalist, dört soru, tek kupa.', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır, puan azalır.' },
+  whose: { name: 'Kim Yazdı?', title: 'Kim Yazdı?', tagline: 'Cevap ekranda, sahibi aramızda.', rule: 'Ekrandaki cevabı kim yazdı? Doğru tahmin 1000 puan. Kimse bilemezse cevabın sahibi 1000 gizem bonusu alır.' },
+  majority: { name: 'Çoğunluk', title: 'Çoğunluk Kazanır', tagline: 'Doğru cevap yok, kalabalığa uy.', rule: 'Doğru cevap yok. En kalabalık grupta olanlar 1000 puan alır, zirvede eşitlik varsa 500.' },
 };
 
 export interface RoundSetting {
@@ -73,6 +94,8 @@ export interface RoundIntro {
   kind: RoundKind;
   name: string;
   rule: string;
+  title: string;
+  tagline: string;
   count: number;
   /** Final turu: finalistler (puanlar taşınır). */
   finalists?: { id: string; nickname: string; score: number }[];
@@ -189,6 +212,30 @@ export interface QuestionPublic {
   tiebreak?: string[];
   /** Turlu oyunda tur etiketi. */
   round?: RoundTag;
+  /** Sosyal tur sorusu. whose: ekrandaki cevap ve isim şıkları (options = isimler) · majority: among = şıklar oyuncu isimleri. */
+  social?: { kind: 'whose'; answer: string; choices: { id: string; nickname: string }[] } | { kind: 'majority'; among: boolean; choices?: { id: string; nickname: string }[] };
+}
+
+/** Sosyal tur reveal'i. whose: önce kimin kimi seçtiği (picks), sonra gerçek sahip · majority: isimler şıkların altında, kazanan şıklar. */
+export type SocialReveal =
+  | { kind: 'whose'; skipped: boolean; ownerId: string | null; ownerNickname: string | null; mystery: boolean; picks: { id: string; nickname: string; choice: number }[] }
+  | { kind: 'majority'; groups: { id: string; nickname: string }[][]; winners: number[]; points: number };
+
+/** Lobide sosyal turların durumu. */
+export interface SocialLobby {
+  status: Record<SocialKind, RoundStatus>;
+  /** Soru içeriği hazır mı (yoksa tur eklenemez). */
+  ready: Record<SocialKind, boolean>;
+  minPlayers: number;
+  /** Kim Yazdı? turu planlandıysa: en az bir cevap yazan oyuncu sayısı (cevaplar asla gönderilmez). */
+  whose?: { written: number; of: number };
+}
+
+/** Kim Yazdı?: oyuncunun kendi kişisel soruları ve cevapları (yalnızca kendisine gider). */
+export interface WhoseMe {
+  prompts: { slot: number; text: string; answer: string | null; swapped: boolean }[];
+  /** Tur gelene kadar true (sonra cevaplar kilitlenir). */
+  open: boolean;
 }
 
 /** Sayı tahmini reveal'i: tüm tahminler aynı anda açılır. */
@@ -264,6 +311,8 @@ export interface LastResult {
   /** Doğru/Yanlış sorusu (×0,75 uygulandı). */
   tf: boolean;
   golden: boolean;
+  /** Sosyal tur: mine = cevap bu oyuncunundu (seçimi puan getirmez) · mystery = kimse bilemedi, gizem bonusu · skipped = cevap geçildi · tie = zirvede eşitlik. */
+  social?: { kind: SocialKind; mine?: boolean; mystery?: boolean; skipped?: boolean; tie?: boolean };
   /** Sayı tahmini sorusu: kendi tahmini, farkı, kazandı mı. */
   number?: { guess: number | null; diff: number | null; winner: boolean; exact: boolean; winnerDiff: number | null };
 }
@@ -279,6 +328,10 @@ export interface Me {
   /** Sayı tahmini: bu soru için onaylanmış tahmin. */
   guess?: number | null;
   last: LastResult | null;
+  /** Kim Yazdı?: ekrandaki cevap bu oyuncunun ("Bu senin, belli etme!"). Yalnızca sahibine gider. */
+  mine?: boolean;
+  /** Kim Yazdı? turu planlandıysa kişisel sorular. */
+  whose?: WhoseMe;
 }
 
 interface Base {
@@ -289,7 +342,7 @@ interface Base {
 }
 
 export type RoomView =
-  | (Base & { phase: 'lobby'; settings: Settings; roster: PlayerPublic[] })
+  | (Base & { phase: 'lobby'; settings: Settings; roster: PlayerPublic[]; social: SocialLobby })
   | (Base & { phase: 'round'; round: RoundIntro; remainingMs: number })
   | (Base & { phase: 'golden'; index: number; total: number; remainingMs: number; round?: RoundTag })
   | (Base & {
@@ -317,6 +370,8 @@ export type RoomView =
       round?: RoundTag;
       /** type=number: tahminler ve kazanan(lar). answerIndex -1, counts boş. */
       number?: NumberReveal;
+      /** Sosyal tur (whose: answerIndex = sahibin şıkkı, geçildiyse -1 · majority: -1). */
+      social?: SocialReveal;
     })
   | (Base & {
       phase: 'leaderboard';
@@ -360,7 +415,9 @@ export type ErrorCode =
   | 'room_full'
   | 'test_exclusive'
   | 'round_unavailable'
-  | 'not_your_turn';
+  | 'not_your_turn'
+  | 'not_enough_players'
+  | 'round_soon';
 
 export interface JoinOk {
   playerId: string;
@@ -402,6 +459,13 @@ export interface ClientToServerEvents {
   'host:end': (ack: (r: Ack) => void) => void;
   'host:again': (p: { restart?: boolean }, ack: (r: Ack) => void) => void;
   'host:kick': (p: { playerId: string }, ack: (r: Ack) => void) => void;
+  /** Kim Yazdı?: kişisel soruya cevap (boş = sil). En fazla WHOSE_ANSWER_MAX karakter. */
+  'player:whose-answer': (p: { slot: number; text: string }, ack: (r: Ack) => void) => void;
+  /** Kim Yazdı?: soruyu bir kez değiştir (o sorunun cevabı silinir). */
+  'player:whose-swap': (p: { slot: number }, ack: (r: Ack<{ text: string }>) => void) => void;
+  /** Kim Yazdı?: "Bu cevabı geç" (kimse puan almaz, sahibi açıklanmaz). */
+  'host:skip-item': (p: { stepId: number }, ack: (r: Ack) => void) => void;
+  'player:remote-skip': (p: { stepId: number }, ack: (r: Ack) => void) => void;
 }
 
 export const ERROR_TEXT: Record<ErrorCode, string> = {
@@ -420,6 +484,8 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
   round_unavailable: 'Bu tur için yeterli soru yok.',
   not_your_turn: 'Sıra sende değil.',
+  not_enough_players: `Bu tur için en az ${SOCIAL_MIN_PLAYERS} oyuncu gerekli.`,
+  round_soon: 'Bu tur yakında açılacak.',
 };
 
 /** Gösterilecek "Soru x / y": turlu oyunda tur içi sıra. */
