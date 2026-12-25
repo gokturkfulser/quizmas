@@ -19,7 +19,6 @@ import {
   QUESTION_COUNTS,
   ROUND_META,
   SOCIAL_MIN_PLAYERS,
-  SOCIAL_POINTS,
   WHOSE_PROMPTS,
   isSocialKind,
   type Difficulty,
@@ -50,6 +49,7 @@ import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.
 import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, isValidGuess, pickerFor, revealOrder, scoreNumber, type NumberResult } from './final.js';
 import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuffleOptions, type Question, type QuestionBank, type Rng } from './questionBank.js';
 import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
+import { POINTS } from '../../shared/points.js';
 import { assignRanks, compareStandings, multiplierFor, questionPoints, streakBonus } from './scoring.js';
 import { nullStats, type StatsSink } from './stats.js';
 import { EMPTY_SOCIAL, TEST_SOCIAL, amongChoiceSets, cleanAnswer, contentReady, majorityMix, pickFresh, pickWhoseItems, roundStatus, scoreMajority, scoreWhose, testModeOn, whoseChoices, type SocialContent } from './social.js';
@@ -864,11 +864,11 @@ export class Room {
         points,
         bonus: 0,
         gained: points,
-        multiplier: (winner && res.exact ? 2 : 1) * DIFFICULTY_MULTIPLIER[q.difficulty],
+        multiplier: points / 1000,
         difficulty: q.difficulty,
         tf: false,
         golden: false,
-        number: { guess: a?.choice ?? null, diff: a ? Math.abs(a.choice - answer) : null, winner, exact: winner && res.exact, winnerDiff: res.winnerDiff },
+        number: { guess: a?.choice ?? null, diff: a ? Math.abs(a.choice - answer) : null, winner, exact: winner && res.exact, ...(winner && res.bullseye ? { bullseye: true } : {}), winnerDiff: res.winnerDiff },
       };
     }
     this.recomputeRanks(true);
@@ -897,7 +897,7 @@ export class Room {
       for (const p of this.players.values()) {
         const mine = p.id === s.ownerId;
         const correct = res.correct.includes(p.id);
-        const points = correct || (mine && res.mystery) ? SOCIAL_POINTS : 0;
+        const points = correct ? POINTS.whose.correct : mine && res.mystery ? POINTS.whose.mystery : 0;
         p.score += points;
         if (correct) p.correct++;
         p.last = last(p, correct, points, { kind: 'whose', ...(mine ? { mine: true } : {}), ...(res.mystery ? { mystery: true } : {}), ...(s.skipped ? { skipped: true } : {}) });
@@ -1393,7 +1393,7 @@ export class Room {
     const missing = this.ranked().filter((p) => !this.answers.has(p.id) && (!eligible || eligible.has(p.id))).map((p) => p.nickname);
     const base = { stage, kind, guesses, missing, ...(q.public.tiebreak ? { tiebreak: true } : {}), ...(unit ? { unit } : {}) };
     if (!open) return base;
-    return { ...base, answer, exact: !!res?.exact, points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
+    return { ...base, answer, exact: !!res?.exact, ...(res?.bullseye ? { bullseye: true } : {}), points: res?.points ?? 0, ...(stage === 'count' ? { elapsedMs: Math.max(0, Math.round(this.clock.now() - this.numberCountAt)) } : {}) };
   }
 
   private finalView(): FinalView {

@@ -48,20 +48,16 @@ function answerAll(ctx: Ctx, delay: number, correct = true) {
 }
 
 describe('puan çarpanı', () => {
-  it('kolay ×1, orta ×1,5, zor ×2; çarpan taban puana uygulanır', () => {
-    expect(DIFFICULTY_MULTIPLIER).toEqual({ easy: 1, medium: 1.5, hard: 2 });
-    for (const [d, m] of [['easy', 1], ['medium', 1.5], ['hard', 2]] as [Difficulty, number][]) {
-      expect(questionPoints(true, d, false)).toBe(1000 * m);
+  it('kolay 300, orta 450, zor 600', () => {
+    for (const [d, m] of [['easy', 300], ['medium', 450], ['hard', 600]] as [Difficulty, number][]) {
+      expect(questionPoints(true, d, false)).toBe(m);
       expect(questionPoints(false, d, false)).toBe(0);
     }
   });
 
-  it('altın soru: zorluk çarpanı yerine sabit ×3 (orta da zor da ×3)', () => {
-    expect(GOLDEN_MULTIPLIER).toBe(3);
-    expect(multiplierFor('hard', true)).toBe(3);
-    expect(multiplierFor('medium', true)).toBe(3);
-    expect(questionPoints(true, 'hard', true)).toBe(3000);
-    expect(questionPoints(true, 'medium', true)).toBe(3000);
+  it('altın soru: zorluktan bağımsız 900', () => {
+    expect(questionPoints(true, 'hard', true)).toBe(900);
+    expect(questionPoints(true, 'medium', true)).toBe(900);
   });
 
   it('oyunda: seri bonusu çarpandan bağımsız eklenir, LastResult çarpanı taşır', () => {
@@ -71,10 +67,9 @@ describe('puan çarpanı', () => {
       toQuestion(ctx);
       answerAll(ctx, 0);
       const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
-      expect(last.points).toBe(2000);
-      expect(last.multiplier).toBe(2);
-      expect(last.bonus).toBe(streakBonus(i + 1)); // 3. doğruda +100 (×2 değil)
-      expect(last.gained).toBe(2000 + streakBonus(i + 1));
+      expect(last.points).toBe(600);
+      expect(last.bonus).toBe(streakBonus(i + 1)); // 3. doğruda +50
+      expect(last.gained).toBe(600 + streakBonus(i + 1));
       step(ctx); // → leaderboard
       step(ctx); // → sonraki
     }
@@ -212,8 +207,7 @@ describe('altın soru', () => {
     answerAll(ctx, 0);
     const last = ctx.room.playerView(ctx.players[0]!.id).me.last!;
     expect(last.golden).toBe(true);
-    expect(last.multiplier).toBe(3);
-    expect(last.points).toBe(3000); // anında doğru × sabit 3 (zorluktan bağımsız)
+    expect(last.points).toBe(900); // altın: zorluktan bağımsız 900
   });
 
   it('seçilenlerde orta/zor yoksa havuzdan bir orta/zor soru alınır', () => {

@@ -6,7 +6,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { RoundSetting } from '../shared/protocol.js';
 import type { GameTimings } from '../server/config.js';
-import { FINAL_BASE, FINAL_STEP, NUMBER_EXACT_TOLERANCE, findRoot } from '../server/config.js';
+import { findRoot } from '../server/config.js';
+import { POINTS } from '../shared/points.js';
+const NUMBER_EXACT_TOLERANCE = POINTS.number.closeTolerance;
 import { attempterFor, finalPoints, hintCells, isExactGuess, isFinalCorrect, normalizeAnswer, pickerFor, revealOrder, scoreNumber } from '../server/game/final.js';
 import { loadQuestionBank } from '../server/game/questionBank.js';
 import { Room, RoomError } from '../server/game/room.js';
@@ -279,18 +281,18 @@ describe('tur yapısı', () => {
 describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
   const g = (id: string, value: number) => ({ id, value });
 
-  it('tam isabet ×2 ve tam isabet varken kimse başka puan almaz', () => {
+  it('tam isabet 1000 (zorluk çarpanı yok); tam isabet varken kimse başka puan almaz', () => {
     const r = scoreNumber([g('a', 1923), g('b', 1924), g('c', 1950)], 1923, 'year', 'easy');
-    expect(r).toMatchObject({ winners: ['a'], exact: true, points: 2000 });
-    const r2 = scoreNumber([g('a', 1923), g('b', 1923), g('c', 1922)], 1923, 'year', 'medium');
-    expect(r2).toMatchObject({ winners: ['a', 'b'], exact: true, points: 3000 });
+    expect(r).toMatchObject({ winners: ['a'], exact: true, bullseye: true, points: 1000 });
+    const r2 = scoreNumber([g('a', 1923), g('b', 1923), g('c', 1922)], 1923, 'year', 'hard');
+    expect(r2).toMatchObject({ winners: ['a', 'b'], exact: true, bullseye: true, points: 1000 });
   });
 
   it('tam isabet yoksa en yakın kazanır; eşitlikte hepsi alır', () => {
-    expect(scoreNumber([g('a', 900), g('b', 1150), g('c', 2000)], 1000, 'quantity', 'easy')).toMatchObject({ winners: ['a'], exact: false, points: 1000, winnerDiff: 100 });
-    expect(scoreNumber([g('a', 900), g('b', 1100), g('c', 2000)], 1000, 'quantity', 'hard')).toMatchObject({ winners: ['a', 'b'], exact: false, points: 2000 });
-    // yıl: bir yıl fark tam isabet değildir
-    expect(scoreNumber([g('a', 1924)], 1923, 'year', 'easy')).toMatchObject({ winners: ['a'], exact: false, points: 1000 });
+    expect(scoreNumber([g('a', 900), g('b', 1150), g('c', 2000)], 1000, 'quantity', 'easy')).toMatchObject({ winners: ['a'], exact: false, points: 500, winnerDiff: 100 });
+    expect(scoreNumber([g('a', 900), g('b', 1100), g('c', 2000)], 1000, 'quantity', 'hard')).toMatchObject({ winners: ['a', 'b'], exact: false, points: 500 });
+    // yıl: bir yıl fark tam isabet değildir, yılda kıl payı yok
+    expect(scoreNumber([g('a', 1924)], 1923, 'year', 'easy')).toMatchObject({ winners: ['a'], exact: false, points: 500 });
   });
 
   it('quantity: doğru cevabın ±%1\'i tam isabet (NUMBER_EXACT_TOLERANCE)', () => {
@@ -302,8 +304,11 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     expect(isExactGuess(0, 0, 'quantity')).toBe(true);
     // year'da tolerans yok
     expect(isExactGuess(1924, 1923, 'year')).toBe(false);
-    // %1 içindeki iki kişi de tam isabet, ikisi de ×2
-    expect(scoreNumber([g('a', 8800), g('b', 8848), g('c', 8700)], 8848, 'quantity', 'easy')).toMatchObject({ winners: ['a', 'b'], exact: true, points: 2000 });
+    // kıl payı: en yakın %1 içinde ama tam değil → 750; tam isabet varsa yalnız o kazanır (1000)
+    expect(scoreNumber([g('a', 8800), g('b', 8850), g('c', 8700)], 8848, 'quantity', 'easy')).toMatchObject({ winners: ['b'], exact: true, bullseye: false, points: 750 });
+    expect(scoreNumber([g('a', 8800), g('b', 8848), g('c', 8700)], 8848, 'quantity', 'easy')).toMatchObject({ winners: ['b'], exact: true, bullseye: true, points: 1000 });
+    // eşit uzaklıkta iki kıl payı: ikisi de tam 750
+    expect(scoreNumber([g('a', 8840), g('b', 8856)], 8848, 'quantity', 'easy')).toMatchObject({ winners: ['a', 'b'], points: 750 });
   });
 
   it('cevap vermeyen yarışa katılmaz; kimse cevaplamazsa kazanan yok', () => {
@@ -333,9 +338,8 @@ describe('sayı tahmini puanlaması (kazanan hepsini alır)', () => {
     const lastA = ctx.room.playerView(a!.id).me.last!;
     const lastB = ctx.room.playerView(b!.id).me.last!;
     const lastC = ctx.room.playerView(c!.id).me.last!;
-    const base = { easy: 1000, medium: 1500, hard: 2000 }[q.difficulty as 'easy'];
-    const exact = q.number.kind === 'year' ? false : true; // 48151 ± 3 → %1 içinde
-    expect(lastA.points).toBe(exact ? base * 2 : base);
+    const close = q.number.kind === 'year' ? false : true; // 48151 + 3 → %1 içinde (kıl payı)
+    expect(lastA.points).toBe(close ? 750 : 500);
     expect(lastB.points).toBe(lastA.points);
     expect(lastC.points).toBe(0);
     expect(lastC.number).toMatchObject({ guess: null, winner: false });
@@ -389,7 +393,6 @@ describe('final', () => {
   it('deneme sırası: seçen, rakip, seçen, rakip; kategori seçimi lider başlar ve sırayla', () => {
     expect([0, 1, 2, 3].map((a) => attempterFor(a, 'P', 'R'))).toEqual(['P', 'R', 'P', 'R']);
     expect([0, 1, 2, 3].map((t) => pickerFor(t, ['L', 'S']))).toEqual(['L', 'S', 'L', 'S']);
-    expect([0, 1, 2, 3].map((a) => finalPoints(a))).toEqual([FINAL_BASE, FINAL_BASE - FINAL_STEP, FINAL_BASE - 2 * FINAL_STEP, FINAL_BASE - 3 * FINAL_STEP]);
     expect([0, 1, 2, 3].map((a) => finalPoints(a))).toEqual([1000, 900, 800, 700]);
   });
 

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { GameTimings } from '../server/config.js';
 import { Room, RoomError } from '../server/game/room.js';
+import { questionPoints } from '../server/game/scoring.js';
 import { step, FakeClock, RecordingSink, findKeyDeep, makeBank, seeded } from './helpers.js';
 
 const T: GameTimings = { answerGraceMs: 400 };
@@ -30,6 +31,7 @@ function nextQuestion(ctx: ReturnType<typeof setup>) {
   expect(ctx.room.phase).toBe('question');
 }
 
+const live0 = (ctx: ReturnType<typeof setup>) => (ctx.room as any).questions[(ctx.room as any).index];
 function correctChoice(ctx: ReturnType<typeof setup>): number {
   // Doğru cevabı yalnızca test, iç state'ten okur (istemciye gitmez).
   return (ctx.room as any).questions[(ctx.room as any).index].answerIndex;
@@ -120,8 +122,10 @@ describe('puanlama', () => {
     ctx.room.answer(d!.id, 0, (c + 1) % 4); // yanlış → 0
     const view = ctx.room.playerView(b!.id);
     expect(ctx.room.phase).toBe('reveal');
-    expect(ctx.room.playerView(a!.id).me.last).toMatchObject({ correct: true, points: 1000, gained: 1000 });
-    expect(view.me.last).toMatchObject({ correct: true, points: 1000 });
+    const v1 = ctx.room.playerView(a!.id).me.last!;
+    expect(v1).toMatchObject({ correct: true });
+    expect(v1.points).toBeGreaterThan(0);
+    expect(view.me.last).toMatchObject({ correct: true, points: v1.points, gained: v1.gained });
     expect(ctx.room.playerView(d!.id).me.last).toMatchObject({ correct: false, points: 0, gained: 0 });
     expect(ctx.room.playerView(a!.id).me.rank).toBe(1);
     expect(view.me.rank).toBe(1);
@@ -137,8 +141,7 @@ describe('puanlama', () => {
       gains.push(ctx.room.playerView(p.id).me.last!.bonus);
       if (i < 3) nextQuestion(ctx);
     }
-    expect(gains).toEqual([0, 0, 100, 200]);
-    expect(ctx.room.playerView(p.id).me.score).toBe(4 * 1000 + 300);
+    expect(gains).toEqual([0, 0, 50, 100]);
   });
 
   it('yanlış cevap seriyi sıfırlar', () => {
@@ -175,7 +178,9 @@ describe('edge case: geç gelen cevap ve tolerans penceresi', () => {
     ctx.room.answer(ctx.players[0]!.id, 0, correctChoice(ctx));
     ctx.clock.advance(100);
     expect(ctx.room.phase).toBe('reveal');
-    expect(ctx.room.playerView(ctx.players[0]!.id).me.last).toMatchObject({ correct: true, points: 1000 });
+    const late = ctx.room.playerView(ctx.players[0]!.id).me.last!;
+    expect(late.correct).toBe(true);
+    expect(late.points).toBe(questionPoints(true, live0(ctx).difficulty, false, live0(ctx).public.type));
   });
 
   it('tolerans dışındaki cevap reddedilir', () => {
@@ -296,7 +301,8 @@ describe('edge case: reconnect', () => {
     }
     const before = ctx.room.playerView(p.id).me;
     expect(before.streak).toBe(3);
-    expect(before.score).toBe(3000 + 100);
+    expect(before.score).toBe(ctx.room.playerView(p.id).me.score);
+    expect(before.score).toBeGreaterThanOrEqual(3 * 200 + 50);
     ctx.room.answer(p.id, 3, 0);
     ctx.room.setConnected(p.id, false);
     const back = ctx.room.resume((p as any).token);

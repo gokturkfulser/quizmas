@@ -2,7 +2,8 @@
 // Gizlilik: oyuncu cevapları yalnızca Room belleğinde durur; bu modül dosyaya, log'a ya da istatistiğe hiçbir şey yazmaz.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AMONG_MAX_CHOICES, SOCIAL_POINTS, WHOSE_ANSWER_MAX, WHOSE_MAX_CHOICES, type RoundStatus, type SocialKind } from '../../shared/protocol.js';
+import { POINTS } from '../../shared/points.js';
+import { AMONG_MAX_CHOICES, WHOSE_ANSWER_MAX, WHOSE_MAX_CHOICES, type RoundStatus, type SocialKind } from '../../shared/protocol.js';
 import { shuffle, type Rng } from './questionBank.js';
 
 export interface PersonalPrompt { id: string; text: string }
@@ -166,14 +167,14 @@ export interface MajorityScore {
   points: number;
 }
 
-/** En kalabalık grup 1000; zirvede eşitlik → o gruplar 500; herkes farklı seçtiyse (en büyük grup 1 kişi) kimse. */
+/** En kalabalık grup 300; zirvede eşitlik → o gruplar 150 (shared/points.ts); herkes farklı seçtiyse (en büyük grup 1 kişi) kimse. */
 export function scoreMajority(choices: ReadonlyMap<string, number>): MajorityScore {
   const counts = new Map<number, number>();
   for (const c of choices.values()) counts.set(c, (counts.get(c) ?? 0) + 1);
   const max = Math.max(0, ...counts.values());
   if (max < 2) return { winners: [], points: 0 };
   const winners = [...counts].filter(([, n]) => n === max).map(([c]) => c).sort((a, b) => a - b);
-  return { winners, points: winners.length > 1 ? SOCIAL_POINTS / 2 : SOCIAL_POINTS };
+  return { winners, points: winners.length > 1 ? POINTS.majority.tie : POINTS.majority.top };
 }
 
 /**

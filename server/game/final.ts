@@ -1,6 +1,7 @@
 // Final turu ve sayı tahmini için saf fonksiyonlar (room.ts, testler ve simülasyon ortak kullanır).
-import { DIFFICULTY_MULTIPLIER, FINAL_ATTEMPTS, type Difficulty, type HintCell, type NumberKind } from '../../shared/protocol.js';
-import { FINAL_BASE, FINAL_STEP, NUMBER_EXACT_TOLERANCE } from '../config.js';
+import { FINAL_ATTEMPTS, type Difficulty, type HintCell, type NumberKind } from '../../shared/protocol.js';
+import { POINTS, finalValue } from '../../shared/points.js';
+const NUMBER_EXACT_TOLERANCE = POINTS.number.closeTolerance;
 import { shuffle, type Rng } from './questionBank.js';
 
 // ------------------------------------------------------------------ cevap normalizasyonu
@@ -42,9 +43,9 @@ export function pickerFor(turn: number, finalists: readonly [string, string]): s
   return finalists[turn % 2]!;
 }
 
-/** Deneme değeri: FINAL_BASE − deneme × FINAL_STEP (1000 / 900 / 800 / 700). */
-export function finalPoints(attempt: number, base = FINAL_BASE, step = FINAL_STEP): number {
-  return Math.max(0, base - attempt * step);
+/** Deneme değeri (shared/points.ts): 1000 / 900 / 800 / 700. */
+export function finalPoints(attempt: number): number {
+  return finalValue(attempt);
 }
 
 // ------------------------------------------------------------------ harf ipuçları
@@ -89,14 +90,16 @@ export interface NumberResult {
   /** Kazananlar (tam isabetler ya da en yakın(lar)). */
   winners: string[];
   exact: boolean;
-  /** Kazanan başına puan. */
+  /** Kazanan başına puan (eşitlikte her kazanan tam puan). */
   points: number;
+  /** Kazananın farkı 0 (tam isabet). exact=true ve bullseye=false → kıl payı. */
+  bullseye?: boolean;
   /** Kazananın doğru cevaba farkı (yoksa null). */
   winnerDiff: number | null;
 }
 
-/** Sorunun puanı: 1000 × zorluk çarpanı (hız puanı ve seri bonusu yok). */
-export const numberBasePoints = (difficulty: Difficulty) => Math.round(1000 * DIFFICULTY_MULTIPLIER[difficulty]);
+/** En yakın tahminin puanı (zorluk çarpanı yok). */
+export const numberBasePoints = (_difficulty?: Difficulty) => POINTS.number.nearest;
 
 export function isExactGuess(value: number, answer: number, kind: NumberKind, tolerance = NUMBER_EXACT_TOLERANCE): boolean {
   if (kind === 'year') return Math.round(value) === Math.round(answer);
@@ -104,18 +107,18 @@ export function isExactGuess(value: number, answer: number, kind: NumberKind, to
 }
 
 /**
- * Kazanan hepsini alır. Tam isabet yapan herkes 2 × puan alır ve kimse başka puan almaz;
- * tam isabet yoksa mutlak farkı en küçük olan(lar) puanı alır. Cevap vermeyen yarışa katılmaz.
+ * En yakın tahmin(ler) kazanır; eşit uzaklıktaki her kazanan tam puan alır. Cevap vermeyen yarışa katılmaz.
+ * Puan kazananın farkına göre: 0 → tam isabet 1000; %1 içinde → kıl payı 750 (yılda yok); diğer → 500.
+ * exact = kazanan %1 içinde (tam isabet ya da kıl payı).
  */
-export function scoreNumber(guesses: readonly Guess[], answer: number, kind: NumberKind, difficulty: Difficulty, tolerance = NUMBER_EXACT_TOLERANCE): NumberResult {
-  const base = numberBasePoints(difficulty);
+export function scoreNumber(guesses: readonly Guess[], answer: number, kind: NumberKind, _difficulty?: Difficulty, tolerance = NUMBER_EXACT_TOLERANCE): NumberResult {
   if (!guesses.length) return { winners: [], exact: false, points: 0, winnerDiff: null };
-  const exact = guesses.filter((g) => isExactGuess(g.value, answer, kind, tolerance));
-  if (exact.length) {
-    return { winners: exact.map((g) => g.id), exact: true, points: base * 2, winnerDiff: Math.min(...exact.map((g) => Math.abs(g.value - answer))) };
-  }
   const best = Math.min(...guesses.map((g) => Math.abs(g.value - answer)));
-  return { winners: guesses.filter((g) => Math.abs(g.value - answer) === best).map((g) => g.id), exact: false, points: base, winnerDiff: best };
+  const winners = guesses.filter((g) => Math.abs(g.value - answer) === best).map((g) => g.id);
+  const bullseye = kind === 'year' ? Math.round(best) === 0 : best === 0;
+  const close = !bullseye && kind !== 'year' && best <= Math.abs(answer) * tolerance;
+  const points = bullseye ? POINTS.number.exact : close ? POINTS.number.close : POINTS.number.nearest;
+  return { winners, exact: bullseye || close, bullseye, points, winnerDiff: best };
 }
 
 /** Tuş takımından gelen tahmin: tam sayı, 0 ≤ x ≤ 10^12. */

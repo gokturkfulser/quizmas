@@ -1,36 +1,22 @@
 // Puanlama: saf fonksiyonlar, süreyi yalnızca sunucu ölçer.
-import {
-  DIFFICULTY_MULTIPLIER,
-  GOLDEN_MULTIPLIER,
-  TF_MULTIPLIER,
-  type Difficulty,
-  type QuestionType,
-} from '../../shared/protocol.js';
+import type { Difficulty, QuestionType } from '../../shared/protocol.js';
+import { POINTS, questionValue, streakValue } from '../../shared/points.js';
 
-export const MAX_POINTS = 1000;
-export const STREAK_STEP = 100;
-export const STREAK_MAX_BONUS = 500;
-export const STREAK_START = 3;
+export const STREAK_START = POINTS.streak.start;
 
-/** Çarpan: zorluk (×1 / ×1,5 / ×2) ya da altın soruda onun yerine sabit ×3; D/Y sorularında ardından ×0,75. */
+/** Eski "çarpan" alanı için: puan / 1000 (yalnız geriye uyum; ekranda gösterilmez). */
 export function multiplierFor(difficulty: Difficulty, golden: boolean, type: QuestionType = 'mcq'): number {
-  const base = golden ? GOLDEN_MULTIPLIER : DIFFICULTY_MULTIPLIER[difficulty];
-  return type === 'tf' ? base * TF_MULTIPLIER : base;
+  return questionValue(difficulty, golden, type) / 1000;
 }
 
-export function questionPoints(
-  correct: boolean,
-  difficulty: Difficulty,
-  golden: boolean,
-  type: QuestionType = 'mcq',
-): number {
-  return correct ? Math.round(MAX_POINTS * multiplierFor(difficulty, golden, type)) : 0;
+/** Doğru cevap puanı (shared/points.ts): şıklı 300/450/600, D/Y 200/300/400, altın 900. Hız etkilemez. */
+export function questionPoints(correct: boolean, difficulty: Difficulty, golden: boolean, type: QuestionType = 'mcq'): number {
+  return correct ? questionValue(difficulty, golden, type) : 0;
 }
 
-/** Seri bonusu (çarpansız): 3'lü seride +100, 4'lüde +200 … en fazla +500. */
+/** Seri bonusu: 3. art arda doğrudan itibaren +50, +100, sonra hep +150. */
 export function streakBonus(streak: number): number {
-  if (streak < STREAK_START) return 0;
-  return Math.min((streak - STREAK_START + 1) * STREAK_STEP, STREAK_MAX_BONUS);
+  return streakValue(streak);
 }
 
 export interface Standing {

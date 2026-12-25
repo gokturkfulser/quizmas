@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { POINTS, pts } from '../../shared/points';
 import { questionLabel, type PlayerView } from '../../shared/protocol';
 import { Avatar } from '../components/Avatar';
 import { CountUp } from '../components/CountUp';
@@ -357,7 +358,7 @@ function Countdown({ view }: { view: Extract<PlayerView, { phase: 'countdown' }>
           {view.round ? `${roundLabel(view.round)} · ` : ''}Soru {questionLabel(view)}
         </p>
         <p className="mt-2 font-display text-2xl font-semibold text-gold-300">{view.categoryName}</p>
-        {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
+        {view.golden && <p className="anim-pop mt-3 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-3 py-1 text-xs font-black tracking-wide text-night-950">ALTIN SORU · {pts(POINTS.golden)} PUAN</p>}
         <div className="relative mt-10 grid size-44 place-items-center">
           <div className="absolute inset-0 rounded-full border border-gold-300/30" />
           <div className="anim-pulse absolute inset-6 rounded-full bg-gold-300/10" />
@@ -496,7 +497,7 @@ function Reveal({ s, view }: { s: PlayerState; view: Extract<PlayerView, { phase
             <CountUp value={last.gained} from={0} sign className="font-display text-5xl font-black gold-text" />
             {last.golden && (
               <span className="anim-pop mt-2 text-sm font-bold text-gold-300" style={{ animationDelay: '300ms' }}>
-                Altın soru · ×3 puan
+                Altın soru · {pts(POINTS.golden)} puan
               </span>
             )}
             {/* Puan dökümü: tek küçük satır */}

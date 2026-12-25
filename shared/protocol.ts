@@ -44,8 +44,6 @@ export const WHOSE_ANSWER_MAX = 80;
 export const WHOSE_MAX_CHOICES = 6;
 /** Çoğunluk: "Aramızda kim?" sorularında en fazla isim şıkkı. */
 export const AMONG_MAX_CHOICES = 6;
-/** Sosyal turlarda doğru tahmin / çoğunluk puanı; zirvede eşitlikte yarısı. */
-export const SOCIAL_POINTS = 1000;
 /** Kategori havuzu: üst kategorinin hangi turda kullanıldığı (categories.json → round). */
 export type CategoryPool = 'classic' | 'fun' | 'final';
 /** Tur başına seçilebilen soru sayıları (final: her finalist 2 kez seçer = 4 tur). */
@@ -55,12 +53,12 @@ export const FINAL_TURNS = 4;
 export const FINAL_ATTEMPTS = 4;
 /** name: kısa etiket (tur listesi, "2. tur · …") · title: açılış sayfasındaki program adı · tagline: başlığın altındaki tek satır · rule: kural. */
 export const ROUND_META: Record<RoundKind, { name: string; title: string; tagline: string; rule: string }> = {
-  classic: { name: 'Klasik', title: 'Bilgi Yarışı', tagline: 'Doğruyu bil, seriyi yakala.', rule: 'Bilgi kategorileri. Doğru cevap puan getirir, art arda doğrular seri bonusu kazandırır.' },
+  classic: { name: 'Klasik', title: 'Bilgi Yarışı', tagline: 'Doğruyu bil, seriyi yakala.', rule: 'Bilgi kategorileri. Kolay 300, orta 450, zor 600 puan; art arda 3. doğrudan itibaren seri bonusu.' },
   fun: { name: 'Eğlenceli', title: 'Eğlence Kanalı', tagline: 'Şarkılar, diziler, ünlüler ve internet.', rule: 'Müzik, dizi, ünlüler, internet ve nostalji. Fotoğraf, şarkı sözü ve emoji soruları.' },
-  number: { name: 'Sayı tahmini', title: 'Tahmin Ustası', tagline: 'En yakın tahmin kazanır.', rule: 'Sayıyı tahmin et. En yakın olan puanı alır, tam isabet ×2.' },
-  final: { name: 'Final', title: 'Büyük Final', tagline: 'İki finalist, dört soru, tek kupa.', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır, puan azalır.' },
-  whose: { name: 'Kim Yazdı?', title: 'Kim Yazdı?', tagline: 'Cevap ekranda, sahibi aramızda.', rule: 'Ekrandaki cevabı kim yazdı? Doğru tahmin 1000 puan. Kimse bilemezse cevabın sahibi 1000 gizem bonusu alır.' },
-  majority: { name: 'Çoğunluk', title: 'Çoğunluk Kazanır', tagline: 'Doğru cevap yok, kalabalığa uy.', rule: 'Doğru cevap yok. En kalabalık grupta olanlar 1000 puan alır, zirvede eşitlik varsa 500.' },
+  number: { name: 'Sayı tahmini', title: 'Tahmin Ustası', tagline: 'En yakın tahmin kazanır.', rule: 'Sayıyı tahmin et. En yakın 500 puan, %1 içinde kıl payı 750, tam isabet 1000.' },
+  final: { name: 'Final', title: 'Büyük Final', tagline: 'İki finalist, dört soru, tek kupa.', rule: 'İlk iki kişi finalde. Kategori seç, cevabı söyle, yaz. Her yanlışta ipucu açılır: 1000 / 900 / 800 / 700 puan.' },
+  whose: { name: 'Kim Yazdı?', title: 'Kim Yazdı?', tagline: 'Cevap ekranda, sahibi aramızda.', rule: 'Ekrandaki cevabı kim yazdı? Doğru tahmin 300 puan. Kimse bilemezse cevabın sahibi 300 gizem bonusu alır.' },
+  majority: { name: 'Çoğunluk', title: 'Çoğunluk Kazanır', tagline: 'Doğru cevap yok, kalabalığa uy.', rule: 'Doğru cevap yok. En kalabalık grupta olanlar 300 puan alır, zirvede eşitlik varsa 150.' },
 };
 
 export interface RoundSetting {
@@ -268,6 +266,8 @@ export interface NumberReveal {
   exact?: boolean;
   /** count/result: kazanana verilen puan (tam isabette ×2 dahil). */
   points?: number;
+  /** count/result: kazananın farkı 0 (exact && !bullseye → kıl payı). */
+  bullseye?: boolean;
   /** count: adım başladığından beri geçen süre (yeniden bağlanan istemci animasyonu buradan sürdürür). */
   elapsedMs?: number;
 }
@@ -327,7 +327,7 @@ export interface RankRow {
 export interface LastResult {
   choice: number | null;
   correct: boolean;
-  points: number; // round(1000 × multiplier)
+  points: number; // shared/points.ts (bonus hariç)
   bonus: number; // seri bonusu (çarpandan bağımsız)
   gained: number; // points + bonus
   multiplier: number; // uygulanan toplam çarpan: (altın ? 3 : zorluk) × (D/Y ? 0,75 : 1)
@@ -338,7 +338,7 @@ export interface LastResult {
   /** Sosyal tur: mine = cevap bu oyuncunundu (seçimi puan getirmez) · mystery = kimse bilemedi, gizem bonusu · skipped = cevap geçildi · tie = zirvede eşitlik. */
   social?: { kind: SocialKind; mine?: boolean; mystery?: boolean; skipped?: boolean; tie?: boolean };
   /** Sayı tahmini sorusu: kendi tahmini, farkı, kazandı mı. */
-  number?: { guess: number | null; diff: number | null; winner: boolean; exact: boolean; winnerDiff: number | null };
+  number?: { guess: number | null; diff: number | null; winner: boolean; exact: boolean; bullseye?: boolean; winnerDiff: number | null };
 }
 
 export interface Me {

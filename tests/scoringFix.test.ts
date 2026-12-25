@@ -42,8 +42,8 @@ describe('soru açılması', () => {
   });
 });
 
-describe('D/Y ×0,75 ve puan dökümü alanları', () => {
-  it('orta D/Y anında doğru = 1000 × 1,5 × 0,75 = 1125; LastResult dökümü taşır', () => {
+describe('D/Y puanı ve puan dökümü alanları', () => {
+  it('orta D/Y doğru = 300; LastResult dökümü taşır', () => {
     const ctx = setup({ a: { medium: 12, type: 'tf' } });
     ctx.room.start();
     ctx.clock.advance(3000);
@@ -51,8 +51,7 @@ describe('D/Y ×0,75 ve puan dökümü alanları', () => {
     for (const p of ctx.players) ctx.room.answer(p.id, 0, q.answerIndex);
     expect(ctx.room.playerView(ctx.players[0]!.id).me.last).toMatchObject({
       correct: true,
-      points: 1125,
-      multiplier: 1.125,
+      points: 300,
       difficulty: 'medium',
       tf: true,
       golden: false,
@@ -100,8 +99,8 @@ describe('beraberlik: doğru sayısı, sonra zor doğru sayısı', () => {
     }
     const top = (ctx.sink.lastState('host') as any).top;
     expect(top.map((r: any) => [r.nickname, r.score, r.correct])).toEqual([
-      ['Oyuncu1', 1000, 1],
-      ['Oyuncu2', 1000, 1],
+      ['Oyuncu1', 300, 1],
+      ['Oyuncu2', 300, 1],
     ]);
     expect(top.map((r: any) => r.rank)).toEqual([1, 1]);
   });

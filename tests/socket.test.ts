@@ -351,6 +351,7 @@ describe('tel üzerinden oyun', () => {
     await emit(b, 'player:join', { code, nickname: 'Gül' });
 
     let aSocket = a;
+    let r0Score = 0;
     for (let i = 0; i < 3; i++) {
       const q = waitFor(aSocket, (v) => v.phase === 'question' && v.question.index === i);
       if (i === 0) await emit(host, 'host:start');
@@ -363,6 +364,7 @@ describe('tel üzerinden oyun', () => {
       await emit(b, 'player:answer', { index: i, choice: (correct + 1) % 4 });
       const r = await reveal;
       expect(r.me.last.correct).toBe(true);
+      r0Score += r.me.last.gained;
       if (i === 1) {
         // Reveal sırasında bağlantı kopar ve geri gelir
         aSocket.disconnect();
@@ -376,7 +378,7 @@ describe('tel üzerinden oyun', () => {
     }
     const last = (server.manager.get(code) as any).playerView(ja.playerId).me;
     expect(last.streak).toBe(3);
-    expect(last.score).toBe(3 * 1000 + 100);
+    expect(last.score).toBe(r0Score);
   });
 
   it('podyumdan "tekrar oyna" aynı ayarlarla yeni oyunu başlatır, "lobiye dön" lobiye götürür', async () => {

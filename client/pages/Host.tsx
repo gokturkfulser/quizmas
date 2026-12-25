@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { POINTS, pts } from '../../shared/points';
 import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
 import { SocialStage, WhoseCounter, isSocialQ } from '../components/SocialBits';
 import { Avatar } from '../components/Avatar';
@@ -353,7 +354,7 @@ function PresetPicker({ value, onChange }: { value: Settings['preset']; onChange
     <div>
       <p className="eyebrow mb-2">Zorluk</p>
       <Segmented label="Zorluk" value={value} items={PRESETS.map((p) => ({ value: p, label: PRESET_LABEL[p], sub: presetSub(p) }))} onChange={onChange} />
-      <p className="mt-1.5 text-[11px] text-ink-400">Kolay / orta / zor yüzdesi. Kolay ×1 · orta ×1,5 · zor ×2 puan, zor sorulara +5 sn.</p>
+      <p className="mt-1.5 text-[11px] text-ink-400">Kolay / orta / zor yüzdesi. Şıklı {POINTS.mcq.easy} / {POINTS.mcq.medium} / {POINTS.mcq.hard}, doğru-yanlış {POINTS.tf.easy} / {POINTS.tf.medium} / {POINTS.tf.hard} puan, zor sorulara +5 sn. Hız puanı etkilemez.</p>
     </div>
   );
 }
@@ -363,7 +364,7 @@ function GoldenSwitch({ on, onChange, disabledNote }: { on: boolean; onChange: (
     <label className={`flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ${disabledNote ? 'bg-white/3 ring-white/8' : 'bg-gold-300/6 ring-gold-300/20'}`} aria-disabled={!!disabledNote}>
       <span className="min-w-0 flex-1">
         <span className={`block font-display font-bold ${disabledNote ? 'text-ink-300' : 'text-gold-200'}`}>Altın soru</span>
-        <span className="block text-[11px] text-ink-400">{disabledNote ?? 'Son soru ×3 puan, orta ya da zor sorudan'}</span>
+        <span className="block text-[11px] text-ink-400">{disabledNote ?? `Son soru ${POINTS.golden} puan, orta ya da zor sorudan`}</span>
       </span>
       {/* Son normal tur değilse ayar saklanır ama etkisizdir: anahtar kapalı görünür ve değiştirilemez */}
       <span className={disabledNote ? 'pointer-events-none opacity-35' : ''}>
@@ -411,7 +412,7 @@ function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: nu
         </>
       ) : (
         <p className="rounded-2xl bg-white/4 px-4 py-3 text-sm text-ink-300 ring-1 ring-white/8">
-          {r?.kind === 'whose' || r?.kind === 'majority' ? 'Hız puanı, zorluk ve altın soru yok; seri etkilenmez. Doğru tahmin / çoğunluk 1000 puan.' : r?.kind === 'number' ? 'Sayı tahmininde zorluk preseti ve altın soru yok; soru puanı 1000 × zorluk çarpanı.' : 'Final ayarı yok: 4 tur, deneme başına 1000 / 900 / 800 / 700 puan.'}
+          {r?.kind === 'whose' || r?.kind === 'majority' ? r?.kind === 'whose' ? `Zorluk ve altın soru yok; seri etkilenmez. Doğru tahmin ${POINTS.whose.correct} puan, kimse bilemezse sahibine ${POINTS.whose.mystery}.` : `Zorluk ve altın soru yok; seri etkilenmez. En kalabalık grup ${POINTS.majority.top} puan, zirvede eşitlikte ${POINTS.majority.tie}.` : r?.kind === 'number' ? `Zorluk preseti ve altın soru yok. En yakın ${POINTS.number.nearest}, %1 içinde kıl payı ${POINTS.number.close}, tam isabet ${pts(POINTS.number.exact)} puan.` : `Final ayarı yok: 4 tur, deneme başına ${POINTS.final.map(pts).join(' / ')} puan.`}
         </p>
       )}
       {r && r.kind !== 'final' && <DurationPicker value={r.durationSec ?? settings.durationSec} onChange={(durationSec) => patch({ durationSec })} />}
@@ -533,7 +534,7 @@ function Countdown({ view }: { view: Extract<HostView, { phase: 'countdown' }> }
         {view.round ? `${roundLabel(view.round)} · ` : ''}Soru {questionLabel(view)}
       </p>
       <p className="anim-rise mt-3 font-display text-5xl font-bold text-gold-300">{view.categoryName}</p>
-      {view.golden && <p className="anim-pop mt-4 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 text-sm font-black tracking-wide text-night-950">ALTIN SORU · ×3 PUAN</p>}
+      {view.golden && <p className="anim-pop mt-4 rounded-full bg-gradient-to-b from-gold-200 to-gold-400 px-4 py-1.5 text-sm font-black tracking-wide text-night-950">ALTIN SORU · {pts(POINTS.golden)} PUAN</p>}
       <div className="relative mt-10 grid size-56 place-items-center">
         <div className="absolute inset-0 rounded-full border border-gold-300/25" />
         <div className="anim-pulse absolute inset-8 rounded-full bg-gold-300/10 blur-sm" />
@@ -725,7 +726,7 @@ function NumberPanel({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'q
   return (
     <div className="mt-4 flex flex-1 flex-col">
       <p className="text-center text-2xl font-bold text-ink-300">
-        {q.tiebreak ? 'Finale kalmak için son tahmin · en yakın kalır, puan değişmez' : `Tahminini telefonuna yaz · ${q.kind === 'year' ? 'cevap bir yıl' : q.unit ? `birim: ${q.unit}` : 'cevap bir sayı'} · en yakın kazanır, tam isabet ×2`}
+        {q.tiebreak ? 'Finale kalmak için son tahmin · en yakın kalır, puan değişmez' : `Tahminini telefonuna yaz · ${q.kind === 'year' ? 'cevap bir yıl' : q.unit ? `birim: ${q.unit}` : 'cevap bir sayı'} · en yakın kazanır, tam isabet ${pts(POINTS.number.exact)} puan`}
       </p>
       <NumberWaiting roster={roster} guessed={h.s.answered.ids ?? []} />
     </div>
