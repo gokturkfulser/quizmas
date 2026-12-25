@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings } from '../../shared/protocol';
+import { DURATIONS_SEC, PRESETS, QUESTION_COUNTS, ROUND_META, questionLabel, type HostView, type QuestionPublic, type Settings, type SocialLobby } from '../../shared/protocol';
+import { SocialStage, WhoseCounter, isSocialQ } from '../components/SocialBits';
 import { Avatar } from '../components/Avatar';
 import { CategoryTree } from '../components/CategoryTree';
 import { PRESET_LABEL, Segmented, Switch, presetSub } from '../components/Controls';
@@ -148,7 +149,7 @@ function Game({ h, view }: { h: H; view: HostView }) {
         {view.phase === 'round' && <RoundIntro round={view.round} />}
         {view.phase === 'golden' && <GoldenIntro index={view.index} total={view.total} />}
         {view.phase === 'countdown' && <Countdown view={view} />}
-        {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && <QuestionStage h={h} view={view} q={h.s.question} />}
+        {(view.phase === 'question' || view.phase === 'reveal') && h.s.question && (isSocialQ(h.s.question) ? <SocialStageHost h={h} view={view} q={h.s.question} /> : <QuestionStage h={h} view={view} q={h.s.question} />)}
         {view.phase === 'leaderboard' && <Standings view={view} />}
         {view.phase === 'podium' && <Final h={h} view={view} />}
         {view.phase.startsWith('final-') && 'final' in view && <FinalStage h={h} view={view} />}
@@ -184,6 +185,10 @@ function useSounds(view: HostView, s: HostState) {
   }, [left, view.phase]);
 }
 
+function SocialStageHost({ h, view, q }: { h: H; view: Extract<HostView, { phase: 'question' | 'reveal' }>; q: QuestionPublic }) {
+  return <SocialStage view={view} q={q} deadline={h.s.deadline} answered={h.s.answered} connected={h.s.connected} onClose={() => void h.closeAnswers(view.stepId)} onSkip={() => void h.skipItem(view.stepId)} />;
+}
+
 function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> }) {
   const { s } = h;
   const roster = s.roster;
@@ -193,7 +198,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
   const [sel, setSel] = useState(0);
   const cats = s.categories;
   const test = rounds ? roundsTest(cats, settings.rounds) : settings.categories.length > 0 && settings.categories.every((id) => cats.find((c) => c.id === id)?.test);
-  const problem = rounds ? roundsProblem(settings, cats) : settings.categories.length === 0 ? 'En az bir kategori seç' : settings.preset === 'medium-hard' && !cats.some((c) => settings.categories.includes(c.id) && c.mediumHard) ? 'Orta veya zor soru yok' : null;
+  const problem = rounds ? roundsProblem(settings, cats, view.social, roster.length) : settings.categories.length === 0 ? 'En az bir kategori seç' : settings.preset === 'medium-hard' && !cats.some((c) => settings.categories.includes(c.id) && c.mediumHard) ? 'Orta veya zor soru yok' : null;
   const canStart = roster.length > 0 && !problem;
   const label = rounds ? `Başlat · ${settings.rounds.length} tur` : `Başlat · ${settings.questionCount} soru`;
   return (
@@ -235,7 +240,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
           />
         </div>
         {rounds ? (
-          <RoundsEditor categories={cats} settings={settings} onChange={h.updateSettings} sel={sel} setSel={setSel} />
+          <RoundsEditor categories={cats} settings={settings} onChange={h.updateSettings} sel={sel} setSel={setSel} social={view.social} players={roster.length} />
         ) : (
           <div className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2">
             <CategoryTree categories={cats.filter((c) => (c.round ?? 'classic') !== 'final')} selected={settings.categories} onChange={(categories) => h.updateSettings({ mode: 'single', categories })} />
@@ -259,6 +264,7 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
             <h2 className="font-display text-xl font-bold">Oyuncular</h2>
             <span className="font-display text-2xl font-bold text-gold-300 tabular-nums">{roster.length}</span>
           </div>
+          {rounds && <div className="mt-3"><WhoseCounter social={view.social} /></div>}
           {roster.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-6 text-center text-ink-400">
               <Snowflake className="anim-spin size-7 text-gold-300/60 [animation-duration:6s]" />
@@ -296,9 +302,14 @@ function Lobby({ h, view }: { h: H; view: Extract<HostView, { phase: 'lobby' }> 
 }
 
 /** Turlu oyunda başlatmayı engelleyen ilk sorun (buton metni olarak gösterilir). */
-function roundsProblem(settings: Settings, cats: HostState['categories']): string | null {
+function roundsProblem(settings: Settings, cats: HostState['categories'], social?: SocialLobby, players = 0): string | null {
   const test = roundsTest(cats, settings.rounds);
   for (const [i, r] of settings.rounds.entries()) {
+    if (r.kind === 'whose' || r.kind === 'majority') {
+      if (social && social.status[r.kind] !== 'on') return `${ROUND_META[r.kind].name} yakında`;
+      if (social && players < social.minPlayers) return `${ROUND_META[r.kind].name} için en az ${social.minPlayers} oyuncu`;
+      continue;
+    }
     if ((r.kind === 'classic' || r.kind === 'fun') && !r.categories.length) return `${i + 1}. tur için kategori seç`;
     if (r.preset === 'medium-hard' && r.categories.length && !cats.some((c) => r.categories.includes(c.id) && c.mediumHard)) return `${i + 1}. tur için orta veya zor soru yok`;
     if (!kindAvailable(cats, r.kind, test)) return `${ROUND_META[r.kind].name} turu için soru yok`;
@@ -392,7 +403,7 @@ function RoundSettings({ h, settings, sel }: { h: H; settings: Settings; sel: nu
         </>
       ) : (
         <p className="rounded-2xl bg-white/4 px-4 py-3 text-sm text-ink-300 ring-1 ring-white/8">
-          {r?.kind === 'number' ? 'Sayı tahmininde zorluk preseti ve altın soru yok; soru puanı 1000 × zorluk çarpanı.' : 'Final ayarı yok: 4 tur, deneme başına 1000 / 900 / 800 / 700 puan.'}
+          {r?.kind === 'whose' || r?.kind === 'majority' ? 'Hız puanı, zorluk ve altın soru yok; seri etkilenmez. Doğru tahmin / çoğunluk 1000 puan.' : r?.kind === 'number' ? 'Sayı tahmininde zorluk preseti ve altın soru yok; soru puanı 1000 × zorluk çarpanı.' : 'Final ayarı yok: 4 tur, deneme başına 1000 / 900 / 800 / 700 puan.'}
         </p>
       )}
       {r && r.kind !== 'final' && <DurationPicker value={r.durationSec ?? settings.durationSec} onChange={(durationSec) => patch({ durationSec })} />}

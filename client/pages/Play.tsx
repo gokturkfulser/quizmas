@@ -24,9 +24,10 @@ import { usePlayer, type PlayerState } from './usePlayer';
 import { studio } from '../lib/theme';
 import { Glyph, GlyphText } from '../components/Glyph';
 import { STUDIO_PODIUM_FIRST_MS, StudioCountdown, StudioPodium } from '../components/studio/Studio';
+import { SocialAnswered, SocialQuestionPhone, SocialRevealPhone, WhoseForm, isSocialQ } from '../components/SocialBits';
 
 export default function Play() {
-  const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, leave, reset } = usePlayer();
+  const { s, join, answer, guess, finalPick, finalAnswer, remoteNext, remoteOverride, whoseAnswer, whoseSwap, remoteSkip, leave, reset } = usePlayer();
   // Final ekranında oyun bitmiştir; kopma bandı gösterilmez, arka planda sessizce yeniden bağlanır
   const showBanner = s.status === 'in' && !s.connected && s.view?.phase !== 'podium';
   useWakeLock(s.status === 'in');
@@ -54,7 +55,7 @@ export default function Play() {
   else if (s.view)
     body = (
       <div key={phaseKey(s)} className="anim-phase flex flex-1 flex-col">
-        <InGame s={s} view={s.view} actions={{ onAnswer: answer, onGuess: guess, onPick: finalPick, onFinalAnswer: finalAnswer }} onLeave={leave} />
+        <InGame s={s} view={s.view} actions={{ onAnswer: answer, onGuess: guess, onPick: finalPick, onFinalAnswer: finalAnswer, onWhoseSave: whoseAnswer, onWhoseSwap: whoseSwap }} onLeave={leave} />
       </div>
     );
 
@@ -68,7 +69,7 @@ export default function Play() {
       <ConnectionBanner show={showBanner} />
       {body}
       {s.view && remoteBar && (
-        <PhoneRemoteBar view={s.view} connected={s.connected} onNext={(stepId) => void remoteNext(stepId)} onOverride={(accept, stepId) => void remoteOverride(accept, stepId)} />
+        <PhoneRemoteBar view={s.view} connected={s.connected} onNext={(stepId) => void remoteNext(stepId)} onOverride={(accept, stepId) => void remoteOverride(accept, stepId)} onSkip={(stepId) => void remoteSkip(stepId)} />
       )}
     </main>
   );
@@ -193,6 +194,8 @@ interface Actions {
   onGuess: (v: number) => void;
   onPick: (category: string) => Promise<boolean>;
   onFinalAnswer: (text: string) => Promise<boolean>;
+  onWhoseSave: (slot: number, text: string) => Promise<boolean>;
+  onWhoseSwap: (slot: number) => Promise<boolean>;
 }
 
 function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerView; actions: Actions; onLeave: () => void }) {
@@ -207,7 +210,7 @@ function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerVie
         </div>
       );
     case 'lobby':
-      return <Lobby s={s} view={view} onLeave={onLeave} />;
+      return <Lobby s={s} view={view} onLeave={onLeave} actions={actions} />;
     case 'golden':
       return (
         <div className="flex flex-1 flex-col">
@@ -218,12 +221,33 @@ function InGame({ s, view, actions, onLeave }: { s: PlayerState; view: PlayerVie
     case 'countdown':
       return <Countdown view={view} />;
     case 'question':
+      if (isSocialQ(view.question))
+        return (
+          <div className="flex flex-1 flex-col">
+            <Header view={view} right={view.question.durationMs > 0 && <Clock deadline={s.deadline} durationMs={view.question.durationMs} />} />
+            {view.question.durationMs > 0 && <TimerBar className="mt-2" deadline={s.deadline} durationMs={view.question.durationMs} />}
+            {s.myChoice !== null ? <SocialAnswered q={view.question} choice={s.myChoice} answered={s.answered} /> : <SocialQuestionPhone view={view} q={view.question} onAnswer={onAnswer} />}
+            {s.notice && <p className="mt-3 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+          </div>
+        );
       if (view.question.type === 'number') return s.myGuess !== null ? <Guessed s={s} /> : <NumberScreen s={s} onGuess={actions.onGuess} />;
       return s.myChoice !== null ? <Answered s={s} /> : <QuestionScreen s={s} onAnswer={onAnswer} />;
     case 'reveal':
+      if (view.social)
+        return (
+          <div className="flex flex-1 flex-col">
+            <Header view={view} />
+            <SocialRevealPhone view={view} />
+          </div>
+        );
       return view.number ? <NumberRevealPhone view={view} /> : <Reveal s={s} view={view} />;
     case 'leaderboard':
-      return <Standing view={view} />;
+      return (
+        <>
+          <Standing view={view} />
+          {view.me.whose && <div className="mt-3"><WhoseForm compact whose={view.me.whose} onSave={actions.onWhoseSave} onSwap={actions.onWhoseSwap} /></div>}
+        </>
+      );
     case 'podium':
       return <Final view={view} />;
     default:
@@ -255,12 +279,13 @@ function Clock({ deadline, durationMs }: { deadline: number | null; durationMs: 
   );
 }
 
-function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView, { phase: 'lobby' }>; onLeave: () => void }) {
+function Lobby({ s, view, onLeave, actions }: { s: PlayerState; view: Extract<PlayerView, { phase: 'lobby' }>; onLeave: () => void; actions: Actions }) {
   const roster = s.roster.length ? s.roster : view.roster;
+  const whose = view.me.whose;
   return (
     <div className="flex flex-1 flex-col">
       <Header view={view} />
-      <section className="anim-rise flex flex-1 flex-col items-center justify-center py-8 text-center">
+      <section className={`anim-rise flex flex-col items-center justify-center text-center ${whose ? 'py-4' : 'flex-1 py-8'}`}>
         <div className="relative mb-6">
           <div className="anim-pulse absolute -inset-4 rounded-full bg-gold-300/15 blur-xl" />
           <Avatar name={view.me.nickname} className="relative size-24 text-4xl" />
@@ -269,6 +294,12 @@ function Lobby({ s, view, onLeave }: { s: PlayerState; view: Extract<PlayerView,
         <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">Hazırsın, {view.me.nickname}!</h1>
         <p className="mt-3 max-w-xs text-ink-300">Host oyunu başlatınca sorular burada belirecek. Gözün ekranda olsun.</p>
       </section>
+      {whose && (
+        <div className="mb-4">
+          <WhoseForm whose={whose} onSave={actions.onWhoseSave} onSwap={actions.onWhoseSwap} />
+          {s.notice && <p className="mt-2 text-center text-sm font-semibold text-[#ff9aa9]">{s.notice}</p>}
+        </div>
+      )}
       <section className="glass rounded-3xl p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="eyebrow">Odadakiler</span>

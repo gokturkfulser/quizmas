@@ -11,6 +11,7 @@ import {
   type RoundKind,
   type RoundSetting,
   type Settings,
+  type SocialLobby,
 } from '../../shared/protocol';
 import { CategoryTree } from './CategoryTree';
 import { ROUND_STYLE } from './RoundBits';
@@ -49,7 +50,7 @@ function withTestness(cats: CategoryInfo[], rounds: RoundSetting[], changed: num
   });
 }
 
-export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { categories: CategoryInfo[]; settings: Settings; onChange: (p: Partial<Settings>) => void; sel: number; setSel: (i: number) => void }) {
+export function RoundsEditor({ categories, settings, onChange, sel, setSel, social, players = 0 }: { categories: CategoryInfo[]; settings: Settings; onChange: (p: Partial<Settings>) => void; sel: number; setSel: (i: number) => void; social?: SocialLobby; players?: number }) {
   const rounds = settings.rounds;
   useEffect(() => {
     if (sel >= rounds.length) setSel(Math.max(0, rounds.length - 1));
@@ -166,7 +167,31 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
             </button>
           );
         })}
+        {(['whose', 'majority'] as const).map((k) => {
+          const status = social?.status[k] ?? 'soon';
+          if (status === 'off') return null;
+          const soon = status !== 'on';
+          const ready = social?.ready[k] ?? false;
+          const few = !!social && players < social.minPlayers;
+          const disabled = soon || !ready || rounds.length >= MAX_ROUNDS;
+          return (
+            <button
+              key={k}
+              disabled={disabled}
+              onClick={() => add(k)}
+              title={soon ? 'Yakında' : !ready ? 'Bu tur için soru yok' : few ? `En az ${social!.minPlayers} oyuncu gerekli (şu an ${players})` : ROUND_META[k].tagline}
+              data-social-add={k}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/5 px-3 text-[13px] font-semibold text-silver-200 ring-1 ring-white/12 hover:ring-gold-300/50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span className="text-gold-300">+</span> {ROUND_META[k].name}
+              {soon && <span className="rounded-full bg-white/8 px-1.5 text-[9.5px] font-bold tracking-wider text-ink-400 uppercase">yakında</span>}
+            </button>
+          );
+        })}
       </div>
+      {social && players < social.minPlayers && rounds.some((r) => r.kind === 'whose' || r.kind === 'majority') && (
+        <p className="text-sm font-semibold text-[#ff9aa9]">Sosyal turlar için en az {social.minPlayers} oyuncu gerekli · şu an {players}</p>
+      )}
 
       {cur && (
         <div className="-mr-2 min-h-0 flex-1 overflow-y-auto border-t border-white/8 pt-4 pr-2">
@@ -177,6 +202,14 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel }: { 
               selected={cur.categories}
               onChange={(cats) => patchRound(Math.min(sel, rounds.length - 1), { categories: cats })}
             />
+          ) : cur.kind === 'whose' ? (
+            <InfoCard emoji="pencil" title="Kim Yazdı?">
+              Lobide herkesin telefonuna aynı 3 kişisel soru gelir; cevaplar tur gelene kadar yazılabilir. Ekranda bir cevap çıkar, herkes kimin yazdığını seçer. Doğru tahmin 1000; kimse bilemezse sahibi 1000 gizem bonusu alır. Cevaplar ekranda hiç görünmez, oda kapanınca silinir.
+            </InfoCard>
+          ) : cur.kind === 'majority' ? (
+            <InfoCard emoji="target" title="Çoğunluk Kazanır">
+              Doğru cevap yok. Genel sorular ve şıkları oyuncu isimleri olan "Aramızda kim?" soruları karışık gelir. En kalabalık grup 1000, zirvede eşitlikte 500 puan.
+            </InfoCard>
           ) : cur.kind === 'number' ? (
             <InfoCard emoji="hash" title="Sayı tahmini">
               Tüm kategorilerdeki sayı soruları kullanılır ({numberPoolSize(categories, test)} soru hazır). Telefonda tuş takımı; en yakın tahmin kazanır, tam isabet ×2. Hız puanı yok, seri etkilenmez.

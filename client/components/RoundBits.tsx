@@ -53,9 +53,14 @@ export function RoundIntro({ round, compact = false }: { round: RoundIntroInfo; 
         className={`anim-intro-in relative bg-gradient-to-b bg-clip-text font-display leading-none font-black tracking-tight text-transparent ${st.text} ${compact ? 'mt-2 text-6xl' : 'mt-4 text-[clamp(6rem,11vw,10rem)]'}`}
         style={{ animationDelay: '200ms' }}
       >
-        {round.name}
+        {round.title ?? round.name}
       </h1>
-      <p className={`anim-rise relative text-ink-300 ${compact ? 'mt-4 max-w-xs text-[15px]' : 'mt-6 max-w-3xl text-2xl'}`} style={{ animationDelay: '650ms' }}>
+      {round.tagline && (
+        <p className={`anim-rise relative font-display font-bold text-gold-200 ${compact ? 'mt-3 text-lg' : 'mt-5 text-4xl'}`} style={{ animationDelay: '500ms' }}>
+          {round.tagline}
+        </p>
+      )}
+      <p className={`anim-rise relative text-ink-300 ${compact ? 'mt-3 max-w-xs text-[15px]' : 'mt-4 max-w-3xl text-2xl'}`} style={{ animationDelay: '650ms' }}>
         {round.rule}
       </p>
       {!final && (
