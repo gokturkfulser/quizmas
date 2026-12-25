@@ -546,38 +546,6 @@
     "difficulty": "medium"
   },
   {
-    "id": "sanat-129",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Psiko'nun duş sahnesinde kanı taklit etmek için ne kullanıldı?",
-    "options": [
-      "Domates püresi",
-      "Çikolata şurubu",
-      "Ahududu reçeli",
-      "Kırmızı mürekkep"
-    ],
-    "answerIndex": 1,
-    "difficulty": "hard",
-    "explanation": "Siyah beyaz çekimde şurup daha gerçekçi görünüyordu.",
-    "source": "https://www.bfi.org.uk/interviews/psycho-shower-scene-alfred-hitchcock"
-  },
-  {
-    "id": "sanat-130",
-    "category": "sanat",
-    "type": "mcq",
-    "question": "Psiko, sinemada hangi gündelik eylemi gösteren ilk film olarak anılır?",
-    "options": [
-      "Diş fırçalamak",
-      "Telefonla mesajlaşmak",
-      "Tuvaletin sifonunu çekmek",
-      "Bulaşık yıkamak"
-    ],
-    "answerIndex": 2,
-    "difficulty": "hard",
-    "explanation": "Film, sifonun çekildiği ilk sinema filmi olarak anılır.",
-    "source": "https://time.com/3907090/original-review-1960-psycho/"
-  },
-  {
     "id": "sanat-131",
     "category": "sanat",
     "type": "mcq",

@@ -483,7 +483,7 @@
     "id": "diger-sporlar-115",
     "category": "diger-sporlar",
     "type": "number",
-    "question": "Gerçekleşen 2010 Wimbledon Isner–Mahut maçında son set kaç oyunda bitti?",
+    "question": "2010 Wimbledon'daki Isner-Mahut maçının son setinde toplam kaç oyun oynandı?",
     "answer": 138,
     "kind": "quantity",
     "unit": "oyun",

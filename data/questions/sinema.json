@@ -728,15 +728,35 @@
     "source": "https://www.sky.com/watch/the-sopranos"
   },
   {
-    "id": "sinema-137",
+    "id": "sanat-129",
     "category": "sinema",
-    "type": "number",
-    "question": "Harry Potter ve Sırlar Odası filminin sinema sürümü kaç dakika sürer?",
-    "answer": 161,
-    "kind": "quantity",
-    "unit": "dakika",
-    "difficulty": "easy",
-    "explanation": "İkinci Hogwarts macerası ilk filmden dokuz dakika daha uzundur.",
-    "source": "https://www.classificationoffice.govt.nz/find-a-rating/quick-takes/harry-potter-and-the-chamber-of-secrets/"
+    "type": "mcq",
+    "question": "Psiko'nun duş sahnesinde kanı taklit etmek için ne kullanıldı?",
+    "options": [
+      "Domates püresi",
+      "Çikolata şurubu",
+      "Ahududu reçeli",
+      "Kırmızı mürekkep"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Siyah beyaz çekimde şurup daha gerçekçi görünüyordu.",
+    "source": "https://www.bfi.org.uk/interviews/psycho-shower-scene-alfred-hitchcock"
+  },
+  {
+    "id": "sanat-130",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "Psiko, hangi gündelik eylemi gösteren ilk Amerikan filmi olarak anılır?",
+    "options": [
+      "Diş fırçalamak",
+      "Telefonla mesajlaşmak",
+      "Tuvaletin sifonunu çekmek",
+      "Bulaşık yıkamak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Film, sifonun çekildiği ilk sinema filmi olarak anılır.",
+    "source": "https://time.com/3907090/original-review-1960-psycho/"
   }
 ]

@@ -60,7 +60,7 @@ const OVERGEN = Number(process.env.OVERGEN ?? 2.2);
 
 // ------------------------------------------------------------------ durum
 
-interface Src { url: string; quote: string; ok?: boolean; why?: string }
+interface Src { url: string; quote: string; ok?: boolean; why?: string; primary?: boolean }
 interface Cand {
   key: string;
   kind: 'number' | 'final' | 'mcq';
@@ -301,6 +301,8 @@ ${batch.map((c, k) => `${k + 1}. ${c.q.question} → ${c.q.answer} ${c.q.unit}`)
   for (const c of todo) if (c.stage === 'new' && c.reasons.length) c.stage = 'drop';
   save(st);
   // 3) inceleme (Claude): önce cevabı görmeden tahmin, sonra kalite ve kalıcılık
+  //    3. dalga (Claude yazdı): Codex inceler, ölçü "fikri olur mu, tahminler dağılır mı" + birincil kaynak
+  if (st.cands.some((c) => c.kind === 'number' && c.stage === 'new' && !c.review && c.q._wave === 3)) await reviewWave3(st);
   const rev = st.cands.filter((c) => c.kind === 'number' && c.stage === 'new' && !c.review);
   for (let i = 0; i < rev.length; i += 12) {
     const batch = rev.slice(i, i + 12);
@@ -550,18 +552,123 @@ ${batch.map((p, k) => `${k + 1}. A: ${p.c.q.question} [${p.c.q.answer ?? p.c.q.o
 
 // ------------------------------------------------------------------ seçim
 
+/** 3. dalga: sayı sorularını Claude yazar (web), Codex inceler. Yıl sorusu yok, cevap ≥ 20. */
+const WAVE3_AREAS: { id: string; name: string; cat: string; n: number; hint: string }[] = [
+  { id: 'gundelik', name: 'gündelik hayat', cat: 'genel-bilim', n: 14, hint: 'evdeki ve sokaktaki tanıdık şeylerin standart sayıları/ölçüleri (oyunlar, paralar, kâğıt, trafik, spor salonu, ulaşım)' },
+  { id: 'yemek', name: 'yemek', cat: 'yemek', n: 12, hint: 'ünlü ürün ve yemeklerin tescilli/sabit ölçüleri, resmi tarif ve standartlardaki sayılar' },
+  { id: 'hayvan', name: 'hayvanlar', cat: 'hayvanlar', n: 12, hint: 'tanıdık hayvanların sayılabilir özellikleri (diş, ayak, yumurta, gebelik günü), resmi kayıtlı değerler' },
+  { id: 'turkiye', name: 'Türkiye', cat: 'turkiye', n: 12, hint: 'kanunla/resmi olarak sabit sayılar, ünlü yapıların resmi ölçüleri, tarihli kesin olaylar (yıl sorma)' },
+  { id: 'spor', name: 'spor kuralları ve rekorları', cat: 'diger-sporlar', n: 12, hint: 'resmi kural kitabındaki ölçüler ve sayılar, tarihli kesin maç/turnuva sonuçları; "rekor" kelimesini kullanma' },
+  { id: 'yapi', name: 'yapılar ve mesafeler', cat: 'dunya-cografyasi', n: 12, hint: 'ünlü yapıların resmi basamak/metre/oda/pencere sayıları, resmi tanımlı mesafeler' },
+  { id: 'teknoloji', name: 'teknoloji ve internet', cat: 'teknoloji', n: 6, hint: 'standartlarda tanımlı sayılar, ilk ürünlerin sabit özellikleri' },
+  { id: 'uzay', name: 'uzay', cat: 'uzay', n: 6, hint: 'tamamlanmış görevlerin kesin sayıları (gün, kişi), tanımlı sabitler' },
+  { id: 'vucut', name: 'insan vücudu', cat: 'insan-vucudu', n: 6, hint: 'kemik sayısı DIŞINDA tanımı kesin sayılar' },
+  { id: 'sinema', name: 'sinema ve müzik', cat: 'sinema', n: 6, hint: 'dizi bölüm sayısı ve film süresi DIŞINDA kesin sayılar (çalgıların tel/tuş sayısı, ödül sayıları gibi tarihli kesin değerler)' },
+];
+
+async function genNumberClaude(st: State) {
+  const existing = existingTexts((q) => q.type === 'number');
+  const taken = st.cands.filter((c) => c.kind === 'number').map((c) => `- ${c.q.question}`).join('\n');
+  const areas = WAVE3_AREAS.filter((a) => !st.done[`num3:${a.id}`]);
+  await Promise.all(
+    areas.map(async (a) => {
+      const prompt = `Bir yılbaşı parti yarışmasının SAYI TAHMİNİ turu için ${a.n} soru yaz. Alan: ${a.name} (${a.hint}).
+${AUDIENCE}
+Ölçü: 20-30 yaşında birinin bu soru hakkında BİR FİKRİ olsun ve masadaki tahminler BİRBİRİNDEN FARKLI çıksın (biri 50 der, biri 500). Kimsenin hiç fikri olmadığı teknik sayılar ya da herkesin aynı tahmini yapacağı sayılar olmasın.
+Kurallar:
+- YIL SORUSU YAZMA. Dizi bölüm sayısı, film süresi ve kemik sayısı sorma.
+- Cevap TAM SAYI, TEK değer ve EN AZ 20. Çoğu 20 ile 100.000 arasında. Birim soruda açıkça yazsın.
+- Kaynağa göre değişen, "yaklaşık/ortalama/civarında" ile verilen ya da yıldan yıla eskiyen değer ALMA. Kırılabilecek sonuçta soruya yıl/etkinlik koy.
+- ${COMMON_RULES}
+- Webde ara. Her soru için iki kaynak: 1) RESMİ ya da BİRİNCİL kaynak (kurumun, federasyonun, üreticinin, yapının resmi sitesi, kanun/standart metni), 2) ondan BAĞIMSIZ ikinci kaynak (farklı site). quote: sayfada aynen geçen, sayıyı içeren kısa ifade. Kaynaklar farklı sayı veriyorsa o soruyu yazma.
+- Bankada olan ve daha önce yazılmış sorulara benzer soru yazma:
+${existing}
+${taken}
+Çıktı yalnız JSON dizisi:
+[{"question":"…kaç tanedir?","answer":64,"unit":"…","explanation":"tek cümle, en fazla 80 karakter","topic":"ana konu","sources":[{"url":"https://resmi…","quote":"…","primary":true},{"url":"https://…","quote":"…","primary":false}]}]`;
+      try {
+        const raw = await llm('opus', prompt, { web: true, timeoutMs: 30 * 60_000 });
+        const arr = extractJson<any[]>(raw);
+        let added = 0;
+        for (const x of arr) {
+          const q = { type: 'number', question: String(x.question ?? '').trim(), answer: Number(x.answer), kind: 'quantity', unit: String(x.unit ?? '').trim(), category: a.cat, difficulty: 'medium', explanation: String(x.explanation ?? '').trim(), topic: String(x.topic ?? ''), _wave: 3 };
+          const key = keyOf(q);
+          if (st.cands.some((c) => c.key === key)) continue;
+          st.cands.push({ key, kind: 'number', sub: a.id, q, sources: (Array.isArray(x.sources) ? x.sources : []).slice(0, 3).map((s: any) => ({ url: String(s.url ?? ''), quote: String(s.quote ?? ''), primary: s.primary === true }) as Src), stage: 'new', reasons: [] });
+          added++;
+        }
+        st.done[`num3:${a.id}`] = true;
+        save(st);
+        console.log(`sayı3 ${a.id}: ${added} aday`);
+      } catch (e) {
+        console.log(`sayı3 ${a.id}: üretim hatası (${(e as Error).message.slice(0, 60)})`);
+        if (e instanceof LimitError) throw e;
+      }
+    }),
+  );
+}
+
+/** 3. dalga incelemesi (Codex, web): fikir + dağılım, birincil kaynak, çelişen kaynak, kalıcılık. Zorluk: kör tahminin doğruya oranı. */
+async function reviewWave3(st: State) {
+  const rev = st.cands.filter((c) => c.kind === 'number' && c.stage === 'new' && !c.review && c.q._wave === 3);
+  for (let i = 0; i < rev.length; i += 8) {
+    const batch = rev.slice(i, i + 8);
+    const prompt = `Yılbaşı parti yarışmasının sayı tahmini sorularını denetle. Hedef kitle 20-30 yaş Türk arkadaş grubu.
+Her soru için:
+- guess: cevabı görmeden önceki tahminin (sayı; önce sorulara bak, cevap listesi en sonda)
+- idea: 1-5, 20-30 yaşında birinin bu soru hakkında bir fikri olur mu
+- spread: 1-5, masadaki tahminler birbirinden farklı çıkar mı (5 = çok farklı)
+- primaryOk: verilen kaynaklardan biri bu bilgi için resmi ya da birincil kaynak mı (webde kontrol et)
+- conflict: güvenilir kaynaklar farklı bir sayı veriyor mu (webde kontrol et)
+- changes: değer zamanla değişebilir ve soruda bunu sabitleyen yıl/etkinlik yok mu
+- unitClear: ne sorulduğu ve birim tek anlamlı mı
+- wrongValue: verilen cevap gerçek değerle çelişiyor mu
+${batch.map((c, k) => `${k + 1}. ${c.q.question} (birim: ${c.q.unit})\n   Kaynaklar: ${c.sources.map((s) => s.url).join(' , ')}`).join('\n')}
+Cevaplar: ${batch.map((c, k) => `${k + 1}=${c.q.answer}`).join(', ')}
+Çıktı: [{"n":1,"guess":0,"idea":4,"spread":4,"primaryOk":true,"conflict":false,"changes":false,"unitClear":true,"wrongValue":false}]`;
+    try {
+      const arr = extractJson<any[]>(await llm('codex', prompt, { web: true, effort: 'medium', timeoutMs: 20 * 60_000 }));
+      for (const r of arr) {
+        const c = batch[Number(r.n) - 1];
+        if (!c) continue;
+        c.review = { ...r, by: 'codex' };
+        const why: string[] = [];
+        if (Number(r.idea) < 3) why.push('fikri olmaz');
+        if (Number(r.spread) < 3) why.push('tahminler dağılmaz');
+        if (r.primaryOk !== true) why.push('birincil kaynak yok');
+        if (r.conflict) why.push('kaynaklar farklı sayı veriyor');
+        if (r.changes) why.push('zamanla değişir');
+        if (r.unitClear === false) why.push('birim belirsiz');
+        if (r.wrongValue) why.push('değer şüpheli');
+        const g = Number(r.guess);
+        if (Number.isFinite(g) && g > 0) {
+          const ratio = Math.max(g, c.q.answer) / Math.min(g, c.q.answer);
+          c.q.difficulty = ratio <= 1.25 ? 'easy' : ratio <= 2 ? 'medium' : 'hard';
+        }
+        c.reasons = why;
+        c.stage = why.length ? 'drop' : 'ok';
+      }
+    } catch (e) {
+      if (e instanceof LimitError) throw e;
+      console.log(`sayı3 inceleme partisi başarısız (${i / 8 + 1})`);
+    }
+    save(st);
+  }
+}
+
 function select(st: State) {
   const dry = !!process.env.DRY;
   const out: any[] = [];
   const bankFinals = new Set(allQuestions().filter((q) => q.type === 'final').flatMap((q) => [String((q as any).answer), ...(((q as any).aliases ?? []) as string[])].map(normalizeAnswer)));
-  // sayı: alan başına en fazla %15 (yeni sayıların), ≥ 10 ve ≤ 100.000 öncelikli
-  const nums = shuffled(st.cands.filter((c) => c.kind === 'number' && c.stage === 'ok'));
+  // sayı: alan başına en fazla %15 (yeni sayıların), ≥ 10 ve ≤ 100.000 öncelikli. Bankaya önceden girmiş adaylar atlanır.
+  const inBank = new Set(allQuestions().map((q) => normalize(q.question)));
+  const nums = shuffled(st.cands.filter((c) => c.kind === 'number' && c.stage === 'ok' && !inBank.has(normalize(c.q.question))));
   const bankNum = allQuestions().filter((q) => q.type === 'number').length;
   const wantNum = Math.max(0, Number(process.env.NUMBER_TOTAL ?? 124) - bankNum);
-  const cap = Math.max(1, Math.floor(wantNum * 0.15));
+  const cap = Math.max(1, Math.ceil(Math.min(wantNum, nums.length) * 0.15));
   const per = new Map<string, number>();
   const pickedNum: Cand[] = [];
-  const score = (c: Cand) => (c.q.answer <= 100000 ? 0 : 1) * 10 - (Number(c.review?.surprise ?? 0) + Number(c.review?.party ?? 0));
+  const score = (c: Cand) => (c.q.answer <= 100000 ? 0 : 1) * 10 - (Number(c.review?.surprise ?? 0) + Number(c.review?.party ?? 0) + Number(c.review?.idea ?? 0) + Number(c.review?.spread ?? 0));
   for (const c of nums.sort((a, b) => score(a) - score(b))) {
     if (pickedNum.length >= wantNum) break;
     if ((per.get(c.sub) ?? 0) >= cap) continue;
@@ -569,9 +676,9 @@ function select(st: State) {
     pickedNum.push(c);
   }
   for (const c of nums) if (!pickedNum.includes(c)) (c.reasons = ['seçilmedi (alan sınırı/hedef doldu)']), (c.stage = 'drop');
-  // diğerleri: alt kategori başına plan kadar, 40/40/20'ye yakın; final cevapları bankada tekil
+  // diğerleri: alt kategori başına plan kadar, 40/40/20'ye yakın; final cevapları bankada tekil (ONLY=number: atla)
   const pickedOther: Cand[] = [];
-  for (const p of OTHER_PLAN) {
+  for (const p of process.env.ONLY === 'number' ? [] : OTHER_PLAN) {
     const list = st.cands.filter((c) => c.sub === p.sub && c.stage === 'ok');
     const want = { easy: Math.round(p.want * 0.4), medium: Math.round(p.want * 0.4), hard: p.want - 2 * Math.round(p.want * 0.4) };
     const chosen: Cand[] = [];
@@ -689,7 +796,8 @@ ${batch.map((c, k) => `${k + 1}. ${c.q.question}`).join('\n')}
 const cmd = process.argv[2];
 const st = load();
 try {
-  if (cmd === 'gen-number') await genNumber(st);
+  if (cmd === 'gen-number3') await genNumberClaude(st);
+  else if (cmd === 'gen-number') await genNumber(st);
   else if (cmd === 'gen-other') await genOther(st);
   else if (cmd === 'check') {
     await checkNumbers(st);

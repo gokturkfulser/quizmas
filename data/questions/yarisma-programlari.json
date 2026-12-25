@@ -395,22 +395,6 @@
     "source": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)"
   },
   {
-    "id": "yarisma-programlari-134",
-    "category": "yarisma-programlari",
-    "type": "mcq",
-    "question": "Deal or No Deal'da yarışmacı kutusunu açmadan önce hangi teklifi alır?",
-    "options": [
-      "Bankerin para teklifini",
-      "Rakibin takas teklifini",
-      "Jürinin puan teklifini",
-      "Sunucunun ödül teklifini"
-    ],
-    "answerIndex": 0,
-    "difficulty": "easy",
-    "explanation": "Banka, yarışmacıya kutusunu bırakması için para önerir.",
-    "source": "https://en.wikipedia.org/wiki/Deal_or_No_Deal"
-  },
-  {
     "id": "yarisma-programlari-135",
     "category": "yarisma-programlari",
     "type": "mcq",

@@ -48,7 +48,7 @@ import {
 import { GAME_TIMINGS, MAX_PLAYERS_PER_ROOM, type GameTimings } from '../config.js';
 import { FINAL_MAX_TYPED, attempterFor, finalPoints, hintCells, isFinalCorrect, isValidGuess, pickerFor, revealOrder, scoreNumber, type NumberResult } from './final.js';
 import { isTestCategory, numberPool, pickQuestions, playableSubs, shuffle, shuffleOptions, type Question, type QuestionBank, type Rng } from './questionBank.js';
-import { defaultRounds, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
+import { capYears, defaultRounds, enforceExclusive, finalBoard, isNormal, lastNormalIndex, numberSubs, pickNumbers, roundAvailable, roundsAreTest, sanitizeRounds } from './rounds.js';
 import { POINTS } from '../../shared/points.js';
 import { QUIPS, QuipDeck, fillName, type Headline, type TvQuipKind } from '../../shared/quips.js';
 import { chooseEvent, findEvents, headlineFor, numberComment, type AnnounceEvent } from './announcer.js';
@@ -454,11 +454,15 @@ export class Room {
     if (this.settings.mode === 'rounds') return this.startRounds();
     if (!this.settings.categories.length) throw new RoomError('no_categories');
     this.testGame = this.settings.categories.every((c) => isTestCategory(this.bank, c));
-    const { questions: picked, golden } = pickQuestions(this.bank, this.settings.categories, this.settings.questionCount, this.askedIds, this.rng, {
+    const first = pickQuestions(this.bank, this.settings.categories, this.settings.questionCount, this.askedIds, this.rng, {
       preset: this.settings.preset,
       golden: this.settings.golden,
       seen: this.seen(),
     });
+    // aynı oyunda birlikte çıkmayacak gruplar
+    const pickedQs = enforceExclusive(first.questions, (q) => this.bank.byCategory.get(q.category) ?? [], this.bank.exclusive, new Set(), new Set(), this.askedIds, this.rng, this.seen());
+    const picked = pickedQs;
+    const golden = first.golden && !!pickedQs.length && pickedQs.at(-1)!.difficulty !== 'easy';
     if (!picked.length) throw new RoomError('no_categories');
     this.plan = [];
     this.questions = picked.map((q, i) => this.live(q, i, picked.length, golden && i === picked.length - 1, -1));
@@ -480,23 +484,28 @@ export class Room {
     const seen = test ? undefined : this.seen();
     const perRound: Question[][] = [];
     const goldenRound: boolean[] = [];
+    // aynı oyunda birlikte çıkmayacak gruplar: oyun boyunca kullanılan grup numaraları
+    const usedGroups = new Set<number>();
+    const takenIds = new Set<string>();
     for (const [r, setting] of rounds.entries()) {
       let qs: Question[] = [];
       let golden = false;
       if (isNormal(setting.kind)) {
         if (!setting.categories.length) throw new RoomError('no_categories');
         const picked = pickQuestions(this.bank, setting.categories, setting.count, avoid, this.rng, { preset: setting.preset, golden: r === lastNormal && setting.golden, seen });
-        qs = picked.questions;
-        golden = picked.golden;
+        qs = enforceExclusive(picked.questions, (q) => this.bank.byCategory.get(q.category) ?? [], this.bank.exclusive, usedGroups, takenIds, avoid, this.rng, seen);
+        golden = picked.golden && !!qs.length && qs.at(-1)!.difficulty !== 'easy';
       } else if (setting.kind === 'number') {
-        qs = pickNumbers(numberPool(this.bank, numberSubs(this.bank, test)), setting.count, avoid, this.rng, seen);
+        const pool = numberPool(this.bank, numberSubs(this.bank, test));
+        qs = capYears(pickNumbers(pool, setting.count, avoid, this.rng, seen), pool, avoid, this.rng, seen);
+        qs = enforceExclusive(qs, () => pool.filter((x) => (x as { kind?: string }).kind !== 'year'), this.bank.exclusive, usedGroups, takenIds, avoid, this.rng, seen);
       } else if (isSocialKind(setting.kind)) {
         perRound.push([]);
         goldenRound.push(false);
         continue;
       } else if (!roundAvailable(this.bank, 'final', test)) throw new RoomError('round_unavailable');
       if (setting.kind !== 'final' && !qs.length) throw new RoomError('round_unavailable');
-      qs.forEach((q) => avoid.add(q.id));
+      qs.forEach((q) => (avoid.add(q.id), takenIds.add(q.id)));
       perRound.push(qs);
       goldenRound.push(golden);
     }

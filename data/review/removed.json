@@ -9033,5 +9033,75 @@
     ],
     "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
     "answer": "Bafra, Alaçam, 19 Mayıs"
+  },
+  {
+    "id": "final-90lar-2000ler-110",
+    "stage": "kullanici",
+    "subcategory": "final-90lar-2000ler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Yeşil tepe ve bulutlu gökyüzü fotoğrafından oluşan varsayılan duvar kâğıdının adı neydi?",
+    "answer": "Bliss"
+  },
+  {
+    "id": "sinema-137",
+    "stage": "kullanici",
+    "subcategory": "sinema",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Harry Potter ve Sırlar Odası filminin sinema sürümü kaç dakika sürer?",
+    "answer": 161
+  },
+  {
+    "id": "yarisma-programlari-134",
+    "stage": "kullanici",
+    "subcategory": "yarisma-programlari",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Deal or No Deal'da yarışmacı kutusunu açmadan önce hangi teklifi alır?",
+    "answer": "Bankerin para teklifini"
+  },
+  {
+    "id": "magazin-137",
+    "stage": "kullanici",
+    "subcategory": "magazin",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Tom Hanks'in kardeşi Jim Hanks, Woody'yi hangi mecralarda seslendirdi?",
+    "answer": "Oyunlar ve oyuncaklarda"
+  },
+  {
+    "id": "magazin-139",
+    "stage": "kullanici",
+    "subcategory": "magazin",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Rowan Atkinson'ın konuşurken yaşadığı bilinen güçlük nedir?",
+    "answer": "Kekemelik"
+  },
+  {
+    "id": "yilbasi-157",
+    "stage": "kullanici",
+    "subcategory": "yilbasi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Atatürk çiçeğinin adındaki Poinsett, bitkiyi hangi ülkeden ABD'ye göndermiştir?",
+    "answer": "Meksika"
+  },
+  {
+    "id": "yayincilar-126",
+    "stage": "kullanici",
+    "subcategory": "yayincilar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Markiplier ve Ethan Nestor’ın bir yıl sonunda sildiği ortak kanalın adı neydi?",
+    "answer": "Unus Annus"
   }
 ]

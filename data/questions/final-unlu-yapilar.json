@@ -126,10 +126,12 @@
     "id": "final-unlu-yapilar-112",
     "category": "final-unlu-yapilar",
     "type": "final",
-    "question": "Tepesindeki büyük çanağın adı, aslında kuleye de yapışan ünlü lakap olan yapı hangisi?",
+    "question": "Adı aslında içindeki çana ait olan Londra'daki ünlü saat kulesi hangisi?",
     "answer": "Big Ben",
     "aliases": [
-      "Elizabeth Tower"
+      "Elizabeth Tower",
+      "Elizabeth Kulesi",
+      "Bigben"
     ],
     "difficulty": "medium",
     "explanation": "Big Ben adı önce saat kulesindeki büyük çanağa verildi.",
@@ -155,7 +157,9 @@
     "question": "Bir dağın içine belgeler için gizli bir salon kazılması planlanan anıt hangisi?",
     "answer": "Rushmore Dağı",
     "aliases": [
-      "Mount Rushmore"
+      "Mount Rushmore",
+      "Rushmore",
+      "Rushmore Anıtı"
     ],
     "difficulty": "hard",
     "explanation": "Planlanan arşiv salonu, anıtın arkasındaki kayaya oyulacaktı.",

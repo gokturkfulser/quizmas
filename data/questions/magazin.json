@@ -411,22 +411,6 @@
     "source": "https://en.wikipedia.org/wiki/Bradley_Cooper"
   },
   {
-    "id": "magazin-137",
-    "category": "magazin",
-    "type": "mcq",
-    "question": "Tom Hanks'in kardeşi Jim Hanks, Woody'yi hangi mecralarda seslendirdi?",
-    "options": [
-      "Fragman ve reklamlarda",
-      "Yalnız TV dizilerinde",
-      "Yalnız sinema filmlerinde",
-      "Oyunlar ve oyuncaklarda"
-    ],
-    "answerIndex": 3,
-    "difficulty": "hard",
-    "explanation": "Jim Hanks, karakterin oyun ve ürün kayıtlarında da yer aldı.",
-    "source": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)"
-  },
-  {
     "id": "magazin-138",
     "category": "magazin",
     "type": "mcq",
@@ -441,21 +425,5 @@
     "difficulty": "medium",
     "explanation": "Kısa rolünde Arya'nın karşılaştığı bir Lannister askeriydi.",
     "source": "https://en.wikipedia.org/wiki/Dragonstone_(Game_of_Thrones_episode)"
-  },
-  {
-    "id": "magazin-139",
-    "category": "magazin",
-    "type": "mcq",
-    "question": "Rowan Atkinson'ın konuşurken yaşadığı bilinen güçlük nedir?",
-    "options": [
-      "Hızlı konuşma",
-      "Kekemelik",
-      "Ses kısıklığı",
-      "İşitme kaybı"
-    ],
-    "answerIndex": 1,
-    "difficulty": "medium",
-    "explanation": "Kaynağa göre bu durum, karakterleri canlandırırken daha az görülüyor.",
-    "source": "https://en.wikipedia.org/wiki/Rowan_Atkinson"
   }
 ]

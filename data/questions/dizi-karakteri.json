@@ -423,12 +423,12 @@
     "id": "dizi-karakteri-141",
     "category": "dizi-karakteri",
     "type": "mcq",
-    "question": "House’un ağrı kesici bağımlılığına yol açan kalıcı fiziksel durumu nedir?",
+    "question": "Dr. House ağrı kesicileri hangi şikâyeti yüzünden kullanıyor?",
     "options": [
-      "Görme bozukluğu",
-      "El titremesi",
-      "Topallama",
-      "İşitme kaybı"
+      "Migren",
+      "Bel fıtığı",
+      "Bacak ağrısı",
+      "Diş ağrısı"
     ],
     "answerIndex": 2,
     "difficulty": "medium",
