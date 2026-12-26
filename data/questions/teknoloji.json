@@ -681,41 +681,5 @@
     "difficulty": "easy",
     "explanation": "Apple 2007'de 4 GB modeli 499, 8 GB modeli 599 dolardan duyurdu.",
     "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
-  },
-  {
-    "id": "teknoloji-168",
-    "category": "teknoloji",
-    "type": "number",
-    "question": "Alan adlarında iki nokta arasındaki bir bölüm en fazla kaç karakter olabilir?",
-    "answer": 63,
-    "kind": "quantity",
-    "unit": "karakter",
-    "difficulty": "easy",
-    "explanation": "DNS standardı RFC 1035'e göre her etiket en fazla 63 karakter olabilir.",
-    "source": "https://www.rfc-editor.org/rfc/rfc1035"
-  },
-  {
-    "id": "teknoloji-169",
-    "category": "teknoloji",
-    "type": "number",
-    "question": "Windows API'deki klasik MAX_PATH sınırına göre bir dosya yolu en fazla kaç karakterdir?",
-    "answer": 260,
-    "kind": "quantity",
-    "unit": "karakter",
-    "difficulty": "easy",
-    "explanation": "Klasik Windows API'de dosya yolu sınırı MAX_PATH, yani 260 karakterdir.",
-    "source": "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation"
-  },
-  {
-    "id": "teknoloji-170",
-    "category": "teknoloji",
-    "type": "number",
-    "question": "Bir sunucu çaydanlık olduğu için kahve yapmayı reddederse hangi HTTP kodunu döner?",
-    "answer": 418,
-    "kind": "quantity",
-    "unit": "HTTP durum kodu",
-    "difficulty": "easy",
-    "explanation": "1998'deki 1 Nisan şakası RFC 2324, \"418 I'm a teapot\" kodunu tanımladı.",
-    "source": "https://www.rfc-editor.org/rfc/rfc2324"
   }
 ]

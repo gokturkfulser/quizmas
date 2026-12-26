@@ -127,22 +127,6 @@
   },
   {
     "type": "mcq",
-    "question": "2019'da Reynmen'i YouTube sistemini manipüle etmekle kim suçladı?",
-    "options": [
-      "Zeynep Bastık",
-      "Bilal Sonses",
-      "Işın Karaca",
-      "Semicenk"
-    ],
-    "answerIndex": 2,
-    "explanation": "Demet Akalın da sahtekârlık iddia eden bir paylaşımı beğendi.",
-    "id": "yayincilar-109",
-    "category": "yayincilar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Reynmen"
-  },
-  {
-    "type": "mcq",
     "question": "Orkun Işıtmak, YouTube'daki 'Kirli Çamaşırlar' konseptini hangi platforma taşıdı?",
     "options": [
       "Netflix",

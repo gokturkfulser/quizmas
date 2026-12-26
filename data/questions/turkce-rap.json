@@ -49,22 +49,6 @@
   },
   {
     "type": "mcq",
-    "question": "Şanışer, 2007'de Bullshit Mixtape'i hangi rapçiyle yayımladı?",
-    "options": [
-      "Sehabe",
-      "Alef High",
-      "Sokrat St",
-      "Bela"
-    ],
-    "answerIndex": 3,
-    "explanation": "Şanışer Kasım 2007'de Günlüğüm EP'sini de yayımladı.",
-    "id": "turkce-rap-104",
-    "category": "turkce-rap",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/%C5%9Ean%C4%B1%C5%9Fer"
-  },
-  {
-    "type": "mcq",
     "question": "Contra, 2018'de Anıl Piyancı ile hangi ortak albümü yayımladı?",
     "options": [
       "Yerden Yüksek",

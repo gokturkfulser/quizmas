@@ -1,7 +1,7 @@
 [
   {
     "type": "final",
-    "question": "1618'deki \"Pencereden Atılmaları\" olayıyla Otuz Yıl Savaşları'nın başladığı şehir?",
+    "question": "Tarihte üç ayrı ünlü 'pencereden atma' olayının yaşandığı Avrupa başkenti hangisi?",
     "answer": "Prag",
     "aliases": [
       "Praha",
@@ -10,8 +10,8 @@
     "explanation": "Şehir 1918'de Çekoslovakya'nın başkenti oldu.",
     "id": "final-sehirler-102",
     "category": "final-sehirler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Prag"
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Defenestrations_of_Prague"
   },
   {
     "type": "final",
@@ -38,43 +38,29 @@
   },
   {
     "type": "final",
-    "question": "Efsaneye göre Odysseus'un kurduğu, Eski Yunanların Olissipo dediği başkent?",
-    "answer": "Lizbon",
-    "aliases": [
-      "Lisbon",
-      "Lisboa"
-    ],
-    "explanation": "Antik dönemde garum adlı bir balık sosuyla tanınıyordu.",
-    "id": "final-sehirler-105",
-    "category": "final-sehirler",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Lizbon"
-  },
-  {
-    "type": "final",
-    "question": "\"La Serenissima\" ve \"Adriyatik Kraliçesi\" lakaplarıyla bilinen İtalyan şehri hangisidir?",
+    "question": "İngilizcedeki 'ghetto' kelimesine adını veren Yahudi mahallesinin bulunduğu şehir?",
     "answer": "Venedik",
     "aliases": [
       "Venezia",
       "Venice"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Lagün ve şehir 1987'de UNESCO Dünya Mirası olarak tescil edildi.",
     "category": "final-sehirler",
-    "source": "https://tr.wikipedia.org/wiki/Venedik",
+    "source": "https://en.wikipedia.org/wiki/Venetian_Ghetto",
     "id": "final-sehirler-107"
   },
   {
     "type": "final",
-    "question": "Napolyon'un istilası üzerine Portekiz kraliyet ailesinin Lizbon'dan kaçtığı şehir?",
+    "question": "1808-1821 arasında Portekiz Krallığı'na başkentlik yapan Güney Amerika şehri?",
     "answer": "Rio de Janeiro",
     "aliases": [
       "Rio"
     ],
-    "difficulty": "easy",
+    "difficulty": "hard",
     "explanation": "Şehir 1 Mart 1565'te Aziz Sebastian'a ithafen kuruldu.",
     "category": "final-sehirler",
-    "source": "https://tr.wikipedia.org/wiki/Rio_de_Janeiro",
+    "source": "https://en.wikipedia.org/wiki/Transfer_of_the_Portuguese_court_to_Brazil",
     "id": "final-sehirler-108"
   },
   {
@@ -86,7 +72,7 @@
     "aliases": [
       "Sarajevo"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Franz Ferdinand suikastı burada gerçekleşti.",
     "source": "https://en.wikipedia.org/wiki/Sarajevo"
   },
@@ -96,8 +82,34 @@
     "type": "final",
     "question": "Planı uçağa benzeyen, sıfırdan kurulmuş Güney Amerika başkenti hangisidir?",
     "answer": "Brasilia",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Başkent, planlı modernist tasarımıyla kuş biçiminde anılır.",
     "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia"
+  },
+  {
+    "id": "final-sehirler-111",
+    "category": "final-sehirler",
+    "type": "final",
+    "question": "Hristiyan adının ilk kez ortaya çıktığı yer olarak anılan Türkiye şehri hangisidir?",
+    "answer": "Antakya",
+    "aliases": [
+      "Antioch"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yeni Ahit, Hristiyan adının ilk kez burada ortaya çıktığını söyler.",
+    "source": "https://en.wikipedia.org/wiki/Antakya"
+  },
+  {
+    "id": "final-sehirler-112",
+    "category": "final-sehirler",
+    "type": "final",
+    "question": "UNESCO'nun gastronomi alanında Türkiye'den ilk kez unvan verdiği şehir hangisidir?",
+    "answer": "Gaziantep",
+    "aliases": [
+      "Antep"
+    ],
+    "difficulty": "medium",
+    "explanation": "UNESCO, Türkiye'de bu unvanı ilk olarak Gaziantep'e verdi.",
+    "source": "https://en.wikipedia.org/wiki/Gaziantep"
   }
 ]

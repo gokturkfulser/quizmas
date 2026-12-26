@@ -650,30 +650,6 @@
     "source": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana"
   },
   {
-    "id": "yemek-205",
-    "category": "yemek",
-    "type": "number",
-    "question": "IBA tarifine göre bir Cosmopolitan'da kaç mililitre limonlu votka bulunur?",
-    "answer": 40,
-    "kind": "quantity",
-    "unit": "mililitre",
-    "difficulty": "easy",
-    "explanation": "Resmi Cosmopolitan tarifinde 40 ml limonlu votka ve 30 ml kızılcık suyu vardır.",
-    "source": "https://iba-world.com/iba-cocktail/cosmopolitan/"
-  },
-  {
-    "id": "yemek-206",
-    "category": "yemek",
-    "type": "number",
-    "question": "IBA'nın Piña Colada tarifinde kaç mililitre hindistancevizi kreması var?",
-    "answer": 30,
-    "kind": "quantity",
-    "unit": "mililitre",
-    "difficulty": "medium",
-    "explanation": "Resmi Piña Colada tarifi 50 ml rom, 30 ml hindistancevizi kreması ve 50 ml ananas suyudur.",
-    "source": "https://iba-world.com/iba-cocktail/pina-colada/"
-  },
-  {
     "id": "yemek-207",
     "category": "yemek",
     "type": "number",

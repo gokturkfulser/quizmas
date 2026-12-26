@@ -16,9 +16,39 @@ export function numberSubs(bank: QuestionBank, test: boolean): string[] {
   return bank.categories.filter((c) => c.parent && catPool(c) !== 'final' && !!c.test === test).map((c) => c.id);
 }
 
-/** Final tahtası: final havuzunun ilk FINAL_BOARD_SIZE alt kategorisi. */
-export function finalBoard(bank: QuestionBank, test: boolean): CategoryInfo[] {
-  return poolSubs(bank, 'final', test).slice(0, FINAL_BOARD_SIZE);
+/** Final havuzundaki oynanabilir (sorusu olan) kategoriler; `off` host'un lobide kapattıkları. */
+export function finalCandidates(bank: QuestionBank, test: boolean, off: ReadonlySet<string> = new Set()): CategoryInfo[] {
+  return poolSubs(bank, 'final', test).filter((c) => c.count > 0 && !off.has(c.id));
+}
+
+/** Lobide en az bu kadar final kategorisi açık kalmalı. */
+export const FINAL_MIN_OPEN = 4;
+
+/**
+ * Final tahtası (sunucuda bir kez seçilir, TV / telefon / kumanda aynı sırayı görür):
+ * açık kategorilerden FINAL_BOARD_SIZE tanesi rastgele. 10'dan az açıksa hepsi.
+ * Öncelik: görmediği sorusu olan ve son oyunda finalistlerin seçmediği → görmediği sorusu olan ama son oyunda seçilmiş →
+ * görmediği sorusu kalmamış. Bir kademe ancak öncekiler 10'u doldurmazsa kullanılır.
+ */
+export function pickFinalBoard(
+  bank: QuestionBank,
+  test: boolean,
+  opts: { off?: ReadonlySet<string>; lastPicked?: ReadonlySet<string>; seen?: ReadonlyMap<string, string>; asked?: ReadonlySet<string>; rng: Rng },
+): CategoryInfo[] {
+  const cands = finalCandidates(bank, test, opts.off);
+  const fresh = (c: CategoryInfo) => (bank.byCategory.get(c.id) ?? []).some((q) => !opts.seen?.has(q.id) && !opts.asked?.has(q.id));
+  // kademe: görmediği sorusu olan + son oyunda seçilmemiş (0) → görmediği sorusu olan ama son oyunda seçilmiş (1)
+  // → görmediği sorusu kalmamış (2) → ikisi birden (3). Soru tekrarı, kategori tekrarından daha kötü sayılır.
+  const tier = (c: CategoryInfo) => (fresh(c) ? 0 : 2) + (opts.lastPicked?.has(c.id) ? 1 : 0);
+  const chosen = shuffle(cands, opts.rng)
+    .sort((a, b) => tier(a) - tier(b))
+    .slice(0, FINAL_BOARD_SIZE);
+  return shuffle(chosen, opts.rng);
+}
+
+/** Geriye uyum: sırasız ilk 10 (yalnız tur uygunluğu için). */
+export function finalBoard(bank: QuestionBank, test: boolean, off: ReadonlySet<string> = new Set()): CategoryInfo[] {
+  return finalCandidates(bank, test, off).slice(0, FINAL_BOARD_SIZE);
 }
 
 /** Tur oynanabilir mi (havuzda yeterli soru var mı). */

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "final-dunya-sinemasi-101",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Ratatuy'da Peter O'Toole'un seslendirdiği yemek eleştirmeninin adı nedir?",
+    "answer": "Anton Ego",
+    "aliases": [
+      "Ego"
+    ],
+    "difficulty": "medium",
+    "explanation": "Tattığı yemek ona annesinin mutfağını hatırlatır.",
+    "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)"
+  },
+  {
+    "id": "final-dunya-sinemasi-102",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Matrix'te Morpheus’un Neo’ya sunduğu, gerçeği öğrenmesini sağlayan hapın rengi nedir?",
+    "answer": "Kırmızı",
+    "aliases": [
+      "Red"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bu seçim Neo’yu simülasyonun dışındaki gerçekliğe uyandırır.",
+    "source": "https://en.wikipedia.org/wiki/The_Matrix"
+  },
+  {
+    "id": "final-dunya-sinemasi-103",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Başlangıç'ta Cobb'un taşıdığı, aslında karısı Mal'a ait olan totem nedir?",
+    "answer": "Topaç",
+    "aliases": [
+      "Top",
+      "Spinning top"
+    ],
+    "difficulty": "medium",
+    "explanation": "Cobb’un nesnesi dönmeyi sürdürürse rüyada olduğunu anlar.",
+    "source": "https://www.gradesaver.com/inception/study-guide/summary-the-planning-sequence"
+  },
+  {
+    "id": "final-dunya-sinemasi-104",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Titanik'te Cal'in XVI. Louis'ye ait olduğunu söylediği mavi elmaslı kolyenin adı?",
+    "answer": "Okyanusun Kalbi",
+    "aliases": [
+      "Heart of the Ocean"
+    ],
+    "difficulty": "medium",
+    "explanation": "Rose’un çiziminde görünen kolye, batık gemide aranır.",
+    "source": "https://allthatsinteresting.com/heart-of-the-ocean"
+  },
+  {
+    "id": "final-dunya-sinemasi-105",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Geleceğe Dönüş'ün ilk taslağında buzdolabı olan zaman makinesi hangi arabaya dönüştü?",
+    "answer": "DeLorean",
+    "aliases": [
+      "DMC"
+    ],
+    "difficulty": "medium",
+    "explanation": "Doc, zaman makinesini değiştirilmiş bir otomobilden yapar.",
+    "source": "https://en.wikipedia.org/wiki/DeLorean_time_machine"
+  },
+  {
+    "id": "final-dunya-sinemasi-107",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Yüzüklerin Efendisi'nde Elfçe adı Orodruin olan, Mordor'daki volkan hangisidir?",
+    "answer": "Hüküm Dağı",
+    "aliases": [
+      "Mount Doom",
+      "Kıyamet Dağı"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yüzüğün dövüldüğü yer, onu yok edebilecek tek yerdir.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Doom"
+  },
+  {
+    "id": "final-dunya-sinemasi-109",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "Geleceğe Dönüş'te Doc'un Libyalı teröristleri kandırarak elde ettiği yakıt nedir?",
+    "answer": "Plütonyum",
+    "aliases": [
+      "Plutonium"
+    ],
+    "difficulty": "medium",
+    "explanation": "Doc, dönüş yolunda bunun yerine yıldırım enerjisini kullanır.",
+    "source": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+  },
+  {
+    "id": "final-dunya-sinemasi-110",
+    "category": "final-dunya-sinemasi",
+    "type": "final",
+    "question": "2012 yapımı Yenilmezler'in jenerik sonrası sahnesinde kahramanlar sessizce ne yer?",
+    "answer": "Şavurma",
+    "aliases": [
+      "Shawarma",
+      "Döner"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kısa sahne, ekibin yorgun halde birlikte oturmasını gösterir.",
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  }
+]

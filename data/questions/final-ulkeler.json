@@ -1,0 +1,117 @@
+[
+  {
+    "id": "final-ulkeler-101",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Kadınlara ulusal seçimlerde oy hakkını dünyada ilk tanıyan ülke hangisidir?",
+    "answer": "Yeni Zelanda",
+    "aliases": [
+      "New Zealand",
+      "Aotearoa"
+    ],
+    "difficulty": "medium",
+    "explanation": "Gümüş eğreltiotu ülkeyi temsil eden yaygın simgelerdendir.",
+    "source": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand"
+  },
+  {
+    "id": "final-ulkeler-102",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Sezar salatasının 1924'te icat edildiği Tijuana kenti hangi ülkededir?",
+    "answer": "Meksika",
+    "aliases": [
+      "Mexico"
+    ],
+    "difficulty": "medium",
+    "explanation": "Armadaki sahne eski bir efsaneyi temsil eder.",
+    "source": "https://en.wikipedia.org/wiki/Caesar_salad"
+  },
+  {
+    "id": "final-ulkeler-103",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Kızıl Meydan ve Kremlin hangi ülkededir?",
+    "answer": "Rusya",
+    "aliases": [
+      "Russia"
+    ],
+    "difficulty": "medium",
+    "explanation": "İki simge yapı Moskova’da bulunur.",
+    "source": "https://en.wikipedia.org/wiki/Moscow_Kremlin"
+  },
+  {
+    "id": "final-ulkeler-104",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Ulusal armasında Herkül Sütunları ve “Plus Ultra” sloganı bulunan ülke hangisidir?",
+    "answer": "İspanya",
+    "aliases": [
+      "Spain"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bazilika, Barselona’dadır.",
+    "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Spain"
+  },
+  {
+    "id": "final-ulkeler-105",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Komodo ejderinin doğal olarak yaşadığı tek ülke hangisidir?",
+    "answer": "Endonezya",
+    "aliases": [
+      "Indonesia"
+    ],
+    "difficulty": "medium",
+    "explanation": "Komodo ejderleri Endonezya adalarında yaşar.",
+    "source": "https://en.wikipedia.org/wiki/Komodo_dragon"
+  },
+  {
+    "id": "final-ulkeler-106",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Barack Obama'nın babası Barack Obama Sr. hangi Afrika ülkesindendi?",
+    "answer": "Kenya",
+    "difficulty": "medium",
+    "explanation": "Göç, Serengeti’den Masai Mara’ya uzanır.",
+    "source": "https://en.wikipedia.org/wiki/Barack_Obama_Sr."
+  },
+  {
+    "id": "final-ulkeler-107",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Moai adı verilen dev taş yüzler hangi ülkenin adasında bulunur?",
+    "answer": "Şili",
+    "aliases": [
+      "Chile"
+    ],
+    "difficulty": "medium",
+    "explanation": "Moai heykelleri Paskalya Adası’ndadır.",
+    "source": "https://en.wikipedia.org/wiki/Moai"
+  },
+  {
+    "id": "final-ulkeler-108",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "Dünyanın en büyük tuz düzlüklerinden Salar de Uyuni hangi ülkededir?",
+    "answer": "Bolivya",
+    "aliases": [
+      "Bolivia"
+    ],
+    "difficulty": "hard",
+    "explanation": "Bu geniş tuz düzlüğü And Dağları’nda bulunur.",
+    "source": "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+  },
+  {
+    "id": "final-ulkeler-109",
+    "category": "final-ulkeler",
+    "type": "final",
+    "question": "The Martian filminde Mars yüzeyi olarak çekilen Wadi Rum çölü hangi ülkededir?",
+    "answer": "Ürdün",
+    "aliases": [
+      "Jordan"
+    ],
+    "difficulty": "medium",
+    "explanation": "Petra, Ürdün’ün güneyindeki antik kenttir.",
+    "source": "https://en.wikipedia.org/wiki/Wadi_Rum"
+  }
+]

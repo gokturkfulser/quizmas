@@ -1,7 +1,7 @@
 [
   {
     "type": "final",
-    "question": "1424-1429 arasında Semerkant'ta ünlü rasathaneyi inşa ettiren Timurlu sultan kim?",
+    "question": "994 yıldızlık Zîc-i Sultânî kataloğunu hazırlatan Timurlu hükümdar-astronom kimdir?",
     "answer": "Uluğ Bey",
     "aliases": [
       "Ulug Beg",
@@ -12,11 +12,11 @@
     "id": "final-bilim-insanlari-101",
     "category": "final-bilim-insanlari",
     "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Ulu%C4%9F_Bey"
+    "source": "https://en.wikipedia.org/wiki/Ulugh_Beg"
   },
   {
     "type": "final",
-    "question": "Fatih'in davetiyle İstanbul'a gelip Ayasofya Medresesi'nde müderris olan astronom kim?",
+    "question": "Akkoyunlu Uzun Hasan'ın elçisi olarak Fatih'e gidip İstanbul'a yerleşen astronom?",
     "answer": "Ali Kuşçu",
     "aliases": [
       "Kuşçu"
@@ -25,7 +25,7 @@
     "id": "final-bilim-insanlari-102",
     "category": "final-bilim-insanlari",
     "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Ali_Ku%C5%9F%C3%A7u"
+    "source": "https://en.wikipedia.org/wiki/Ali_Qushji"
   },
   {
     "type": "final",
@@ -47,7 +47,7 @@
     "aliases": [
       "Nikola Tesla"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "1884 yılında Amerika Birleşik Devletleri'ne göç etmiştir.",
     "category": "final-bilim-insanlari",
     "source": "https://tr.wikipedia.org/wiki/Nikola_Tesla",
@@ -55,37 +55,37 @@
   },
   {
     "type": "final",
-    "question": "İlk yansıtmalı teleskobu geliştiren İngiliz bilim insanı kimdir?",
+    "question": "Hayatının son otuz yılında Kraliyet Darphanesi'ni yöneten İngiliz fizikçi kimdir?",
     "answer": "Newton",
     "aliases": [
       "Isaac Newton"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "1672 yılında Royal Society'nin üyesi olmuştur.",
     "category": "final-bilim-insanlari",
-    "source": "https://tr.wikipedia.org/wiki/Isaac_Newton",
+    "source": "https://en.wikipedia.org/wiki/Isaac_Newton",
     "id": "final-bilim-insanlari-108"
   },
   {
     "type": "final",
-    "question": "Ağız aftı, genital yara ve göz iltihabını tek hastalık olarak tanımlayan hekim kimdir?",
+    "question": "1947 Cenevre kongresinden beri adı bir hastalıkla anılan Türk dermatolog kimdir?",
     "answer": "Behçet",
     "aliases": [
       "Hulusi Behçet"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "1939'da ordinaryüs profesör unvanı aldı.",
     "category": "final-bilim-insanlari",
-    "source": "https://tr.wikipedia.org/wiki/Hulusi_Beh%C3%A7et",
+    "source": "https://tr.wikipedia.org/wiki/Hulusi_Behçet",
     "id": "final-bilim-insanlari-109"
   },
   {
     "id": "final-bilim-insanlari-110",
     "category": "final-bilim-insanlari",
     "type": "final",
-    "question": "Alan Shepard ve John Glenn'in uçuşları için yörünge hesaplarını yapan NASA matematikçisi?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Katherine_Johnson",
+    "question": "Gizli Sayılar filminde Taraji P. Henson'ın canlandırdığı NASA matematikçisi kim?",
+    "difficulty": "medium",
+    "source": "https://www.beyazperde.com/filmler/film-219070/",
     "answer": "Katherine Johnson",
     "aliases": [
       "Johnson",
@@ -96,9 +96,9 @@
     "id": "final-bilim-insanlari-111",
     "category": "final-bilim-insanlari",
     "type": "final",
-    "question": "Heisenberg'e akıl hocalığı yapan, hafniyum elementinin varlığını öngören fizikçi kim?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Niels_Bohr",
+    "question": "Periyodik tablonun 107. elementine adını veren Danimarkalı fizikçi kimdir?",
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Bohrium",
     "answer": "Niels Bohr",
     "aliases": [
       "Bohr",
@@ -110,7 +110,7 @@
     "category": "final-bilim-insanlari",
     "type": "final",
     "question": "TÜBİTAK Bilim Ödülü'nü alırken 'Bilim insanının amacı anlamaktır' diyen matematikçi?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Cahit_Arf",
     "answer": "Cahit Arf",
     "aliases": [
@@ -126,7 +126,7 @@
     "aliases": [
       "Helium"
     ],
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "Helyum önce Güneş tayfındaki sarı çizgiden tanımlandı.",
     "source": "https://en.wikipedia.org/wiki/Helium"
   },
@@ -139,7 +139,7 @@
     "aliases": [
       "Penicillin"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Küfün çevresindeki bakterilerin büyümediği fark edildi.",
     "source": "https://en.wikipedia.org/wiki/Discovery_of_penicillin"
   },
@@ -165,7 +165,7 @@
     "aliases": [
       "Phosphorus"
     ],
-    "difficulty": "hard",
+    "difficulty": "medium",
     "explanation": "İdrar kalıntısını ısıtan Hennig Brand parlayan fosforu elde etti.",
     "source": "https://en.wikipedia.org/wiki/Phosphorus"
   }

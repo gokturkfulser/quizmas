@@ -61,7 +61,7 @@
       "Kızkulesi",
       "Leandros Kulesi"
     ],
-    "difficulty": "easy",
+    "difficulty": "hard",
     "explanation": "Ulaşım Salacak ve Ortaköy'den sandallarla yapılmaktadır.",
     "category": "final-unlu-yapilar",
     "source": "https://tr.wikipedia.org/wiki/K%C4%B1z_Kulesi",
@@ -77,37 +77,24 @@
       "El Hamra Sarayı",
       "Alhambra"
     ],
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Yapımına 1238'de ilk Nasrî emiri I. Muhammed başladı.",
     "category": "final-unlu-yapilar",
     "source": "https://tr.wikipedia.org/wiki/Elhamra_Saray%C4%B1",
     "id": "final-unlu-yapilar-108"
   },
   {
-    "id": "final-unlu-yapilar-109",
-    "category": "final-unlu-yapilar",
-    "type": "final",
-    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Chrysler_Building",
-    "answer": "Chrysler Binası",
-    "aliases": [
-      "Chrysler Building",
-      "Chrysler"
-    ]
-  },
-  {
     "id": "final-unlu-yapilar-110",
     "category": "final-unlu-yapilar",
     "type": "final",
-    "question": "Dışarıdan düzgün görünse de zemini ortada hafifçe yükselen antik tapınak hangisi?",
+    "question": "Elgin Mermerleri'nin büyük bölümünün söküldüğü Akropolis'teki tapınak hangisi?",
     "answer": "Partenon",
     "aliases": [
       "Parthenon"
     ],
     "difficulty": "hard",
     "explanation": "Basamak platformu ortada yaklaşık 10 santimetre yükselir.",
-    "source": "https://en.wikipedia.org/wiki/Parthenon"
+    "source": "https://en.wikipedia.org/wiki/Elgin_Marbles"
   },
   {
     "id": "final-unlu-yapilar-111",
@@ -118,7 +105,7 @@
     "aliases": [
       "Statue of Liberty"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Bakır yüzeyi oksitlenince yeşil bir tabaka oluştu.",
     "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
   },

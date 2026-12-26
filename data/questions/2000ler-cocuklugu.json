@@ -584,22 +584,6 @@
   },
   {
     "type": "mcq",
-    "question": "MSN Messenger 6.0 sürümü hangi yıl yayımlandı?",
-    "options": [
-      "2001",
-      "2003",
-      "2005",
-      "2007"
-    ],
-    "answerIndex": 1,
-    "explanation": "MSN Messenger 6.2 sürümü 22 Nisan 2004'te yayımlandı.",
-    "id": "2000ler-cocuklugu-106",
-    "category": "2000ler-cocuklugu",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/MSN_Messenger"
-  },
-  {
-    "type": "mcq",
     "question": "Nokia 3310'u üreten Nokia hangi ülkenin şirketidir?",
     "options": [
       "Finlandiya",

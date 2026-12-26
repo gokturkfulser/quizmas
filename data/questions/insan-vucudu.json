@@ -665,41 +665,5 @@
     "difficulty": "easy",
     "explanation": "İlk diş seti, kalıcı dişlerden belirgin biçimde daha küçüktür.",
     "source": "https://www.nidcr.nih.gov/sites/default/files/2021-04/Open-Wide-and-Trek-Inside.pdf"
-  },
-  {
-    "id": "insan-vucudu-164",
-    "category": "insan-vucudu",
-    "type": "number",
-    "question": "DSÖ'ye göre bir bebek kaçıncı haftadan önce doğarsa prematüre sayılır?",
-    "answer": 37,
-    "kind": "quantity",
-    "unit": "hafta",
-    "difficulty": "easy",
-    "explanation": "Gebeliğin 37. haftası tamamlanmadan doğan bebekler prematüre sayılır.",
-    "source": "https://www.who.int/en/news-room/fact-sheets/detail/preterm-birth"
-  },
-  {
-    "id": "insan-vucudu-165",
-    "category": "insan-vucudu",
-    "type": "number",
-    "question": "AHA'ya göre yetişkinde normal dinlenme nabzı dakikada en fazla kaç atımdır?",
-    "answer": 100,
-    "kind": "quantity",
-    "unit": "atım/dakika",
-    "difficulty": "easy",
-    "explanation": "Yetişkinde normal dinlenme nabzı dakikada 60 ile 100 atım arasındadır.",
-    "source": "https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse"
-  },
-  {
-    "id": "insan-vucudu-166",
-    "category": "insan-vucudu",
-    "type": "number",
-    "question": "AHA'ya göre normal tansiyonda büyük tansiyon kaç mmHg'nin altında olmalıdır?",
-    "answer": 120,
-    "kind": "quantity",
-    "unit": "mmHg",
-    "difficulty": "easy",
-    "explanation": "Büyük tansiyonun 120 mmHg'nin altında olması normal sayılır, yani halk dilindeki \"12\".",
-    "source": "https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10"
   }
 ]

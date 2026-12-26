@@ -20,6 +20,7 @@ export class RoomManager {
     private onDispose: (code: string) => void = () => {},
     private stats: StatsSink = nullStats,
     private history: (host: string) => ReadonlyMap<string, string> = () => new Map(),
+    private finalMemory?: (host: string) => { get: () => readonly string[]; set: (ids: string[]) => void },
   ) {}
 
   create(hostKey?: string): Room {
@@ -44,7 +45,7 @@ export class RoomManager {
       }
     }
     if (!code) throw new Error('Boş oda kodu bulunamadı');
-    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng, this.stats, hostKey, () => hostKey ? this.history(hostKey) : new Map());
+    const room = new Room(code, this.bank, this.makeSink(code), this.clock, this.timings, this.rng, this.stats, hostKey, () => hostKey ? this.history(hostKey) : new Map(), hostKey && this.finalMemory ? this.finalMemory(hostKey) : undefined);
     this.rooms.set(code, room);
     return room;
   }

@@ -1,0 +1,235 @@
+[
+  {
+    "id": "final-insan-vucudu-101",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Yetişkinin ağzında genellikle en arkada çıkan üçüncü azı dişlerine ne denir?",
+    "answer": "Yirmilik diş",
+    "aliases": [
+      "Akıl dişi",
+      "Wisdom tooth"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bunlar üçüncü azı dişleridir.",
+    "source": "https://en.wikipedia.org/wiki/Human_vestigiality"
+  },
+  {
+    "id": "final-insan-vucudu-102",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Vücudun dış yüzeyini kaplayan ve en büyük organı oluşturan yapı hangisidir?",
+    "answer": "Deri",
+    "aliases": [
+      "Cilt"
+    ],
+    "difficulty": "medium",
+    "explanation": "Vücudun en büyük organı dış örtüsüdür.",
+    "source": "https://en.wikipedia.org/wiki/Human_skin"
+  },
+  {
+    "id": "final-insan-vucudu-103",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Vücudun en küçük kemiği, işitme zincirinin sonunda hangi organda bulunur?",
+    "answer": "Kulak",
+    "aliases": [
+      "Ear"
+    ],
+    "difficulty": "medium",
+    "explanation": "En küçük kemik orta kulaktaki kemikçiklerden biridir.",
+    "source": "https://en.wikipedia.org/wiki/Ear"
+  },
+  {
+    "id": "final-insan-vucudu-104",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Kan damarı içermeyip oksijenini gözyaşı ve havadan alan göz tabakası hangisidir?",
+    "answer": "Kornea",
+    "aliases": [
+      "Cornea"
+    ],
+    "difficulty": "medium",
+    "explanation": "Gözün saydam ön tabakası odaklamanın çoğunu yapar.",
+    "source": "https://www.acibadem.com.tr/saglik-sozlugu/kornea-nedir/"
+  },
+  {
+    "id": "final-insan-vucudu-105",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Göz bebeğinin boyutunu ayarlayan, renkli görünen halka hangisidir?",
+    "answer": "İris",
+    "difficulty": "medium",
+    "explanation": "Renkli halka, göze giren ışığı düzenler.",
+    "source": "https://en.wikipedia.org/wiki/Human_eye"
+  },
+  {
+    "id": "final-insan-vucudu-106",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Bir insan elinde, 14'ü parmaklarda olmak üzere toplam kaç kemik bulunur?",
+    "answer": "Yirmi yedi",
+    "aliases": [
+      "27"
+    ],
+    "difficulty": "medium",
+    "explanation": "El kemiklerinin çoğu parmak ve avuç bölümündedir.",
+    "source": "https://en.wikipedia.org/wiki/Hand"
+  },
+  {
+    "id": "final-insan-vucudu-107",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Bir ayakta 7 tarsal ve 5 metatarsal kemik dâhil toplam kaç kemik bulunur?",
+    "answer": "Yirmi altı",
+    "aliases": [
+      "26"
+    ],
+    "difficulty": "medium",
+    "explanation": "Ayak iskeleti 26 kemikten oluşur.",
+    "source": "https://en.wikipedia.org/wiki/Foot"
+  },
+  {
+    "id": "final-insan-vucudu-108",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Eritropoetin salgılayıp alyuvar üretimini tetikleyen çift organımız hangisidir?",
+    "answer": "Böbrek",
+    "aliases": [
+      "Kidney"
+    ],
+    "difficulty": "medium",
+    "explanation": "Böbrekler kanı süzüp idrar oluşumuna katkı sağlar.",
+    "source": "https://en.wikipedia.org/wiki/Erythropoietin"
+  },
+  {
+    "id": "final-insan-vucudu-109",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Eski alyuvarları ayıklayan ve en büyük lenfatik organ olan yapı hangisidir?",
+    "answer": "Dalak",
+    "aliases": [
+      "Spleen"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dalak yaşlanan alyuvarları kandan uzaklaştırır.",
+    "source": "https://en.wikipedia.org/wiki/Abdominopelvic_cavity"
+  },
+  {
+    "id": "final-insan-vucudu-110",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Yutulan lokmayı mideye taşıyan kaslı boru hangisidir?",
+    "answer": "Yemek borusu",
+    "aliases": [
+      "Özofagus",
+      "Esophagus"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kasılmaları lokmayı mideye doğru ilerletir.",
+    "source": "https://en.wikipedia.org/wiki/Esophagus"
+  },
+  {
+    "id": "final-insan-vucudu-111",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Koku almanın yanı sıra soluduğumuz havayı ısıtıp nemlendiren yapı hangisidir?",
+    "answer": "Burun",
+    "aliases": [
+      "Nose"
+    ],
+    "difficulty": "medium",
+    "explanation": "Burun, havayı akciğerlere ulaşmadan hazırlar.",
+    "source": "https://en.wikipedia.org/wiki/Nose"
+  },
+  {
+    "id": "final-insan-vucudu-112",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Dizden aşağıdaki bölümün arkasında belirginleşen kaslı kısma ne denir?",
+    "answer": "Baldır",
+    "aliases": [
+      "Calf"
+    ],
+    "difficulty": "medium",
+    "explanation": "Alt bacağın arka kısmında bu bölüm bulunur.",
+    "source": "https://en.wikipedia.org/wiki/Human_leg"
+  },
+  {
+    "id": "final-insan-vucudu-113",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Damarsız olduğu için zor iyileşen, kulak kepçesine şeklini veren doku hangisidir?",
+    "answer": "Kıkırdak",
+    "aliases": [
+      "Cartilage"
+    ],
+    "difficulty": "medium",
+    "explanation": "Eklem yüzeylerinde kıkırdak sürtünmeyi azaltır.",
+    "source": "https://wikem.org/wiki/Ear_laceration/tr"
+  },
+  {
+    "id": "final-insan-vucudu-114",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Kasılma ve gevşemeyle kanı dolaşıma gönderen organ hangisidir?",
+    "answer": "Kalp",
+    "aliases": [
+      "Heart"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kalp kan dolaşımını sağlayan pompadır.",
+    "source": "https://en.wikipedia.org/wiki/Human_body"
+  },
+  {
+    "id": "final-insan-vucudu-115",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Gözün ortasındaki açıklık karanlıkta büyüyerek daha çok ışık alır; adı nedir?",
+    "answer": "Göz bebeği",
+    "aliases": [
+      "Pupil"
+    ],
+    "difficulty": "medium",
+    "explanation": "Çevresindeki renkli halka açıklığın boyutunu ayarlar.",
+    "source": "https://en.wikipedia.org/wiki/Pupil"
+  },
+  {
+    "id": "final-insan-vucudu-116",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Yüzeyindeki papillalar sayesinde yiyeceğin tadına katkıda bulunan kaslı organ hangisidir?",
+    "answer": "Dil",
+    "aliases": [
+      "Tongue"
+    ],
+    "difficulty": "medium",
+    "explanation": "Tat reseptörleri bu organın yüzeyindeki papillalarda yer alır.",
+    "source": "https://en.wikipedia.org/wiki/Tongue"
+  },
+  {
+    "id": "final-insan-vucudu-117",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Tadın algılanması için yiyecekteki maddeler öncelikle hangi sıvıda çözünür?",
+    "answer": "Tükürük",
+    "aliases": [
+      "Salya"
+    ],
+    "difficulty": "medium",
+    "explanation": "Çözünen maddeler tat reseptörleriyle temas eder.",
+    "source": "https://en.wikipedia.org/wiki/Tongue"
+  },
+  {
+    "id": "final-insan-vucudu-118",
+    "category": "final-insan-vucudu",
+    "type": "final",
+    "question": "Kalbe yer açan kardiyak çentiği olan, yalnızca iki loblu solunum organı hangisidir?",
+    "answer": "Sol akciğer",
+    "aliases": [
+      "Akciğer"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kalple göğüs boşluğunda yer paylaştığı için daha küçüktür.",
+    "source": "https://en.wikipedia.org/wiki/Lung"
+  }
+]

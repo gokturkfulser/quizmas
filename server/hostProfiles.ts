@@ -21,6 +21,8 @@ interface Profile {
   salt: string;
   hash: string;
   history: [string, string][];
+  /** Son oyunun finalinde seçilen kategoriler (sonraki oyunun tahtasına girmez). */
+  lastFinal?: string[];
 }
 interface Session { key: string; expires: number }
 interface Store { profiles: Profile[]; sessions: Record<string, Session> }
@@ -168,6 +170,13 @@ export class HostProfiles {
         profile.history = [...history];
       }
     });
+  }
+
+  lastFinal(key: string): string[] { return [...(this.profile(key)?.lastFinal ?? [])]; }
+
+  setLastFinal(key: string, ids: string[]): void {
+    if (!this.profile(key)) return;
+    this.update((next) => { next.profiles.find((p) => p.key === key)!.lastFinal = [...ids]; });
   }
 
   clearHistory(key: string): void {

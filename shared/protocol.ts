@@ -146,6 +146,8 @@ export interface Settings {
   historyMode?: 'unseen' | 'all';
   /** Otomasyon denemesinde soru geçmişi ve istatistik yazılmaz. */
   recordGame?: boolean;
+  /** Host'un lobide kapattığı final kategorileri (varsayılan: hepsi açık; en az 4 açık kalır). */
+  finalOff?: string[];
 }
 
 export interface CategoryInfo {
@@ -448,6 +450,7 @@ export type ErrorCode =
   | 'no_categories'
   | 'room_full'
   | 'test_exclusive'
+  | 'final_min'
   | 'round_unavailable'
   | 'not_your_turn'
   | 'not_enough_players'
@@ -516,6 +519,7 @@ export const ERROR_TEXT: Record<ErrorCode, string> = {
   no_categories: 'En az bir kategori seç.',
   room_full: 'Oda dolu.',
   test_exclusive: 'Test kategorisi gerçek kategorilerle birlikte seçilemez.',
+  final_min: 'En az 4 final kategorisi açık kalmalı.',
   round_unavailable: 'Bu tur için yeterli soru yok.',
   not_your_turn: 'Sıra sende değil.',
   not_enough_players: `Bu tur için en az ${SOCIAL_MIN_PLAYERS} oyuncu gerekli.`,

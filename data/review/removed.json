@@ -9103,5 +9103,353 @@
     ],
     "question": "Markiplier ve Ethan Nestor’ın bir yıl sonunda sildiği ortak kanalın adı neydi?",
     "answer": "Unus Annus"
+  },
+  {
+    "id": "2000ler-cocuklugu-106",
+    "stage": "kullanici",
+    "subcategory": "2000ler-cocuklugu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "MSN Messenger 6.0 sürümü hangi yıl yayımlandı?",
+    "answer": "2003"
+  },
+  {
+    "id": "insan-vucudu-164",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "DSÖ'ye göre bir bebek kaçıncı haftadan önce doğarsa prematüre sayılır?",
+    "answer": 37
+  },
+  {
+    "id": "insan-vucudu-165",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "AHA'ya göre yetişkinde normal dinlenme nabzı dakikada en fazla kaç atımdır?",
+    "answer": 100
+  },
+  {
+    "id": "insan-vucudu-166",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "AHA'ya göre normal tansiyonda büyük tansiyon kaç mmHg'nin altında olmalıdır?",
+    "answer": 120
+  },
+  {
+    "id": "teknoloji-168",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Alan adlarında iki nokta arasındaki bir bölüm en fazla kaç karakter olabilir?",
+    "answer": 63
+  },
+  {
+    "id": "teknoloji-169",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Windows API'deki klasik MAX_PATH sınırına göre bir dosya yolu en fazla kaç karakterdir?",
+    "answer": 260
+  },
+  {
+    "id": "teknoloji-170",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Bir sunucu çaydanlık olduğu için kahve yapmayı reddederse hangi HTTP kodunu döner?",
+    "answer": 418
+  },
+  {
+    "id": "turk-tarihi-120",
+    "stage": "kullanici",
+    "subcategory": "turk-tarihi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "\"Lale Devri\" adlandırması ilk kez hangi şairin bir sohbetteki tanımıyla doğmuştur?",
+    "answer": "Yahya Kemal"
+  },
+  {
+    "id": "turkce-rap-104",
+    "stage": "kullanici",
+    "subcategory": "turkce-rap",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Şanışer, 2007'de Bullshit Mixtape'i hangi rapçiyle yayımladı?",
+    "answer": "Bela"
+  },
+  {
+    "id": "yayincilar-109",
+    "stage": "kullanici",
+    "subcategory": "yayincilar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "2019'da Reynmen'i YouTube sistemini manipüle etmekle kim suçladı?",
+    "answer": "Işın Karaca"
+  },
+  {
+    "id": "yemek-205",
+    "stage": "kullanici",
+    "subcategory": "yemek",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "IBA tarifine göre bir Cosmopolitan'da kaç mililitre limonlu votka bulunur?",
+    "answer": 40
+  },
+  {
+    "id": "yemek-206",
+    "stage": "kullanici",
+    "subcategory": "yemek",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "IBA'nın Piña Colada tarifinde kaç mililitre hindistancevizi kreması var?",
+    "answer": 30
+  },
+  {
+    "id": "final-turk-sinemasi-114",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-turk-sinemasi",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "kaynakta doğrulanmadı"
+    ],
+    "question": "Eşkıya'da Uğur Yücel'in karakteri adını babasının hayranı olduğu hangi filmden alır?",
+    "answer": "İnce Cumali"
+  },
+  {
+    "id": "final-unlu-yapilar-109",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-unlu-yapilar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
+    "answer": "Chrysler Binası"
+  },
+  {
+    "id": "final-sehirler-105",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-sehirler",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Efsaneye göre Odysseus'un kurduğu, Eski Yunanların Olissipo dediği başkent?",
+    "answer": "Lizbon"
+  },
+  {
+    "id": "final-futbol-efsaneleri-101",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "birden fazla cevap",
+      "hâlâ kolay",
+      "90 karakteri aşıyor"
+    ],
+    "question": "Futbol yazarlarınca İngiltere'de üç kez yılın futbolcusu seçilen ilk oyuncu kimdir?",
+    "answer": "Henry"
+  },
+  {
+    "id": "final-futbol-efsaneleri-111",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "90 karakteri aşıyor"
+    ],
+    "question": "Galatasaray taraftarlarının 'Komutan' lakabını taktığı Rumen futbolcu kimdir?",
+    "answer": "Hagi"
+  },
+  {
+    "id": "final-futbol-efsaneleri-116",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "1996'da kendi yarı sahasından kalecinin üzerinden gol atan İngiliz yıldız kimdi?",
+    "answer": "Beckham"
+  },
+  {
+    "id": "final-yemekler-104",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-yemekler",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kör çözüm uyuşmadı"
+    ],
+    "question": "Sonunda Parmesan ve tereyağıyla \"mantecatura\" yapılan İtalyan pirinç yemeği hangisi?",
+    "answer": "Risotto"
+  },
+  {
+    "id": "final-romanlar-107",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Hürriyet Pazar jürisinin En İyi 100 Roman listesinde birinci seçtiği Çukurova romanı?",
+    "answer": "İnce Memed"
+  },
+  {
+    "id": "final-romanlar-108",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "hâlâ kolay",
+      "hâlâ kolay"
+    ],
+    "question": "Kemal ile tezgâhtar Füsun'un 1975'te başlayan aşkını anlatan roman hangisidir?",
+    "answer": "Masumiyet Müzesi"
+  },
+  {
+    "id": "final-romanlar-119",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Yaratıcısının soyadıyla anılan varlığın romanda aslında hiç adı yoktur; eser hangisidir?",
+    "answer": "Frankenstein"
+  },
+  {
+    "id": "final-turk-sinemasi-103",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-turk-sinemasi",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Yeşilçam'ın \"dört yapraklı yoncası\"nda yönetmenlik de yapan tek oyuncu kimdir?",
+    "answer": "Türkan Şoray"
+  },
+  {
+    "id": "final-futbol-efsaneleri-102",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Japon hayranlarınca 'Futbolun Tanrısı' lakabı verilen Brezilyalı efsane kimdir?",
+    "answer": "Zico"
+  },
+  {
+    "id": "final-romanlar-113",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "dengede zora",
+      "90 karakteri aşıyor",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "İlk hali 'On yıl 1805' adıyla gazetede tefrika edilen Tolstoy romanı hangisidir?",
+    "answer": "Savaş ve Barış"
+  },
+  {
+    "id": "final-markalar-101",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-markalar",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Yerli korku oyunu Kâbus 22'yi 2006'da piyasaya süren Türk elektronik şirketi hangisi?",
+    "answer": "Vestel"
+  },
+  {
+    "id": "final-dunya-sinemasi-106",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kör çözüm uyuşmadı, hâlâ kolay"
+    ],
+    "question": "Aslan Kral’da Simba ve Nala’nın yavrusunu törenle hayvanlara sunan bilge mandril kimdir?",
+    "answer": "Rafiki"
+  },
+  {
+    "id": "final-dunya-sinemasi-108",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "Kara Şövalye’de Joker’in mafya toplantısında meşhur numarasını yaptığı nesne nedir?",
+    "answer": "Kalem"
+  },
+  {
+    "id": "final-hayvanlar-106",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-hayvanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "hâlâ kolay",
+      "hâlâ kolay"
+    ],
+    "question": "Yarım metrelik dilinin ucundaki koyu mor renk güneşe karşı koruyan hayvan hangisidir?",
+    "answer": "Zürafa"
+  },
+  {
+    "id": "final-hayvanlar-107",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-hayvanlar",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Japonya'da cevizleri arabalara ezdirip kırdırmak için yola bırakan kuş hangisidir?",
+    "answer": "Karga"
+  },
+  {
+    "id": "final-mitoloji-111",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-mitoloji",
+    "reasons": [
+      "kolay",
+      "90 karakteri aşıyor",
+      "hâlâ kolay"
+    ],
+    "question": "Yunan mitinde ölüler diyarının hükümdarı olan tanrı kimdi?",
+    "answer": "Hades"
   }
 ]

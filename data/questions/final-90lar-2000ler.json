@@ -24,13 +24,13 @@
   },
   {
     "type": "final",
-    "question": "Khaled Mardam-Bey'in Windows için yazdığı, kendine özgü betik dili olan sohbet istemcisi?",
+    "question": "Khaled Mardam-Bey'in 1995'te çıkardığı, 30 gün deneme süreli sohbet programı?",
     "answer": "mIRC",
     "explanation": "Betik sistemi arayüzü değiştirmeye ve otomatik işlemlere olanak tanır.",
     "id": "final-90lar-2000ler-105",
     "category": "final-90lar-2000ler",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/MIRC"
+    "source": "https://en.wikipedia.org/wiki/MIRC"
   },
   {
     "type": "final",
@@ -40,7 +40,7 @@
       "MSN",
       "Messenger"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Ürünün ilk sürümü 22 Temmuz 1999'da yayınlandı.",
     "category": "final-90lar-2000ler",
     "source": "https://tr.wikipedia.org/wiki/MSN_Messenger",
@@ -50,7 +50,7 @@
     "type": "final",
     "question": "Demo dosyasında 'it really whips the llama's ass' sloganı bulunan müzik oynatıcısı?",
     "answer": "Winamp",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "category": "final-90lar-2000ler",
     "source": "https://tr.wikipedia.org/wiki/Winamp",
     "id": "final-90lar-2000ler-108"
@@ -59,7 +59,7 @@
     "type": "final",
     "question": "İsrailli Mirabilis'in 1995-1996'da yazdığı, 2024'te kapanışını duyuran program?",
     "answer": "ICQ",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kullanıcıları UIN adlı numaralarla kimliklendirilirdi.",
     "category": "final-90lar-2000ler",
     "source": "https://tr.wikipedia.org/wiki/ICQ",
@@ -74,8 +74,31 @@
     "aliases": [
       "Buzz"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Yeni gelen aksiyon figürü, kovboy oyuncağın rakibiydi.",
     "source": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  {
+    "id": "final-90lar-2000ler-112",
+    "category": "final-90lar-2000ler",
+    "type": "final",
+    "question": "Cannes ana yarışmasına seçilen, 1980 sonrası ilk animasyon film hangisiydi?",
+    "answer": "Shrek",
+    "difficulty": "medium",
+    "explanation": "Bu film, 2001'de festivalin ana yarışmasında yer aldı.",
+    "source": "https://en.wikipedia.org/wiki/Shrek"
+  },
+  {
+    "id": "final-90lar-2000ler-113",
+    "category": "final-90lar-2000ler",
+    "type": "final",
+    "question": "Wachowski'lerin Ghost in the Shell animesinden ilham aldığı 1999 filmi hangisidir?",
+    "answer": "Matrix",
+    "aliases": [
+      "The Matrix"
+    ],
+    "difficulty": "medium",
+    "explanation": "Film, mermi zamanını andıran görsel efektiyle hafızalara kazındı.",
+    "source": "https://en.wikipedia.org/wiki/The_Matrix"
   }
 ]

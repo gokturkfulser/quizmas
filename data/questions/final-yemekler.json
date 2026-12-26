@@ -1,7 +1,7 @@
 [
   {
     "type": "final",
-    "question": "Melceü't-Tabbâhîn'de tarifi bulunan zeytinyağlı, dolgulu patlıcan yemeği hangisi?",
+    "question": "Rivayete göre zeytinyağı on üç günde tükenince adı konan patlıcan yemeği hangisi?",
     "answer": "İmambayıldı",
     "aliases": [
       "İmam bayıldı"
@@ -9,22 +9,8 @@
     "explanation": "Balkanlar ve Doğu Akdeniz mutfaklarında da benzer tariflerle bulunur.",
     "id": "final-yemekler-101",
     "category": "final-yemekler",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0mambay%C4%B1ld%C4%B1"
-  },
-  {
-    "type": "final",
-    "question": "Sonunda Parmesan ve tereyağıyla \"mantecatura\" yapılan İtalyan pirinç yemeği hangisi?",
-    "answer": "Risotto",
-    "aliases": [
-      "Rizoto",
-      "Risoto"
-    ],
-    "explanation": "Pirinç, kremsi doku için önceden durulanmamalı ve süzülmemelidir.",
-    "id": "final-yemekler-104",
-    "category": "final-yemekler",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Risotto"
+    "source": "https://tr.wikipedia.org/wiki/İmambayıldı"
   },
   {
     "type": "final",
@@ -44,7 +30,7 @@
     "aliases": [
       "Fondue"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Çikolatalı türünde eritilmiş çikolataya meyve parçaları batırılır.",
     "category": "final-yemekler",
     "source": "https://tr.wikipedia.org/wiki/Fond%C3%BC",
@@ -57,7 +43,7 @@
     "aliases": [
       "Guakamole"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Limon suyu, tadını ve rengini korumak için karışıma eklenir.",
     "category": "final-yemekler",
     "source": "https://tr.wikipedia.org/wiki/Guacamole",
@@ -68,7 +54,7 @@
     "question": "En yaygın hâliyle kaşar, sosis ve Rus salatasıyla hazırlanan patates yemeği hangisi?",
     "answer": "Kumpir",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Patatesin içine haşlanmış sosis doğranır, kaşar rendelenip karıştırılır.",
     "category": "final-yemekler",
     "source": "https://tr.wikipedia.org/wiki/Kumpir",
@@ -79,7 +65,7 @@
     "category": "final-yemekler",
     "type": "final",
     "question": "Dışı nohut ve patates ezmesi, içi soğan ve tahinden oluşan Ermeni mezesi hangisidir?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Topik",
     "answer": "Topik",
     "aliases": [
@@ -90,7 +76,7 @@
     "id": "final-yemekler-111",
     "category": "final-yemekler",
     "type": "final",
-    "question": "Kızartılmış pide parçalarıyla turp, salatalık ve domatesin karıştığı Levant salatası?",
+    "question": "Ekşiliğini sumaktan alan, kızarmış pide parçalı Lübnan ve Levant salatası hangisi?",
     "difficulty": "hard",
     "source": "https://en.wikipedia.org/wiki/Fattoush",
     "answer": "Fattuş",
@@ -105,8 +91,8 @@
     "id": "final-yemekler-112",
     "category": "final-yemekler",
     "type": "final",
-    "question": "Adı Cezayir Arapçasında 'karışım' demek olan, sosta pişen yumurtalı Mağrip yemeği?",
-    "difficulty": "hard",
+    "question": "Mağripli Yahudilerle İsrail'e taşınan, domatesli sosta yumurta pişirilen yemek?",
+    "difficulty": "medium",
     "source": "https://en.wikipedia.org/wiki/Shakshouka",
     "answer": "Şakşuka",
     "aliases": [
@@ -124,7 +110,7 @@
     "aliases": [
       "Tavukgöğsü"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Tatlıya ince lifler hâlinde tavuk eti katılır.",
     "source": "https://en.wikipedia.org/wiki/Tavukg%C3%B6%C4%9Fs%C3%BC"
   },
@@ -134,7 +120,7 @@
     "type": "final",
     "question": "Kayseri usulünde tanesi nohut kadar küçültülen hamur yemeği hangisidir?",
     "answer": "Mantı",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kayseri usulünün ayırt edici yanı hamur parçalarının küçüklüğüdür.",
     "source": "https://en.wikipedia.org/wiki/Manti_%28food%29"
   },
@@ -154,7 +140,7 @@
     "type": "final",
     "question": "Dışı çıtır, içi peynirli sıcak şerbetli tel hamur tatlısı hangisidir?",
     "answer": "Künefe",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Peynirli katmanı şerbet ve tel kadayıfla buluşur.",
     "source": "https://en.wikipedia.org/wiki/Turkish_cuisine"
   }

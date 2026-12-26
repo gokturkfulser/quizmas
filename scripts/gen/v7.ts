@@ -18,7 +18,29 @@ import { CACHE, LimitError, REVIEW, allQuestions, blindVerify, categoryDefs, dif
 
 const DIR = join(CACHE, 'v7');
 mkdirSync(DIR, { recursive: true });
-const STATE = join(DIR, 'state.json');
+const STATE = join(DIR, process.env.V7_STATE ?? 'state.json');
+
+/** Final kategorisi için ek yönerge (v8 yeni kategoriler). */
+const FINAL_HINTS: Record<string, string> = {
+  'final-atasozleri': 'Atasözü ya da deyimin ANLAMINI ya da kullanıldığı DURUMU anlat; cevap atasözü/deyimin kendisi. Yalnız tek ve yaygın söylenişi olanları seç; küçük söyleniş farklarını "aliases"a koy. Cevap en fazla 3-4 kelimelik kısa deyimler olsun (uzun atasözü seçme).',
+  'final-dunya-sinemasi': 'Yabancı filmler, yönetmenler, karakterler. Film adı sorulacaksa Türkiye\'de bilinen adı cevap, orijinal adı aliases.',
+  'final-diziler': 'En az yarısı Türk dizisi. Hangi dizi olduğu soruda bağlamla belli olsun.',
+  'final-sarkicilar': 'Şarkıcılar ve gruplar; en az yarısı Türk. ŞARKI SÖZÜ ALINTILAMA.',
+  'final-hayvanlar': 'Herkesin bildiği hayvanlar; şaşırtıcı ama doğrulanabilir özelliklerinden sor.',
+  'final-ulkeler': 'Ülkeler; bayrak, simge, ünlü şeyler üzerinden ipucu ver, başkent adını soruda kullanma.',
+  'final-video-oyunlari': 'Herkesin duyduğu oyunlar ve oyun karakterleri; oyunun hangisi olduğu bağlamla net olsun.',
+  'final-cizgi-filmler': 'Çizgi filmler ve karakterleri (Türkiye\'de yayınlanmış, 20-30 yaşın çocukluğundan ya da çok bilinen); Türkçe adı cevap, orijinal adı aliases.',
+  'final-tarihe-gecenler': 'Tarihe geçen ünlü kişiler (herkesin duyduğu); kim olduğu bağlamla net olsun.',
+  'final-mitoloji': 'Yunan, Roma, İskandinav, Türk mitolojisinden herkesin duyduğu tanrılar, kahramanlar, yaratıklar.',
+  'final-insan-vucudu': 'İnsan vücudu: organlar, kemikler, kaslar, duyular, vücut parçaları. Cevap herkesin bildiği bir organ/parça/kavram; ipucu onun az bilinen, şaşırtıcı ama doğrulanabilir bir özelliğinden gitsin.',
+  'final-super-kahramanlar': 'Süper kahramanlar ve kötüler (Marvel, DC ve çok bilinen diğerleri): kahraman adı, gerçek adı, şehri, gücü, eşyası. Cevap herkesin duyduğu bir isim; Türkçe yaygın adı cevap, orijinal adı aliases.',
+};
+const FINAL_EXTRA = `- UZUNLUK: soru EN FAZLA 85 karakter (boşluk dahil say; 90'ı geçen soru otomatik atılır).
+- Cevap 20-30 yaşında HERKESİN duyduğu bir şey olsun; az bilinen kişi/eser/terim seçme.
+- Cevap ya da cevabın herhangi bir kelimesi soruda geçmesin.
+- Soru TEK CÜMLE, akıcı ve doğal Türkçe. Konunun adını verecek bağlamı atlama: hangi film, oyun, dizi ya da olaydan söz edildiği belli olsun.
+- Harfler açıldıkça "aa tabii" dedirtsin: cevap 20-30 yaş herkesin duyduğu bir şey olsun.
+- Kabul edilen yazımlar ("aliases"): Türkçe yazım, orijinal yazım ve yaygın kısaltmalar.`;
 
 // ------------------------------------------------------------------ plan
 
@@ -38,7 +60,7 @@ const NUMBER_AREAS: { id: string; name: string; cat: string; hint: string }[] = 
 const NUMBER_PER_AREA = Number(process.env.NUMBER_PER_AREA ?? 16);
 
 /** Diğer sorular: alt kategori → istenen yeni (en fazla). Sıra: final, eğlence, klasik; stoğu az olan önce. */
-const OTHER_PLAN: { sub: string; kind: 'final' | 'mcq'; want: number }[] = [
+const OTHER_PLAN: { sub: string; kind: 'final' | 'mcq'; want: number }[] = process.env.PLAN ? JSON.parse(process.env.PLAN) : [
   ...['final-90lar-2000ler', 'final-sehirler', 'final-markalar', 'final-unlu-yapilar', 'final-yemekler', 'final-bilim-insanlari', 'final-yilbasi', 'final-turk-sinemasi', 'final-romanlar', 'final-futbol-efsaneleri'].map((sub) => ({ sub, kind: 'final' as const, want: 5 })),
   { sub: 'internet-kulturu', kind: 'mcq', want: 8 },
   { sub: 'yayincilar', kind: 'mcq', want: 8 },
@@ -149,12 +171,13 @@ async function genOther(st: State) {
   const finals = allQuestions().filter((q) => q.type === 'final');
   const finalAnswers = finals.map((q) => String(q.answer)).join(', ');
   const boardNames = categoryDefs().filter((d) => d.parent === 'final').map((d) => d.name).join(', ');
-  const jobs = OTHER_PLAN.filter((p) => !st.done[`oth:${p.sub}`]);
+  const W = process.env.WAVE ? `oth${process.env.WAVE}` : 'oth';
+  const jobs = OTHER_PLAN.filter((p) => !st.done[`${W}:${p.sub}`]);
   await Promise.all(
     jobs.map(async (p) => {
       const info = subInfo(p.sub);
       const n = Math.ceil(p.want * OVERGEN);
-      const existing = readSub(p.sub).map((q) => `- ${q.question}`).join('\n');
+      const existing = [...readSub(p.sub).map((q) => `- ${q.question}${q.type === 'final' ? ` (${q.answer})` : ''}`), ...st.cands.filter((c) => c.sub === p.sub && c.kind === p.kind).map((c) => `- ${c.q.question}${c.kind === 'final' ? ` (${c.q.answer})` : ''}`)].join('\n');
       const diff = `Zorluk dağılımı yaklaşık %40 kolay, %40 orta, %20 zor. Zorluk = 20-30 yaş üniversiteli ortalama Türk gencinin bilme oranı: kolay ≥ %60, orta %30-60, zor %10-30.`;
       const prompt =
         p.kind === 'final'
@@ -165,7 +188,8 @@ ${AUDIENCE}
 - Cevap şu final kategori adlarından biri olmasın: ${boardNames}.
 - Bankadaki final cevaplarını tekrar etme: ${finalAnswers}
 - Soru bir ipucu bilmecesi gibi olabilir ama tek bir doğru cevabı olsun.
-- ${diff}
+${FINAL_HINTS[p.sub] ? `- Kategoriye özel: ${FINAL_HINTS[p.sub]}\n${FINAL_EXTRA}` : ''}
+- ${process.env.FINAL_HARD ? "Zorluk: KOLAY SORU YAZMA. Yaklaşık %40 orta (hedef kitlenin %30-50'si harf yardımı olmadan ilk denemede bilir), %60 zor (%10-30). Zorluk cevapta değil İPUCUNDA: cevap herkesin bildiği şey, ipucu dolaylı, şaşırtıcı ya da az bilinen bir yanından gitsin. Harflerin yarısı açılınca en az %60 bulabilmeli. Tek doğru cevap kalsın." : diff}
 - ${COMMON_RULES}
 - Her soru için webde ara: cevabı doğrulayan kaynak sayfa (tercihen tr/en Vikipedi) ve sayfada aynen geçen kısa alıntı (quote).
 Bankada bu kategoride olan sorular (tekrar etme):
@@ -199,7 +223,7 @@ ${existing}
           st.cands.push({ key, kind: p.kind, sub: p.sub, q, sources: (Array.isArray(x.sources) ? x.sources : []).slice(0, 2).map((s: any) => ({ url: String(s.url ?? ''), quote: String(s.quote ?? '') })), stage: 'new', reasons: [] });
           added++;
         }
-        st.done[`oth:${p.sub}`] = true;
+        st.done[`${W}:${p.sub}`] = true;
         save(st);
         console.log(`${p.sub}: ${added} aday`);
       } catch (e) {
@@ -333,7 +357,7 @@ Cevaplar: ${batch.map((c, k) => `${k + 1}=${c.q.answer}`).join(', ')}
         if (r.wrongValue) why.push('değer şüpheli');
         if (Number(r.surprise) < 3) why.push('şaşırtmıyor');
         if (Number(r.reason) < 3) why.push('akıl yürütülemez');
-        if (Number(r.party) < 3) why.push('kitleye uzak');
+        if (Number(r.party) < 3) why.push('eğlence puanı düşük');
         // zorluk: tahminin doğruya oranı
         const g = Number(r.guess);
         if (Number.isFinite(g) && g > 0) {
@@ -468,8 +492,10 @@ Her soru için:
 - fits: soru kategorisine (ve varsa dönemine) uyuyorsa true
 - distractorsOk: (şıklı) çeldiriciler inandırıcı ve aynı türdense true; finalde cevap 1-3 kelime, yazımı kolay ve herkesin bildiği bir şeyse true
 - stale: zamanla eskiyecek bir ifade/bilgi varsa true
+- turkishOk: soru tek cümle, akıcı ve yazım/anlatım bakımından doğru Türkçeyse true
+- contextOk: konunun (film, oyun, dizi, olay) hangisi olduğu soruda belliyse true
 ${batch.map((c, k) => `${k + 1}. [${subInfo(c.sub).parent} / ${subInfo(c.sub).name}] ${c.q.question}${c.kind === 'mcq' ? `\n   Şıklar: ${c.q.options.join(' | ')} · Doğru: ${c.q.options[c.q.answerIndex]}` : `\n   Cevap: ${c.q.answer}`}`).join('\n')}
-Çıktı: [{"n":1,"party":4,"fits":true,"distractorsOk":true,"stale":false}]`;
+Çıktı: [{"n":1,"party":4,"fits":true,"distractorsOk":true,"stale":false,"turkishOk":true,"contextOk":true}]`;
     try {
       const arr = extractJson<any[]>(await llm('opus', prompt, { timeoutMs: 10 * 60_000 }));
       batch.forEach((c, k) => {
@@ -477,10 +503,12 @@ ${batch.map((c, k) => `${k + 1}. [${subInfo(c.sub).parent} / ${subInfo(c.sub).na
         if (!v) return;
         c.review = { ...c.review, party: Number(v.party), fits: v.fits, distractorsOk: v.distractorsOk, stale: v.stale };
         const why: string[] = [];
-        if (Number(v.party) < 3) why.push('kitleye uzak');
+        if (Number(v.party) < 3) why.push('eğlence puanı düşük');
         if (v.fits === false) why.push('kategoriye uymuyor');
         if (v.distractorsOk === false) why.push(c.kind === 'mcq' ? 'çeldirici zayıf' : 'final cevabı uygun değil');
         if (v.stale) why.push('eskiyen ifade');
+        if (v.turkishOk === false) why.push('Türkçe/anlatım');
+        if (v.contextOk === false) why.push('bağlam eksik');
         c.reasons = why;
         c.stage = why.length ? 'drop' : 'ok';
       });

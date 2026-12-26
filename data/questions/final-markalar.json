@@ -1,17 +1,6 @@
 [
   {
     "type": "final",
-    "question": "Yerli korku oyunu Kâbus 22'yi 2006'da piyasaya süren Türk elektronik şirketi hangisi?",
-    "answer": "Vestel",
-    "aliases": [],
-    "explanation": "Çevrimiçi futbol oyunu I Can Football'u da Türk oyunculara sundu.",
-    "id": "final-markalar-101",
-    "category": "final-markalar",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Vestel"
-  },
-  {
-    "type": "final",
     "question": "Yerli mobil tabanlı arama motoru Yaani'yi geliştiren Türk iletişim şirketi hangisidir?",
     "answer": "Turkcell",
     "aliases": [],
@@ -23,21 +12,21 @@
   },
   {
     "type": "final",
-    "question": "1988'de Yılmaz ve Gülden Yılmaz çiftinin İstanbul'da kurduğu giyim zinciri hangisidir?",
+    "question": "İlk mağazasını 1988'de Kuzguncuk'ta açan Türk giyim markası hangisidir?",
     "answer": "Koton",
     "aliases": [],
     "explanation": "Kurucu çiftin asıl meslekleri subaylık ve öğretmenlikti.",
     "id": "final-markalar-106",
     "category": "final-markalar",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Koton"
+    "source": "https://kurumsal.koton.com.tr/en/milestones/"
   },
   {
     "type": "final",
     "question": "1955'te Vehbi Koç ve Lütfi Doruk'un Sütlüce'de kurduğu beyaz eşya şirketi hangisidir?",
     "answer": "Arçelik",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Türkiye'de ilk çamaşır makinesini 1959'da üretmiştir.",
     "category": "final-markalar",
     "source": "https://tr.wikipedia.org/wiki/Ar%C3%A7elik",
@@ -48,7 +37,7 @@
     "question": "Üç şeritli logosunu Finlandiyalı Karhu Sports'tan iki şişe viskiyle alan marka hangisi?",
     "answer": "Adidas",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Trefoil logosu 1972 Münih Yaz Olimpiyatları için piyasaya sürüldü.",
     "category": "final-markalar",
     "source": "https://tr.wikipedia.org/wiki/Adidas",
@@ -59,7 +48,7 @@
     "question": "Adını Moby Dick romanındaki bir karakterden alan Amerikan kahve zinciri hangisi?",
     "answer": "Starbucks",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Türkiye'deki ilk şubesi 2003'te İstanbul Bağdat Caddesi'nde açıldı.",
     "category": "final-markalar",
     "source": "https://tr.wikipedia.org/wiki/Starbucks",
@@ -75,7 +64,7 @@
       "Coca Cola",
       "Koka Kola"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Marka adı, içeceğin temel bileşenlerinden türetildi.",
     "source": "https://www.georgiaencyclopedia.org/articles/business-economy/coca-cola-company/"
   },
@@ -85,7 +74,7 @@
     "type": "final",
     "question": "Yunan zafer tanrıçasının adını taşıyan spor markası hangisidir?",
     "answer": "Nike",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Markanın adı, Yunan mitolojisindeki zafer tanrıçasından gelir.",
     "source": "https://en.wikipedia.org/wiki/Nike,_Inc."
   },

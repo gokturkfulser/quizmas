@@ -1,0 +1,125 @@
+[
+  {
+    "id": "final-video-oyunlari-101",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Minecraft'ta boyutları hatalı girilen domuz modelinden doğan düşman yaratık hangisidir?",
+    "answer": "Creeper",
+    "aliases": [
+      "Kriypır"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bu düşman patlamasıyla çevredeki bloklara da zarar verebilir.",
+    "source": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)"
+  },
+  {
+    "id": "final-video-oyunlari-102",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Super Mario oyunlarında mantar başlıklı, Mario’ya yardım eden küçük karakterin adı nedir?",
+    "answer": "Toad",
+    "aliases": [
+      "Toad karakteri"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bu karakter seride Mario’ya eşlik eder ve yardım sağlar.",
+    "source": "https://en.wikipedia.org/wiki/Toad_(Mario)"
+  },
+  {
+    "id": "final-video-oyunlari-103",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Halo oyunlarında yüzünü çoğunlukla miğferinin ardında saklayan süper asker kimdir?",
+    "answer": "Master Chief",
+    "aliases": [
+      "Başçavuş",
+      "John"
+    ],
+    "difficulty": "medium",
+    "explanation": "Karakterin yüzü oyuncunun onunla özdeşleşebilmesi için gizlenir.",
+    "source": "https://en.wikipedia.org/wiki/Master_Chief_(Halo)"
+  },
+  {
+    "id": "final-video-oyunlari-104",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Super Mario Land 2’de ilk kez görünen, sarı şapkalı açgözlü karakter kimdir?",
+    "answer": "Wario",
+    "difficulty": "medium",
+    "explanation": "Karakter, ana kahramanın bencil ve açgözlü karşıtıdır.",
+    "source": "https://en.wikipedia.org/wiki/Wario"
+  },
+  {
+    "id": "final-video-oyunlari-105",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Super Mario oyunlarında Mario’nun küçük, yeşil dinozor dostunun adı nedir?",
+    "answer": "Yoshi",
+    "difficulty": "medium",
+    "explanation": "Dost karakter Mario’yla birçok macerada birlikte görünür.",
+    "source": "https://en.wikipedia.org/wiki/Yoshi"
+  },
+  {
+    "id": "final-video-oyunlari-106",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "GTA V'te FIB'le anlaşıp sahte adla ailesiyle Los Santos'ta yaşayan karakter kimdir?",
+    "answer": "Michael",
+    "aliases": [
+      "Michael De Santa"
+    ],
+    "difficulty": "medium",
+    "explanation": "Michael, oyunun üç oynanabilir ana karakterinden biridir.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+  },
+  {
+    "id": "final-video-oyunlari-107",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "The Last of Us’ta salgına karşı bağışıklığı bulunan genç kızın adı nedir?",
+    "answer": "Ellie",
+    "difficulty": "medium",
+    "explanation": "Ellie, salgın sonrası hikâyenin başlıca karakteridir.",
+    "source": "https://en.wikipedia.org/wiki/The_Last_of_Us"
+  },
+  {
+    "id": "final-video-oyunlari-108",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Red Dead Redemption 2'de tüberküloz teşhisi konan Van der Linde çetesi üyesi kimdir?",
+    "answer": "Arthur Morgan",
+    "aliases": [
+      "Arthur"
+    ],
+    "difficulty": "medium",
+    "explanation": "Hikâye, karakterin çeteyle yaşadıklarını izler.",
+    "source": "https://en.wikipedia.org/wiki/Arthur_Morgan"
+  },
+  {
+    "id": "final-video-oyunlari-109",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Overwatch’ta kanatları ve şifa yetenekleriyle tanınan destek kahramanı kimdir?",
+    "answer": "Mercy",
+    "aliases": [
+      "Merhamet"
+    ],
+    "difficulty": "medium",
+    "explanation": "Karakter, takım arkadaşlarını iyileştirebilir ve diriltebilir.",
+    "source": "https://en.wikipedia.org/wiki/Mercy_(Overwatch)"
+  },
+  {
+    "id": "final-video-oyunlari-110",
+    "category": "final-video-oyunlari",
+    "type": "final",
+    "question": "Uncharted oyunlarında antik hazinelerin peşine düşen maceracı kimdir?",
+    "answer": "Nathan Drake",
+    "aliases": [
+      "Nate Drake",
+      "Nate"
+    ],
+    "difficulty": "medium",
+    "explanation": "Serinin başkahramanı tehlikeli keşiflere atılır.",
+    "source": "https://en.wikipedia.org/wiki/Nathan_Drake_(Uncharted)"
+  }
+]

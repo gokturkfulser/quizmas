@@ -131,6 +131,7 @@ export function createServer(opts: ServerOptions): QuizServer {
     },
     stats,
     (key) => profiles.history(key),
+    (key) => ({ get: () => profiles.lastFinal(key), set: (ids) => { try { profiles.setLastFinal(key, ids); } catch (e) { console.warn('[quizmas] son final kaydedilemedi:', (e as Error).message); } } }),
   );
 
   const recordSeen = (code: string, id: string | undefined, keys: Iterable<string>) => {
