@@ -617,5 +617,53 @@
     "difficulty": "medium",
     "explanation": "Adını gökyüzünü omuzlarında taşıyan mitolojik titan Atlas'tan alır.",
     "source": "https://tr.wikipedia.org/wiki/Atlas_(anatomi)"
+  },
+  {
+    "id": "insan-vucudu-160",
+    "category": "insan-vucudu",
+    "type": "number",
+    "question": "İki el ve iki ayaktaki kemiklerin toplamı kaçtır?",
+    "answer": 106,
+    "kind": "quantity",
+    "unit": "kemik",
+    "difficulty": "easy",
+    "explanation": "El ve ayaklar birlikte iskeletin yarıdan fazlasını taşır.",
+    "source": "https://jamaicahospital.org/newsletter/the-facts-about-dem-bones/"
+  },
+  {
+    "id": "insan-vucudu-161",
+    "category": "insan-vucudu",
+    "type": "number",
+    "question": "Bir insan ayağında kaç kemik vardır?",
+    "answer": 26,
+    "kind": "quantity",
+    "unit": "kemik",
+    "difficulty": "easy",
+    "explanation": "Ayak, vücudun toplam kemiklerinin yaklaşık dörtte birini taşır.",
+    "source": "https://www.hss.edu/health-library/conditions-and-treatments/list/foot-pain-causes"
+  },
+  {
+    "id": "insan-vucudu-162",
+    "category": "insan-vucudu",
+    "type": "number",
+    "question": "Bir insan elinde kaç kemik vardır?",
+    "answer": 27,
+    "kind": "quantity",
+    "unit": "kemik",
+    "difficulty": "easy",
+    "explanation": "El bileği ve parmak kemikleri birlikte 27 kemik eder.",
+    "source": "https://bidneedham.org/services/orthopedics/hand-wrist/anatomy"
+  },
+  {
+    "id": "insan-vucudu-163",
+    "category": "insan-vucudu",
+    "type": "number",
+    "question": "İnsanların süt dişleri toplam kaç tanedir?",
+    "answer": 20,
+    "kind": "quantity",
+    "unit": "diş",
+    "difficulty": "easy",
+    "explanation": "İlk diş seti, kalıcı dişlerden belirgin biçimde daha küçüktür.",
+    "source": "https://www.nidcr.nih.gov/sites/default/files/2021-04/Open-Wide-and-Trek-Inside.pdf"
   }
 ]

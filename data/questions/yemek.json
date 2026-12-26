@@ -636,5 +636,41 @@
     "difficulty": "hard",
     "explanation": "Galangal, zencefile benzeyen aromatik bir köksaptır.",
     "source": "https://en.wikipedia.org/wiki/Galangal"
+  },
+  {
+    "id": "yemek-204",
+    "category": "yemek",
+    "type": "number",
+    "question": "Gerçek Napoli pizzası en fazla kaç santimetre çapında olabilir?",
+    "answer": 35,
+    "kind": "quantity",
+    "unit": "santimetre",
+    "difficulty": "easy",
+    "explanation": "İnce ve katlanabilir bu pizzanın çapı standartta 35 santimetreyi aşamaz.",
+    "source": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana"
+  },
+  {
+    "id": "yemek-207",
+    "category": "yemek",
+    "type": "number",
+    "question": "Baskin-Robbins logosundaki gizli sayı kaç dondurma çeşidini temsil eder?",
+    "answer": 31,
+    "kind": "quantity",
+    "unit": "çeşit",
+    "difficulty": "easy",
+    "explanation": "BR harflerinde gizli 31 sayısı, ayın her günü için bir çeşit demektir.",
+    "source": "https://baskinrobbins.co.uk/?p=21"
+  },
+  {
+    "id": "yemek-208",
+    "category": "yemek",
+    "type": "number",
+    "question": "Dr Pepper'ın gizli tarifi kaç farklı aromanın karışımı olarak tanıtılır?",
+    "answer": 23,
+    "kind": "quantity",
+    "unit": "aroma",
+    "difficulty": "easy",
+    "explanation": "Dr Pepper 23 aromalı olduğunu söyler ama bu aromaları hiç açıklamaz.",
+    "source": "https://news.keurigdrpepper.com/2023-02-01-Dr-Pepper-Strawberries-Cream-Added-to-Popular-Beverage-Lineup"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "type": "final",
-    "question": "Milano kökenli, kubbe şeklindeki İtalyan Noel keki hangisidir?",
+    "question": "Adının Milanolu fırıncı Toni'den geldiği rivayet edilen kubbeli Noel keki hangisi?",
     "answer": "Panettone",
     "aliases": [
       "Paneton"
@@ -10,19 +10,19 @@
     "id": "final-yilbasi-106",
     "category": "final-yilbasi",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Panettone"
+    "source": "https://en.wikipedia.org/wiki/Panettone"
   },
   {
     "type": "final",
-    "question": "Kuzey Amerika'da karibu adıyla bilinen geyik türü hangisidir?",
+    "question": "Hem erkeğinde hem dişisinde boynuz bulunan geyik türü hangisidir?",
     "answer": "Ren geyiği",
     "aliases": [
       "Rengeyiği"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kanada'daki Cariboo ilinin adı bu hayvandan gelmektedir.",
     "category": "final-yilbasi",
-    "source": "https://tr.wikipedia.org/wiki/Ren_geyi%C4%9Fi",
+    "source": "https://tr.wikipedia.org/wiki/Ren_geyiği",
     "id": "final-yilbasi-107"
   },
   {
@@ -33,7 +33,7 @@
       "Fındık Kıran",
       "Fındıkkıran Balesi"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Dünyanın en çok sahnelenen bale eserlerinden biri sayılır.",
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/F%C4%B1nd%C4%B1kk%C4%B1ran_(bale)",
@@ -76,7 +76,7 @@
     "aliases": [
       "Piyango"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Normal çekilişler her ayın 9, 19 ve 29'uncu günleri yapılır.",
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/Mill%C3%AE_Piyango",
@@ -89,7 +89,7 @@
     "aliases": [
       "Grinç"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Peluş bebekler ve Cadılar Bayramı kostümlerine de resmedilmiştir.",
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/Grinch",
@@ -102,7 +102,7 @@
     "aliases": [
       "Christmas"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kelime Türkçeye Fransızca üzerinden geçmiştir.",
     "category": "final-yilbasi",
     "source": "https://tr.wikipedia.org/wiki/Noel",
@@ -113,11 +113,25 @@
     "category": "final-yilbasi",
     "type": "final",
     "question": "Japonya'da yeni yılda turunçla süslenip iki yuvarlağı üst üste konan pirinç keki?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://en.wikipedia.org/wiki/Kagami_mochi",
     "answer": "Mochi",
     "aliases": [
       "Kagami mochi"
     ]
+  },
+  {
+    "id": "final-yilbasi-117",
+    "category": "final-yilbasi",
+    "type": "final",
+    "question": "Yunanların Aziz Vasileios günü kestiği çörekten çıkınca şans getiren nesne nedir?",
+    "answer": "Madeni para",
+    "aliases": [
+      "para",
+      "bozuk para"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kekten çıkan paranın sahibine yıl boyunca şans getirdiğine inanılır.",
+    "source": "https://en.wikipedia.org/wiki/Vasilopita"
   }
 ]

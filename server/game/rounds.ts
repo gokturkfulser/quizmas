@@ -16,9 +16,39 @@ export function numberSubs(bank: QuestionBank, test: boolean): string[] {
   return bank.categories.filter((c) => c.parent && catPool(c) !== 'final' && !!c.test === test).map((c) => c.id);
 }
 
-/** Final tahtası: final havuzunun ilk FINAL_BOARD_SIZE alt kategorisi. */
-export function finalBoard(bank: QuestionBank, test: boolean): CategoryInfo[] {
-  return poolSubs(bank, 'final', test).slice(0, FINAL_BOARD_SIZE);
+/** Final havuzundaki oynanabilir (sorusu olan) kategoriler; `off` host'un lobide kapattıkları. */
+export function finalCandidates(bank: QuestionBank, test: boolean, off: ReadonlySet<string> = new Set()): CategoryInfo[] {
+  return poolSubs(bank, 'final', test).filter((c) => c.count > 0 && !off.has(c.id));
+}
+
+/** Lobide en az bu kadar final kategorisi açık kalmalı. */
+export const FINAL_MIN_OPEN = 4;
+
+/**
+ * Final tahtası (sunucuda bir kez seçilir, TV / telefon / kumanda aynı sırayı görür):
+ * açık kategorilerden FINAL_BOARD_SIZE tanesi rastgele. 10'dan az açıksa hepsi.
+ * Öncelik: görmediği sorusu olan ve son oyunda finalistlerin seçmediği → görmediği sorusu olan ama son oyunda seçilmiş →
+ * görmediği sorusu kalmamış. Bir kademe ancak öncekiler 10'u doldurmazsa kullanılır.
+ */
+export function pickFinalBoard(
+  bank: QuestionBank,
+  test: boolean,
+  opts: { off?: ReadonlySet<string>; lastPicked?: ReadonlySet<string>; seen?: ReadonlyMap<string, string>; asked?: ReadonlySet<string>; rng: Rng },
+): CategoryInfo[] {
+  const cands = finalCandidates(bank, test, opts.off);
+  const fresh = (c: CategoryInfo) => (bank.byCategory.get(c.id) ?? []).some((q) => !opts.seen?.has(q.id) && !opts.asked?.has(q.id));
+  // kademe: görmediği sorusu olan + son oyunda seçilmemiş (0) → görmediği sorusu olan ama son oyunda seçilmiş (1)
+  // → görmediği sorusu kalmamış (2) → ikisi birden (3). Soru tekrarı, kategori tekrarından daha kötü sayılır.
+  const tier = (c: CategoryInfo) => (fresh(c) ? 0 : 2) + (opts.lastPicked?.has(c.id) ? 1 : 0);
+  const chosen = shuffle(cands, opts.rng)
+    .sort((a, b) => tier(a) - tier(b))
+    .slice(0, FINAL_BOARD_SIZE);
+  return shuffle(chosen, opts.rng);
+}
+
+/** Geriye uyum: sırasız ilk 10 (yalnız tur uygunluğu için). */
+export function finalBoard(bank: QuestionBank, test: boolean, off: ReadonlySet<string> = new Set()): CategoryInfo[] {
+  return finalCandidates(bank, test, off).slice(0, FINAL_BOARD_SIZE);
 }
 
 /** Tur oynanabilir mi (havuzda yeterli soru var mı). */
@@ -88,6 +118,59 @@ export function roundsAreTest(bank: QuestionBank, rounds: readonly RoundSetting[
 }
 
 const RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
+
+/** Sayı turunda en fazla üçte biri yıl sorusu (fazlası miktar sorusuyla değişir; miktar yoksa kalır). */
+export function capYears(picked: Question[], pool: readonly Question[], avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): Question[] {
+  const max = Math.floor(picked.length / 3);
+  const isYear = (q: Question) => (q as { kind?: string }).kind === 'year';
+  const out = [...picked];
+  let years = out.filter(isYear).length;
+  if (years <= max) return out;
+  const taken = new Set(out.map((q) => q.id));
+  const spare = shuffle(pool.filter((q) => !isYear(q) && !taken.has(q.id)), rng).sort(
+    (a, b) => Number(avoid.has(a.id)) - Number(avoid.has(b.id)) || Number(!!seen?.has(a.id)) - Number(!!seen?.has(b.id)) || (seen?.get(a.id) ?? '').localeCompare(seen?.get(b.id) ?? ''),
+  );
+  for (let i = out.length - 1; i >= 0 && years > max && spare.length; i--) {
+    if (!isYear(out[i]!)) continue;
+    out[i] = spare.shift()!;
+    years--;
+  }
+  return out.sort((a, b) => RANK[a.difficulty] - RANK[b.difficulty]);
+}
+
+/**
+ * Aynı oyunda birlikte çıkmayacak gruplar: `used` (oyunda şimdiye kadarki gruplar) ile çakışan ya da
+ * listede ikinci kez gelen gruptaki soru, aynı havuzdan (tercihen aynı zorluk, taze) başka bir soruyla değişir.
+ */
+export function enforceExclusive(list: Question[], poolOf: (q: Question) => readonly Question[], exclusive: ReadonlyMap<string, number> | undefined, used: Set<number>, taken: Set<string>, avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): Question[] {
+  if (!exclusive?.size) return list;
+  const out: Question[] = [];
+  const inList = new Set(list.map((q) => q.id));
+  for (const q of list) {
+    const g = exclusive.get(q.id);
+    if (g === undefined || !used.has(g)) {
+      if (g !== undefined) used.add(g);
+      out.push(q);
+      continue;
+    }
+    const cands = shuffle(
+      poolOf(q).filter((x) => x.id !== q.id && !inList.has(x.id) && !taken.has(x.id) && !(exclusive.has(x.id) && used.has(exclusive.get(x.id)!))),
+      rng,
+    ).sort(
+      (a, b) =>
+        Number(a.difficulty !== q.difficulty) - Number(b.difficulty !== q.difficulty) ||
+        Number(avoid.has(a.id)) - Number(avoid.has(b.id)) ||
+        Number(!!seen?.has(a.id)) - Number(!!seen?.has(b.id)),
+    );
+    const alt = cands[0];
+    if (!alt) continue; // yerine konacak soru yok: bu soru düşer (oyunda tekrar grubu çıkmasın)
+    const ag = exclusive.get(alt.id);
+    if (ag !== undefined) used.add(ag);
+    inList.add(alt.id);
+    out.push(alt);
+  }
+  return out;
+}
 
 /** Sayı tahmini soruları: taze sorular önce, zorluklar dengeli, kolaydan zora sıralı. */
 export function pickNumbers(pool: readonly Question[], count: number, avoid: ReadonlySet<string>, rng: Rng, seen?: ReadonlyMap<string, string>): Question[] {

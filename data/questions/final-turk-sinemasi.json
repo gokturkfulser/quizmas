@@ -1,25 +1,14 @@
 [
   {
     "type": "final",
-    "question": "Yeşilçam'ın \"dört yapraklı yoncası\"nda yönetmenlik de yapan tek oyuncu kimdir?",
-    "answer": "Türkan Şoray",
-    "aliases": [],
-    "explanation": "1991 yılında devlet sanatçısı seçildi.",
-    "id": "final-turk-sinemasi-103",
-    "category": "final-turk-sinemasi",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkan_%C5%9Eoray"
-  },
-  {
-    "type": "final",
-    "question": "Nuri Bilge Ceylan'a 2003'te Cannes'da Büyük Ödül kazandıran film hangisi?",
+    "question": "Muzaffer Özdemir ve Mehmet Emin Toprak'a Cannes'da oyuncu ödülü getiren film?",
     "answer": "Uzak",
     "aliases": [],
     "explanation": "Film, 2002 Altın Portakal'da En İyi Film ve En İyi Yönetmen ödülü aldı.",
     "id": "final-turk-sinemasi-106",
     "category": "final-turk-sinemasi",
     "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Uzak_(film%2C_2002)"
+    "source": "https://tr.wikipedia.org/wiki/Uzak_(film)"
   },
   {
     "type": "final",
@@ -28,7 +17,7 @@
     "aliases": [
       "Ali Kemal Sunal"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Son filmi 1999'da vizyona giren Propaganda oldu.",
     "category": "final-turk-sinemasi",
     "source": "https://tr.wikipedia.org/wiki/Kemal_Sunal",
@@ -36,13 +25,12 @@
   },
   {
     "type": "final",
-    "question": "TRT'deki Uykudan Önce programıyla Masalcı Teyze diye anılan oyuncu kimdir?",
+    "question": "Uykudan Önce'de çocuklara masal anlatan Hababam Sınıfı oyuncusu kimdir?",
     "answer": "Adile Naşit",
-    "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Canlandırdığı anne karakterleri nedeniyle 1985'te Yılın Annesi seçildi.",
     "category": "final-turk-sinemasi",
-    "source": "https://tr.wikipedia.org/wiki/Adile_Na%C5%9Fit",
+    "source": "https://www.cumhuriyet.com.tr/haber/kucuk-dev-kadinin-hikayesi-1728474",
     "id": "final-turk-sinemasi-108"
   },
   {
@@ -71,7 +59,7 @@
     "category": "final-turk-sinemasi",
     "type": "final",
     "question": "Arabesk’in çekimlerini hasta yatağından görüntüleri izleyerek yöneten yönetmen kimdi?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Arabesk_(film)",
     "answer": "Ertem Eğilmez",
     "aliases": []
@@ -91,7 +79,7 @@
     "category": "final-turk-sinemasi",
     "type": "final",
     "question": "Dedemin İnsanları'nda dedenin mübadeleyle İzmir'e göç edip geldiği ada hangisidir?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Dedemin_%C4%B0nsanlar%C4%B1",
     "answer": "Girit",
     "aliases": [
@@ -99,13 +87,23 @@
     ]
   },
   {
-    "id": "final-turk-sinemasi-114",
+    "id": "final-turk-sinemasi-115",
     "category": "final-turk-sinemasi",
     "type": "final",
-    "question": "Eşkıya'da Uğur Yücel'in karakteri adını babasının hayranı olduğu hangi filmden alır?",
+    "question": "Tarkan: Viking Kanı’nda çizgi romandaki ejderhanın yerine hangi deniz canlısı kullanıldı?",
+    "answer": "Ahtapot",
     "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/E%C5%9Fk%C4%B1ya_(film)",
-    "answer": "İnce Cumali",
-    "aliases": []
+    "explanation": "Efes Oteli’nin havuzunda çekilen sahnelerde dev bir ahtapot vardı.",
+    "source": "https://www.chip.com.tr/haber/yesilcamin-herkesin-bildigi-unlu-sahneleri-nasil-cekildi-ilginc-detaylar_88076.html"
+  },
+  {
+    "id": "final-turk-sinemasi-116",
+    "category": "final-turk-sinemasi",
+    "type": "final",
+    "question": "Vizontele'de yönetmenin çocukluk anılarının geçtiği il hangisidir?",
+    "answer": "Hakkâri",
+    "difficulty": "hard",
+    "explanation": "Yılmaz Erdoğan’ın çocukluk anıları filmin çıkış noktasıdır.",
+    "source": "https://en.wikipedia.org/wiki/Vizontele"
   }
 ]

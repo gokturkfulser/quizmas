@@ -9033,5 +9033,683 @@
     ],
     "question": "Kızılırmak Deltası hangi üç ilçenin sınırlarına yayılır?",
     "answer": "Bafra, Alaçam, 19 Mayıs"
+  },
+  {
+    "id": "final-90lar-2000ler-110",
+    "stage": "kullanici",
+    "subcategory": "final-90lar-2000ler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Yeşil tepe ve bulutlu gökyüzü fotoğrafından oluşan varsayılan duvar kâğıdının adı neydi?",
+    "answer": "Bliss"
+  },
+  {
+    "id": "sinema-137",
+    "stage": "kullanici",
+    "subcategory": "sinema",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Harry Potter ve Sırlar Odası filminin sinema sürümü kaç dakika sürer?",
+    "answer": 161
+  },
+  {
+    "id": "yarisma-programlari-134",
+    "stage": "kullanici",
+    "subcategory": "yarisma-programlari",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Deal or No Deal'da yarışmacı kutusunu açmadan önce hangi teklifi alır?",
+    "answer": "Bankerin para teklifini"
+  },
+  {
+    "id": "magazin-137",
+    "stage": "kullanici",
+    "subcategory": "magazin",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Tom Hanks'in kardeşi Jim Hanks, Woody'yi hangi mecralarda seslendirdi?",
+    "answer": "Oyunlar ve oyuncaklarda"
+  },
+  {
+    "id": "magazin-139",
+    "stage": "kullanici",
+    "subcategory": "magazin",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Rowan Atkinson'ın konuşurken yaşadığı bilinen güçlük nedir?",
+    "answer": "Kekemelik"
+  },
+  {
+    "id": "yilbasi-157",
+    "stage": "kullanici",
+    "subcategory": "yilbasi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Atatürk çiçeğinin adındaki Poinsett, bitkiyi hangi ülkeden ABD'ye göndermiştir?",
+    "answer": "Meksika"
+  },
+  {
+    "id": "yayincilar-126",
+    "stage": "kullanici",
+    "subcategory": "yayincilar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Markiplier ve Ethan Nestor’ın bir yıl sonunda sildiği ortak kanalın adı neydi?",
+    "answer": "Unus Annus"
+  },
+  {
+    "id": "2000ler-cocuklugu-106",
+    "stage": "kullanici",
+    "subcategory": "2000ler-cocuklugu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "MSN Messenger 6.0 sürümü hangi yıl yayımlandı?",
+    "answer": "2003"
+  },
+  {
+    "id": "insan-vucudu-164",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "DSÖ'ye göre bir bebek kaçıncı haftadan önce doğarsa prematüre sayılır?",
+    "answer": 37
+  },
+  {
+    "id": "insan-vucudu-165",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "AHA'ya göre yetişkinde normal dinlenme nabzı dakikada en fazla kaç atımdır?",
+    "answer": 100
+  },
+  {
+    "id": "insan-vucudu-166",
+    "stage": "kullanici",
+    "subcategory": "insan-vucudu",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "AHA'ya göre normal tansiyonda büyük tansiyon kaç mmHg'nin altında olmalıdır?",
+    "answer": 120
+  },
+  {
+    "id": "teknoloji-168",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Alan adlarında iki nokta arasındaki bir bölüm en fazla kaç karakter olabilir?",
+    "answer": 63
+  },
+  {
+    "id": "teknoloji-169",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Windows API'deki klasik MAX_PATH sınırına göre bir dosya yolu en fazla kaç karakterdir?",
+    "answer": 260
+  },
+  {
+    "id": "teknoloji-170",
+    "stage": "kullanici",
+    "subcategory": "teknoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Bir sunucu çaydanlık olduğu için kahve yapmayı reddederse hangi HTTP kodunu döner?",
+    "answer": 418
+  },
+  {
+    "id": "turk-tarihi-120",
+    "stage": "kullanici",
+    "subcategory": "turk-tarihi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "\"Lale Devri\" adlandırması ilk kez hangi şairin bir sohbetteki tanımıyla doğmuştur?",
+    "answer": "Yahya Kemal"
+  },
+  {
+    "id": "turkce-rap-104",
+    "stage": "kullanici",
+    "subcategory": "turkce-rap",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Şanışer, 2007'de Bullshit Mixtape'i hangi rapçiyle yayımladı?",
+    "answer": "Bela"
+  },
+  {
+    "id": "yayincilar-109",
+    "stage": "kullanici",
+    "subcategory": "yayincilar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "2019'da Reynmen'i YouTube sistemini manipüle etmekle kim suçladı?",
+    "answer": "Işın Karaca"
+  },
+  {
+    "id": "yemek-205",
+    "stage": "kullanici",
+    "subcategory": "yemek",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "IBA tarifine göre bir Cosmopolitan'da kaç mililitre limonlu votka bulunur?",
+    "answer": 40
+  },
+  {
+    "id": "yemek-206",
+    "stage": "kullanici",
+    "subcategory": "yemek",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "IBA'nın Piña Colada tarifinde kaç mililitre hindistancevizi kreması var?",
+    "answer": 30
+  },
+  {
+    "id": "final-turk-sinemasi-114",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-turk-sinemasi",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "kaynakta doğrulanmadı"
+    ],
+    "question": "Eşkıya'da Uğur Yücel'in karakteri adını babasının hayranı olduğu hangi filmden alır?",
+    "answer": "İnce Cumali"
+  },
+  {
+    "id": "final-unlu-yapilar-109",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-unlu-yapilar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
+    "answer": "Chrysler Binası"
+  },
+  {
+    "id": "final-sehirler-105",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-sehirler",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Efsaneye göre Odysseus'un kurduğu, Eski Yunanların Olissipo dediği başkent?",
+    "answer": "Lizbon"
+  },
+  {
+    "id": "final-futbol-efsaneleri-101",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "birden fazla cevap",
+      "hâlâ kolay",
+      "90 karakteri aşıyor"
+    ],
+    "question": "Futbol yazarlarınca İngiltere'de üç kez yılın futbolcusu seçilen ilk oyuncu kimdir?",
+    "answer": "Henry"
+  },
+  {
+    "id": "final-futbol-efsaneleri-111",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "90 karakteri aşıyor"
+    ],
+    "question": "Galatasaray taraftarlarının 'Komutan' lakabını taktığı Rumen futbolcu kimdir?",
+    "answer": "Hagi"
+  },
+  {
+    "id": "final-futbol-efsaneleri-116",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "1996'da kendi yarı sahasından kalecinin üzerinden gol atan İngiliz yıldız kimdi?",
+    "answer": "Beckham"
+  },
+  {
+    "id": "final-yemekler-104",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-yemekler",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kör çözüm uyuşmadı"
+    ],
+    "question": "Sonunda Parmesan ve tereyağıyla \"mantecatura\" yapılan İtalyan pirinç yemeği hangisi?",
+    "answer": "Risotto"
+  },
+  {
+    "id": "final-romanlar-107",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Hürriyet Pazar jürisinin En İyi 100 Roman listesinde birinci seçtiği Çukurova romanı?",
+    "answer": "İnce Memed"
+  },
+  {
+    "id": "final-romanlar-108",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "hâlâ kolay",
+      "hâlâ kolay"
+    ],
+    "question": "Kemal ile tezgâhtar Füsun'un 1975'te başlayan aşkını anlatan roman hangisidir?",
+    "answer": "Masumiyet Müzesi"
+  },
+  {
+    "id": "final-romanlar-119",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Yaratıcısının soyadıyla anılan varlığın romanda aslında hiç adı yoktur; eser hangisidir?",
+    "answer": "Frankenstein"
+  },
+  {
+    "id": "final-turk-sinemasi-103",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-turk-sinemasi",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Yeşilçam'ın \"dört yapraklı yoncası\"nda yönetmenlik de yapan tek oyuncu kimdir?",
+    "answer": "Türkan Şoray"
+  },
+  {
+    "id": "final-futbol-efsaneleri-102",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-futbol-efsaneleri",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Japon hayranlarınca 'Futbolun Tanrısı' lakabı verilen Brezilyalı efsane kimdir?",
+    "answer": "Zico"
+  },
+  {
+    "id": "final-romanlar-113",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-romanlar",
+    "reasons": [
+      "dengede zora",
+      "90 karakteri aşıyor",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "İlk hali 'On yıl 1805' adıyla gazetede tefrika edilen Tolstoy romanı hangisidir?",
+    "answer": "Savaş ve Barış"
+  },
+  {
+    "id": "final-markalar-101",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-markalar",
+    "reasons": [
+      "dengede zora",
+      "yarı harfle bulunmaz",
+      "hâlâ kolay"
+    ],
+    "question": "Yerli korku oyunu Kâbus 22'yi 2006'da piyasaya süren Türk elektronik şirketi hangisi?",
+    "answer": "Vestel"
+  },
+  {
+    "id": "final-dunya-sinemasi-106",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kör çözüm uyuşmadı, hâlâ kolay"
+    ],
+    "question": "Aslan Kral’da Simba ve Nala’nın yavrusunu törenle hayvanlara sunan bilge mandril kimdir?",
+    "answer": "Rafiki"
+  },
+  {
+    "id": "final-dunya-sinemasi-108",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "kaynakta doğrulanmadı, hâlâ kolay"
+    ],
+    "question": "Kara Şövalye’de Joker’in mafya toplantısında meşhur numarasını yaptığı nesne nedir?",
+    "answer": "Kalem"
+  },
+  {
+    "id": "final-hayvanlar-106",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-hayvanlar",
+    "reasons": [
+      "yarı harfle bulunmaz",
+      "hâlâ kolay",
+      "hâlâ kolay"
+    ],
+    "question": "Yarım metrelik dilinin ucundaki koyu mor renk güneşe karşı koruyan hayvan hangisidir?",
+    "answer": "Zürafa"
+  },
+  {
+    "id": "final-hayvanlar-107",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-hayvanlar",
+    "reasons": [
+      "kolay",
+      "hâlâ kolay",
+      "yarı harfle bulunmaz"
+    ],
+    "question": "Japonya'da cevizleri arabalara ezdirip kırdırmak için yola bırakan kuş hangisidir?",
+    "answer": "Karga"
+  },
+  {
+    "id": "final-mitoloji-111",
+    "stage": "final-zorlastirma",
+    "subcategory": "final-mitoloji",
+    "reasons": [
+      "kolay",
+      "90 karakteri aşıyor",
+      "hâlâ kolay"
+    ],
+    "question": "Yunan mitinde ölüler diyarının hükümdarı olan tanrı kimdi?",
+    "answer": "Hades"
+  },
+  {
+    "id": "final-cizgi-filmler-107",
+    "stage": "kullanici",
+    "subcategory": "final-cizgi-filmler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Dilek Perisi'nde Timmy'yi felaket dileklerden alıkoymaya çalışan akıllı peri kimdir?",
+    "answer": "Wanda"
+  },
+  {
+    "id": "final-diziler-108",
+    "stage": "kullanici",
+    "subcategory": "final-diziler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Fatmagül'ün Suçu Ne?'de Fırat Çelik'in oynadığı, nişanı bozan balıkçı kimdi?",
+    "answer": "Mustafa"
+  },
+  {
+    "id": "final-dunya-sinemasi-102",
+    "stage": "kullanici",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Matrix'te Morpheus’un Neo’ya sunduğu, gerçeği öğrenmesini sağlayan hapın rengi nedir?",
+    "answer": "Kırmızı"
+  },
+  {
+    "id": "final-insan-vucudu-101",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yetişkinin ağzında genellikle en arkada çıkan üçüncü azı dişlerine ne denir?",
+    "answer": "Yirmilik diş"
+  },
+  {
+    "id": "final-insan-vucudu-102",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Vücudun dış yüzeyini kaplayan ve en büyük organı oluşturan yapı hangisidir?",
+    "answer": "Deri"
+  },
+  {
+    "id": "final-insan-vucudu-103",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Vücudun en küçük kemiği, işitme zincirinin sonunda hangi organda bulunur?",
+    "answer": "Kulak"
+  },
+  {
+    "id": "final-insan-vucudu-104",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kan damarı içermeyip oksijenini gözyaşı ve havadan alan göz tabakası hangisidir?",
+    "answer": "Kornea"
+  },
+  {
+    "id": "final-insan-vucudu-105",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Göz bebeğinin boyutunu ayarlayan, renkli görünen halka hangisidir?",
+    "answer": "İris"
+  },
+  {
+    "id": "final-insan-vucudu-106",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Bir insan elinde, 14'ü parmaklarda olmak üzere toplam kaç kemik bulunur?",
+    "answer": "Yirmi yedi"
+  },
+  {
+    "id": "final-insan-vucudu-107",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Bir ayakta 7 tarsal ve 5 metatarsal kemik dâhil toplam kaç kemik bulunur?",
+    "answer": "Yirmi altı"
+  },
+  {
+    "id": "final-insan-vucudu-108",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Eritropoetin salgılayıp alyuvar üretimini tetikleyen çift organımız hangisidir?",
+    "answer": "Böbrek"
+  },
+  {
+    "id": "final-insan-vucudu-109",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Eski alyuvarları ayıklayan ve en büyük lenfatik organ olan yapı hangisidir?",
+    "answer": "Dalak"
+  },
+  {
+    "id": "final-insan-vucudu-110",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yutulan lokmayı mideye taşıyan kaslı boru hangisidir?",
+    "answer": "Yemek borusu"
+  },
+  {
+    "id": "final-insan-vucudu-111",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Koku almanın yanı sıra soluduğumuz havayı ısıtıp nemlendiren yapı hangisidir?",
+    "answer": "Burun"
+  },
+  {
+    "id": "final-insan-vucudu-112",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Dizden aşağıdaki bölümün arkasında belirginleşen kaslı kısma ne denir?",
+    "answer": "Baldır"
+  },
+  {
+    "id": "final-insan-vucudu-113",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Damarsız olduğu için zor iyileşen, kulak kepçesine şeklini veren doku hangisidir?",
+    "answer": "Kıkırdak"
+  },
+  {
+    "id": "final-insan-vucudu-114",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kasılma ve gevşemeyle kanı dolaşıma gönderen organ hangisidir?",
+    "answer": "Kalp"
+  },
+  {
+    "id": "final-insan-vucudu-115",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Gözün ortasındaki açıklık karanlıkta büyüyerek daha çok ışık alır; adı nedir?",
+    "answer": "Göz bebeği"
+  },
+  {
+    "id": "final-insan-vucudu-116",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yüzeyindeki papillalar sayesinde yiyeceğin tadına katkıda bulunan kaslı organ hangisidir?",
+    "answer": "Dil"
+  },
+  {
+    "id": "final-insan-vucudu-117",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Tadın algılanması için yiyecekteki maddeler öncelikle hangi sıvıda çözünür?",
+    "answer": "Tükürük"
+  },
+  {
+    "id": "final-insan-vucudu-118",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kalbe yer açan kardiyak çentiği olan, yalnızca iki loblu solunum organı hangisidir?",
+    "answer": "Sol akciğer"
+  },
+  {
+    "id": "final-mitoloji-103",
+    "stage": "kullanici",
+    "subcategory": "final-mitoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Yunan mitinde dokunduğu her şeyi altına çeviren kral kimdi?",
+    "answer": "Midas"
+  },
+  {
+    "id": "final-super-kahramanlar-106",
+    "stage": "kullanici",
+    "subcategory": "final-super-kahramanlar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "DC’de Gotham’ın suç dünyasında palyaço makyajı ve yeşil saçlarıyla bilinen kötü kimdir?",
+    "answer": "Joker"
+  },
+  {
+    "id": "final-super-kahramanlar-110",
+    "stage": "kullanici",
+    "subcategory": "final-super-kahramanlar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Marvel’da yıldızlararası maceralarında konuşan bir ağaç gibi görünen karakterin adı nedir?",
+    "answer": "Groot"
+  },
+  {
+    "id": "final-tarihe-gecenler-103",
+    "stage": "kullanici",
+    "subcategory": "final-tarihe-gecenler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Washington yürüyüşünde “Bir hayalim var” konuşmasını yapan sivil haklar lideri kimdi?",
+    "answer": "Martin Luther King"
+  },
+  {
+    "id": "final-ulkeler-103",
+    "stage": "kullanici",
+    "subcategory": "final-ulkeler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Kızıl Meydan ve Kremlin hangi ülkededir?",
+    "answer": "Rusya"
   }
 ]

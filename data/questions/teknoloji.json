@@ -621,5 +621,65 @@
     "category": "teknoloji",
     "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/%C4%B0Phone_(1._nesil)"
+  },
+  {
+    "id": "teknoloji-163",
+    "category": "teknoloji",
+    "type": "number",
+    "question": "Eski SMS standardında tek mesaj en fazla kaç karakterdi?",
+    "answer": 160,
+    "kind": "quantity",
+    "unit": "karakter",
+    "difficulty": "easy",
+    "explanation": "Twitter'ın 140 sınırı, SMS'teki 160 karakterden türemişti.",
+    "source": "https://www.latimes.com/archives/blogs/technology-blog/story/2009-02-18/twitter-creator-jack-dorsey-illuminates-the-sites-founding-document-part-i"
+  },
+  {
+    "id": "teknoloji-164",
+    "category": "teknoloji",
+    "type": "number",
+    "question": "PlayStation 2’nin standart ana belleği kaç megabayttı?",
+    "answer": 32,
+    "kind": "quantity",
+    "unit": "megabayt",
+    "difficulty": "easy",
+    "explanation": "PS2’nin ana belleği, ilk iPod’un RAM kapasitesiyle aynı sayıdaydı.",
+    "source": "https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications"
+  },
+  {
+    "id": "teknoloji-165",
+    "category": "teknoloji",
+    "type": "number",
+    "question": "İlk iPhone’un uzun kenarı kaç milimetreydi?",
+    "answer": 115,
+    "kind": "quantity",
+    "unit": "milimetre",
+    "difficulty": "easy",
+    "explanation": "İlk iPhone’un uzunluğu 115 milimetreydi.",
+    "source": "https://www.macrumors.com/2007/06/08/apples-iphone-specs-and-requirements/"
+  },
+  {
+    "id": "teknoloji-166",
+    "category": "teknoloji",
+    "type": "number",
+    "question": "Apple 2001'de ilk iPod'u ABD'de kaç dolarlık önerilen fiyatla sattı?",
+    "answer": 399,
+    "kind": "quantity",
+    "unit": "ABD doları",
+    "difficulty": "medium",
+    "explanation": "5 GB'lık ilk iPod, 10 Kasım 2001'de 399 dolardan satışa çıktı.",
+    "source": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+  },
+  {
+    "id": "teknoloji-167",
+    "category": "teknoloji",
+    "type": "number",
+    "question": "İlk iPhone'un 4 GB'lık modeli ABD'de kaç dolarlık fiyatla duyuruldu?",
+    "answer": 499,
+    "kind": "quantity",
+    "unit": "ABD doları",
+    "difficulty": "easy",
+    "explanation": "Apple 2007'de 4 GB modeli 499, 8 GB modeli 599 dolardan duyurdu.",
+    "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
   }
 ]

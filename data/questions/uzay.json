@@ -331,7 +331,7 @@
       "Güneş'ten uzağa"
     ],
     "answerIndex": 3,
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Güneş rüzgârı iyon kuyruğunu Güneş'ten uzağa iter.",
     "source": "https://tr.wikipedia.org/wiki/Kuyruklu_y%C4%B1ld%C4%B1z"
   },
@@ -618,5 +618,41 @@
     "difficulty": "medium",
     "explanation": "Bu ışınım, evrenin yaklaşık 380 bin yaşındaki hâlinin kalıntısıdır.",
     "source": "https://tr.wikipedia.org/wiki/Evrenin_kronolojisi"
+  },
+  {
+    "id": "uzay-142",
+    "category": "uzay",
+    "type": "number",
+    "question": "Apollo 11 görevi toplam kaç saat sürmüştür?",
+    "answer": 195,
+    "kind": "quantity",
+    "unit": "saat",
+    "difficulty": "easy",
+    "explanation": "Ay'a iniş ve dönüş, sekiz günden biraz uzun sürdü.",
+    "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_PAOMissionReport.html"
+  },
+  {
+    "id": "uzay-143",
+    "category": "uzay",
+    "type": "number",
+    "question": "1968-1972 arasındaki Apollo uçuşlarında toplam kaç farklı astronot Ay'a gitti?",
+    "answer": 24,
+    "kind": "quantity",
+    "unit": "astronot",
+    "difficulty": "medium",
+    "explanation": "Ay'a 24 kişi gitti ama yalnızca 12'si yüzeyde yürüdü.",
+    "source": "https://science.nasa.gov/moon/moon-walkers"
+  },
+  {
+    "id": "uzay-144",
+    "category": "uzay",
+    "type": "number",
+    "question": "Scott Kelly'nin 2015-2016'daki \"Uzayda Bir Yıl\" görevi kaç gün sürdü?",
+    "answer": 340,
+    "kind": "quantity",
+    "unit": "gün",
+    "difficulty": "easy",
+    "explanation": "Adı \"bir yıl\" olsa da görev ISS'te 340 gün sürdü.",
+    "source": "https://www.nasa.gov/news-release/nasa-astronaut-scott-kelly-returns-safely-to-earth-after-one-year-mission"
   }
 ]

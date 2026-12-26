@@ -1,0 +1,102 @@
+[
+  {
+    "id": "final-diziler-101",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Stranger Things’te çocukların Dungeons & Dragons grubunun lideri kimdi?",
+    "answer": "Mike",
+    "aliases": [
+      "Mike Wheeler"
+    ],
+    "difficulty": "medium",
+    "explanation": "Mike, arkadaş grubunun maceralarında sık sık öne çıkar.",
+    "source": "https://en.wikipedia.org/wiki/Stranger_Things"
+  },
+  {
+    "id": "final-diziler-102",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Zengin bir iş insanının yalısında yaşanan yasak aşk üçgenindeki genç yeğenin adı neydi?",
+    "answer": "Behlül",
+    "difficulty": "medium",
+    "explanation": "Adnan'ın yeğeni, Bihter'e âşık olan Behlül'dür.",
+    "source": "https://en.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_%282008_TV_series%29"
+  },
+  {
+    "id": "final-diziler-103",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Manhattan'daki altı arkadaştan paleontolog olan, boşanma şakalarına konu olan kimdi?",
+    "answer": "Ross",
+    "aliases": [
+      "Ross Geller"
+    ],
+    "difficulty": "medium",
+    "explanation": "Ross Geller, grubun paleontolog üyesidir.",
+    "source": "https://en.wikipedia.org/wiki/Friends"
+  },
+  {
+    "id": "final-diziler-104",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Game of Thrones'ta Neşe Kulesi'nde can verirken Ned'e oğlunu emanet eden kimdir?",
+    "answer": "Lyanna",
+    "aliases": [
+      "Lyanna Stark"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dizi, Jon'un annesinin Lyanna Stark olduğunu açığa çıkarır.",
+    "source": "https://en.wikipedia.org/wiki/The_Winds_of_Winter_(Game_of_Thrones)"
+  },
+  {
+    "id": "final-diziler-105",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Londra'daki suçları çözerken ünlü dedektifin yanında yaşayan doktorun soyadı neydi?",
+    "answer": "Watson",
+    "aliases": [
+      "John Watson",
+      "Dr Watson"
+    ],
+    "difficulty": "medium",
+    "explanation": "Doktor John Watson, Sherlock Holmes'un ev arkadaşı ve ortağıdır.",
+    "source": "https://en.wikipedia.org/wiki/John_Watson_%28Sherlock_Holmes%29"
+  },
+  {
+    "id": "final-diziler-106",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "İspanya Darphanesi baskınını planlayan dış stratejistin kod adı neydi?",
+    "answer": "Profesör",
+    "aliases": [
+      "Professor",
+      "El Profesor"
+    ],
+    "difficulty": "medium",
+    "explanation": "Soygun planının arkasındaki isim ekibin lideridir.",
+    "source": "https://en.wikipedia.org/wiki/Money_Heist"
+  },
+  {
+    "id": "final-diziler-107",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "Muhteşem Yüzyıl’da Hürrem’in saraya ilk geldiğinde kullandığı adı neydi?",
+    "answer": "Aleksandra",
+    "aliases": [
+      "Alexandra"
+    ],
+    "difficulty": "medium",
+    "explanation": "Hürrem, saraya Aleksandra adıyla getirilen cariyedir.",
+    "source": "https://en.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l"
+  },
+  {
+    "id": "final-diziler-109",
+    "category": "final-diziler",
+    "type": "final",
+    "question": "The Big Bang Theory’de komşu dairede yaşayan, oyuncu olmayı hayal eden garson kimdi?",
+    "answer": "Penny",
+    "difficulty": "medium",
+    "explanation": "Penny, iki fizikçinin karşı komşusuydu.",
+    "source": "https://en.wikipedia.org/wiki/The_Big_Bang_Theory"
+  }
+]

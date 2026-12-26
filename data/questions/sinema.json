@@ -690,5 +690,121 @@
     "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Aile_Aras%C4%B1nda",
     "id": "sinema-133"
+  },
+  {
+    "id": "sinema-134",
+    "category": "sinema",
+    "type": "number",
+    "question": "Breaking Bad dizisinin ana serisi toplam kaç bölümden oluşur?",
+    "answer": 62,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "difficulty": "easy",
+    "explanation": "Beş sezonluk ana hikâye 62 bölümde sona erdi.",
+    "source": "https://en.wikipedia.org/wiki/Breaking_Bad"
+  },
+  {
+    "id": "sinema-135",
+    "category": "sinema",
+    "type": "number",
+    "question": "Harry Potter ve Felsefe Taşı filminin sinema sürümü kaç dakika sürer?",
+    "answer": 152,
+    "kind": "quantity",
+    "unit": "dakika",
+    "difficulty": "easy",
+    "explanation": "Hogwarts’a ilk yolculuk sinema sürümünde 152 dakika sürüyor.",
+    "source": "https://www.bfi.org.uk/film/d18fa0be-c74c-5a88-92fe-179d3d69e268/harry-potter-and-the-sorcerers-stone"
+  },
+  {
+    "id": "sinema-136",
+    "category": "sinema",
+    "type": "number",
+    "question": "The Sopranos dizisi kaç bölüm sürdü?",
+    "answer": 86,
+    "kind": "quantity",
+    "unit": "bölüm",
+    "difficulty": "easy",
+    "explanation": "Tony Soprano'nun hikâyesi altı sezonda 86 bölüm sürdü.",
+    "source": "https://www.sky.com/watch/the-sopranos"
+  },
+  {
+    "id": "sanat-129",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "Psiko'nun duş sahnesinde kanı taklit etmek için ne kullanıldı?",
+    "options": [
+      "Domates püresi",
+      "Çikolata şurubu",
+      "Ahududu reçeli",
+      "Kırmızı mürekkep"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Siyah beyaz çekimde şurup daha gerçekçi görünüyordu.",
+    "source": "https://www.bfi.org.uk/interviews/psycho-shower-scene-alfred-hitchcock"
+  },
+  {
+    "id": "sanat-130",
+    "category": "sinema",
+    "type": "mcq",
+    "question": "Psiko, hangi gündelik eylemi gösteren ilk Amerikan filmi olarak anılır?",
+    "options": [
+      "Diş fırçalamak",
+      "Telefonla mesajlaşmak",
+      "Tuvaletin sifonunu çekmek",
+      "Bulaşık yıkamak"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Film, sifonun çekildiği ilk sinema filmi olarak anılır.",
+    "source": "https://time.com/3907090/original-review-1960-psycho/"
+  },
+  {
+    "id": "sinema-138",
+    "category": "sinema",
+    "type": "number",
+    "question": "The Beatles, ABD Billboard Hot 100'de kaç şarkıyla 1 numaraya çıktı?",
+    "answer": 20,
+    "kind": "quantity",
+    "unit": "şarkı",
+    "difficulty": "easy",
+    "explanation": "Beatles 1964-1970 arasında Hot 100'ün zirvesine tam 20 kez çıktı.",
+    "source": "https://www.guinnessworldrecords.com/world-records/70015-most-no-1-singles-on-us-chart"
+  },
+  {
+    "id": "sinema-139",
+    "category": "sinema",
+    "type": "number",
+    "question": "Michael Jackson'ın Thriller albümü Billboard 200'de toplam kaç hafta 1 numara kaldı?",
+    "answer": 37,
+    "kind": "quantity",
+    "unit": "hafta",
+    "difficulty": "medium",
+    "explanation": "Thriller 1983-84'te Billboard 200 listesinin zirvesinde toplam 37 hafta kaldı.",
+    "source": "https://grammy.com/news/michael-jackson-thriller-reaches-billboard-chart-milestone"
+  },
+  {
+    "id": "sinema-140",
+    "category": "sinema",
+    "type": "number",
+    "question": "Taylor Swift'in The Eras Tour'u 2023-2024'te toplam kaç konserden oluştu?",
+    "answer": 149,
+    "kind": "quantity",
+    "unit": "konser",
+    "difficulty": "easy",
+    "explanation": "Turne Mart 2023'ten Aralık 2024'e kadar 149 konser sürdü.",
+    "source": "https://www.guinnessworldrecords.com/world-records/69631-highest-grossing-music-tour"
+  },
+  {
+    "id": "sinema-141",
+    "category": "sinema",
+    "type": "number",
+    "question": "Beyoncé, 2025 Grammy töreni sonunda kariyerinde toplam kaç Grammy kazanmıştı?",
+    "answer": 35,
+    "kind": "quantity",
+    "unit": "Grammy ödülü",
+    "difficulty": "easy",
+    "explanation": "2025'te 3 ödül daha alınca toplamı 35'e çıktı, Grammy tarihinin zirvesi.",
+    "source": "https://www.grammy.com/news/beyonce-grammys-facts-renaissance-songs-albums-jay-z-kids-blue-ivy-destinys-child-collaborators-halo-queen-bey/"
   }
 ]

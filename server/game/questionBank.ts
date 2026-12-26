@@ -75,6 +75,8 @@ export interface QuestionBank {
   byId: Map<string, Question>;
   /** Sosyal turların içeriği (data/social). */
   social?: import('./social.js').SocialContent;
+  /** Soru id → grup no: aynı gruptan bir oyunda en fazla bir soru (data/exclusive-groups.json). */
+  exclusive?: Map<string, number>;
 }
 
 export const optionCount = (type: QuestionType) => (type === 'tf' ? TF_CHOICE_COUNT : CHOICE_COUNT);
@@ -211,8 +213,19 @@ export function loadQuestionBank(dataDir: string, opts: LoadOptions = {}): Quest
       if (!owners.includes(q?.category ?? '')) problems.push(`${f}/${q?.id ?? '?'}: category "${q?.category}" bu dosyayı kullanan alt kategorilerden biri değil`);
     }
   }
+  // Aynı oyunda birlikte çıkmayacak soru grupları (data/exclusive-groups.json: [["id1","id2"], …])
+  const exclusive = new Map<string, number>();
+  const exFile = join(dataDir, 'exclusive-groups.json');
+  if (existsSync(exFile)) {
+    (JSON.parse(readFileSync(exFile, 'utf8')) as string[][]).forEach((group, g) => {
+      for (const id of group) {
+        if (!byId.has(id)) problems.push(`exclusive-groups.json: ${id} bankada yok`);
+        exclusive.set(id, g);
+      }
+    });
+  }
   if (problems.length) throw new Error(`Soru bankası hatalı:\n- ${problems.join('\n- ')}`);
-  return { categories, byCategory, numbers, byId };
+  return { categories, byCategory, numbers, byId, ...(exclusive.size ? { exclusive } : {}) };
 }
 
 /** Birden çok alt kategorinin kullandığı dosyalar → o alt kategoriler. */

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "final-tarihe-gecenler-101",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Charles Barbier'nin 12 noktalı askeri kodunu sadeleştiren Fransız mucit kimdir?",
+    "answer": "Louis Braille",
+    "aliases": [
+      "Braille"
+    ],
+    "difficulty": "medium",
+    "explanation": "Sistemi 15 yaşındayken geliştirdi.",
+    "source": "https://en.wikipedia.org/wiki/Louis_Braille"
+  },
+  {
+    "id": "final-tarihe-gecenler-102",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Montgomery'de 'sivil haklar hareketinin annesi' diye anılan kadın kimdir?",
+    "answer": "Rosa Parks",
+    "aliases": [
+      "Rosa Park"
+    ],
+    "difficulty": "medium",
+    "explanation": "Montgomery otobüs boykotunun simgesi oldu.",
+    "source": "https://en.wikipedia.org/wiki/Rosa_Parks"
+  },
+  {
+    "id": "final-tarihe-gecenler-104",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Görelilik kuramıyla tanınan fizikçi Nobel'i hangi olguyu açıklamasıyla aldı?",
+    "answer": "Fotoelektrik etki",
+    "aliases": [
+      "Fotoelektrik olay"
+    ],
+    "difficulty": "medium",
+    "explanation": "Nobel ödülü, ışığın fotoelektrik etkisini açıklamasına verildi.",
+    "source": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "id": "final-tarihe-gecenler-105",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "“Kraliçenin Gerdanlığı” skandalıyla itibarı sarsılan Fransız kraliçesi kimdi?",
+    "answer": "Marie Antoinette",
+    "difficulty": "medium",
+    "explanation": "Bu sözün ona ait olduğuna dair kanıt bulunmuyor.",
+    "source": "https://en.wikipedia.org/wiki/Affair_of_the_Diamond_Necklace"
+  },
+  {
+    "id": "final-tarihe-gecenler-106",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Ay tutulmasını önceden bilerek Jamaika yerlilerinden erzak koparan kâşif kimdi?",
+    "answer": "Kristof Kolomb",
+    "aliases": [
+      "Christopher Columbus",
+      "Columbus"
+    ],
+    "difficulty": "medium",
+    "explanation": "Asya’ya ulaştığını sanarak Amerika kıtasına vardı.",
+    "source": "https://en.wikipedia.org/wiki/Christopher_Columbus"
+  },
+  {
+    "id": "final-tarihe-gecenler-107",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Hindistan'da tuz yasasını çiğneyip deniz suyundan tuz yapan bağımsızlık lideri kimdi?",
+    "answer": "Gandhi",
+    "aliases": [
+      "Mahatma Gandhi",
+      "Mohandas Gandhi"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dandi’de tuz yapması kitlesel itaatsizliği tetikledi.",
+    "source": "https://en.wikipedia.org/wiki/Salt_March"
+  },
+  {
+    "id": "final-tarihe-gecenler-108",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Dünya’nın evrenin merkezinde olmadığını savunduğu için yargılanan gökbilimci kimdi?",
+    "answer": "Galileo Galilei",
+    "aliases": [
+      "Galileo"
+    ],
+    "difficulty": "medium",
+    "explanation": "Güneş merkezli görüşü savunmasıyla yargılandı.",
+    "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "id": "final-tarihe-gecenler-109",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Makinelerin düşünüp düşünemeyeceğini “taklit oyunu” ile sınayan matematikçi kimdi?",
+    "answer": "Alan Turing",
+    "aliases": [
+      "Turing"
+    ],
+    "difficulty": "medium",
+    "explanation": "Şifre çözme çalışmaları Müttefiklere önemli katkı sağladı.",
+    "source": "https://en.wikipedia.org/wiki/Turing_test"
+  },
+  {
+    "id": "final-tarihe-gecenler-110",
+    "category": "final-tarihe-gecenler",
+    "type": "final",
+    "question": "Kendi hayatını ve fiziksel acılarını resimlerine taşıyan Meksikalı ressam kimdi?",
+    "answer": "Frida Kahlo",
+    "aliases": [
+      "Frida"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yaşamı ve yaşadığı acılar eserlerinde sıkça yer aldı.",
+    "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+  }
+]

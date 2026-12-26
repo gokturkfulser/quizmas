@@ -7,6 +7,8 @@ export interface StatEntry {
   questionId: string;
   /** Soru gösterildiğinde odadaki oyuncu sayısı. */
   shown: number;
+  /** Cevap veren oyuncu sayısı (zorluk ayarı için; eski kayıtlarda yok). */
+  answered?: number;
   /** Doğru cevap sayısı. */
   correct: number;
   /** Cevap verenlerin ortalama cevap süresi (ms); kimse cevaplamadıysa null. */

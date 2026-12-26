@@ -1,29 +1,6 @@
 [
   {
     "type": "final",
-    "question": "Futbol yazarlarınca İngiltere'de üç kez yılın futbolcusu seçilen ilk oyuncu kimdir?",
-    "answer": "Henry",
-    "aliases": [
-      "Thierry Henry"
-    ],
-    "explanation": "2003'te Avrupa'nın en golcüsü olarak Altın Ayakkabı'yı kazandı.",
-    "id": "final-futbol-efsaneleri-101",
-    "category": "final-futbol-efsaneleri",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Thierry_Henry"
-  },
-  {
-    "type": "final",
-    "question": "Japon hayranlarınca 'Futbolun Tanrısı' lakabı verilen Brezilyalı efsane kimdir?",
-    "answer": "Zico",
-    "explanation": "2002-2006 yılları arasında Japonya millî takımını çalıştırdı.",
-    "id": "final-futbol-efsaneleri-102",
-    "category": "final-futbol-efsaneleri",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Zico"
-  },
-  {
-    "type": "final",
     "question": "Otobiyografisi \"My Turn\" adıyla yayımlanan Hollandalı efsane futbolcu kimdir?",
     "answer": "Cruyff",
     "aliases": [
@@ -38,22 +15,22 @@
   },
   {
     "type": "final",
-    "question": "1995-1998 arasında Brezilya Spor Bakanlığı yapan efsane futbolcu kimdir?",
+    "question": "Adını mucit Thomas Edison'dan alan, üç kez dünya şampiyonu Brezilyalı efsane kimdir?",
     "answer": "Pele",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Kariyerinin son iki yılını New York Cosmos'ta geçirmiştir.",
     "category": "final-futbol-efsaneleri",
-    "source": "https://tr.wikipedia.org/wiki/Pel%C3%A9",
+    "source": "https://en.wikipedia.org/wiki/Pelé",
     "id": "final-futbol-efsaneleri-107"
   },
   {
     "type": "final",
-    "question": "\"Kara Panter\" lakaplı, Mozambik doğumlu Portekizli futbol efsanesi kimdir?",
+    "question": "1966 Dünya Kupası'nda 0-3 geriden Kuzey Kore'ye dört gol atan Portekizli kimdir?",
     "answer": "Eusébio",
-    "difficulty": "easy",
+    "difficulty": "hard",
     "explanation": "Benfica formasıyla çıktığı 715 maçta toplam 727 gol attı.",
     "category": "final-futbol-efsaneleri",
-    "source": "https://tr.wikipedia.org/wiki/Eus%C3%A9bio",
+    "source": "https://www.foxsports.com/watch/fmc-u913btkxcdijbodv",
     "id": "final-futbol-efsaneleri-108"
   },
   {
@@ -71,38 +48,24 @@
   },
   {
     "type": "final",
-    "question": "1997'de 21 yaşında Ballon d'Or'u kazanan, ödülün en genç sahibi kimdir?",
+    "question": "1994'te Cruzeiro'dan PSV'ye geçen, sonra Barcelona ve Inter'de oynayan Brezilyalı kimdir?",
     "answer": "Ronaldo",
     "aliases": [
       "Ronaldo Nazario"
     ],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "2002 Dünya Kupası finalinde iki gol atıp Altın Ayakkabı'yı aldı.",
     "category": "final-futbol-efsaneleri",
-    "source": "https://tr.wikipedia.org/wiki/Ronaldo_(Brezilyal%C4%B1_futbolcu)",
+    "source": "https://www.planetfootball.com/nostalgia/ronaldo-psv-became-global-superstar-greatest-story",
     "id": "final-futbol-efsaneleri-110"
-  },
-  {
-    "type": "final",
-    "question": "Galatasaray taraftarlarının 'Komutan' lakabını taktığı Rumen futbolcu kimdir?",
-    "answer": "Hagi",
-    "aliases": [
-      "Gheorghe Hagi",
-      "Gica Hagi"
-    ],
-    "difficulty": "medium",
-    "explanation": "Rumen taraftarlar onu 'Kral' olarak tanıyordu.",
-    "category": "final-futbol-efsaneleri",
-    "source": "https://tr.wikipedia.org/wiki/Gheorghe_Hagi",
-    "id": "final-futbol-efsaneleri-111"
   },
   {
     "id": "final-futbol-efsaneleri-112",
     "category": "final-futbol-efsaneleri",
     "type": "final",
-    "question": "2018-2024 arasında Liberya devlet başkanlığı yapan eski futbol yıldızı kimdir?",
+    "question": "1995'te Milan formasıyla Ballon d'Or kazanan ilk Afrikalı futbolcu kimdir?",
     "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/George_Weah",
+    "source": "https://www.90min.com/posts/ballon-d-or-1995-george-weah-delivers-football-s-greatest-individual-prize-to-africa",
     "answer": "Weah",
     "aliases": [
       "George Weah"
@@ -112,9 +75,9 @@
     "id": "final-futbol-efsaneleri-113",
     "category": "final-futbol-efsaneleri",
     "type": "final",
-    "question": "2006 Calciopoli skandalı sonrası Juventus'la Serie B'de oynamayı kabul eden kaleci?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Gianluigi_Buffon",
+    "question": "2001'de Parma'dan o güne dek en pahalı kaleci olarak Juventus'a geçen İtalyan kimdir?",
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Gianluigi_Buffon",
     "answer": "Buffon",
     "aliases": [
       "Gianluigi Buffon",
@@ -126,11 +89,65 @@
     "category": "final-futbol-efsaneleri",
     "type": "final",
     "question": "Kardeşi Brian ile FIFA 100 listesine giren Danimarkalı efsane futbolcu kimdir?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Michael_Laudrup",
     "answer": "Michael Laudrup",
     "aliases": [
       "Laudrup"
     ]
+  },
+  {
+    "id": "final-futbol-efsaneleri-115",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "1986'da İngiltere'ye karşı elle ve kendi yarı sahasından gol atan Arjantinli kimdi?",
+    "answer": "Maradona",
+    "aliases": [
+      "Diego Maradona",
+      "Diego Armando Maradona"
+    ],
+    "difficulty": "medium",
+    "explanation": "Aynı çeyrek finaldeki iki golü futbol tarihine geçti.",
+    "source": "https://en.wikipedia.org/wiki/Diego_Maradona"
+  },
+  {
+    "id": "final-futbol-efsaneleri-117",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "42 yaşında Dünya Kupası'nda gol atan Kamerunlu efsane kimdi?",
+    "answer": "Roger Milla",
+    "aliases": [
+      "Milla",
+      "Albert Roger Milla"
+    ],
+    "difficulty": "medium",
+    "explanation": "1994'te kendi yaş rekorunu golle geliştirdi.",
+    "source": "https://en.wikipedia.org/wiki/Roger_Milla"
+  },
+  {
+    "id": "final-futbol-efsaneleri-118",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Son maçına 28 yaşında çıkan, üç Ballon d'Or'lu Milan ve Hollanda forveti kimdi?",
+    "answer": "Van Basten",
+    "aliases": [
+      "Marco van Basten"
+    ],
+    "difficulty": "medium",
+    "explanation": "O gol, turnuvanın en unutulmaz finallerinden birine damga vurdu.",
+    "source": "https://en.wikipedia.org/wiki/Marco_van_Basten"
+  },
+  {
+    "id": "final-futbol-efsaneleri-119",
+    "category": "final-futbol-efsaneleri",
+    "type": "final",
+    "question": "Budist inancı ve saç modeli yüzünden 'İlahi At Kuyruğu' denen İtalyan futbolcu kim?",
+    "answer": "Baggio",
+    "aliases": [
+      "Roberto Baggio"
+    ],
+    "difficulty": "medium",
+    "explanation": "Finalin son penaltısı, kariyeriyle özdeşleşen acı bir ana dönüştü.",
+    "source": "https://en.wikipedia.org/wiki/Roberto_Baggio"
   }
 ]

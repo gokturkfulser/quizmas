@@ -1,0 +1,144 @@
+[
+  {
+    "id": "final-cizgi-filmler-101",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Deneyleri ablasınca sık sık bozulan gizli laboratuvar sahibi çocuk dâhi kimdi?",
+    "answer": "Dexter",
+    "aliases": [
+      "Dexter's Laboratory"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dexter laboratuvarını ailesinden gizlemeye çalışır.",
+    "source": "https://en.wikipedia.org/wiki/Dexter%27s_Laboratory"
+  },
+  {
+    "id": "final-cizgi-filmler-102",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Sünger Bob'un 2020 filminde Plankton'un kaçırıp Kral Poseidon'a götürdüğü hayvan kim?",
+    "answer": "Gary",
+    "difficulty": "medium",
+    "explanation": "Sünger Bob'un evcil salyangozu kedi gibi ses çıkarır.",
+    "source": "https://en.wikipedia.org/wiki/The_SpongeBob_Movie:_Sponge_on_the_Run"
+  },
+  {
+    "id": "final-cizgi-filmler-103",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Sünger Bob'un gizli köfte tarifini çalmaya çalışan küçük rakibinin adı nedir?",
+    "answer": "Plankton",
+    "aliases": [
+      "Sheldon Plankton"
+    ],
+    "difficulty": "medium",
+    "explanation": "Plankton, rakip restoranı işleten küçük karakterdir.",
+    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"
+  },
+  {
+    "id": "final-cizgi-filmler-104",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Sünger Bob'da, nükleer denemeleriyle bilinen bir atolün altındaki şehrin adı nedir?",
+    "answer": "Bikini Kasabası",
+    "aliases": [
+      "Bikini Bottom"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dizinin olayları çoğunlukla Bikini Bottom'da geçer.",
+    "source": "https://en.wikipedia.org/wiki/Bikini_Bottom"
+  },
+  {
+    "id": "final-cizgi-filmler-105",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Sünger Bob'un su altında dalış kıyafeti giyen Teksaslı sincap arkadaşı kimdir?",
+    "answer": "Sandy",
+    "aliases": [
+      "Sandy Cheeks"
+    ],
+    "difficulty": "medium",
+    "explanation": "Sandy, su altında özel bir kubbede yaşar.",
+    "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"
+  },
+  {
+    "id": "final-cizgi-filmler-106",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Tom ve Jerry'de, Tyke adlı yavrusunu kollayan baba buldogun adı nedir?",
+    "answer": "Spike",
+    "aliases": [
+      "Butch",
+      "Killer"
+    ],
+    "difficulty": "medium",
+    "explanation": "Spike, Jerry'ye yardım ederken Tom'la sık sık karşı karşıya gelir.",
+    "source": "https://en.wikipedia.org/wiki/Spike_and_Tyke"
+  },
+  {
+    "id": "final-cizgi-filmler-108",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Scooby Doo'nun cinsi olan, Almanya'da 'Deutsche Dogge' denen ırk hangisidir?",
+    "answer": "Danua",
+    "aliases": [
+      "Great Dane"
+    ],
+    "difficulty": "medium",
+    "explanation": "Scooby, Danua cinsi bir köpektir.",
+    "source": "https://en.wikipedia.org/wiki/Great_Dane"
+  },
+  {
+    "id": "final-cizgi-filmler-109",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Adventure Time'da Lady Rainicorn'la sevgili olan, viyola çalan karakter kimdir?",
+    "answer": "Jake",
+    "aliases": [
+      "Jake the Dog"
+    ],
+    "difficulty": "medium",
+    "explanation": "Büyü yeteneğiyle şeklini ve boyutunu değiştirebilir.",
+    "source": "https://en.wikipedia.org/wiki/Jake_the_Dog"
+  },
+  {
+    "id": "final-cizgi-filmler-110",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Ed, Edd ve Eddy'de odun parçasını hayali dostu gibi gören çocuk kimdir?",
+    "answer": "Jonny",
+    "aliases": [
+      "Johnny",
+      "Jonny 2x4"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bu sessiz dostuna Plank adını verir.",
+    "source": "https://en.wikipedia.org/wiki/Ed%2C_Edd_n_Eddy"
+  },
+  {
+    "id": "final-cizgi-filmler-111",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "Phineas ve Ferb'de uzun süre Jeremy'ye gizlice âşık olan kız kimdir?",
+    "answer": "Candace",
+    "aliases": [
+      "Candace Flynn"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kardeşlerinin projelerini annelerine kanıtlamaya uğraşır.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Phineas_and_Ferb_characters"
+  },
+  {
+    "id": "final-cizgi-filmler-112",
+    "category": "final-cizgi-filmler",
+    "type": "final",
+    "question": "LazyTown'ın viral 'We Are Number One' şarkısını söyleyen kötü karakter kimdir?",
+    "answer": "Robbie Rotten",
+    "aliases": [
+      "Robbie"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kahramanın enerjisine karşı kasabaya türlü oyunlar kurar.",
+    "source": "https://en.wikipedia.org/wiki/We_Are_Number_One"
+  }
+]

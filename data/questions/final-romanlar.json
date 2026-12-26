@@ -1,7 +1,7 @@
 [
   {
     "type": "final",
-    "question": "Polis şefi Javert'in Seine nehrine atlayarak intihar ettiği roman hangisidir?",
+    "question": "Kahramanın Madeleine adıyla belediye başkanı olduğu Victor Hugo romanı hangisi?",
     "answer": "Sefiller",
     "aliases": [
       "Les Miserables"
@@ -14,32 +14,10 @@
   },
   {
     "type": "final",
-    "question": "Hürriyet Pazar jürisinin En İyi 100 Roman listesinde birinci seçtiği Çukurova romanı?",
-    "answer": "İnce Memed",
-    "aliases": [],
-    "difficulty": "easy",
-    "explanation": "Roman 1956'da Varlık Roman Armağanı'nı kazandı.",
-    "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/%C4%B0nce_Memed",
-    "id": "final-romanlar-107"
-  },
-  {
-    "type": "final",
-    "question": "Kemal ile tezgâhtar Füsun'un 1975'te başlayan aşkını anlatan roman hangisidir?",
-    "answer": "Masumiyet Müzesi",
-    "aliases": [],
-    "difficulty": "easy",
-    "explanation": "Roman 29 Ağustos 2008'de İletişim Yayınları'nca yayımlandı.",
-    "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/Masumiyet_M%C3%BCzesi",
-    "id": "final-romanlar-108"
-  },
-  {
-    "type": "final",
-    "question": "Yusuf Atılgan'ın C. adlı karakteri anlatan 1959 tarihli ilk romanı hangisidir?",
+    "question": "Babasından kalan kiralarla çalışmadan geçinen C.'yi anlatan Yusuf Atılgan romanı?",
     "answer": "Aylak Adam",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Roman kış, ilkyaz, yaz ve güz olmak üzere dört mevsim başlığından oluşur.",
     "category": "final-romanlar",
     "source": "https://tr.wikipedia.org/wiki/Aylak_Adam",
@@ -47,54 +25,43 @@
   },
   {
     "type": "final",
-    "question": "Bölümleri İhsan, Nuran, Suat ve Mümtaz adlarını taşıyan Tanpınar romanı hangisidir?",
+    "question": "Radyoda savaşın başladığını duyan Mümtaz'ın yıkılışıyla biten Tanpınar romanı?",
     "answer": "Huzur",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Tanpınar'ın ilk romanıdır ve 1949'da kitap olarak basılmıştır.",
     "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/Huzur_(roman)",
+    "source": "https://www.turkedebiyati.org/huzur-ahmet-hamdi-tanpinar/",
     "id": "final-romanlar-110"
   },
   {
     "type": "final",
-    "question": "Orhan Pamuk'un, Şeküre ile teyze oğlu Kara'nın başkahraman olduğu romanı hangisidir?",
+    "question": "Bölümlerini bir köpeğin ve sahte bir altın sikkenin de anlattığı Pamuk romanı?",
     "answer": "Benim Adım Kırmızı",
     "aliases": [],
-    "difficulty": "easy",
+    "difficulty": "medium",
     "explanation": "Roman 2003'te International IMPAC Dublin Literary Award'u kazandı.",
     "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/Benim_Ad%C4%B1m_K%C4%B1rm%C4%B1z%C4%B1",
+    "source": "https://en.wikipedia.org/wiki/My_Name_Is_Red",
     "id": "final-romanlar-111"
   },
   {
     "type": "final",
-    "question": "İlk kez 1935'te Londra'da 'The Clown and His Daughter' adıyla çıkan roman hangisidir?",
+    "question": "İlk kez 1935'te Londra'da 'The Clown and His Daughter' adıyla çıkan Türk romanı hangisi?",
     "answer": "Sinekli Bakkal",
     "aliases": [],
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Eser Ekim 1935'ten itibaren Haber gazetesinde tefrika edildi.",
     "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/Sinekli_Bakkal",
+    "source": "https://en.wikipedia.org/wiki/The_Clown_and_His_Daughter",
     "id": "final-romanlar-112"
-  },
-  {
-    "type": "final",
-    "question": "İlk hali 'On yıl 1805' adıyla gazetede tefrika edilen Tolstoy romanı hangisidir?",
-    "answer": "Savaş ve Barış",
-    "aliases": [],
-    "difficulty": "medium",
-    "explanation": "2009'da Newsweek'in Top 100 Kitaplar listesinde birinci oldu.",
-    "category": "final-romanlar",
-    "source": "https://tr.wikipedia.org/wiki/Sava%C5%9F_ve_Bar%C4%B1%C5%9F",
-    "id": "final-romanlar-113"
   },
   {
     "id": "final-romanlar-114",
     "category": "final-romanlar",
     "type": "final",
     "question": "Sabahattin Ali'nin 1931'de Aydın cezaevinde tanıştığı bir mahkûmdan esinlendiği roman?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/Kuyucakl%C4%B1_Yusuf",
     "answer": "Kuyucaklı Yusuf",
     "aliases": []
@@ -104,7 +71,7 @@
     "category": "final-romanlar",
     "type": "final",
     "question": "Adını 12. yüzyıldan bir Benedikten keşişin dizesinden alan Umberto Eco romanı?",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "source": "https://tr.wikipedia.org/wiki/The_Name_of_the_Rose",
     "answer": "Gülün Adı",
     "aliases": [
@@ -123,5 +90,31 @@
     "aliases": [
       "Kinyas"
     ]
+  },
+  {
+    "id": "final-romanlar-117",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Bir portre yaşlanırken sahibinin genç kaldığı Oscar Wilde romanı hangisidir?",
+    "answer": "Dorian Gray",
+    "difficulty": "medium",
+    "explanation": "Dorian'ın dileğiyle yaşlanma portreye geçer.",
+    "source": "https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray",
+    "aliases": [
+      "Dorian Gray'in Portresi"
+    ]
+  },
+  {
+    "id": "final-romanlar-118",
+    "category": "final-romanlar",
+    "type": "final",
+    "question": "Bir kontun İngiltere'ye taşınıp kasaba halkına musallat olduğu vampir romanı hangisidir?",
+    "answer": "Drakula",
+    "aliases": [
+      "Dracula"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bram Stoker'ın meşhur vampir romanıdır.",
+    "source": "https://en.wikipedia.org/wiki/Dracula"
   }
 ]

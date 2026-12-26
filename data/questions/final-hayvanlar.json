@@ -1,0 +1,120 @@
+[
+  {
+    "id": "final-hayvanlar-101",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Hangi Avustralya keselisinin dışkısı küp şeklindedir?",
+    "answer": "Vombat",
+    "aliases": [
+      "Wombat"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bağırsak yapısı, dışkısının küp biçiminde oluşmasını sağlar.",
+    "source": "https://en.wikipedia.org/wiki/Wombat"
+  },
+  {
+    "id": "final-hayvanlar-102",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Göğsünde taşla kabuk kıran, memeliler içinde en yoğun kürklü hayvan hangisidir?",
+    "answer": "Deniz samuru",
+    "aliases": [
+      "Sea otter",
+      "Su samuru"
+    ],
+    "difficulty": "hard",
+    "explanation": "Dinlenirken denize sürüklenmemek için yosunlara sarılabilir.",
+    "source": "https://www.guinnessworldrecords.com/world-records/77983-densest-fur"
+  },
+  {
+    "id": "final-hayvanlar-103",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Yavruları grimsi tüylerle doğan, gagasını ters çevirerek beslenen kuş hangisidir?",
+    "answer": "Flamingo",
+    "difficulty": "medium",
+    "explanation": "Besinindeki karotenoid pigmentler tüylerine pembe ton verir.",
+    "source": "https://en.wikipedia.org/wiki/Flamingo"
+  },
+  {
+    "id": "final-hayvanlar-104",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Türkçede dişisine 'maya', bir yaşından küçük yavrusuna 'köşek' denen hayvan hangisi?",
+    "answer": "Deve",
+    "aliases": [
+      "Camel"
+    ],
+    "difficulty": "medium",
+    "explanation": "Hörgüçteki yağ, yiyecek azlığında enerji sağlar.",
+    "source": "https://yandex.com.tr/yacevap/t/deve"
+  },
+  {
+    "id": "final-hayvanlar-105",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Hangi deniz memelisi dinlenirken beyninin yarısını uyutup bir gözünü açık tutabilir?",
+    "answer": "Yunus",
+    "aliases": [
+      "Dolphin"
+    ],
+    "difficulty": "medium",
+    "explanation": "Yarım beyin uykusu, nefes alıp çevreyi kollamasına yardım eder.",
+    "source": "https://www.wwf.org.uk/learn/fascinating-facts/dolphins"
+  },
+  {
+    "id": "final-hayvanlar-108",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Larvayı kraliçe jölesiyle besleyerek kraliçeye dönüştüren böcek hangisidir?",
+    "answer": "Bal arısı",
+    "aliases": [
+      "Balari",
+      "Honey bee",
+      "Honeybee",
+      "Arı"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dansın yönü ve süresi, besinin yönü ve uzaklığı hakkında bilgi verir.",
+    "source": "https://en.wikipedia.org/wiki/Royal_jelly"
+  },
+  {
+    "id": "final-hayvanlar-109",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Süngerimsi kafatası kemikleri darbe emici tasarımlara ilham veren kuş hangisidir?",
+    "answer": "Ağaçkakan",
+    "aliases": [
+      "Woodpecker"
+    ],
+    "difficulty": "medium",
+    "explanation": "Dil kemiği kafatasının dışından dolanarak beynin çevresine uzanır.",
+    "source": "https://www.popsci.com/technology/article/2011-02/woodpecker-heads-inspire-new-cushioning-systems-electronics-and-humans/"
+  },
+  {
+    "id": "final-hayvanlar-110",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Yutarken gözlerini aşağı çekip yiyeceği boğazına itmeye yardım eden hayvan hangisidir?",
+    "answer": "Kurbağa",
+    "aliases": [
+      "Frog"
+    ],
+    "difficulty": "medium",
+    "explanation": "Gözleri yutma sırasında kafatasındaki boşluklardan içeri çekilir.",
+    "source": "https://en.wikipedia.org/wiki/Frog"
+  },
+  {
+    "id": "final-hayvanlar-111",
+    "category": "final-hayvanlar",
+    "type": "final",
+    "question": "Kulakları kafatasında asimetrik konumlu olup avını sesle bulan kuş hangisidir?",
+    "answer": "Baykuş",
+    "aliases": [
+      "Owl"
+    ],
+    "difficulty": "medium",
+    "explanation": "Tüp biçimli gözleri yuvalarında hareket etmez.",
+    "source": "https://en.wikipedia.org/wiki/Owl"
+  }
+]

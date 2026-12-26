@@ -544,5 +544,21 @@
     ],
     "answerIndex": 2,
     "difficulty": "medium"
+  },
+  {
+    "id": "sanat-131",
+    "category": "sanat",
+    "type": "mcq",
+    "question": "Dalí, Walt Disney'le hangi kısa film üzerinde çalıştı?",
+    "options": [
+      "Dumbo",
+      "Saludos Amigos",
+      "Fantasia",
+      "Destino"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "İkili, Dalí'nin tasarladığı bir animasyon kısa filmi için buluştu.",
+    "source": "https://www.waltdisney.org/blog/walt-disney-treasures-salvador-dali"
   }
 ]

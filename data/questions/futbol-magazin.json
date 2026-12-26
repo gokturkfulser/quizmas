@@ -389,5 +389,101 @@
       "PSV Eindhoven"
     ],
     "answerIndex": 0
+  },
+  {
+    "id": "futbol-magazin-134",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Euro 2008'de Çekya karşısında son dakikalarda iki gol atan Türk futbolcu kimdi?",
+    "options": [
+      "Arda Turan",
+      "Tuncay Şanlı",
+      "Nihat Kahveci",
+      "Semih Şentürk"
+    ],
+    "answerIndex": 2,
+    "difficulty": "easy",
+    "explanation": "Nihat Kahveci, iki dakikada attığı gollerle maçı çevirdi.",
+    "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2008_Group_A"
+  },
+  {
+    "id": "futbol-magazin-135",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "2002 Dünya Kupası çeyrek finalinde Senegal'i eleyen altın golü kim attı?",
+    "options": [
+      "Hasan Şaş",
+      "Nihat Kahveci",
+      "Ümit Davala",
+      "İlhan Mansız"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İlhan Mansız, uzatmada attığı golle Türkiye'yi yarı finale taşıdı.",
+    "source": "https://en.wikipedia.org/wiki/%C4%B0lhan_Mans%C4%B1z"
+  },
+  {
+    "id": "futbol-magazin-136",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "2002 yarı finalinde İlhan Mansız'ın Roberto Carlos'a yaptığı hareket neydi?",
+    "options": [
+      "Gökkuşağı çalımı",
+      "Elastico",
+      "Rabona",
+      "Topuk pası"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Mansız, Brezilyalı savunmacıya gökkuşağı çalımı yaptı.",
+    "source": "https://en.wikipedia.org/wiki/%C4%B0lhan_Mans%C4%B1z"
+  },
+  {
+    "id": "futbol-magazin-137",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Euro 2008'de Çekya maçında kaleci atılınca kaleye kim geçti?",
+    "options": [
+      "Sabri Sarıoğlu",
+      "Tuncay Şanlı",
+      "Emre Aşık",
+      "Hamit Altıntop"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Oyuncu değişikliği hakkı kalmayınca Tuncay kaleye geçti.",
+    "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2008_Group_A"
+  },
+  {
+    "id": "futbol-magazin-138",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "1998 Dünya Kupası'nda Arjantin maçında kırmızı kart gören İngiliz kimdi?",
+    "options": [
+      "Paul Scholes",
+      "Michael Owen",
+      "David Beckham",
+      "Alan Shearer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Beckham, Diego Simeone'ye yaptığı hareket sonrası oyundan atıldı.",
+    "source": "https://inside.fifa.com/tournaments/mens/worldcup/1998france/news/when-david-met-diego-2851710"
+  },
+  {
+    "id": "futbol-magazin-139",
+    "category": "futbol-magazin",
+    "type": "mcq",
+    "question": "Balotelli, “Why Always Me?” yazılı tişörtünü hangi derbide gösterdi?",
+    "options": [
+      "Liverpool derbisi",
+      "Londra derbisi",
+      "Roma derbisi",
+      "Manchester derbisi"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "Tişörtü, United karşısındaki 6-1'lik galibiyette ortaya çıkardı.",
+    "source": "https://www.premierleague.com/en/news/97553"
   }
 ]

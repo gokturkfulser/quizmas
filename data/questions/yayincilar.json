@@ -127,22 +127,6 @@
   },
   {
     "type": "mcq",
-    "question": "2019'da Reynmen'i YouTube sistemini manipüle etmekle kim suçladı?",
-    "options": [
-      "Zeynep Bastık",
-      "Bilal Sonses",
-      "Işın Karaca",
-      "Semicenk"
-    ],
-    "answerIndex": 2,
-    "explanation": "Demet Akalın da sahtekârlık iddia eden bir paylaşımı beğendi.",
-    "id": "yayincilar-109",
-    "category": "yayincilar",
-    "difficulty": "medium",
-    "source": "https://tr.wikipedia.org/wiki/Reynmen"
-  },
-  {
-    "type": "mcq",
     "question": "Orkun Işıtmak, YouTube'daki 'Kirli Çamaşırlar' konseptini hangi platforma taşıdı?",
     "options": [
       "Netflix",
@@ -312,5 +296,69 @@
     "category": "yayincilar",
     "difficulty": "easy",
     "source": "https://tr.wikipedia.org/wiki/Ruhi_%C3%87enet"
+  },
+  {
+    "id": "yayincilar-127",
+    "category": "yayincilar",
+    "type": "mcq",
+    "question": "Mark Rober’ın paket hırsızlarına hazırladığı tuzak ne püskürtüyordu?",
+    "options": [
+      "Köpük ve mürekkep",
+      "Sim ve kötü koku",
+      "Boya ve su",
+      "Un ve biber"
+    ],
+    "answerIndex": 1,
+    "difficulty": "hard",
+    "explanation": "Düzenek sim püskürtüyor, ayrıca kötü koku yayıyordu.",
+    "source": "https://en.wikipedia.org/wiki/Mark_Rober"
+  },
+  {
+    "id": "yayincilar-128",
+    "category": "yayincilar",
+    "type": "mcq",
+    "question": "Markiplier’ın adındaki “iplier” hangi kelimeden geliyor?",
+    "options": [
+      "Explorer",
+      "Amplifier",
+      "Multiplier",
+      "Pioneer"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medium",
+    "explanation": "Markiplier, Mark ve multiplier kelimelerinin birleşimidir.",
+    "source": "https://en.wikipedia.org/wiki/Markiplier"
+  },
+  {
+    "id": "yayincilar-129",
+    "category": "yayincilar",
+    "type": "mcq",
+    "question": "MrBeast’in ilk kullanıcı adı hangisiydi?",
+    "options": [
+      "BeastGaming",
+      "BeastMode",
+      "JimmyPlays",
+      "MrBeast6000"
+    ],
+    "answerIndex": 3,
+    "difficulty": "medium",
+    "explanation": "İlk videolarını MrBeast6000 adıyla yükledi.",
+    "source": "https://en.wikipedia.org/wiki/MrBeast"
+  },
+  {
+    "id": "yayincilar-130",
+    "category": "yayincilar",
+    "type": "mcq",
+    "question": "YouTube’a yüklenen ilk videoda kurucu Jawed Karim neyin önündeydi?",
+    "options": [
+      "İki filin",
+      "Bir akvaryumun",
+      "Bir penguen havuzunun",
+      "Bir aslan kafesinin"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Kısa videoda Karim, San Diego Hayvanat Bahçesi’ndeki iki filin önünde durur.",
+    "source": "https://en.wikipedia.org/wiki/Me_at_the_zoo"
   }
 ]

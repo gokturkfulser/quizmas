@@ -84,7 +84,11 @@ describe('soru doğrulama', () => {
     expect(classic.filter((c) => c.parent === 'ozel').map((c) => c.id)).toEqual(['yilbasi']);
     for (const c of classic) expect(c.count, c.id).toBeGreaterThanOrEqual(25);
     expect(subs.filter((c) => c.round === 'fun')).toHaveLength(14);
-    expect(subs.filter((c) => c.round === 'final')).toHaveLength(10);
+    // Final: 19 kategori; her birinde en az 4 soru (finalde 4 tur)
+    const finals = subs.filter((c) => c.round === 'final');
+    expect(finals).toHaveLength(19);
+    expect(finals.map((c) => c.id)).not.toContain('final-insan-vucudu');
+    for (const c of finals) expect(c.count, c.id).toBeGreaterThanOrEqual(4);
     expect(subs.filter((c) => c.round !== 'final').reduce((s, c) => s + c.count, 0)).toBeGreaterThanOrEqual(700);
     const withTest = loadQuestionBank(join(findRoot(), 'data'), { testMode: true });
     expect(withTest.categories.filter((c) => c.test && !c.parent).map((c) => c.id)).toEqual(['test', 'test-eglence-turu', 'test-final']);

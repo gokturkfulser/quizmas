@@ -540,21 +540,6 @@
     "answerIndex": 3
   },
   {
-    "id": "turk-tarihi-120",
-    "category": "turk-tarihi",
-    "type": "mcq",
-    "question": "\"Lale Devri\" adlandırması ilk kez hangi şairin bir sohbetteki tanımıyla doğmuştur?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Lale_Devri",
-    "options": [
-      "Nedim",
-      "Ahmet Haşim",
-      "Tevfik Fikret",
-      "Yahya Kemal"
-    ],
-    "answerIndex": 3
-  },
-  {
     "id": "turk-tarihi-121",
     "category": "turk-tarihi",
     "type": "mcq",

@@ -106,7 +106,7 @@
     "explanation": "İlk sezonda rakip takımlar Kuzey ve Güney olarak adlandırıldı.",
     "id": "yarisma-programlari-107",
     "category": "yarisma-programlari",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye"
   },
   {
@@ -377,5 +377,37 @@
     "category": "yarisma-programlari",
     "source": "https://tr.wikipedia.org/wiki/Survivor_T%C3%BCrkiye",
     "id": "yarisma-programlari-132"
+  },
+  {
+    "id": "yarisma-programlari-133",
+    "category": "yarisma-programlari",
+    "type": "mcq",
+    "question": "The Voice seçmelerinde koçların sandalyeleri başlangıçta hangi yöne dönüktür?",
+    "options": [
+      "Yana",
+      "Jüri masasına",
+      "Sahneye",
+      "Seyirciye"
+    ],
+    "answerIndex": 3,
+    "difficulty": "easy",
+    "explanation": "Koçlar yarışmacıyı görmeden dinleyebilmek için seyirciye döner.",
+    "source": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)"
+  },
+  {
+    "id": "yarisma-programlari-135",
+    "category": "yarisma-programlari",
+    "type": "mcq",
+    "question": "The Voice formatının ilk ortaya çıktığı ülke hangisidir?",
+    "options": [
+      "Danimarka",
+      "Hollanda",
+      "İsveç",
+      "Belçika"
+    ],
+    "answerIndex": 1,
+    "difficulty": "medium",
+    "explanation": "Formatın ilk sürümü Hollanda'da The Voice of Holland adıyla çıktı.",
+    "source": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)"
   }
 ]

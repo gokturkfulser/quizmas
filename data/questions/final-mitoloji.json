@@ -1,0 +1,123 @@
+[
+  {
+    "id": "final-mitoloji-101",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "İskandinav mitinde kurt Fenrir'in ve dünya yılanı Jörmungandr'ın babası kimdi?",
+    "answer": "Loki",
+    "difficulty": "medium",
+    "explanation": "Öykülerde hem tanrılara yardım eder hem de sorun çıkarır.",
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "final-mitoloji-102",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Yunan mitinde balmumlu kanatlarla uçup denize düşen genç kimdi?",
+    "answer": "İkarus",
+    "aliases": [
+      "Icarus",
+      "İkaros"
+    ],
+    "difficulty": "medium",
+    "explanation": "Güneşe fazla yaklaşınca kanatlarındaki balmumu eridi.",
+    "source": "https://en.wikipedia.org/wiki/Icarus"
+  },
+  {
+    "id": "final-mitoloji-104",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Yunan mitinde Typhon ile Ekhidna'nın, Hades'in kapısını bekleyen yavrusu kimdir?",
+    "answer": "Kerberos",
+    "aliases": [
+      "Cerberus",
+      "Kerberus"
+    ],
+    "difficulty": "hard",
+    "explanation": "Canlıların ölüler diyarına girip çıkmasını gözetirdi.",
+    "source": "https://en.wikipedia.org/wiki/Cerberus"
+  },
+  {
+    "id": "final-mitoloji-105",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Yunan mitinde kesilen başı yeniden çıkan ve Herakles’in öldürdüğü yaratık hangisiydi?",
+    "answer": "Hidra",
+    "aliases": [
+      "Hydra",
+      "Lerna Hidrası"
+    ],
+    "difficulty": "medium",
+    "explanation": "Kesilen başlarının yerine yenileri çıkıyordu.",
+    "source": "https://en.wikipedia.org/wiki/Lernaean_Hydra"
+  },
+  {
+    "id": "final-mitoloji-106",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Leda ile kuğu kılığındaki Zeus'un kızı olan Spartalı kraliçe kimdir?",
+    "answer": "Helen",
+    "aliases": [
+      "Helena",
+      "Helen of Troy"
+    ],
+    "difficulty": "medium",
+    "explanation": "Sparta'dan kaçırılması savaşın efsanevi nedeni sayılır.",
+    "source": "https://en.wikipedia.org/wiki/Helen_of_Troy"
+  },
+  {
+    "id": "final-mitoloji-107",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Yunan mitinde Truva’nın düşmesini sağlayan tahta düzeneğin fikri kimden çıktı?",
+    "answer": "Odysseus",
+    "aliases": [
+      "Odisseus",
+      "Ulysses"
+    ],
+    "difficulty": "medium",
+    "explanation": "Tahta at planı onun kurnazlığıyla ilişkilendirilir.",
+    "source": "https://en.wikipedia.org/wiki/Trojan_Horse"
+  },
+  {
+    "id": "final-mitoloji-108",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Roma'nın kuruluş efsanesindeki, kurttan süt emen ikizler kimdi?",
+    "answer": "Romulus ve Remus",
+    "aliases": [
+      "Romolo ve Remo",
+      "Romulus Remus",
+      "Remus ve Romulus"
+    ],
+    "difficulty": "hard",
+    "explanation": "Efsaneye göre ikiz kardeşlerden biri şehre adını verdi.",
+    "source": "https://en.wikipedia.org/wiki/Romulus_and_Remus"
+  },
+  {
+    "id": "final-mitoloji-109",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "İskandinav mitinde, bilgelik için bir gözünü feda eden tanrı kimdi?",
+    "answer": "Odin",
+    "aliases": [
+      "Wodan"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bilgi ve bilgelik uğruna gözünü verdiği anlatılır.",
+    "source": "https://en.wikipedia.org/wiki/Odin"
+  },
+  {
+    "id": "final-mitoloji-110",
+    "category": "final-mitoloji",
+    "type": "final",
+    "question": "Yunan mitinde, av yayı ve geyikle özdeşleşen Apollon’un ikiz kardeşi kimdi?",
+    "answer": "Artemis",
+    "aliases": [
+      "Diana"
+    ],
+    "difficulty": "medium",
+    "explanation": "Artemis, avcılık ve vahşi doğayla ilişkilendirilen tanrıçadır.",
+    "source": "https://en.wikipedia.org/wiki/Artemis"
+  }
+]

@@ -393,5 +393,37 @@
     "category": "magazin",
     "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C5%9Fen",
     "id": "magazin-135"
+  },
+  {
+    "id": "magazin-136",
+    "category": "magazin",
+    "type": "mcq",
+    "question": "Bradley Cooper, Georgetown'da okurken hangi dili akıcı öğrendi?",
+    "options": [
+      "İtalyanca",
+      "İspanyolca",
+      "Fransızca",
+      "Almanca"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Üniversite yıllarında Fransa'da değişim öğrencisi de oldu.",
+    "source": "https://en.wikipedia.org/wiki/Bradley_Cooper"
+  },
+  {
+    "id": "magazin-138",
+    "category": "magazin",
+    "type": "mcq",
+    "question": "Ed Sheeran, Game of Thrones'ta hangi taraftan bir askeri oynadı?",
+    "options": [
+      "Lannister",
+      "Targaryen",
+      "Stark",
+      "Greyjoy"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Kısa rolünde Arya'nın karşılaştığı bir Lannister askeriydi.",
+    "source": "https://en.wikipedia.org/wiki/Dragonstone_(Game_of_Thrones_episode)"
   }
 ]

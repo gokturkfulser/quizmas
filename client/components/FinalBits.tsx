@@ -45,7 +45,7 @@ export function FinalScores({ final, active, label, compact = false, me }: { fin
   );
 }
 
-/** Kategori tahtası: 10 kategori; seçilen kategori tahtadan düşer. onPick verilirse seçilebilir. */
+/** Kategori tahtası: 10 kategori (20 kategoriden rastgele); seçilen kategori tahtadan düşer. onPick verilirse seçilebilir. */
 export function FinalBoard({ final, onPick, compact = false }: { final: FinalView; onPick?: (id: string) => void; compact?: boolean }) {
   const prevTaken = useRef<Set<string> | null>(null);
   const [falling, setFalling] = useState<Set<string>>(new Set());
@@ -66,7 +66,7 @@ export function FinalBoard({ final, onPick, compact = false }: { final: FinalVie
         const can = !!onPick && !c.taken && c.available;
         if (c.taken && !falling.has(c.id))
           return (
-            <div key={c.id} className={`grid place-items-center rounded-2xl border border-dashed border-white/12 text-ink-500 ${compact ? 'h-12 text-xs' : 'h-28 text-sm'}`}>
+            <div key={c.id} className={`grid place-items-center rounded-2xl border border-dashed border-white/12 text-ink-500 ${compact ? 'min-h-12 text-xs' : 'h-28 text-sm'}`}>
               <span className="truncate px-2">{nameOf(final, c.by)} seçti</span>
             </div>
           );
@@ -76,14 +76,14 @@ export function FinalBoard({ final, onPick, compact = false }: { final: FinalVie
             type="button"
             disabled={!can}
             onClick={() => can && onPick!(c.id)}
-            className={`relative flex items-center overflow-hidden rounded-2xl text-left ring-1 ${compact ? 'h-12 gap-2 px-3' : 'h-28 flex-col justify-center gap-2 px-4 text-center'} ${
+            className={`relative flex items-center overflow-hidden rounded-2xl text-left ring-1 ${compact ? 'min-h-12 gap-2 px-3 py-1.5' : 'h-28 flex-col justify-center gap-2 px-4 text-center'} ${
               falling.has(c.id) ? 'anim-tile-fall bg-gold-300/30 ring-gold-300' : can ? 'bg-gradient-to-b from-plum-500/40 to-night-800/80 ring-gold-300/45 hover:ring-gold-300 active:scale-[0.97]' : 'bg-gradient-to-b from-plum-500/25 to-night-800/70 ring-white/12'
             } ${c.available ? '' : 'opacity-40'}`}
             style={{ animationDelay: falling.has(c.id) ? '0ms' : undefined, transition: 'transform 120ms var(--ease-out-expo)' }}
           >
             {!falling.has(c.id) && <span aria-hidden className="anim-pop absolute inset-0" style={{ animationDelay: `${i * 40}ms` }} />}
             <CategoryIcon name="crown" className={`shrink-0 text-gold-300 ${compact ? 'size-4' : 'size-6'}`} />
-            <span className={`relative font-display leading-tight font-bold ${compact ? 'truncate text-[14px]' : 'text-xl'}`}>{c.name}</span>
+            <span className={`relative font-display leading-tight font-bold ${compact ? 'text-[13.5px] break-words hyphens-auto' : 'text-xl text-balance'}`}>{c.name}</span>
           </button>
         );
       })}

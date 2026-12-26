@@ -355,7 +355,7 @@
   },
   {
     "id": "final-bilim-insanlari",
-    "name": "Bilim insanları",
+    "name": "Bilim & Buluşlar",
     "icon": "crown",
     "parent": "final"
   },
@@ -368,6 +368,60 @@
   {
     "id": "final-markalar",
     "name": "Markalar",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-dunya-sinemasi",
+    "name": "Dünya Sineması",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-diziler",
+    "name": "Diziler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-super-kahramanlar",
+    "name": "Süper Kahramanlar",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-hayvanlar",
+    "name": "Hayvanlar",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-ulkeler",
+    "name": "Ülkeler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-video-oyunlari",
+    "name": "Video Oyunları",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-cizgi-filmler",
+    "name": "Çizgi Filmler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-tarihe-gecenler",
+    "name": "Tarihe Geçenler",
+    "icon": "crown",
+    "parent": "final"
+  },
+  {
+    "id": "final-mitoloji",
+    "name": "Mitoloji",
     "icon": "crown",
     "parent": "final"
   },

@@ -61,7 +61,7 @@
       "Kızkulesi",
       "Leandros Kulesi"
     ],
-    "difficulty": "easy",
+    "difficulty": "hard",
     "explanation": "Ulaşım Salacak ve Ortaköy'den sandallarla yapılmaktadır.",
     "category": "final-unlu-yapilar",
     "source": "https://tr.wikipedia.org/wiki/K%C4%B1z_Kulesi",
@@ -77,23 +77,79 @@
       "El Hamra Sarayı",
       "Alhambra"
     ],
-    "difficulty": "medium",
+    "difficulty": "hard",
     "explanation": "Yapımına 1238'de ilk Nasrî emiri I. Muhammed başladı.",
     "category": "final-unlu-yapilar",
     "source": "https://tr.wikipedia.org/wiki/Elhamra_Saray%C4%B1",
     "id": "final-unlu-yapilar-108"
   },
   {
-    "id": "final-unlu-yapilar-109",
+    "id": "final-unlu-yapilar-110",
     "category": "final-unlu-yapilar",
     "type": "final",
-    "question": "Gargoyle'leri sahibinin otomobil ürünlerinden esinlenen Art Deco New York gökdeleni?",
-    "difficulty": "hard",
-    "source": "https://tr.wikipedia.org/wiki/Chrysler_Building",
-    "answer": "Chrysler Binası",
+    "question": "Elgin Mermerleri'nin büyük bölümünün söküldüğü Akropolis'teki tapınak hangisi?",
+    "answer": "Partenon",
     "aliases": [
-      "Chrysler Building",
-      "Chrysler"
-    ]
+      "Parthenon"
+    ],
+    "difficulty": "hard",
+    "explanation": "Basamak platformu ortada yaklaşık 10 santimetre yükselir.",
+    "source": "https://en.wikipedia.org/wiki/Elgin_Marbles"
+  },
+  {
+    "id": "final-unlu-yapilar-111",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Bakır kaplaması havayla tepkimeye girince yeşile dönen ünlü heykel hangisi?",
+    "answer": "Özgürlük Heykeli",
+    "aliases": [
+      "Statue of Liberty"
+    ],
+    "difficulty": "medium",
+    "explanation": "Bakır yüzeyi oksitlenince yeşil bir tabaka oluştu.",
+    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  },
+  {
+    "id": "final-unlu-yapilar-112",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Adı aslında içindeki çana ait olan Londra'daki ünlü saat kulesi hangisi?",
+    "answer": "Big Ben",
+    "aliases": [
+      "Elizabeth Tower",
+      "Elizabeth Kulesi",
+      "Bigben"
+    ],
+    "difficulty": "medium",
+    "explanation": "Big Ben adı önce saat kulesindeki büyük çanağa verildi.",
+    "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "id": "final-unlu-yapilar-113",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Londra'da gemiler geçsin diye yol bölümü yukarı açılan köprü hangisi?",
+    "answer": "Tower Bridge",
+    "aliases": [
+      "Kule Köprüsü"
+    ],
+    "difficulty": "medium",
+    "explanation": "Orta bölümü, nehirdeki gemilere geçiş alanı açmak için kalkar.",
+    "source": "https://en.wikipedia.org/wiki/Tower_Bridge"
+  },
+  {
+    "id": "final-unlu-yapilar-114",
+    "category": "final-unlu-yapilar",
+    "type": "final",
+    "question": "Bir dağın içine belgeler için gizli bir salon kazılması planlanan anıt hangisi?",
+    "answer": "Rushmore Dağı",
+    "aliases": [
+      "Mount Rushmore",
+      "Rushmore",
+      "Rushmore Anıtı"
+    ],
+    "difficulty": "hard",
+    "explanation": "Planlanan arşiv salonu, anıtın arkasındaki kayaya oyulacaktı.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Rushmore"
   }
 ]

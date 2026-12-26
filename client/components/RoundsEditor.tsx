@@ -27,8 +27,46 @@ export function poolSubs(cats: CategoryInfo[], pool: CategoryPool, test: boolean
 export function numberPoolSize(cats: CategoryInfo[], test: boolean) {
   return cats.filter((c) => c.parent && poolOf(c) !== 'final' && !!c.test === test).reduce((s, c) => s + (c.numberCount ?? 0), 0);
 }
-export function finalReady(cats: CategoryInfo[], test: boolean) {
-  return poolSubs(cats, 'final', test).slice(0, 10).filter((c) => c.count > 0).length;
+export function finalReady(cats: CategoryInfo[], test: boolean, off: readonly string[] = []) {
+  return poolSubs(cats, 'final', test).filter((c) => c.count > 0 && !off.includes(c.id)).length;
+}
+/** Lobide en az bu kadar final kategorisi açık kalmalı (sunucu da aynı sınırı uygular). */
+export const FINAL_MIN_OPEN = 4;
+export const FINAL_BOARD = 10;
+
+/** Final kategorileri: varsayılan hepsi açık; host bazılarını kapatabilir, en az 4 açık kalır. */
+function FinalCategoryToggles({ categories, off, onChange }: { categories: CategoryInfo[]; off: readonly string[]; onChange: (off: string[]) => void }) {
+  const list = poolSubs(categories, 'final', false).filter((c) => c.count > 0);
+  const open = list.filter((c) => !off.includes(c.id)).length;
+  return (
+    <section className="mt-4" aria-label="Final kategorileri" data-final-toggles>
+      <div className="mb-2">
+        <h3 className="font-display text-sm font-bold whitespace-nowrap text-silver-200">Final kategorileri</h3>
+        <p className="text-xs font-semibold text-ink-300 tabular-nums">{open} / {list.length} açık · her finalde {Math.min(FINAL_BOARD, open)} tanesi rastgele gelir</p>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        {list.map((c) => {
+          const on = !off.includes(c.id);
+          const locked = on && open <= FINAL_MIN_OPEN;
+          return (
+            <button
+              key={c.id}
+              role="switch"
+              aria-checked={on}
+              disabled={locked}
+              title={locked ? `En az ${FINAL_MIN_OPEN} kategori açık kalmalı` : undefined}
+              onClick={() => onChange(on ? [...off, c.id] : off.filter((x) => x !== c.id))}
+              className={`flex min-h-10 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-sm font-semibold ring-1 ${on ? 'bg-gold-300/10 text-silver-100 ring-gold-300/50' : 'bg-white/3 text-ink-400 ring-white/8 line-through decoration-white/30'} ${locked ? 'cursor-not-allowed opacity-80' : 'hover:ring-gold-300/80'}`}
+            >
+              <span className={`grid size-4 shrink-0 place-items-center rounded ${on ? 'bg-gold-300 text-night-950' : 'bg-white/10'}`} aria-hidden>{on ? '✓' : ''}</span>
+              <span className="min-w-0 flex-1 leading-tight">{c.name}</span>
+            </button>
+          );
+        })}
+      </div>
+      {open <= FINAL_MIN_OPEN && <p className="mt-2 text-xs font-semibold text-ink-300">En az {FINAL_MIN_OPEN} kategori açık kalmalı.</p>}
+    </section>
+  );
 }
 export function kindAvailable(cats: CategoryInfo[], kind: RoundKind, test: boolean): boolean {
   if (kind === 'number') return numberPoolSize(cats, test) > 0;
@@ -111,9 +149,10 @@ export function RoundsEditor({ categories, settings, onChange, sel, setSel, soci
             </InfoCard>
           ) : (
             <InfoCard emoji="crown" title="Final">
-              İlk iki kişi finale kalır, puanlar taşınır. 10 kategorilik tahtadan sırayla 4 kategori seçilir ({finalReady(categories, test)} kategori hazır). Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
+              İlk iki kişi finale kalır, puanlar taşınır. Her finalde açık kategorilerden {Math.min(FINAL_BOARD, finalReady(categories, test, settings.finalOff))} tanesi rastgele tahtaya gelir; sırayla 4 kategori seçilir. Her soruda en fazla 4 deneme; her yanlışta ipucu açılır, puan düşer.
             </InfoCard>
           )}
+          {cur.kind === 'final' && !test && <FinalCategoryToggles categories={categories} off={settings.finalOff ?? []} onChange={(finalOff) => onChange({ finalOff })} />}
         </div>
     );
   }

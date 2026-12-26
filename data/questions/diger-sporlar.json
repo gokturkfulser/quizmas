@@ -478,5 +478,125 @@
     "difficulty": "easy",
     "explanation": "Kıspet geleneksel olarak manda ya da dana derisinden dikilir.",
     "source": "https://tr.wikipedia.org/wiki/Yağlı_güreş"
+  },
+  {
+    "id": "diger-sporlar-115",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "2010 Wimbledon'daki Isner-Mahut maçının son setinde toplam kaç oyun oynandı?",
+    "answer": 138,
+    "kind": "quantity",
+    "unit": "oyun",
+    "difficulty": "easy",
+    "explanation": "Son set 70-68 bitti; tek başına maçların çoğundan uzundu.",
+    "source": "https://www.wimbledon.com/pdf/Wimbledon_Compendium_2021v3.pdf#page=196"
+  },
+  {
+    "id": "diger-sporlar-116",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Su topunda oyuncuların ellerini serbest tutmasını sağlayan tekme tekniği hangisidir?",
+    "options": [
+      "Flutter tekmesi",
+      "Kurbağa tekmesi",
+      "Yumurta çırpıcı tekmesi",
+      "Makas tekmesi"
+    ],
+    "answerIndex": 2,
+    "difficulty": "hard",
+    "explanation": "Dönüşümlü bacak hareketi oyuncuyu suda dengede tutar.",
+    "source": "https://en.wikipedia.org/wiki/Eggbeater_kick"
+  },
+  {
+    "id": "diger-sporlar-117",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Badminton tüytopunun doğal tüylü sürümünde kaç tüy bulunur?",
+    "options": [
+      "14",
+      "18",
+      "12",
+      "16"
+    ],
+    "answerIndex": 3,
+    "difficulty": "hard",
+    "explanation": "Kurallardaki doğal tüylü tüytop 16 tüyden oluşur.",
+    "source": "https://en.wikipedia.org/wiki/Badminton"
+  },
+  {
+    "id": "diger-sporlar-118",
+    "category": "diger-sporlar",
+    "type": "mcq",
+    "question": "Curling taşları çoğunlukla hangi kayaçtan yapılır?",
+    "options": [
+      "Granit",
+      "Mermer",
+      "Bazalt",
+      "Kireç taşı"
+    ],
+    "answerIndex": 0,
+    "difficulty": "medium",
+    "explanation": "Oyundaki ağır taşlar cilalanmış granitten üretilir.",
+    "source": "https://en.wikipedia.org/wiki/Curling"
+  },
+  {
+    "id": "diger-sporlar-119",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "Lionel Messi 2012 takvim yılında resmi maçlarda kaç gol attı?",
+    "answer": 91,
+    "kind": "quantity",
+    "unit": "gol",
+    "difficulty": "medium",
+    "explanation": "Messi 2012'de Barcelona ve Arjantin formasıyla toplam 91 gol attı.",
+    "source": "https://www.fcbarcelona.com/en/football/first-team/news/1670444/stat-of-the-day-91-messis-goals-in-a-calendar-year"
+  },
+  {
+    "id": "diger-sporlar-120",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "Kobe Bryant 22 Ocak 2006'da Toronto Raptors'a karşı kaç sayı attı?",
+    "answer": 81,
+    "kind": "quantity",
+    "unit": "sayı",
+    "difficulty": "medium",
+    "explanation": "Kobe 81 sayı attı; NBA tarihinde bunu yalnızca Chamberlain'in 100'ü geçer.",
+    "source": "https://www.espn.com/blog/statsinfo/post/_/id/113928/by-the-numbers-10-year-anniversary-of-kobe-bryants-81-point-game"
+  },
+  {
+    "id": "diger-sporlar-121",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "2022 Katar Dünya Kupası'nda toplam kaç gol atıldı?",
+    "answer": 172,
+    "kind": "quantity",
+    "unit": "gol",
+    "difficulty": "medium",
+    "explanation": "64 maçta 172 gol atıldı; 172. gol finalde Mbappé'nin penaltısıydı.",
+    "source": "https://inside.fifa.com/news/one-month-on-5-billion-engaged-with-the-fifa-world-cup-qatar-2022-tm"
+  },
+  {
+    "id": "diger-sporlar-122",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "Resmi futbol topu maç başında en fazla kaç gram ağırlığında olabilir?",
+    "answer": 450,
+    "kind": "quantity",
+    "unit": "gram",
+    "difficulty": "easy",
+    "explanation": "IFAB Kural 2'ye göre top maç başında 410 ile 450 gram arasında olmalıdır.",
+    "source": "https://www.theifab.com/laws/chapter/22/section/32"
+  },
+  {
+    "id": "diger-sporlar-123",
+    "category": "diger-sporlar",
+    "type": "number",
+    "question": "48 takımlı 2026 Dünya Kupası'nda toplam kaç maç oynandı?",
+    "answer": 104,
+    "kind": "quantity",
+    "unit": "maç",
+    "difficulty": "medium",
+    "explanation": "Takım sayısı 48'e çıkınca 2022'deki 64 maç 104'e yükseldi.",
+    "source": "https://inside.fifa.com/media-releases/fifa-world-cup-26-tm-final-to-be-held-in-new-york-new-jersey-mexico-city-to"
   }
 ]
