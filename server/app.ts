@@ -198,6 +198,14 @@ export function createServer(opts: ServerOptions): QuizServer {
     session(req, res, key);
   });
 
+  app.post('/api/host/quick', (req, res) => {
+    const key = hostKey(req.body?.name);
+    if (!checkRate(req, res, 'login', key)) return;
+    const ok = profiles.quick(req.body?.name);
+    if (!ok) { res.status(400).json({ ok: false, message: 'Geçerli bir host adı gir (en fazla 32 karakter, harf veya rakam içermeli).' }); return; }
+    session(req, res, ok);
+  });
+
   app.post('/api/host/login', (req, res) => {
     const key = hostKey(req.body?.name);
     if (!checkRate(req, res, 'login', key)) return;

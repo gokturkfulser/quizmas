@@ -14,6 +14,12 @@ describe('Host profili', () => {
       await new Promise<void>((resolve) => server.http.listen(0, '127.0.0.1', resolve));
       const address = server.http.address() as { port: number };
       const post = (route: string, body: object) => fetch(`http://127.0.0.1:${address.port}/api/host/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      // yalnız host adıyla giriş: yoksa açılır, varsa aynı hesaba girer
+      const q1 = await post('quick', { name: 'Hızlı Host' });
+      expect(q1.status).toBe(200);
+      expect((await q1.json()).name).toBe('Hızlı Host');
+      expect((await post('quick', { name: 'hızlı host' })).status).toBe(200);
+      expect((await post('quick', { name: '  ' })).status).toBe(400);
       expect((await post('login', { password: 'fixture-invite' })).status).toBe(401);
       const data = { name: 'Göktürk', pin: '6835', pinRepeat: '6835', invite: 'fixture-invite' };
       expect((await post('register', { ...data, invite: 'wrong' })).status).toBe(401);

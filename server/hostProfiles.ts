@@ -111,6 +111,18 @@ export class HostProfiles {
     return 'valid';
   }
 
+  /** Yalnız host adıyla giriş: hesap yoksa rastgele PIN'le açılır. */
+  quick(rawName: unknown): string | null {
+    const key = hostKey(rawName);
+    if (!key || !/^[\p{L}\p{N}_-]+$/u.test(key) || !/[\p{L}\p{N}]/u.test(key) || key.length > 32) return null;
+    if (this.profile(key)) return key;
+    const name = (rawName as string).normalize('NFC').trim().replace(/\s+/g, ' ');
+    const salt = randomBytes(16).toString('hex');
+    const hash = hashPin(randomBytes(12).toString('hex').replace(/\D/g, '').padEnd(6, '7').slice(0, 6), salt).toString('hex');
+    this.update((next) => next.profiles.push({ key, name, salt, hash, history: [] }));
+    return key;
+  }
+
   verify(key: string, pin: unknown): boolean {
     if (typeof pin !== 'string' || !/^\d{4,6}$/.test(pin)) return false;
     const profile = this.profile(key);

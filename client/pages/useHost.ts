@@ -135,7 +135,7 @@ export function useHost() {
     return (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; name?: string; joinOrigin?: string };
   }, []);
 
-  const authenticate = useCallback(async (route: 'login' | 'register', fields: AuthFields) => {
+  const authenticate = useCallback(async (route: 'login' | 'register' | 'quick', fields: AuthFields) => {
     const body = await submitHost(route, fields);
     if (!body.ok) return body.message ?? 'Giriş başarısız.';
     patch({ auth: 'in', booting: true, error: null, name: body.name ?? '', joinOrigin: body.joinOrigin ?? location.origin });

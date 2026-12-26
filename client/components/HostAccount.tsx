@@ -10,7 +10,35 @@ function PinField({ label, name, autoComplete = 'new-password' }: { label: strin
   </label>;
 }
 
-export function HostEntry({ authenticate }: { authenticate: (route: 'login' | 'register', fields: AuthFields) => Promise<string | null> }) {
+export function HostEntry({ authenticate }: { authenticate: (route: 'login' | 'register' | 'quick', fields: AuthFields) => Promise<string | null> }) {
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError(await authenticate('quick', { name: String(new FormData(e.currentTarget).get('name')), pin: '' }));
+    setBusy(false);
+  };
+  return (
+    <div className="flex flex-1 items-center justify-center px-6 py-10">
+      <div className={studio ? 'st-marquee st-marquee-sm chase-loop anim-rise w-full max-w-xl' : 'contents'}>
+      <section className={`host-entry anim-rise glass w-full rounded-[2rem] p-8 ${studio ? '' : 'max-w-md'}`}>
+        <Logo />
+        <p className="eyebrow mt-8">Host paneli</p>
+        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Gecenin sunucusu sensin</h1>
+        <form onSubmit={submit} className="mt-6 grid gap-4">
+          <label className="grid gap-1 text-sm font-semibold text-ink-300">Host adı<input className="field" name="name" required maxLength={64} autoComplete="username" autoFocus /></label>
+          {error && <p className="text-sm font-semibold text-[#ff9aa9]" role="alert">{error}</p>}
+          <button className="btn-gold h-14 rounded-2xl" disabled={busy}>{busy ? 'Açılıyor…' : 'Oda aç'}</button>
+        </form>
+      </section>
+      </div>
+    </div>
+  );
+}
+
+export function HostEntryClassic({ authenticate }: { authenticate: (route: 'login' | 'register', fields: AuthFields) => Promise<string | null> }) {
   const [mode, setMode] = useState<'login' | 'register' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [forgot, setForgot] = useState(false);
