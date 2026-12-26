@@ -9451,5 +9451,265 @@
     ],
     "question": "Yunan mitinde ölüler diyarının hükümdarı olan tanrı kimdi?",
     "answer": "Hades"
+  },
+  {
+    "id": "final-cizgi-filmler-107",
+    "stage": "kullanici",
+    "subcategory": "final-cizgi-filmler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Dilek Perisi'nde Timmy'yi felaket dileklerden alıkoymaya çalışan akıllı peri kimdir?",
+    "answer": "Wanda"
+  },
+  {
+    "id": "final-diziler-108",
+    "stage": "kullanici",
+    "subcategory": "final-diziler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Fatmagül'ün Suçu Ne?'de Fırat Çelik'in oynadığı, nişanı bozan balıkçı kimdi?",
+    "answer": "Mustafa"
+  },
+  {
+    "id": "final-dunya-sinemasi-102",
+    "stage": "kullanici",
+    "subcategory": "final-dunya-sinemasi",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Matrix'te Morpheus’un Neo’ya sunduğu, gerçeği öğrenmesini sağlayan hapın rengi nedir?",
+    "answer": "Kırmızı"
+  },
+  {
+    "id": "final-insan-vucudu-101",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yetişkinin ağzında genellikle en arkada çıkan üçüncü azı dişlerine ne denir?",
+    "answer": "Yirmilik diş"
+  },
+  {
+    "id": "final-insan-vucudu-102",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Vücudun dış yüzeyini kaplayan ve en büyük organı oluşturan yapı hangisidir?",
+    "answer": "Deri"
+  },
+  {
+    "id": "final-insan-vucudu-103",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Vücudun en küçük kemiği, işitme zincirinin sonunda hangi organda bulunur?",
+    "answer": "Kulak"
+  },
+  {
+    "id": "final-insan-vucudu-104",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kan damarı içermeyip oksijenini gözyaşı ve havadan alan göz tabakası hangisidir?",
+    "answer": "Kornea"
+  },
+  {
+    "id": "final-insan-vucudu-105",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Göz bebeğinin boyutunu ayarlayan, renkli görünen halka hangisidir?",
+    "answer": "İris"
+  },
+  {
+    "id": "final-insan-vucudu-106",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Bir insan elinde, 14'ü parmaklarda olmak üzere toplam kaç kemik bulunur?",
+    "answer": "Yirmi yedi"
+  },
+  {
+    "id": "final-insan-vucudu-107",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Bir ayakta 7 tarsal ve 5 metatarsal kemik dâhil toplam kaç kemik bulunur?",
+    "answer": "Yirmi altı"
+  },
+  {
+    "id": "final-insan-vucudu-108",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Eritropoetin salgılayıp alyuvar üretimini tetikleyen çift organımız hangisidir?",
+    "answer": "Böbrek"
+  },
+  {
+    "id": "final-insan-vucudu-109",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Eski alyuvarları ayıklayan ve en büyük lenfatik organ olan yapı hangisidir?",
+    "answer": "Dalak"
+  },
+  {
+    "id": "final-insan-vucudu-110",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yutulan lokmayı mideye taşıyan kaslı boru hangisidir?",
+    "answer": "Yemek borusu"
+  },
+  {
+    "id": "final-insan-vucudu-111",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Koku almanın yanı sıra soluduğumuz havayı ısıtıp nemlendiren yapı hangisidir?",
+    "answer": "Burun"
+  },
+  {
+    "id": "final-insan-vucudu-112",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Dizden aşağıdaki bölümün arkasında belirginleşen kaslı kısma ne denir?",
+    "answer": "Baldır"
+  },
+  {
+    "id": "final-insan-vucudu-113",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Damarsız olduğu için zor iyileşen, kulak kepçesine şeklini veren doku hangisidir?",
+    "answer": "Kıkırdak"
+  },
+  {
+    "id": "final-insan-vucudu-114",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kasılma ve gevşemeyle kanı dolaşıma gönderen organ hangisidir?",
+    "answer": "Kalp"
+  },
+  {
+    "id": "final-insan-vucudu-115",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Gözün ortasındaki açıklık karanlıkta büyüyerek daha çok ışık alır; adı nedir?",
+    "answer": "Göz bebeği"
+  },
+  {
+    "id": "final-insan-vucudu-116",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Yüzeyindeki papillalar sayesinde yiyeceğin tadına katkıda bulunan kaslı organ hangisidir?",
+    "answer": "Dil"
+  },
+  {
+    "id": "final-insan-vucudu-117",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Tadın algılanması için yiyecekteki maddeler öncelikle hangi sıvıda çözünür?",
+    "answer": "Tükürük"
+  },
+  {
+    "id": "final-insan-vucudu-118",
+    "stage": "kategori-kaldirildi",
+    "subcategory": "final-insan-vucudu",
+    "reasons": [
+      "Final / İnsan Vücudu kategorisi kaldırıldı"
+    ],
+    "question": "Kalbe yer açan kardiyak çentiği olan, yalnızca iki loblu solunum organı hangisidir?",
+    "answer": "Sol akciğer"
+  },
+  {
+    "id": "final-mitoloji-103",
+    "stage": "kullanici",
+    "subcategory": "final-mitoloji",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Yunan mitinde dokunduğu her şeyi altına çeviren kral kimdi?",
+    "answer": "Midas"
+  },
+  {
+    "id": "final-super-kahramanlar-106",
+    "stage": "kullanici",
+    "subcategory": "final-super-kahramanlar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "DC’de Gotham’ın suç dünyasında palyaço makyajı ve yeşil saçlarıyla bilinen kötü kimdir?",
+    "answer": "Joker"
+  },
+  {
+    "id": "final-super-kahramanlar-110",
+    "stage": "kullanici",
+    "subcategory": "final-super-kahramanlar",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Marvel’da yıldızlararası maceralarında konuşan bir ağaç gibi görünen karakterin adı nedir?",
+    "answer": "Groot"
+  },
+  {
+    "id": "final-tarihe-gecenler-103",
+    "stage": "kullanici",
+    "subcategory": "final-tarihe-gecenler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Washington yürüyüşünde “Bir hayalim var” konuşmasını yapan sivil haklar lideri kimdi?",
+    "answer": "Martin Luther King"
+  },
+  {
+    "id": "final-ulkeler-103",
+    "stage": "kullanici",
+    "subcategory": "final-ulkeler",
+    "reasons": [
+      "kullanıcı sildi"
+    ],
+    "question": "Kızıl Meydan ve Kremlin hangi ülkededir?",
+    "answer": "Rusya"
   }
 ]

@@ -24,16 +24,6 @@
     "source": "https://en.wikipedia.org/wiki/Icarus"
   },
   {
-    "id": "final-mitoloji-103",
-    "category": "final-mitoloji",
-    "type": "final",
-    "question": "Yunan mitinde dokunduğu her şeyi altına çeviren kral kimdi?",
-    "answer": "Midas",
-    "difficulty": "medium",
-    "explanation": "Dileği kısa sürede lanete dönüştü.",
-    "source": "https://en.wikipedia.org/wiki/Midas"
-  },
-  {
     "id": "final-mitoloji-104",
     "category": "final-mitoloji",
     "type": "final",
@@ -94,10 +84,11 @@
     "category": "final-mitoloji",
     "type": "final",
     "question": "Roma'nın kuruluş efsanesindeki, kurttan süt emen ikizler kimdi?",
-    "answer": "Romulus Remus",
+    "answer": "Romulus ve Remus",
     "aliases": [
-      "Romulus ve Remus",
-      "Romolo ve Remo"
+      "Romolo ve Remo",
+      "Romulus Remus",
+      "Remus ve Romulus"
     ],
     "difficulty": "hard",
     "explanation": "Efsaneye göre ikiz kardeşlerden biri şehre adını verdi.",

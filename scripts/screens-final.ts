@@ -128,6 +128,32 @@ await phone.waitForSelector('[data-final-board]', { timeout: 8000 }).catch(() =>
 await shot(host, 't02-final-kategori-tahtasi', 2200);
 await shot(phone, 'p02-final-kategori-tahtasi', 300);
 const board = room().view().final.board.map((c: { id: string }) => c.id);
+// gerçek bankayla final akışı (görüntü alınmaz): kategori seçilir, soru gelir, yanlışta harf açılır, kabul edilen yazım doğru sayılır
+{
+  const view = () => room().view();
+  room().finalPick(view().final.picker, board[0]);
+  const fq = room().final.q;
+  if (!fq?.text || !fq.answer) problems.push('final sorusu gelmedi');
+  const openCount = () => (view().final.hint ?? []).filter((c: { ch: string | null; box: boolean }) => c.box && c.ch).length;
+  const opens: number[] = [];
+  for (let k = 0; k < 2; k++) {
+    room().finalAnswer(view().final.attempter, 'zzqqxx yanlış');
+    if (room().final.verdict !== false) problems.push('yanlış cevap doğru sayıldı');
+    await next();
+    opens.push(openCount());
+  }
+  if (!(opens[1]! > 0 && opens[1]! >= opens[0]!)) problems.push(`harfler açılmadı: ${opens.join('→')}`);
+  const typed = fq.aliases?.[0] ?? fq.answer;
+  room().finalAnswer(view().final.attempter, typed);
+  if (room().final.verdict !== true) problems.push('kabul edilen yazım doğru sayılmadı');
+  console.log(`final akışı: soru geldi, açılan harf ${opens.join('→')}, ${fq.aliases?.length ? 'kabul edilen yazım' : 'cevap'} doğru sayıldı`);
+  // bankadaki her final sorusunda cevap ve kabul edilen yazımların hepsi doğru sayılır
+  const { isFinalCorrect } = await import('../server/game/final.js');
+  let bad = 0, n = 0;
+  for (const c of finals) for (const q of bank.byCategory.get(c.id) ?? []) for (const t of [q.answer as string, ...(q.aliases ?? [])]) (n++, isFinalCorrect(t, q.answer as string, q.aliases ?? []) || bad++);
+  if (bad) problems.push(`${bad} yazım doğru sayılmadı`);
+  console.log(`kabul edilen yazım denetimi: ${n} yazım, ${bad} hata`);
+}
 if (board.length !== 10) problems.push('tahtada 10 kategori yok: ' + board.length);
 for (const id of finals.slice(-3).map((c) => c.id)) if (board.includes(id)) problems.push('kapalı kategori tahtada: ' + id);
 console.log(`tahta: ${board.length} kategori, açık aday ${finals.length - 3}`);

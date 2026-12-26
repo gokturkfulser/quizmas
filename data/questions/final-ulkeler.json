@@ -27,19 +27,6 @@
     "source": "https://en.wikipedia.org/wiki/Caesar_salad"
   },
   {
-    "id": "final-ulkeler-103",
-    "category": "final-ulkeler",
-    "type": "final",
-    "question": "Kızıl Meydan ve Kremlin hangi ülkededir?",
-    "answer": "Rusya",
-    "aliases": [
-      "Russia"
-    ],
-    "difficulty": "medium",
-    "explanation": "İki simge yapı Moskova’da bulunur.",
-    "source": "https://en.wikipedia.org/wiki/Moscow_Kremlin"
-  },
-  {
     "id": "final-ulkeler-104",
     "category": "final-ulkeler",
     "type": "final",

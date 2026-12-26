@@ -65,16 +65,6 @@
     "source": "https://en.wikipedia.org/wiki/Spider-Man_3"
   },
   {
-    "id": "final-super-kahramanlar-106",
-    "category": "final-super-kahramanlar",
-    "type": "final",
-    "question": "DC’de Gotham’ın suç dünyasında palyaço makyajı ve yeşil saçlarıyla bilinen kötü kimdir?",
-    "answer": "Joker",
-    "difficulty": "medium",
-    "explanation": "Gotham’ın en tanınan suçlularından biridir.",
-    "source": "https://en.wikipedia.org/wiki/Joker_(character)"
-  },
-  {
     "id": "final-super-kahramanlar-107",
     "category": "final-super-kahramanlar",
     "type": "final",
@@ -116,16 +106,6 @@
     "source": "https://en.wikipedia.org/wiki/Scarlet_Witch"
   },
   {
-    "id": "final-super-kahramanlar-110",
-    "category": "final-super-kahramanlar",
-    "type": "final",
-    "question": "Marvel’da yıldızlararası maceralarında konuşan bir ağaç gibi görünen karakterin adı nedir?",
-    "answer": "Groot",
-    "difficulty": "medium",
-    "explanation": "Onun meşhur kısa sözü yalnızca birkaç kelimeyle sınırlıdır.",
-    "source": "https://en.wikipedia.org/wiki/Groot"
-  },
-  {
     "id": "final-super-kahramanlar-111",
     "category": "final-super-kahramanlar",
     "type": "final",
@@ -142,10 +122,10 @@
     "id": "final-super-kahramanlar-112",
     "category": "final-super-kahramanlar",
     "type": "final",
-    "question": "DC’de bir kedi gibi çevik hırsızın sivil adı nedir?",
+    "question": "DC evreninde Batman'le aşk yaşayan Kedi Kadın'ın gerçek adı nedir?",
     "answer": "Selina Kyle",
     "aliases": [
-      "Catwoman"
+      "Selina"
     ],
     "difficulty": "medium",
     "explanation": "Gotham’da hem müttefik hem rakip olarak görünür.",

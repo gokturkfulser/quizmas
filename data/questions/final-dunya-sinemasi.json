@@ -13,26 +13,12 @@
     "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)"
   },
   {
-    "id": "final-dunya-sinemasi-102",
-    "category": "final-dunya-sinemasi",
-    "type": "final",
-    "question": "Matrix'te Morpheus’un Neo’ya sunduğu, gerçeği öğrenmesini sağlayan hapın rengi nedir?",
-    "answer": "Kırmızı",
-    "aliases": [
-      "Red"
-    ],
-    "difficulty": "medium",
-    "explanation": "Bu seçim Neo’yu simülasyonun dışındaki gerçekliğe uyandırır.",
-    "source": "https://en.wikipedia.org/wiki/The_Matrix"
-  },
-  {
     "id": "final-dunya-sinemasi-103",
     "category": "final-dunya-sinemasi",
     "type": "final",
     "question": "Başlangıç'ta Cobb'un taşıdığı, aslında karısı Mal'a ait olan totem nedir?",
     "answer": "Topaç",
     "aliases": [
-      "Top",
       "Spinning top"
     ],
     "difficulty": "medium",

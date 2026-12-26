@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { QDIR, REVIEW, categoryDefs, extractJson, fetchPage, llm, readSub, rootMatch, shuffled, writeSub } from './common.js';
 import { normalize } from '../validate-questions.js';
+import { normalizeAnswer } from '../../server/game/final.js';
 
 const ids = process.argv.slice(2);
 const out: Record<string, string> = {};
@@ -31,7 +32,9 @@ Soru: ${q.question}${opts.length ? `\nŞıklar: ${opts.map((o) => JSON.stringify
   let multi = true;
   try {
     const v = extractJson<any>(await llm('codex', prompt, { web: true, effort: 'medium' }));
-    web = normalize(String(v.answer ?? '')) === normalize(answer);
+    // final: oyunun normalizasyonu ve kabul edilen yazımlar
+    const keys = q.options ? [normalize(answer)] : [answer, ...((q.aliases ?? []) as string[])].map((a) => normalizeAnswer(a));
+    web = keys.includes(q.options ? normalize(String(v.answer ?? '')) : normalizeAnswer(String(v.answer ?? '')));
     conf = Number(v.confidence);
     multi = v.multipleDefensible === true;
   } catch {

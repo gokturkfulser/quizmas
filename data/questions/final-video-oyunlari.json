@@ -31,10 +31,6 @@
     "type": "final",
     "question": "Halo oyunlarında yüzünü çoğunlukla miğferinin ardında saklayan süper asker kimdir?",
     "answer": "Master Chief",
-    "aliases": [
-      "Başçavuş",
-      "John"
-    ],
     "difficulty": "medium",
     "explanation": "Karakterin yüzü oyuncunun onunla özdeşleşebilmesi için gizlenir.",
     "source": "https://en.wikipedia.org/wiki/Master_Chief_(Halo)"

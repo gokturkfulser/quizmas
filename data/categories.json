@@ -372,12 +372,6 @@
     "parent": "final"
   },
   {
-    "id": "final-insan-vucudu",
-    "name": "İnsan Vücudu",
-    "icon": "crown",
-    "parent": "final"
-  },
-  {
     "id": "final-dunya-sinemasi",
     "name": "Dünya Sineması",
     "icon": "crown",
